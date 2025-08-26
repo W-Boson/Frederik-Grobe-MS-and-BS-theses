@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sun Aug 24 15:40:19 2025
+
+@author: micro
+dmmodel.py
+
+Modeling script to sample a 3D Plummer stellar distribution
+embedded in a generalized NFW dark–matter halo using StarSampler.
+"""
+
+import numpy as np
+from scipy.integrate import quad
+from scipy.interpolate import interp1d
+
+
+class Model:
+    def __init__(self,
+                 rho0=1e7,     # DM density normalization [M⊙/kpc^3]
+                 rs=1.0,       # DM scale radius [kpc]
+                 gamma=1.0,    # gNFW inner slope
+                 rstar=1.0,    # Plummer scale radius [kpc]
+                 rlim=5.0,     # maximum radius to sample [kpc]
+                 vlim=45.0,    # maximum speed to sample [km/s]
+                 beta=0        # isotropic: β = 0 (Original), constant: β = konstant, radial: β(r) = β₀ × r/(r + rₐ) (radial anisotrop)
+                               # tangential: β(r) = -β₀ × r/(r + rₐ) (tangential anisotrop), osipkov_merritt: β(r) = r²/(r² + rₐ²) (klassisches Modell)
+                 ):
+        # store parameters
+        self.rho0, self.rs, self.gamma = rho0, rs, gamma
+        self.rstar = rstar
+        # sampler_input: [nX, nV, Xlim, Vlim]
+        #   we sample (r, v_r, v_t)
+        self.nX, self.nV = 1, 2
+        self.Xlim = [0.0, rlim]
+        self.Vlim = [0.0, vlim]
+        self.sampler_input = [self.nX, self.nV, self.Xlim, self.Vlim]
+        self.beta = beta
+        
+
+# Gitter für r
+        self.r_grid = np.linspace(0, rlim, 100)
+        self._precompute_sigmas(self.r_grid)
+
+    def _precompute_sigmas(self, r_grid):
+        # Vorab: σ_r² und σ_t² auf r_grid berechnen
+        sr2 = np.empty_like(r_grid)
+        for i, r in enumerate(r_grid):
+            sr2[i] = self._sigma2_r_scalar(r)
+        st2 = (1 - self.beta) * sr2
+
+        # Interpolatoren
+        self.sigma2_r_interp = interp1d(r_grid, sr2,
+                                        kind='cubic',
+                                        bounds_error=False,
+                                        fill_value=(sr2[0], sr2[-1]))
+        self.sigma2_t_interp = interp1d(r_grid, st2,
+                                        kind='cubic',
+                                        bounds_error=False,
+                                        fill_value=(st2[0], st2[-1]))
+
+
+    G = 4.302e-6  # Gravitationskonstante
+    epsilon = 1e-8
+    
+    # Plummer-Sternendichte (bis auf Normierung) ν(r) ∝ [1 + (r/rstar)^2]^(-5/2)   
+    def nu(self, r):
+        return (1 + (r/self.rstar)**2)**(-2.5)
+
+    # gNFW-Dichteprofil
+    def rho_gNFW(self, r):
+        x = np.where(r==0, 1e-9, r/self.rs)
+        return self.rho0 * x**(-self.gamma) * (1 + x)**(self.gamma - 3)
+
+    # Eingeschlossene Masse
+    def M_enc(self, r):
+        integrand = lambda rp: 4*np.pi * rp**2 * self.rho_gNFW(rp)
+        return quad(integrand, 0, r, epsrel=1e-4)[0]
+
+    def _sigma2_r_scalar(self, r_i):
+        # einmalige Integration für gegebenen r_i
+        R_MAX = 7*self.Xlim[1]
+        def g(r): return r**(2*self.beta) # g(r) für konstantes β
+        def integrand(rp):
+            return (4.302e-6 * self.M_enc(rp)/rp**2
+                    * self.nu(rp) * g(rp))
+        num = quad(integrand, r_i, R_MAX, epsrel=1e-4)[0]
+        return num / (self.nu(r_i) * g(r_i) + 1e-12)
+
+    def DF(self, X, V):
+        """
+        Unbinned phase-space probability density f(r, v_r, v_t)
+        """
+        r = np.atleast_1d(X[0])      # 3D-Radien als Vektor
+        vr = np.atleast_1d(V[0])     # radiale Geschwindigkeiten
+        vt = np.atleast_1d(V[1])     # tangentiale Geschwindigkeiten
+
+        def f_r_vrt(r_i, vr_i, vt_i):
+            sr2 = self.sigma2_r_interp(r_i)
+            st2 = self.sigma2_t_interp(r_i)
+            norm = self.nu(r_i) / ((2*np.pi)**1.5 * np.sqrt(sr2) * st2)
+            return norm * np.exp(-vr_i**2/(2*sr2)
+                                 - vt_i**2/(2*st2))
+
+        return np.vectorize(f_r_vrt)(r, vr, vt)
+    
+    
