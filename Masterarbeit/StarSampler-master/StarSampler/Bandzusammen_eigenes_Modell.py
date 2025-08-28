@@ -10,6 +10,7 @@ from scipy.stats import binned_statistic
 import Plummer
 from star_sampler import rejection_sample
 from scipy.special import hyp2f1
+from scipy.interpolate import RegularGridInterpolator
 from functools import lru_cache
 from multiprocessing import Pool
 import os
@@ -17,6 +18,7 @@ from scipy.special import gammaln
 from numba import njit, prange
 from scipy.optimize import differential_evolution, minimize
 import time
+
 
 
 ##########################
@@ -38,30 +40,46 @@ def get_log_bounds(bounds):
 # =====================
 # gNFW & Plummer-Profil
 # =====================
-
+@njit
 def gnfw_density(r, rho_0, r_s, gamma):
     return rho_0 * (r / r_s)**(-gamma) * (1 + r / r_s)**(gamma - 3)
 
-
+@njit
 def plummer_density(r, r_pl):
     return (3 / (4 * np.pi * r_pl**3)) * (1 + (r / r_pl)**2)**(-2.5)
 
-
+@njit
 def mass_enclosed_trapz(r, rho_0, r_s, gamma):
     G = 4.302e-6
     r_arr = np.linspace(1e-4, r, 100)
     integrand = 4 * np.pi * r_arr**2 * gnfw_density(r_arr, rho_0, r_s, gamma)
     return G * np.trapezoid(integrand, r_arr)
 
+# Numba-Version für die meisten Fälle
+@njit
+def _mass_gnfw_analytic_scalar_numba(r, rho_0, r_s, gamma):
+    G = 4.302e-6
+    x = r / r_s
+    
+    if abs(gamma - 0.0) < 1e-9:
+        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r * (3 * r + r_s) / (2 * (r + r_s)**2))
+    elif abs(gamma - 1.0) < 1e-9:
+        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r / (r + r_s))
+    else:
+        # Numerische Integration für andere gamma
+        return mass_enclosed_trapz(r, rho_0, r_s, gamma)
+
+
+#------- Cache-Version
 @lru_cache(maxsize=None)
-def _mass_gnfw_analytic_scalar(r, rho_0, r_s, gamma):
+def _mass_gnfw_analytic_scalar_cached(r, rho_0, r_s, gamma):
     G = 4.302e-6
     x = r / r_s
 
     if np.isclose(gamma, 0):
-        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - x / (1 + x))
+        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r * (3 * r + r_s) / (2 * (r + r_s)**2))
     elif np.isclose(gamma, 1):
-        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - x / (1 + x))
+        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r / (r + r_s))
     else:
         prefactor = 4 * G * np.pi * rho_0 * r_s**3 / (3 - gamma)
         return prefactor * x**(3 - gamma) * hyp2f1(3 - gamma, 3 - gamma, 4 - gamma, -x)
@@ -69,75 +87,41 @@ def _mass_gnfw_analytic_scalar(r, rho_0, r_s, gamma):
 def mass_gnfw_analytic(r, rho_0, r_s, gamma):
     # Wrapper: akzeptiert Array oder Skalar
     r = np.atleast_1d(r)
-    return np.array([_mass_gnfw_analytic_scalar(float(ri), rho_0, r_s, gamma) for ri in r])
+    return np.array([_mass_gnfw_analytic_scalar_cached(float(ri), rho_0, r_s, gamma) for ri in r])
 
-def sigma_r_squared_trapz(r, rho_0, r_s, gamma, r_pl):
-    result = []
-    for ri in r:
-        r_arr = np.linspace(ri + 1e-3, 15, 150)
-        nu = plummer_density(ri, r_pl)
-        M_enc_arr = mass_gnfw_analytic(r_arr, rho_0, r_s, gamma)
-        integrand = plummer_density(r_arr, r_pl) * M_enc_arr / r_arr**2
-        integral = np.trapezoid(integrand, r_arr)
-        result.append(integral / nu)
-    return np.array(result)
+# Wrapper der automatisch die beste Methode wählt
+def mass_gnfw_best(r, rho_0, r_s, gamma):
+    if abs(gamma - 0.0) < 1e-10 or abs(gamma - 1.0) < 1e-10:
+        return _mass_gnfw_analytic_scalar_numba(r, rho_0, r_s, gamma)
+    else:
+        # Für komplexe gamma: nutze Cache-Version mit hyp2f1
+        return _mass_gnfw_analytic_scalar_cached(r, rho_0, r_s, gamma)
 
-def sigma_los_model(r_proj, rho_0, r_s, gamma, r_pl):
-    epsilon = 1e-3
-    sigmas = []
-    for R in r_proj:
-        r3d = np.linspace(R + epsilon, 10, 80)
-        delta = r3d**2 - R**2
-        valid = delta > 0
-        r3d = r3d[valid]
-        sigma_r2 = sigma_r_squared_trapz(r3d, rho_0, r_s, gamma, r_pl)
-        nu = plummer_density(r3d, r_pl)
-        numerator = np.trapezoid(nu * sigma_r2 * r3d / np.sqrt(delta[valid]), r3d)
-        denominator = np.trapezoid(nu * r3d / np.sqrt(delta[valid]), r3d)
-        sigmas.append(np.sqrt(numerator / denominator))
-    return np.array(sigmas)
-
-_sigma_los_cache = {}
-
-def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl):
-    key = (tuple(np.round(r_proj, 4)), rho_0, r_s, gamma, r_pl)
-    if key in _sigma_los_cache:
-        return _sigma_los_cache[key]
-
-    result = sigma_los_model(r_proj, rho_0, r_s, gamma, r_pl)
-    _sigma_los_cache[key] = result
-    return result
 
 @njit
 def sigma_los_scalar(r, rho_0, r_s, gamma, r_pl):
     epsilon = 1e-3
-    r3d = np.linspace(r + epsilon, 10, 80)
+    r3d = np.linspace(r + epsilon, 20, 100)
     delta = r3d**2 - r**2
     valid = delta > 0
-    r3d = r3d[valid]
+    r3d_valid = r3d[valid]
 
     result = []
-    for r_i in r3d:
-        r_arr = np.linspace(r_i + 1e-3, 15, 150)
-        nu = 3. / (4 * np.pi * r_pl**3) * (1 + (r_i / r_pl)**2)**(-2.5)
-        M_arr = np.array([
-            4.302e-6 * 4 * np.pi * rho_0 * r_s**3 * (rj / r_s)**(3 - gamma) /(3 - gamma) for rj in r_arr
-        ])
-        integrand = (3. / (4 * np.pi * r_pl**3) *
-                     (1 + (r_arr / r_pl)**2)**(-2.5) * M_arr / r_arr**2)
-        integral = np.trapz(integrand, r_arr)
-        result.append(integral / nu)
 
-    sigma_r2 = np.array(result)
-    nu = 3. / (4 * np.pi * r_pl**3) * (1 + (r3d / r_pl)**2)**(-2.5)
-    num = np.trapz(nu * sigma_r2 * r3d / np.sqrt(delta[valid]), r3d)
-    denom = np.trapz(nu * r3d / np.sqrt(delta[valid]), r3d)
+    for r_i in r3d_valid:
+        r_arr = np.linspace(r_i + 1e-3, 15, 100)
+        # enclosed mass mit _mass_gnfw_analytic_scalar je r
+        M_arr = np.array([_mass_gnfw_analytic_scalar_numba(ri, rho_0, r_s, gamma) for ri in r_arr])
+        integrand = plummer_density(r_arr, r_pl) * M_arr / r_arr**2
+        integral = np.trapz(integrand, r_arr)
+        result.append(integral)
+
+    nusigma_r2 = np.array(result)
+    nu_arr = plummer_density(r3d_valid, r_pl)
+    num = np.trapz(nusigma_r2 * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
+    denom = np.trapz(nu_arr * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
 
     return np.sqrt(num / denom)
-
-# =====================
-# Single Likelihood
-# =====================
 
 @njit(parallel=True)
 def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl):
@@ -146,12 +130,32 @@ def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl):
         sigmas[i] = sigma_los_scalar(r_proj[i], rho_0, r_s, gamma, r_pl)
     return sigmas
 
+
+_sigma_los_cache = {}
+
+def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl):
+    key = (tuple(np.round(r_proj, 3)), rho_0, r_s, gamma, r_pl)
+    if key in _sigma_los_cache:
+        return _sigma_los_cache[key]
+
+    result = sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl)
+    _sigma_los_cache[key] = result
+    return result
+
+
+
+
+# =====================
+# Single Likelihood
+# =====================
+
 @njit
 def logL_single_star_numba(r_proj, v_los, sigmas):
     ll = 0.0
+    delta_v=2 # km/s velocity measurement-error
     for i in range(r_proj.size):
         s2 = sigmas[i]**2
-        ll += -0.5 * (np.log(2 * np.pi * s2) + (v_los[i]**2) / s2)
+        ll += -0.5 * (np.log(2 * np.pi * (s2+delta_v**2)) + (v_los[i]**2) / (s2+delta_v**2))
     return ll
 
 def fit_dark_matter(r_proj, v_los, r_pl, gamma_fixed, bounds, r_min, r_max, n_grid=200):
@@ -161,7 +165,7 @@ def fit_dark_matter(r_proj, v_los, r_pl, gamma_fixed, bounds, r_min, r_max, n_gr
 
     def negL_log(pars_log):
         rho_0, r_s = to_physical_space(pars_log)
-        sigmas = sigma_los_vectorized(r_proj, rho_0, r_s, gamma_fixed, r_pl)
+        sigmas = sigma_los_model_cached(r_proj, rho_0, r_s, gamma_fixed, r_pl)
         return -logL_single_star_numba(r_proj, v_los, sigmas)
 
     def callback(xk, convergence):
@@ -241,62 +245,107 @@ def fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=50, popsiz
 # =====================
 # Heatmap
 # =====================
+def build_sigma_interpolator(r_proj, r_pl, gamma_fixed, bounds, grid_resolution=15):
+    """Erzeugt und gibt einen RegularGridInterpolator zurück."""
+    rho0_min, rho0_max = bounds[0]
+    rs_min,   rs_max   = bounds[1]
+    rho0_grid = np.logspace(np.log10(rho0_min), np.log10(rho0_max), grid_resolution)
+    rs_grid   = np.logspace(np.log10(rs_min),   np.log10(rs_max),   grid_resolution)
+    sigma_grid = np.empty((len(rho0_grid), len(rs_grid), len(r_proj)))
+    for i, rho0 in enumerate(rho0_grid):
+        for j, rs in enumerate(rs_grid):
+            sigma_grid[i, j] = sigma_los_model_cached(r_proj, rho0, rs, gamma_fixed, r_pl)
+    return RegularGridInterpolator(
+        (np.log10(rho0_grid), np.log10(rs_grid)),
+        sigma_grid, method='linear', bounds_error=False, fill_value=None
+    )
 
-def combined_logL(params_log, r_proj, v_los, r_pl, gamma_fixed, r_min, r_max, n_grid=200):
-    """
-    Kombinierte Log-Likelihood für Heatmap-Berechnung.
-    Nutzt die JIT-beschleunigten Funktionen.
-    """
-    rho_0, r_s = to_physical_space(params_log)
-    sigmas = sigma_los_vectorized(r_proj, rho_0, r_s, gamma_fixed, r_pl)
+def worker_init(interpolator):
+    """Initializer für Pool: speichert den Interpolator global im Worker."""
+    global WORKER_INTERP
+    WORKER_INTERP = interpolator
+
+def worker_task(args_tuple):
+    """Wird in jedem Worker ausgeführt, verwendet WORKER_INTERP."""
+    log_rho0, log_rs, r_proj, v_los, r_pl, gamma_fixed = args_tuple
+    pts = np.column_stack([np.full(len(r_proj), log_rho0),
+                           np.full(len(r_proj), log_rs)])
+    sigmas = WORKER_INTERP(pts)
     return logL_single_star_numba(r_proj, v_los, sigmas)
 
-def compute_likelihood_point(args):
-    """
-   Berechnet die kombinierte Log-Likelihood für ein Parameter-Paar (rho_0, r_s).
-    args = (rho_0, r_s, r_proj, v_los, r_pl, gamma_fixed, r_min, r_max, n_grid)
-    """
-    rho_0, r_s, r_proj, v_los, r_pl, gamma_fixed, r_min, r_max, n_grid = args
-    return combined_logL((rho_0, r_s), r_proj, v_los, r_pl, gamma_fixed,
-                         r_min, r_max, n_grid)
+def compute_heatmap(rho0_vals, rs_vals,r_proj, v_los, r_pl, gamma_fixed,filename, n_processes=4, grid_resolution=15):
+    """Erzeugt und speichert die Likelihood-Heatmap."""
+    bounds = [(10**rho0_vals[0], 10**rho0_vals[-1]),
+              (10**rs_vals[0],   10**rs_vals[-1])]
+    # 1) Interpolator bauen
+    interpolator = build_sigma_interpolator(
+        r_proj, r_pl, gamma_fixed, bounds, grid_resolution
+    )
 
-def compute_heatmap(rho0_vals, rs_vals,
-                r_proj, v_los, r_pl, gamma_fixed,
-                r_min, r_max, filename, n_grid=200, n_processes=4):
-    """
-    Erstellt eine Heatmap-Matrix der (negierten) Log-Likelihoods
-    über Gitter (rho0_vals x rs_vals) parallelisiert.
-    """
-    print("🔁 Starte Heatmap-Berechnung...")
-    # Vorbereitung der Argumentliste
-    grid_args = []
-    for rho0 in rho0_vals:
-        for rs in rs_vals:
-            grid_args.append((rho0, rs, r_proj, v_los,
-                              r_pl, gamma_fixed,
-                              r_min, r_max, n_grid))
+    # 2) Grid-Punkte vorbereiten
+    grid_points = [(rho0, rs, r_proj, v_los, r_pl, gamma_fixed) for rho0 in rho0_vals for rs   in rs_vals]
 
-    # Parallel ausgeführte Likelihood-Berechnung
-    with Pool(processes=n_processes) as pool:
-        ll_vals = pool.map(compute_likelihood_point, grid_args)
+    # 3) Parallel berechnen
+    with Pool(processes=n_processes,
+              initializer=worker_init,
+              initargs=(interpolator,)) as pool:
+        ll_vals = pool.map(worker_task, grid_points)
 
-    # Umformen in 2D-Array und negieren für Heatmap
+    # 4) Heatmap formen und speichern
     heatmap = -np.array(ll_vals).reshape(len(rho0_vals), len(rs_vals))
-    heatmap -= heatmap.min() # Für Darstellung als deltaLL
-    # Plot
-    plt.figure()
-    im = plt.imshow(heatmap, origin='lower',extent=[rs_vals[0], rs_vals[-1],rho0_vals[0], rho0_vals[-1]],aspect='auto', cmap='viridis')
-    plt.xscale('linear')
-    plt.yscale('linear')
+    heatmap -= heatmap.min()
+    plt.imshow(heatmap, origin='lower',
+               extent=[rs_vals[0], rs_vals[-1], rho0_vals[0], rho0_vals[-1]],
+               aspect='auto', cmap='viridis')
     plt.xlabel(r'$\log_{10}(r_s)$')
     plt.ylabel(r'$\log_{10}(\rho_0)$')
-    plt.title('Likelihood-Heatmap (log-space)')
-    plt.colorbar(im, label='-ΔLog-Likelihood')
+    plt.colorbar(label='-ΔLog-Likelihood')
     if filename:
         os.makedirs(os.path.dirname(filename), exist_ok=True)
-        plt.savefig(filename, dpi=150)
-        print(f"💾 Heatmap gespeichert als: {filename}")
+        plt.savefig(filename, dpi=150, bbox_inches='tight')
     plt.close()
+    return heatmap
+
+def compute_heatmap_adaptive(rho0_vals, rs_vals, r_proj, v_los, r_pl, gamma_fixed,
+                            r_min, r_max, filename, coarse_resolution=15, fine_resolution=30, n_grid=200, n_processes=4):
+    
+    """
+    Adaptive Heatmap: Erst grob, dann fein um das Minimum.
+    """
+    print("🎯 Starte adaptive Heatmap-Berechnung...")
+    
+    # 0) Datenmaskierung: nur Sterne mit r_min <= r_proj <= r_max verwenden
+    mask = (r_proj >= r_min) & (r_proj <= r_max)
+    r_proj_cut = r_proj[mask]
+    v_los_cut  = v_los[mask]
+    
+    # Phase 1: Grobes Grid
+    print("   Phase 1: Grobes Grid...")
+    coarse_rho0 = np.linspace(rho0_vals[0], rho0_vals[-1], coarse_resolution)
+    coarse_rs = np.linspace(rs_vals[0], rs_vals[-1], coarse_resolution)
+    
+    coarse_heatmap = compute_heatmap(
+        coarse_rho0, coarse_rs, r_proj_cut, v_los_cut, r_pl, gamma_fixed, None, n_processes=2, grid_resolution=9)
+    
+    # Minimum finden
+    min_idx = np.unravel_index(np.argmin(coarse_heatmap), coarse_heatmap.shape)
+    best_rho0 = coarse_rho0[min_idx[0]]
+    best_rs = coarse_rs[min_idx[1]]
+    
+    print(f"   Grobes Minimum bei: log₁₀(ρ₀)={best_rho0:.2f}, log₁₀(rs)={best_rs:.2f}")
+    
+    # Phase 2: Feines Grid um das Minimum
+    print("   Phase 2: Feines Grid um Minimum...")
+    rho0_range = (rho0_vals[-1] - rho0_vals[0]) / coarse_resolution * 2
+    rs_range = (rs_vals[-1] - rs_vals[0]) / coarse_resolution * 2
+    
+    fine_rho0 = np.linspace(max(best_rho0 - rho0_range, rho0_vals[0]),
+                            min(best_rho0 + rho0_range, rho0_vals[-1]), fine_resolution)
+    fine_rs = np.linspace(max(best_rs - rs_range, rs_vals[0]),
+                          min(best_rs + rs_range, rs_vals[-1]), fine_resolution)
+    
+    fine_heatmap = compute_heatmap(fine_rho0, fine_rs, r_proj_cut, v_los_cut, r_pl, gamma_fixed, filename, n_processes=4, grid_resolution=14) 
+    return fine_heatmap
 
 
 # =====================
@@ -313,20 +362,20 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
         rs=1.0,       # [kpc]
         gamma=1.0,    # inner slope
         rstar=1.0,    # [kpc]
-        rlim=5.0,     # [kpc]
-        vlim=200.0,   # [km/s]
+        rlim=7.0,     # [kpc]
+        vlim=300.0,   # [km/s]
         beta=0        # anisotropy
     ) #Cusp/Core gamma=1/0 ; I/II r_s=1/0.2
     model = Plummer.Model(**parameter)
 
     profiles = []
-    r_vals = np.logspace(-2, 1, 100)
+    r_vals = np.logspace(-2, 1.3, 150)
 
     for i in range(num_samples):
         print(f"→ Sample {i+1}/{num_samples} für N={sample_size}")
         try:
             _sigma_los_cache.clear()
-            _mass_gnfw_analytic_scalar.cache_clear()
+            _mass_gnfw_analytic_scalar_cached.cache_clear()
             samples = rejection_sample(model_class=model,samplesize=sample_size,r_vr_vt=True)
         except Exception as e:
             print(f"⚠️ Fehler beim Sampling: {e}")
@@ -342,9 +391,6 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
         # True-Werte setzen
         rho0_true, rs_true, gamma_true, r_pl_true = 6.4e7, 1.0, 1.0, r_pl
 
-        # Modell-Dispersion mit True-Parametern berechnen
-        sigma_model_true = sigma_los_model(r_proj, rho0_true, rs_true, gamma_true, r_pl_true)
-        
         # Binned Dispersionsmittelwerte & Fehler berechnen (wie im Code)
         n_bins_t = min(int(np.sqrt(sample_size)),15)
         bins_t = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins_t+1)
@@ -354,11 +400,11 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
 #--------------------------        
 
         use_single_star = (sample_size <= 50)
-        bounds = [(1e7, 1e8), (0.5, 1.5)]
+        bounds = [(1e7, 1e9), (0.7, 1.7)]
 
         if use_single_star:
             print("🔬 Verwende beschleunigten Single-Star-Fit")
-            res = fit_dark_matter(r_proj, v_los, r_pl, gamma_fixed, bounds, r_proj.min(), r_proj.max(), n_grid=200)
+            res = fit_dark_matter(r_proj, v_los, r_pl, gamma_fixed, bounds, r_proj.min(), r_proj.max(), n_grid=300)
         else:
             print("📊 Verwende binned Likelihood")
             # √N-Binning
@@ -395,12 +441,11 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
             print(f"Optimierung dauerte {end - start:.4f} Sekunden")
         
 #-------------------- Heatmap
-        rho0_vals = np.linspace(np.log10(1e7), np.log10(1e8), 45)
-        rs_vals = np.linspace(np.log10(0.5), np.log10(1.5), 45)
+        rho0_vals = np.linspace(np.log10(1e7), np.log10(1e9), 50)
+        rs_vals = np.linspace(np.log10(0.7), np.log10(1.7), 50)
         if i==0:
             heatmap_file = f"heatmaps/heatmap_N{sample_size}_i{i}.png"
-            compute_heatmap(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed,r_proj.min(), r_proj.max(), heatmap_file, n_grid=200, n_processes=4)
-        
+            compute_heatmap_adaptive(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed,r_proj.min(), r_proj.max(), heatmap_file, coarse_resolution=15, fine_resolution=30, n_grid=200, n_processes=4)
 
         if res.success and np.all(np.isfinite(res.x)):
             rho_fit = gnfw_density(r_vals, *to_physical_space(res.x), gamma_fixed)
@@ -416,8 +461,8 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
             
             # Plot zum Vergleich
             plt.figure()
-            plt.errorbar(r_centers, sigma_obs, yerr=sigma_err, fmt='o', label='Observed')
-            plt.plot(r_proj, sigma_model_true, '.', label='True model')
+            #plt.errorbar(r_centers, sigma_obs, yerr=sigma_err, fmt='o', label='Observed')
+            plt.plot(r_proj, sigmas_true, '.', label='True model')
             plt.plot(r_proj, sigmas_fit_vec, '*', label='Fit model')
             plt.xlabel('r [kpc]')
             plt.ylabel(r'$\sigma_\mathrm{los}$ [km/s]')
@@ -428,7 +473,6 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
             plt.close()
             # Log-Likelihood für Fit-Parameter
             
-
             print(f"Likelihood True Params: {ll_true:.2f}")
             print(f"Likelihood Fit Params: {ll_fit:.2f}")
         
@@ -448,7 +492,7 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
 # =====================
 
 def plot_profiles_all_sizes():
-    sample_sizes = [20,100, 1000, 10000]
+    sample_sizes = [20,100]
     colors = ['tab:red', 'tab:orange', 'tab:blue', 'tab:green']
     labels = ['20 Sterne', '100 Sterne', '1000 Sterne', '10.000 Sterne']
 
@@ -489,7 +533,7 @@ def main():
     # alles, was bislang am Modulende stand:
     plot_profiles_all_sizes()          # oder dein Hauptworkflow
     _sigma_los_cache.clear()
-    _mass_gnfw_analytic_scalar.cache_clear()
+    _mass_gnfw_analytic_scalar_cached.cache_clear()
 
 if __name__ == "__main__":
     from multiprocessing import freeze_support
