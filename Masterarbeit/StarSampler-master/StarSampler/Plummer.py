@@ -20,7 +20,7 @@ class Model:
                  rs=1.0,       # DM scale radius [kpc]
                  gamma=1.0,    # gNFW inner slope
                  rstar=1.0,    # Plummer scale radius [kpc]
-                 rlim=4.0,     # maximum radius to sample [kpc]
+                 rlim=5.0,     # maximum radius to sample [kpc]
                  vlim=35.0,    # maximum speed to sample [km/s]
                  beta=0        # isotropic: β = 0 (Original), constant: β = konstant, radial: β(r) = β₀ × r/(r + rₐ) (radial anisotrop)
                                # tangential: β(r) = -β₀ × r/(r + rₐ) (tangential anisotrop), osipkov_merritt: β(r) = r²/(r² + rₐ²) (klassisches Modell)

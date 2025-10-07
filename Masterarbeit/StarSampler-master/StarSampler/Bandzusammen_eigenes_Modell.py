@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+# -*- coding: utf--*-
 """
 Created on Wed Jul 16 14:41:16 2025
 
@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from scipy.special import gammaln
 from numba import njit, prange
 from scipy.optimize import differential_evolution, minimize
+#from chang_necib_analysis import (fit_chang_necib_analysis,   ChangNecibModel,    compare_with_numerical)
 import time
 
 CSV_FILE = 'diagnostic_statistics.csv'
@@ -65,6 +66,14 @@ def plummer_density(r, r_pl):
     return (3 / (4 * np.pi * r_pl**3)) * (1 + (r / r_pl)**2)**(-2.5)
 
 @njit
+def plummer_surface_density(r, r_pl):
+    """
+    Equation 22
+    """
+    return 1 / (np.pi * r_pl**2) * (1 + (r / r_pl)**2)**(-2)
+
+
+@njit
 def mass_enclosed_trapz(r, rho_0, r_s, gamma):
     G = 4.302e-6
     r_arr = np.linspace(1e-4, r, 100)
@@ -92,7 +101,6 @@ def _mass_gnfw_analytic_scalar_cached(r, rho_0, r_s, gamma):
     
     if r == 0:
         return 0
-
     G = 4.302e-6
     x = r / r_s
 
@@ -121,7 +129,7 @@ def mass_gnfw_best(r, rho_0, r_s, gamma):
 @njit
 def sigma_los_scalar(r, rho_0, r_s, gamma, r_pl):
     epsilon = 1e-3
-    R_max=8*r_pl
+    R_max=10*r_pl
     r3d = np.linspace(r + epsilon, R_max, 150)
     delta = r3d**2 - r**2
     valid = delta > 0
@@ -134,13 +142,14 @@ def sigma_los_scalar(r, rho_0, r_s, gamma, r_pl):
         # enclosed mass mit _mass_gnfw_analytic_scalar je r
         M_arr = np.array([_mass_gnfw_analytic_scalar_numba(ri, rho_0, r_s, gamma) for ri in r_arr])
         integrand = plummer_density(r_arr, r_pl) * M_arr / r_arr**2
-        integral = np.trapz(integrand, r_arr)
+        integral = np.trapezoid(integrand, r_arr)
         result.append(integral)
 
     nusigma_r2 = np.array(result)
-    nu_arr = plummer_density(r3d_valid, r_pl)
-    num = np.trapz(nusigma_r2 * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
-    denom = np.trapz(nu_arr * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
+    #nu_arr = plummer_density(r3d_valid, r_pl)
+    num = np.trapezoid(nusigma_r2 * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
+    #denom = np.trapezoid(nu_arr * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
+    denom = plummer_surface_density(r, r_pl)
 
     return np.sqrt(num / denom)
 
@@ -423,13 +432,14 @@ def compute_heatmap_adaptive(rho0_vals, rs_vals, r_proj, v_los, r_pl, gamma_fixe
 # =====================
 
 
-def fit_mock_sample(sample_size, num_samples=10, r_pl=0.2):
-    gamma_fixed = 0.0  # oder 0.0 für Core-Profile
+def fit_mock_sample(sample_size, num_samples=10, r_pl=1.0):
+    
+    gamma_fixed = 1.0  # oder 0.0 für Core-Profile
     
     parameter = dict(
         rho0=6.4e7,   # [M⊙/kpc^3]
         rs=r_pl,       # [kpc]
-        gamma=0.0,    # inner slope
+        gamma=1.0,    # inner slope
         rstar=r_pl,    # [kpc]
         rlim=4*r_pl,     # [kpc]
         vlim=30.0,   # [km/s]
@@ -460,11 +470,9 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=0.2):
                                      save_path=f'heatmaps/stellar_positions_N{sample_size}.png')
         
         
-        
-        
  #----------------------------       
         # True-Werte setzen
-        rho0_true, rs_true, gamma_true, r_pl_true = 6.4e7, r_pl, 0.0, r_pl
+        rho0_true, rs_true, gamma_true, r_pl_true = 6.4e7, r_pl, 1.0, r_pl
 
         # Binned Dispersionsmittelwerte & Fehler berechnen (wie im Code)
         n_bins_t = min(int(np.sqrt(sample_size)),15)
@@ -474,7 +482,7 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=0.2):
         ll_true = logL_single_star_numba(r_proj, v_los, sigmas_true)
 #------------------------   
 
-        use_single_star = (sample_size <= 50)
+        use_single_star = (sample_size <= 100000)
         #bounds = [(1e7, 5e8), (0.05, 0.8)]
         bounds = [(4e6, 1e9), (0.3, 3)]
 
@@ -630,9 +638,8 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=0.2):
 
     if not profiles:
         return r_vals, np.full((1, len(r_vals)), np.nan)
-    return r_vals, np.array(profiles)
-
-
+    return r_vals, np.array(profiles)  
+        
 
 
 # =====================
@@ -640,7 +647,7 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=0.2):
 # =====================
 
 def plot_profiles_all_sizes():
-    sample_sizes = [20,100,1000, 10000]
+    sample_sizes = [20,100,1000,10000]
     colors = ['tab:red', 'tab:orange', 'tab:blue', 'tab:green']
     labels = ['20 Sterne', '100 Sterne', '1000 Sterne', '10.000 Sterne']
 
@@ -648,7 +655,7 @@ def plot_profiles_all_sizes():
     axes = axes.flatten()
     r_vals_plot = np.logspace(-2, 1, 100)
  #   rho_true = einasto_density(r_vals_plot, 1e7, 0.75, 0.15)   #Cusp I
-    rho_true = gnfw_density(r_vals_plot, rho_0=6.4e7, r_s=0.2, gamma=0.0)
+    rho_true = gnfw_density(r_vals_plot, rho_0=6.4e7, r_s=1.0, gamma=1.0)
 
     for ax, sample_size, color, label in zip(axes, sample_sizes, colors, labels):
         r_vals, profiles = fit_mock_sample(sample_size)
