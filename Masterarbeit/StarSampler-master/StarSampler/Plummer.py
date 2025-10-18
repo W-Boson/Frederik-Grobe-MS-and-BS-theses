@@ -20,8 +20,8 @@ class Model:
                  rs=1.0,       # DM scale radius [kpc]
                  gamma=1.0,    # gNFW inner slope
                  rstar=1.0,    # Plummer scale radius [kpc]
-                 rlim=5.0,     # maximum radius to sample [kpc]
-                 vlim=35.0,    # maximum speed to sample [km/s]
+                 rlim=10.0,     # maximum radius to sample [kpc]
+                 vlim=200.0,    # maximum speed to sample [km/s]
                  beta=0        # isotropic: β = 0 (Original), constant: β = konstant, radial: β(r) = β₀ × r/(r + rₐ) (radial anisotrop)
                                # tangential: β(r) = -β₀ × r/(r + rₐ) (tangential anisotrop), osipkov_merritt: β(r) = r²/(r² + rₐ²) (klassisches Modell)
                  ):
@@ -37,7 +37,7 @@ class Model:
         self.beta = beta
     
 # Gitter für r
-        self.r_grid = np.linspace(0, rlim, 100)
+        self.r_grid = np.linspace(0, rlim, 200)
         self._precompute_sigmas(self.r_grid)
 
     def _precompute_sigmas(self, r_grid):
@@ -45,7 +45,7 @@ class Model:
         sr2 = np.empty_like(r_grid)
         for i, r in enumerate(r_grid):
             sr2[i] = self._sigma2_r_scalar(r)
-        st2 = (1 - self.beta) * sr2
+        st2 = (1 - self.beta) * 2 * sr2
 
         # Interpolatoren
         self.sigma2_r_interp = interp1d(r_grid, sr2,
@@ -92,10 +92,10 @@ class Model:
 
     def _sigma2_r_scalar(self, r_i):
         # einmalige Integration für gegebenen r_i
-        R_MAX = 2*self.Xlim[1]
+        R_MAX = 2000*self.rs
         def g(r): return r**(2*self.beta) # g(r) für konstantes β
             
-        r_arr = np.linspace(r_i + 1e-3, R_MAX, 150) 
+        r_arr = np.linspace(r_i + 1e-3, R_MAX, 200) 
         integrand_vals = np.array([self.M_enc2(rp)/rp**2 * self.nu(rp) * g(rp) for rp in r_arr])
         num = np.trapz(integrand_vals, r_arr)
             
@@ -115,77 +115,10 @@ class Model:
         def f_r_vrt(r_i, vr_i, vt_i):
             sr2 = self.sigma2_r_interp(r_i)
             st2 = self.sigma2_t_interp(r_i)
-            norm = self.nu(r_i) / ((2*np.pi)**1.5 * np.sqrt(sr2) * st2)
-            return norm * np.exp(-vr_i**2/(2*sr2) - vt_i**2/(2*st2))
+            norm = self.nu(r_i) / (np.sqrt(2*np.pi) * np.sqrt(sr2) * st2)
+            return norm * vt_i * np.exp(-vr_i**2/(2*sr2) - vt_i**2/(2*st2))
 
         return np.vectorize(f_r_vrt)(r, vr, vt)
     
     
     
-    
-    
-    
-    
-    
-    
-    
-#    def sigma_los_from_precomputed(self, R_proj):
-#        """Berechnet σ_los aus bestehenden sigma2_r_interp"""
-#        R_proj = np.atleast_1d(R_proj)
-#        sigmas = np.empty_like(R_proj)
-#        
-#        for i, R in enumerate(R_proj):
-#            if R <= 0:
-#                sigmas[i] = 0
-#                continue
-#                
-#            r_max = min(self.Xlim[1], 8.0)
-#            if R >= r_max:
-#                sigmas[i] = 0
-#                continue
-#                
-#            epsilon = max(1e-4, 0.01 * R)
-#            r_grid = np.linspace(R + epsilon, r_max, 80)
-#            
-#            # Nutze bestehende Interpolatoren!
-#            sr2_vals = self.sigma2_r_interp(r_grid)
-#            nu_vals = self.nu(r_grid)
-#            
-#            delta = r_grid**2 - R**2
-#            valid_mask = delta > 0
-#            
-#            if not np.any(valid_mask):
-#                sigmas[i] = 0
-#                continue
-#                
-#            r_valid = r_grid[valid_mask]
-#            sr2_valid = sr2_vals[valid_mask]
-#            nu_valid = nu_vals[valid_mask]
-#            weight = r_valid / np.sqrt(delta[valid_mask])
-#            
-#            numerator = np.trapz(nu_valid * sr2_valid * weight, r_valid)
-#            denominator = np.trapz(nu_valid * weight, r_valid)
-#            
-#            sigmas[i] = np.sqrt(numerator / denominator) if denominator > 0 else 0
-#        
-#        return sigmas
-
-
-#    def create_sigma_los_cache(self, n_points=150):
-#        """Erstellt ultra-schnellen σ_los Cache"""
-#        R_min = max(1e-3, 0.01 * self.rstar)
-#        R_max = min(self.Xlim[1], 6.0)
-#        
-#        r_cache = np.logspace(np.log10(R_min), np.log10(R_max), n_points)
-#        sigma_cache = self.sigma_los_from_precomputed(r_cache)
-#        
-#        self.sigma_los_interp = interp1d(
-#            r_cache, sigma_cache, kind='cubic',
-#            bounds_error=False, fill_value=(sigma_cache[0], sigma_cache[-1])
-#        )
-
-#    def sigma_los_cached(self, R_proj):
-#        """Ultra-schnelle σ_los via Interpolation"""
-#        if not hasattr(self, 'sigma_los_interp'):
-#            self.create_sigma_los_cache()
-#        return self.sigma_los_interp(R_proj)  

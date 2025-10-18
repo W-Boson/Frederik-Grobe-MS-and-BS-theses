@@ -18,22 +18,20 @@ from star_sampler import rejection_sample
 from scipy.special import hyp2f1
 from scipy import stats
 from scipy.interpolate import RegularGridInterpolator
-from functools import lru_cache
 from concurrent.futures import ThreadPoolExecutor
 from scipy.special import gammaln
 from numba import njit, prange
 from scipy.optimize import differential_evolution, minimize
-#from chang_necib_analysis import (fit_chang_necib_analysis,   ChangNecibModel,    compare_with_numerical)
 import time
 import pandas as pd
 
 
 #True-Werte
 gamma_glob=1.0
-r_s_glob=0.2
+r_s_glob=1.0
 r_p_glob=r_s_glob
 rho_0_glob=6.4e7
-
+glob_bounds=[(1e5, 1e10), (0.1, 10.0), (-1, 2.9)]
 
 
 # Logger Konfiguration
@@ -68,8 +66,10 @@ if not os.path.exists(CSV_FILE):
         writer.writeheader()
 
 
-R_GRID = np.logspace(-2, 2, 400)       
-GAMMA_GRID = np.linspace(0, 1.2, 400)  
+r_fine = np.logspace(-3, 1, 1000)    # 0.001 ≤ r/rs ≤ 10 
+r_coarse = np.logspace(1, 2.5, 1000)   # 10 ≤ r/rs ≤ 316
+R_GRID = np.concatenate([r_fine, r_coarse[1:]])   
+GAMMA_GRID = np.linspace(-1, 3, 1000)
 HYP = np.zeros((len(R_GRID), len(GAMMA_GRID)))
 
 for i, r_norm in enumerate(R_GRID):
@@ -157,12 +157,12 @@ def mass_gnfw_analytic_scalar(r, rho_0, r_s, gamma):
     x = r / r_s
     
     if abs(gamma - 0.0) < 1e-5:
-        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r * (3 * r + r_s) / (2 * (r + r_s)**2))
+        return 4 * np.pi * G * rho_0 * r_s**3 * (np.log(1 + x) - r * (3 * r + r_s) / (2 * (r + r_s)**2))
     elif abs(gamma - 1.0) < 1e-5:
-        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r / (r + r_s))
+        return 4 * np.pi * G * rho_0 * r_s**3 * (np.log(1 + x) - r / (r + r_s))
     else:
         #return mass_enclosed_trapz(r, rho_0, r_s, gamma)
-        prefactor = 4 * G * np.pi * rho_0 * r_s**3 / (3 - gamma)
+        prefactor = 4 * np.pi * G * rho_0 * r_s**3 / (3 - gamma)
         return prefactor * x**(3 - gamma) * hyp2f1_lookup(r, r_s, gamma)
     
 @njit(fastmath=True)
@@ -172,75 +172,22 @@ def mass_gnfw_vectorized(r_array, rho_0, r_s, gamma):
     for i in range(len(r_array)):
         result[i] = mass_gnfw_analytic_scalar(r_array[i], rho_0, r_s, gamma)
     return result
-
-#------- Cache-Version
-@lru_cache(maxsize=None)
-def mass_gnfw_analytic_scalar_cached(r, rho_0, r_s, gamma):
-    
-    if r == 0:
-        return 0
-    G = 4.302e-6
-    x = r / r_s
-
-    if np.isclose(gamma, 0):
-        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r * (3 * r + r_s) / (2 * (r + r_s)**2))
-    elif np.isclose(gamma, 1):
-        return 4 * G * np.pi * rho_0 * r_s**3 * (np.log(1 + x) - r / (r + r_s))
-    else:
-        prefactor = 4 * G * np.pi * rho_0 * r_s**3 / (3 - gamma)
-        return prefactor * x**(3 - gamma) * hyp2f1_lookup(r, r_s, gamma)
-
-def mass_gnfw_cached(r, rho_0, r_s, gamma):
-    # Wrapper: akzeptiert Array oder Skalar
-    r = np.atleast_1d(r)
-    return np.array([mass_gnfw_analytic_scalar_cached(float(ri), rho_0, r_s, gamma) for ri in r])
 #------------------
 
-def sigma_los_scalar(r, rho_0, r_s, gamma, r_pl):
-    if abs(gamma - 0.0) < 1e-5 or abs(gamma - 1.0) < 1e-5:
-        return sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl)
-    else:
-        return sigma_los_scalar_general(r, rho_0, r_s, gamma, r_pl)
-
 @njit(fastmath=True, parallel=True)
-def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl):
+def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, a = 1):
     """Adaptive vectorized Version"""
     sigmas = np.empty(r_proj.shape)
     for i in prange(r_proj.size):
-        sigmas[i] = sigma_los_scalar_fast(r_proj[i], rho_0, r_s, gamma, r_pl)
+        sigmas[i] = sigma_los_scalar_fast(r_proj[i], rho_0, r_s, gamma, r_pl, a)
     return sigmas
 
-@njit(fastmath=True)
-def sigma_los_scalar_fast_2(r, rho_0, r_s, gamma, r_pl):
-    epsilon = 1e-3
-    R_max=20*r_pl
-    r3d = np.linspace(r + epsilon, R_max, 128)
-    delta = r3d**2 - r**2
-    valid = delta > 0
-    r3d_valid = r3d[valid]
-
-    result = []
-
-    for r_i in r3d_valid:
-        r_arr = np.linspace(r_i + 1e-5, R_max, 128)
-        M_arr = np.array([mass_gnfw_analytic_scalar(ri, rho_0, r_s, gamma) for ri in r_arr])
-        integrand = plummer_density(r_arr, r_pl) * M_arr / r_arr**2
-        integral = np.trapezoid(integrand, r_arr)
-        result.append(integral)
-
-    nusigma_r2 = np.array(result)
-    num = np.trapezoid(nusigma_r2 * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
-    #nu_arr = plummer_density(r3d_valid, r_pl)
-    #denom = np.trapezoid(nu_arr * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
-    denom = plummer_surface_density(r, r_pl)
-
-    return np.sqrt(num / denom)
 
 @njit(fastmath=True)
-def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl):
+def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 1):
     epsilon = 1e-3
-    R_max = 20 * r_pl
-    r3d = np.linspace(r + epsilon, R_max, 128)
+    R_max = 1000 * r_pl
+    r3d = np.linspace(r + epsilon, R_max, 96)
     delta = r3d**2 - r**2
     valid = delta > 0
     r3d_valid = r3d[valid]
@@ -249,11 +196,13 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl):
     for i in range(len(r3d_valid)):
         r_i = r3d_valid[i]
         if r_i < 2 * r_s:
-            N_points = 128
-        elif r_i < 5 * r_s:
-            N_points = 64
+            N_points = 128*a
+        if r_i < 10 * r_s:
+            N_points = 100*a
+        elif r_i < 100 * r_s:
+            N_points = 64*a
         else:
-            N_points = 32
+            N_points = 32*a
         
         r_arr = np.linspace(r_i + 1e-5, R_max, N_points)
         M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
@@ -262,7 +211,7 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl):
             integrals[i] = np.trapezoid(integrand, r_arr)
         except:
             # Fallback auf feste 100-Punkte-Integration
-            r_arr = np.linspace(r_i+1e-5, R_max, 128)
+            r_arr = np.linspace(r_i+1e-5, R_max, 64)
             M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
             integrand = plummer_density(r_arr, r_pl) * M_arr / (r_arr * r_arr)
             integrals[i] = np.trapezoid(integrand, r_arr)
@@ -270,45 +219,21 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl):
     nusigma_r2 = integrals
     delta_valid = delta[valid]
     num = np.trapezoid(nusigma_r2 * r3d_valid / np.sqrt(delta_valid), r3d_valid)
+    #nu_arr = plummer_density(r3d_valid, r_pl)
+    #denom = np.trapezoid(nu_arr * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
     denom = plummer_surface_density(r, r_pl)
     
     return np.sqrt(num / denom)
 
-def sigma_los_scalar_general(r, rho_0, r_s, gamma, r_pl):
-    epsilon = 1e-3
-    R_max=20*r_pl
-    r3d = np.linspace(r + epsilon, R_max, 128)
-    delta = r3d**2 - r**2
-    valid = delta > 0
-    r3d_valid = r3d[valid]
-
-    result = []
-
-    for r_i in r3d_valid:
-        r_arr = np.linspace(r_i + 1e-5, R_max, 128)
-        M_arr = np.array([mass_gnfw_analytic_scalar_cached(ri, rho_0, r_s, gamma) for ri in r_arr])
-        integrand = plummer_density(r_arr, r_pl) * M_arr / r_arr**2
-        integral = np.trapezoid(integrand, r_arr)
-        result.append(integral)
-
-    nusigma_r2 = np.array(result)
-    num = np.trapezoid(nusigma_r2 * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
-    #nu_arr = plummer_density(r3d_valid, r_pl)
-    #denom = np.trapezoid(nu_arr * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
-    denom = plummer_surface_density(r, r_pl)
-
-    return np.sqrt(num / denom)
-    return result
-
 
 _sigma_los_cache = {}
 
-def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl):
+def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, a = 1):
     key = (tuple(r_proj), rho_0, r_s, gamma, r_pl)
     if key in _sigma_los_cache:
         return _sigma_los_cache[key]
 
-    result = sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl)
+    result = sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, a)
     _sigma_los_cache[key] = result
     return result
 
@@ -328,15 +253,36 @@ def logL_single_star_numba(r_proj, v_los, sigmas):
 
 
 
-def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, max_runtime=300, maxiter=50, popsize=5, seed=42):
+def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, max_runtime=300, maxiter=50, popsize=15, seed=35, a=1):
     # Transformiere bounds in log10-space
     log_bounds = get_log_bounds(bounds)    
     start_time = time.time()
 
     def negL_log(pars_log):
-        rho_0, r_s, gamma = to_physical_space(pars_log)
-        sigmas = sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl)
-        return -logL_single_star_numba(r_proj, v_los, sigmas)
+        try:
+            rho_0, r_s, gamma = to_physical_space(pars_log)
+            
+            if not (np.isfinite(rho_0) and np.isfinite(r_s) and np.isfinite(gamma)):
+                return 1e10
+            if rho_0 <= 0 or r_s <= 0:
+                return 1e10
+                
+            sigmas = sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, a)
+            
+            if not np.all(np.isfinite(sigmas)):
+                return 1e10
+                
+            ll = logL_single_star_numba(r_proj, v_los, sigmas)
+            if not np.isfinite(ll):
+                return 1e10
+            
+            log_prior_rho0 = -0.5 * ((np.log10(rho_0) - np.log10(rho_0_glob)) / 0.5)**2
+            log_prior_rs = -0.5 * ((np.log10(r_s) - np.log10(r_s_glob)) / 0.3)**2  
+            log_prior_gamma = -0.5 * ((gamma - gamma_glob) / 0.2)**2
+            return -logL_single_star_numba(r_proj, v_los, sigmas) #- log_prior_rho0 - log_prior_rs - log_prior_gamma
+        except Exception:
+            return 1e10
+
 
     def callback(xk, convergence):
         elapsed = time.time() - start_time
@@ -345,10 +291,25 @@ def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, max_runtime=300, 
             logger.info(f"Abbruch nach {elapsed:.1f}s (max_runtime={300}s)")
             return True
 
-    res = differential_evolution(negL_log, log_bounds, maxiter=maxiter, popsize=popsize, seed=seed, callback=callback, tol=0.01)
-    # Feintuning mit minimize
-    res_local = minimize(negL_log, res.x, bounds=log_bounds, method="L-BFGS-B")
-    return res_local
+    res = differential_evolution(negL_log, log_bounds, maxiter=maxiter, popsize=popsize, seed=seed, callback=callback, tol=0.1)
+    return res
+    
+# Feintuning mit minimize
+    res_local = minimize(negL_log,res.x, bounds=log_bounds,method='L-BFGS-B',
+        options={
+            'maxiter': 20000,    # statt default 15000
+            'ftol': 1e-4,        # statt 2.22e-09
+            'gtol': 1e-4,        # statt 1e-05
+            'maxfun': 100000     # Max. Funktionsaufrufe
+        })
+    if not res_local.success:
+        logger.info(f"L-BFGS-B nicht konvergiert: {res_local.message}")
+    if res_local.fun < res.fun:
+        logger.info(f"Polishing verbesserte um {(res.fun - res_local.fun)/res.fun*100:.2f}%")
+        return res_local
+    else:
+        logger.info("DE-Lösung war besser als Polishing")
+        return res
 
 
 # =====================
@@ -398,7 +359,7 @@ def logL_binned(params, r_proj, v_los, r_pl, gamma_fixed, bins, r_centers, dr, a
 
 
 
-def fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=50, popsize=5, seed=42):
+def fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=50, popsize=5, seed=35):
     log_bounds = get_log_bounds(bounds)
     start_time = time.time()
 
@@ -491,10 +452,10 @@ def compute_heatmap(rho0_vals, rs_vals, r_proj, v_los, r_pl, gamma_fixed,
     
     heatmap -= heatmap.min()
     
-    # Dynamischer Cutoff bei 5/6 des Maximalwerts
+    # Dynamischer Cutoff des Maximalwerts
     vmin = 0
     vmax = heatmap.max()
-    cutoff_value = vmin + 5/6 * (vmax - vmin)
+    cutoff_value = vmin + 1/10 * (vmax - vmin)
 
     class CutoffNormalize(colors.Normalize):
         def __init__(self, vmin, vmax, cutoff, clip=False):
@@ -981,7 +942,7 @@ def comprehensive_bias_analysis_and_plots(sample_size):
         plt.savefig(os.path.join("bias_analysis", filename), dpi=150, bbox_inches='tight')
         plt.close()
         
-    logger.info(f"Plots gespeichert in: bias_analysis")
+    logger.info("Plots gespeichert in: bias_analysis")
     
     return {
         'sample_size': sample_size,
@@ -1254,20 +1215,19 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=r_p_glob ):
         rs=r_s_glob ,       # [kpc]
         gamma=gamma_glob ,    # inner slope
         rstar=r_p_glob ,    # [kpc]
-        rlim=5*r_p_glob ,     # [kpc]
-        vlim=30.0,   # [km/s]
+        rlim=10*r_p_glob ,     # [kpc]
+        vlim=800.0,   # [km/s]
         beta=0        # anisotropy
     ) #Cusp/Core gamma=1/0 ; I/II r_s=1/0.2
     model = Plummer.Model(**parameter)
 
     profiles = []
-    r_vals = np.logspace(-2, 1, 150)
+    r_vals = np.logspace(-2, 4, 200)
 
     for i in range(num_samples):
         logger.info(f"→ Sample {i+1}/{num_samples} für N={sample_size}")
         try:
             _sigma_los_cache.clear()
-            mass_gnfw_analytic_scalar_cached.cache_clear()
             samples = rejection_sample(model_class=model,samplesize=sample_size,r_vr_vt=True)
         except Exception as e:
             logger.info(f"⚠️ Fehler beim Sampling: {e}")
@@ -1296,13 +1256,17 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=r_p_glob ):
 #------------------------   
 
         use_single_star = (sample_size <= 100000)
-        #bounds = [(1e7, 5e8), (0.05, 0.8)]
-        bounds = [(4e6, 1e9), (0.05, 0.8), (0.8, 1.2)]
+        bounds = glob_bounds
 
         if use_single_star:
             logger.info("🔬 Verwende beschleunigten Single-Star-Fit")
             start = time.perf_counter()
-            res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=30, popsize=5, seed=42)
+            if sample_size < 1000:
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=100, popsize=15, seed=75, a=1)
+            elif sample_size < 10000:
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=25, popsize=5, seed=75, a=1)
+            else:
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=15, popsize=3, seed=75, a=2)
             end = time.perf_counter()
             logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
         else:
@@ -1336,7 +1300,7 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=r_p_glob ):
                 return -logL_binned((rho0, rs), r_proj, v_los, r_pl, gamma, bins, r_centers, dr, area_cache, nu_cache, valid, r_valid, sigma_o, err_o, counts_valid)
             
             start = time.perf_counter()
-            res = fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=30, popsize=5, seed=42)
+            res = fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=30, popsize=5, seed=35)
             end = time.perf_counter()
             logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
         
@@ -1425,6 +1389,14 @@ def fit_mock_sample(sample_size, num_samples=10, r_pl=r_p_glob ):
                     })
         else:
             logger.info(f"❌ Fit {i+1} fehlgeschlagen")
+            if not np.isfinite(res.x[0]):
+                logger.info("rho_0 infinite")
+            if not np.isfinite(res.x[1]):
+                logger.info("r_s infinite")
+            if not np.isfinite(res.x[2]):
+                logger.info("gamma infinite")
+            if not res.success:
+                logger.info("Kein Minimum gefunden")   
             with open(CSV_FILE, 'a', newline='') as f:
                 writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
                 writer.writerow({
@@ -1496,7 +1468,6 @@ def plot_profiles_all_sizes():
 def main():
     plot_profiles_all_sizes()
     _sigma_los_cache.clear()
-    mass_gnfw_analytic_scalar_cached.cache_clear()
     def close_logger_handlers():
         logger = logging.getLogger()
         handlers = logger.handlers[:]
