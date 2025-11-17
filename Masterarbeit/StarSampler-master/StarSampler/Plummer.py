@@ -21,7 +21,7 @@ class Model:
                  gamma=1.0,    # gNFW inner slope
                  rstar=1.0,    # Plummer scale radius [kpc]
                  rlim=10.0,     # maximum radius to sample [kpc]
-                 vlim=200.0,    # maximum speed to sample [km/s]
+                 vlim=30.0,    # maximum speed to sample [km/s]
                  beta=0        # isotropic: β = 0 (Original), constant: β = konstant, radial: β(r) = β₀ × r/(r + rₐ) (radial anisotrop)
                                # tangential: β(r) = -β₀ × r/(r + rₐ) (tangential anisotrop), osipkov_merritt: β(r) = r²/(r² + rₐ²) (klassisches Modell)
                  ):
@@ -37,7 +37,7 @@ class Model:
         self.beta = beta
     
 # Gitter für r
-        self.r_grid = np.linspace(0, rlim, 200)
+        self.r_grid = np.linspace(0, rlim, 1000)
         self._precompute_sigmas(self.r_grid)
 
     def _precompute_sigmas(self, r_grid):
@@ -92,33 +92,70 @@ class Model:
 
     def _sigma2_r_scalar(self, r_i):
         # einmalige Integration für gegebenen r_i
-        R_MAX = 2000*self.rs
+        R_MAX = 16*self.rstar
         def g(r): return r**(2*self.beta) # g(r) für konstantes β
-            
-        r_arr = np.linspace(r_i + 1e-3, R_MAX, 200) 
+        
+        r_arr = np.linspace(r_i + 1e-3, R_MAX, 128)
         integrand_vals = np.array([self.M_enc2(rp)/rp**2 * self.nu(rp) * g(rp) for rp in r_arr])
-        num = np.trapz(integrand_vals, r_arr)
-            
+        num = np.trapezoid(integrand_vals, r_arr)
+        
         return num / (self.nu(r_i) * g(r_i) + 1e-12)
 
+    def Phi(self, r):
+        """Gravitational potential for gNFW"""
+        from scipy.special import hyp2f1
+        
+        G = 4.302e-6  # kpc (km/s)^2 / M_sun
+        
+        if r < 1e-6:
+            r = 1e-6
+        
+        x = r / self.rs
+        prefactor = -4*np.pi*G*self.rho0*self.rs**3 / r
+        
+        if np.isclose(self.gamma, 0.0):
+            term = (np.log(1 + x) - x/(2*(1 + x)) - x**2/(2*(1 + x)**2))
+        elif np.isclose(self.gamma, 1.0):
+            term = np.log(1 + x)
+        elif np.isclose(self.gamma, 2.0):
+            term = (x - np.log(1 + x))
+        else:
+            a = 2 - self.gamma
+            b = 2 - self.gamma
+            c = 3 - self.gamma
+            term = hyp2f1(a, b, c, -x)
+        
+        return prefactor * term
 
-
-
+    def compute_vlim2(self, r):
+        """Compute velocity limit for sampling at radius r"""
+        v_esc = -2 * self.Phi(r)
+        return v_esc
+    
+  
+  
     def DF(self, X, V):
-        """
-        Unbinned phase-space probability density f(r, v_r, v_t)
-        """
-        r = np.atleast_1d(X[0])      # 3D-Radien als Vektor
-        vr = np.atleast_1d(V[0])     # radiale Geschwindigkeiten
-        vt = np.atleast_1d(V[1])     # tangentiale Geschwindigkeiten
-
-        def f_r_vrt(r_i, vr_i, vt_i):
+        """DF with radius-dependent velocity cutoff"""
+        r = np.atleast_1d(X[0])
+        vr = np.atleast_1d(V[0])
+        vt = np.atleast_1d(V[1])
+    
+        def f_single(r_i, vr_i, vt_i):
+            vlim2 = self.compute_vlim2(r_i)
+            if vr_i**2 + vt_i**2 > vlim2:
+                return 0.0
+        
             sr2 = self.sigma2_r_interp(r_i)
             st2 = self.sigma2_t_interp(r_i)
+            
+            if sr2 <= 0 or st2 <= 0:
+                return 0.0
+        
             norm = self.nu(r_i) / (np.sqrt(2*np.pi) * np.sqrt(sr2) * st2)
-            return norm * vt_i * np.exp(-vr_i**2/(2*sr2) - vt_i**2/(2*st2))
-
-        return np.vectorize(f_r_vrt)(r, vr, vt)
+            jac_spatial = 4 * np.pi * r_i**2
+            jac_velocity = vt_i
+            gaussian = np.exp(-vr_i**2/(2*sr2) - vt_i**2/(2*st2))
+        
+            return norm * jac_spatial * jac_velocity * gaussian
     
-    
-    
+        return np.vectorize(f_single)(r, vr, vt)

@@ -150,6 +150,57 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 1):
     
     return np.sqrt(num / denom)
 
+def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, a = 1):
+    """Adaptive vectorized Version"""
+    sigmas = np.empty(r_proj.shape)
+    for i in range(r_proj.size):
+        sigmas[i] = sigma_los_scalar_fast(r_proj[i], rho_0, r_s, gamma, r_pl, a)
+    return sigmas
+
+
+
+
+
 def main():
     answer = sigma_los_scalar_fast(1, 6.4e7,1,1,1, a = 1)
     logger.info(f"Sigma_los: {answer}")
+    
+    
+    
+    
+    
+    
+def test_sigma_los_consistency(r_proj, rho0, rs, gamma, r_pl):
+    """Vergleiche σ_los zwischen Plummer und Fit-Code"""
+    
+    # Aus Plummer-Model
+    model = Plummer.Model(rho0=rho0, rs=rs, gamma=gamma, rstar=r_pl)
+    sigma_plummer = np.array([np.sqrt(model.sigma2r_scalar(r)) for r in r_proj])
+    
+    # Aus Fit-Code
+    sigma_fit = sigma_los_vectorized(r_proj, rho0, rs, gamma, r_pl)
+    
+    # Vergleich
+    diff = sigma_fit - sigma_plummer
+    rel_diff = diff / sigma_plummer * 100
+    
+    print(f"Mean relative difference: {np.mean(rel_diff):.3f}%")
+    print(f"Std relative difference:  {np.std(rel_diff):.3f}%")
+    print(f"Max absolute difference:  {np.max(np.abs(diff)):.3f} km/s")
+    
+    if np.abs(np.mean(rel_diff)) > 1.0:
+        print("❌ SIGNIFIKANTER BIAS > 1% gefunden!")
+    
+    return np.mean(rel_diff), np.std(rel_diff)
+
+# Test mit True-Parametern
+bias_mean, bias_std = test_sigma_los_consistency(r_proj, 6.4e7, 1.0, 1.0, 1.0)
+    
+    
+    
+    
+    
+    
+    
+    
+    
