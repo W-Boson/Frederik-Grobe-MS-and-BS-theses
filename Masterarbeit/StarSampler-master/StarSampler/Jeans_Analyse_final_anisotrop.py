@@ -28,17 +28,17 @@ import pandas as pd
 
 
 #True-Werte
-gamma_glob=0.0
+gamma_glob=1.0
 r_s_glob=1.0
 r_p_glob=r_s_glob
 rho_0_glob=6.4e7
 beta_glob=0.0
 
-# NEU (4 Parameter mit konstanter Anisotropie):
+#(Parameter mit konstanter Anisotropie):
 glob_bounds = [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)]
 # [rho_0, r_s, gamma, beta]
 
-# ODER (mit Osipkov-Merritt):
+# (mit Osipkov-Merritt):
 glob_bounds = [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (0.1, 10.0)]
 # [rho_0, r_s, gamma, r_a]
 
@@ -84,7 +84,7 @@ HYP = np.zeros((len(R_GRID), len(GAMMA_GRID)))
 for i, r_norm in enumerate(R_GRID):
     for j, gamma_val in enumerate(GAMMA_GRID):
         HYP[i, j] = hyp2f1(3 - gamma_val, 3 - gamma_val, 4 - gamma_val, -r_norm)
-logger.info("✅ Hypergeometrie-Lookup-Tabelle fertig gebaut!")
+logger.info(" Hypergeometrie-Lookup-Tabelle fertig gebaut")
 
 
 @njit(fastmath=True, inline='always')
@@ -239,18 +239,20 @@ def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, a = 32):
 def sigma_los_vectorized_anisotropic(r_proj, rho_0, r_s, gamma, r_pl, beta_0, a = 32):
     sigmas = np.empty(r_proj.shape)
     for i in prange(r_proj.size):
-        sigmas[i] = sigma_los_scalar_fast_anisotropic(r_proj[i], rho_0, r_s, gamma, r_pl, beta_0, 'constant', a)
+        sigmas[i] = sigma_los_scalar_fast_anisotropic(r_proj[i], rho_0, r_s, gamma, r_pl, beta_0, 0, a)
     return sigmas
 
 @njit(fastmath=True)
-def sigma_los_scalar_fast_anisotropic(r, rho_0, r_s, gamma, r_pl, beta_param, beta_model='constant', a=32):
+def sigma_los_scalar_fast_anisotropic(r, rho_0, r_s, gamma, r_pl, beta_param, beta_model=0, a=32):
+    
     epsilon = 1e-3
     R_max = 16 * r_pl
-    r3d = np.linspace(r + epsilon, R_max, 128)
+    r3d = np.linspace(r + epsilon, R_max, 4*a)
     delta = r3d**2 - r**2
     valid = delta > 0
     r3d_valid = r3d[valid]
     
+
     # Berechne zuerst σ_r²(r) für alle r3d
     sigma_r_squared = np.empty(len(r3d_valid))
     
@@ -258,9 +260,9 @@ def sigma_los_scalar_fast_anisotropic(r, rho_0, r_s, gamma, r_pl, beta_param, be
         r_i = r3d_valid[i]
         
         # Adaptive Punktanzahl
-        if r_i < 2 * r_s:
+        if r_i < 1 * r_s:
             N_points = 4*a
-        elif r_i < 10 * r_s:
+        elif r_i < 5 * r_s:
             N_points = 2*a
         else:
             N_points = 1*a
@@ -271,16 +273,16 @@ def sigma_los_scalar_fast_anisotropic(r, rho_0, r_s, gamma, r_pl, beta_param, be
         nu_arr = plummer_density(r_arr, r_pl)
         
         # Berechne Beta-Profil
-        if beta_model == 'constant':
+        if beta_model == 0:  #  konstant
             beta_arr = np.full(len(r_arr), beta_param)
-        elif beta_model == 'osipkov':
+        elif beta_model == 1:  #  Osipkov
             beta_arr = r_arr**2 / (r_arr**2 + beta_param**2)
         else:
             beta_arr = np.zeros(len(r_arr))  # Fallback: isotrop
         
         # Integrand mit Anisotropie:
         # d(ν σ_r²)/dr = -ν G M(r)/r² - 2β ν σ_r²/r
-        # → σ_r²(r) erfordert selbst eine DGL-Lösung!
+        # → σ_r²(r) erfordert selbst eine DGL-Lösung
         
         # VEREINFACHT (für β=const): analytische Näherung
         integrand = nu_arr * M_arr / r_arr**2
@@ -303,9 +305,9 @@ def sigma_los_scalar_fast_anisotropic(r, rho_0, r_s, gamma, r_pl, beta_param, be
     delta_valid = delta[valid]
     
     # Anisotropie-Gewicht: [1 - β(r) R²/r²]
-    if beta_model == 'constant':
+    if beta_model == 0:
         beta_weights = 1.0 - beta_param * r**2 / r3d_valid**2
-    elif beta_model == 'osipkov':
+    elif beta_model == 1:
         beta_r = r3d_valid**2 / (r3d_valid**2 + beta_param**2)
         beta_weights = 1.0 - beta_r * r**2 / r3d_valid**2
     else:
@@ -371,21 +373,25 @@ def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, beta, a = 32):
     if key in _sigma_los_cache:
         return _sigma_los_cache[key]
 
-    result = sigma_los_scalar_fast_anisotropic(r_proj, rho_0, r_s, gamma, r_pl, beta)
+    result = sigma_los_vectorized_anisotropic(r_proj, rho_0, r_s, gamma, r_pl, beta)
     _sigma_los_cache[key] = result
     return result
 
 # =====================
 # Single Likelihood
 # =====================
-
 @njit(fastmath=True, parallel=True)
-def logL_single_star_numba(r_proj, v_los, sigmas):
+def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, use_weight=True, weight_scale=0.3):
     ll = 0.0
-    delta_v=2.0 # km/s velocity measurement-error
+    delta_v = 2.0 # km/s velocity measurement-error
     for i in prange(r_proj.size):
         s2 = sigmas[i]**2
-        ll += -0.5 * (np.log(2 * np.pi * (s2+delta_v**2)) + (v_los[i]**2) / (s2+delta_v**2))
+        ll_star = -0.5 * (np.log(2 * np.pi * (s2+delta_v**2)) + (v_los[i]**2) / (s2+delta_v**2))
+        if use_weight:
+            weight = np.exp(-0.5 * (r_proj[i] / r_pl*weight_scale)**2)
+        else:
+            weight = 1.0
+        ll += weight * ll_star
     return ll
 
 
@@ -505,7 +511,7 @@ def fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=50, popsiz
 
     def callback(xk, convergence):
         if time.time() - start_time > max_runtime:
-            logger.info(f"⚠️ Binned-Fit abgebrochen nach {max_runtime}s")
+            logger.info(f" Binned-Fit abgebrochen nach {max_runtime}s")
             return True
 
     res = differential_evolution(neg_logL, log_bounds, maxiter=maxiter, popsize=popsize, seed=seed, callback=callback, tol=0.01)
@@ -772,7 +778,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             _sigma_los_cache.clear()
             samples = rejection_sample(model_class=model,samplesize=sample_size,r_vr_vt=True)
         except Exception as e:
-            logger.info(f"⚠️ Fehler beim Sampling: {e}")
+            logger.info(f" Fehler beim Sampling: {e}")
             continue
 
         samples = np.array(samples)
@@ -800,7 +806,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
         bounds = glob_bounds
 
         if use_single_star:
-            logger.info("🔬 Verwende beschleunigten Single-Star-Fit")
+            logger.info(" Verwende beschleunigten Single-Star-Fit")
             start = time.perf_counter()
             if sample_size < 1000:
                 res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=100, popsize=15, seed=75, a=32)
@@ -812,7 +818,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
         
         else:
-            logger.info("📊 Verwende binned Likelihood")
+            logger.info(" Verwende binned Likelihood")
             # √N-Binning
             n_bins = min(int(np.sqrt(sample_size)),15)
             # 1. Bin-Grenzen und Zentren
@@ -862,7 +868,9 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
 
         if res.success and np.all(np.isfinite(res.x)):
             
-            rho_fit = gnfw_density(r_vals, *to_physical_space(res.x))
+            
+            rho_0, r_s, gamma, beta = to_physical_space(res.x)[:4]
+            rho_fit = gnfw_density(r_vals, rho_0, r_s, gamma)
             profiles.append(rho_fit)
             # Fit-Werte
             rho0_fit = to_physical_space(res.x)[0]
@@ -881,7 +889,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             # Log-Likelihood für Fit-Parameter
             logger.info(f"Likelihood True Params: {ll_true:.2f}")
             logger.info(f"Likelihood Fit Params: {ll_fit:.2f}")
-            logger.info(f"✅ Fit {i+1}: rho_0={rho0_fit:.2e}, r_s={rs_fit:.2f}, gamma={gamma_fit:.2f}, beta={beta_fit:.2f}")
+            logger.info(f" Fit {i+1}: rho_0={rho0_fit:.2e}, r_s={rs_fit:.2f}, gamma={gamma_fit:.2f}, beta={beta_fit:.2f}")
             
             
 # --------------------- Standard J-Faktor (Punkt-Schätzer)
@@ -930,7 +938,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
                     'log10_J_point': j_result['log10_J']
                     })
         else:
-            logger.info(f"❌ Fit {i+1} fehlgeschlagen")
+            logger.info(f" Fit {i+1} fehlgeschlagen")
             if not np.isfinite(res.x[0]):
                 logger.info("rho_0 infinite")
             if not np.isfinite(res.x[1]):

@@ -1,0 +1,79 @@
+\section{Jeans-Gleichung}
+\label{sec:Jeans}
+
+% Die sphärische Jeans-Gleichung
+Die kinematische Analyse stellarer Systeme basiert auf der kollisionslosen Boltzmann-Gleichung, die für sphärisch-symmetrische Systeme im stationären Fall zu den Jeans-Gleichungen reduziert wird. Für ein isotropes System mit Geschwindigkeitsdispersion \(\sigma_r\) gilt:
+
+\[
+\frac{d(\nu \sigma_r^2)}{dr} + \frac{2\beta(r)}{r} \nu \sigma_r^2 = -\nu \frac{GM(r)}{r^2}
+\]
+
+wobei \(\nu(r)\) die räumliche Anzahldichte der Tracer-Population (Sterne), \(M(r)\) die eingeschlossene Masse und \(\beta(r) = 1 - \sigma_t^2/\sigma_r^2\) der Anisotropie-Parameter ist.
+
+% Projektierte Geschwindigkeitsdispersion
+Die beobachtbare Größe ist die line-of-sight Geschwindigkeitsdispersion \(\sigma_{\text{los}}(R)\), die mit der dreidimensionalen Dispersion über eine Abel-Transformation verknüpft ist:
+
+\[
+\sigma_{\text{los}}^2(R) = \frac{2}{\Sigma(R)} \int_R^\infty \nu(r) \sigma_r^2(r) \left[1 - \beta(r) \frac{R^2}{r^2}\right] \frac{r\,dr}{\sqrt{r^2 - R^2}}
+\]
+
+Dabei ist \(\Sigma(R) = 2\int_R^\infty \nu(r) \frac{r\,dr}{\sqrt{r^2-R^2}}\) die projizierte Oberflächendichte. Diese Gleichung bildet das Herzstück der Jeans-Modellierung und verknüpft beobachtbare Kinematik mit der Massenverteilung.
+
+% Dichteprofile: gNFW und Plummer
+% Generalisiertes NFW-Profil (gNFW)
+Das gNFW-Profil beschreibt die Dunkle-Materie-Verteilung:
+
+\[
+\rho_{\text{DM}}(r) = \frac{\rho_0}{(r/r_s)^\gamma [1 + (r/r_s)]^{3-\gamma}}
+\]
+
+mit Normierung \(\rho_0\), Skalenradius \(r_s\) und innerem Slope \(\gamma\). Der Parameter \(\gamma\) unterscheidet zwischen Cusp (\(\gamma = 1\), NFW-Profil) und Core (\(\gamma < 1\)) Strukturen.
+
+% Plummer-Sternverteilung
+Die Tracer-Population folgt einem Plummer-Profil:
+
+\[
+\nu(r) = \frac{3M_{\text{stars}}}{4\pi r_{\text{pl}}^3} \left[1 + \left(\frac{r}{r_{\text{pl}}}\right)^2\right]^{-5/2}
+\]
+
+mit Plummer-Radius \(r_{\text{pl}}\). Die projizierte Oberflächendichte lautet:
+
+\[
+\Sigma(R) = \frac{M_{\text{stars}}}{\pi r_{\text{pl}}^2} \left[1 + \left(\frac{R}{r_{\text{pl}}}\right)^2\right]^{-2}
+\]
+
+% Numerische Implementation
+Die praktische Berechnung von \(\sigma_{\text{los}}(R)\) erfordert mehrfache numerische Integration:
+1. \(M(r) = 4\pi \int_0^r \rho_{\text{DM}}(r') r'^2 dr'\)
+2. Lösung der Jeans-Gleichung durch Integration von \(r\) nach \(\infty\).
+3. Projektion entlang der Sichtlinie.
+
+Eine effiziente Implementation nutzt adaptive Gitter mit erhöhter Auflösung bei kleinen Radien:
+
+\begin{verbatim}
+def sigma_los_scalar(r, rho_0, r_s, gamma, r_pl):
+    epsilon = 1e-3
+    R_max = 16 * r_pl
+    r3d = np.linspace(r + epsilon, R_max, 128)
+    # Berechne sigma_r^2 für alle r3d
+    sigma_r_sq = compute_sigma_r_squared(r3d, rho_0, r_s, gamma, r_pl)
+    # Abel-Integration
+    nu = plummer_density(r3d, r_pl)
+    integrand = nu * sigma_r_sq * r3d / np.sqrt(r3d**2 - r**2)
+    numerator = np.trapezoid(integrand, r3d)
+    denom_integrand = nu * r3d / np.sqrt(r3d**2 - r**2)
+    denominator = np.trapezoid(denom_integrand, r3d)
+    return np.sqrt(numerator / denominator)
+\end{verbatim}
+
+% Mass-Anisotropy Degeneracy
+Ein fundamentales Problem der Jeans-Analyse ist die Entartung zwischen Massenverteilung und Geschwindigkeitsanisotropie. Verschiedene Kombinationen von \(M(r)\) und \(\beta(r)\) können identische \(\sigma_{\text{los}}(R)\)-Profile erzeugen. Diese Degenerierung kann nur durch zusätzliche Informationen (z.B. höhere Geschwindigkeitsmomente, räumliche Verteilung) aufgelöst werden.
+
+% Anwendung auf Zwerggalaxien
+Zwergsphäroidale Galaxien sind ideale Laboratorien für Jeans-Analysen aufgrund:
+- Sphärischer Symmetrie
+- Dominanz der Dunklen Materie (\(M_{\text{DM}}/M_* > 100\))
+- Kinematisch kalter Tracer-Population
+- Vernachlässigbarer Einfluss baryonischer Physik
+
+Die typischen Parameter für Ursa Minor sind: \(r_s \approx 0.3-1.5\) kpc, \(\rho_0 \approx 10^7-10^8 \, M_\odot/\text{kpc}^3\), \(\gamma \approx 0-1.5\).

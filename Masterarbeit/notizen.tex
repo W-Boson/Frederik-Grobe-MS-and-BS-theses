@@ -7,13 +7,40 @@ gamma < 3 wg. Prefactor
 
 NFW hat divergierende Masse -> Cutoff
 
+gamma- Differenzen nur bei kleinen Radien sichtbar (<1/10 r_s) -> Notwendigkeit von Gewichtung geringerer Radien
 
-
+r_pl / r_half ≈ 0.7463 aus Plummer-Formel
 
 -> Singlestar Likelihood
 
+
+Das gNFW-Dichteprofil hat bei großen Radien:
+
+ρ(r)∼ρ0rs3r3fu¨r r≫rsρ(r)∼r3ρ0rs3fu¨r r≫rs
+
+Dies führt zu einer logarithmischen Divergenz der Masse:
+
+M(r)=∫0r4πr′2ρ(r′)dr′∼4πGρ0rs3ln⁡(r/rs)M(r)=∫0r4πr′2ρ(r′)dr′∼4πGρ0rs3ln(r/rs)
+
+Das bedeutet: Die Masse wächst unbegrenzt mit ln⁡(r)ln(r)
+
+
+er Virial-Radius r₂₀₀ ist definiert durch die implizite Gleichung:
+
+ρavg(r200)=M(r200)43πr2003=200×ρcritρavg(r200)=34πr2003M(r200)=200×ρcrit
+
+: r₂₀₀ ≈ 25.0 kpc ≈ 25 × r_s
 
 
 
 - Umrechnungsfaktoren Ursa
 - dynamische Abtastpunkte ; unterschiedliche Randwerte in Lesestoff für kleine r_s?
+
+- VLIM in Abhängigkeit von radialer oder tangentialer Geschwindigkeit??? Kepler-Bahnen-> höhere radiale Geschwindigkeit
+
+
+
+
+Weight mit und ohne für verschiedene Parameter-Konstruktionen
+
+Binned Likelihood testen

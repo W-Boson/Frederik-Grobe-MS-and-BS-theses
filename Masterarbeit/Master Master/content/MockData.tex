@@ -1,0 +1,20 @@
+\section{Mock-Daten}
+\label{sec:Mockdaten}
+
+% StarSampler und Rejection Sampling
+Die Generierung synthetischer Sterndaten erfolgt mit Sampling aus der 6D-Phasenraumverteilungsfunktion \(f(\mathbf{x}, \mathbf{v})\), meist via Rejection Sampling:
+1. Envelope-Funktion \(g\) mit \(g \geq f\)
+2. Zufallsziehungen aus \(g\), Akzeptanz mit \(f/g\).
+
+% Projektion und Observables
+3D-Koordinaten werden zu observablen Größen wie \(R = \sqrt{x^2 + y^2}\), \(v_{\text{los}} = v_z\) projiziert.
+Messfehler können einfach als additive Gauss-Störung überlagert werden.
+
+% Bias-Korrektur: Lineare Regression
+Systematische Abweichungen werden zum Beispiel durch lineare Modelle \(\sigma_{\text{fit}}(r) = a \cdot \sigma_{\text{true}}(r) + b\) mit Korrektur \(\sigma_{\text{corr}} = (\sigma_{\text{fit}} - b)/a\) modelliert und via Regression über alle Realisationen quantifiziert.
+
+% Individuelle Fit-Diagnostik
+Für jede Mock-Realisation werden Vergleichsplots von true/fit/bias-corrected Profilen erzeugt.
+
+% Statistische Auswertung
+Über viele Realisationen werden Bias (Medianfehler) und Scatter (Standardabweichung) für \(\rho_0, r_s, \gamma\) bestimmt. Typisches Ziel ist Bias <10% und Scatter <20% ab ca. \(N>100\) Sterne.

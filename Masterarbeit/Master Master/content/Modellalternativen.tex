@@ -1,0 +1,30 @@
+\section{Modellierungsalternativen: Plummer und SFW}
+\label{sec:Alternativen}
+
+Neben der finalen gNFW-Jeans-Analyse wurden zwei alternative Modellierungsansätze implementiert und getestet: das Plummer-Modell mit expliziter Anisotropie und das Strigari-Frenk-White (SFW) Distributionsfunktionsmodell.
+
+Das \texttt{Plummer.py}-Modul implementiert ein Klassen-basiertes Modell, das die Jeans-Gleichung mit optionaler Geschwindigkeitsanisotropie löst. Die Anisotropie kann konstant sein (globales $\beta$), radial-variabel nach Osipkov-Merritt-Profil, oder tangential:
+
+\[
+\sigma_t^2(r) = (1 - \beta(r)) \sigma_r^2(r)
+\]
+
+mit $\beta(r) = r^2/(r^2 + r_a^2)$. Die radiale Dispersion $\sigma_r^2(r)$ wird durch Integration der modifizierten Jeans-Gleichung berechnet:
+
+\[
+\frac{d(\nu \sigma_r^2)}{dr} + \frac{2\beta(r)}{r}\nu \sigma_r^2 = -\nu \frac{GM(r)}{r^2}
+\]
+
+Anschließend werden die Funktionswerte tabuliert und kubisch interpoliert, um effiziente Sampling-Evaluationen zu ermöglichen. Die Distribution Function wird aus diesen Profilen konstruiert und das Strigari-Frenk-White-Sampling wird angewendet.
+
+Das \texttt{sfw.py}-Modul realisiert einen direkten Parameterraum-Zugang zum SFW-Modell mit generalisiertem gNFW-Potential und flexibler Anisotropie-Struktur über Parameter $\alpha, \beta, \gamma$ sowie einen Anisotropie-Jump-Parameter $J_b$. Die Distribution Function wird evaluiert durch:
+
+\[
+f(E, J) = N \cdot E^a \cdot (E^q + E_c^q)^{d/q} \cdot (E_{\max} - E)^e \cdot g(J)
+\]
+
+mit potenz-Gesetz-Anisotropie $g(J) \propto (J/J_b)^{b_0}$ für niedrige Drehimpulse und $(J/J_b)^{b_1}$ für hohe. Dies ermöglicht Übergänge zwischen radial und tangential anisotropen Regimen.
+
+Experimentelle Ergebnisse zeigen, dass das Plummer-Modell effizienter für kleine Samplegrößen ($N < 50$) ist, da es weniger numerische Integration erfordert. Jedoch verschärft sich die Entartung zwischen Masse und Anisotropie. Das SFW-Modell ist flexibler, benötigt aber mehr Rechenzeit für jeden Sampling-Aufruf.
+
+Die finale Implementierung behielt die reine Jeans-Analyse ohne Anisotropie bei, da die spektroskopischen Daten von Ursa Minor keine signifikante Anisotropie anzeigen ($\beta \approx 0 \pm 0.3$).

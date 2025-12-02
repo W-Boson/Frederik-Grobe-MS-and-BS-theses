@@ -23,7 +23,7 @@ class Model:
                  rlim=10.0,     # maximum radius to sample [kpc]
                  vlim=30.0,    # maximum speed to sample [km/s]
                  beta=0        # isotropic: β = 0 (Original), constant: β = konstant, radial: β(r) = β₀ × r/(r + rₐ) (radial anisotrop)
-                               # tangential: β(r) = -β₀ × r/(r + rₐ) (tangential anisotrop), osipkov_merritt: β(r) = r²/(r² + rₐ²) (klassisches Modell)
+                               # tangential: β(r) = -β₀ × r/(r + rₐ), osipkov_merritt: β(r) = r²/(r² + rₐ²)
                  ):
         # store parameters
         self.rho0, self.rs, self.gamma = rho0, rs, gamma
@@ -81,7 +81,10 @@ class Model:
         x = r/self.rs
         G = 4.302e-6
         if np.isclose(self.gamma, 0):
-            return 4 * G * np.pi * self.rho0 * self.rs**3 * (np.log(1 + x) - r * (3 * r + self.rs) / (2 * (r + self.rs)**2))
+            numerator = (2*x**2 + 4*x + 2) * np.log(x + 1) - 3*x**2 - 2*x
+            denominator = 2 * x**3 * (x**2 + 2*x + 1)
+            pre = 12 * np.pi * G * self.rho0 * self.rs**3 / (3 - self.gamma)
+            return  pre * (x**(3 - self.gamma)) * numerator / denominator
         elif np.isclose(self.gamma, 1):
             return 4 * G * np.pi * self.rho0 * self.rs**3 * (np.log(1 + x) - r / (r + self.rs))
         else:
@@ -92,7 +95,7 @@ class Model:
 
     def _sigma2_r_scalar(self, r_i):
         # einmalige Integration für gegebenen r_i
-        R_MAX = 16*self.rstar
+        R_MAX = 25*self.rstar
         def g(r): return r**(2*self.beta) # g(r) für konstantes β
         
         r_arr = np.linspace(r_i + 1e-3, R_MAX, 128)

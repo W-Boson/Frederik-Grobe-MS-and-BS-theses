@@ -1,0 +1,27 @@
+\section{Likelihood}
+\label{sec:Likelihood}
+
+% Unbinned Single-Star Likelihood
+Fur individuelle Sterne:
+\[
+\mathcal{L}_{\text{single}}(\theta) = \prod_{i=1}^N \frac{1}{\sqrt{2\pi(\sigma_{\text{los}}^2(R_i|\theta) + \sigma_{\text{err}}^2)}}
+\exp\left(-\frac{v_{i,\text{los}}^2}{2(\sigma_{\text{los}}^2(R_i|\theta) + \sigma_{\text{err}}^2)}\right)
+\]
+
+% Binned Chi-Quadrat Likelihood
+Binned Likelihood über radiale Bins:
+\[
+\chi^2 = \sum_{j=1}^{N_{\text{bins}}} \frac{(\sigma_{\text{obs},j} - \sigma_{\text{model},j})^2}{\sigma_{\text{err},j}^2}
+\]
+
+% Poisson-Likelihood für Sternzählungen
+\[
+\mathcal{L}_{\text{Poisson}} = \prod_{j=1}^{N_{\text{bins}}} \frac{\lambda_j^{k_j} e^{-\lambda_j}}{k_j!}
+\]
+
+% Kombinierte Likelihood und Posterior
+\[
+\ln \mathcal{L}_{\text{total}} = \ln \mathcal{L}_{\text{kinematic}} + \ln \mathcal{L}_{\text{Poisson}}
+\]
+
+% Chi-Quadrat Definitionen: Log-Raum vs. Linear, Bayessche Inferenz

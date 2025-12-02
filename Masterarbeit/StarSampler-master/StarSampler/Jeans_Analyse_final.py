@@ -26,9 +26,8 @@ from scipy.optimize import differential_evolution, minimize
 import time
 import pandas as pd
 
-
 #True-Werte
-gamma_glob=0.0
+gamma_glob=1.0
 r_s_glob=1.0
 r_p_glob=r_s_glob
 rho_0_glob=6.4e7
@@ -71,13 +70,13 @@ if not os.path.exists(CSV_FILE):
 r_fine = np.logspace(-4, 0, 2048)    
 r_coarse = np.logspace(0, 2, 2048)   
 R_GRID = np.concatenate([r_fine, r_coarse[1:]])   
-GAMMA_GRID = np.linspace(-1, 3, 2000)
+GAMMA_GRID = np.linspace(-1, 3, 2048)
 HYP = np.zeros((len(R_GRID), len(GAMMA_GRID)))
 
 for i, r_norm in enumerate(R_GRID):
     for j, gamma_val in enumerate(GAMMA_GRID):
         HYP[i, j] = hyp2f1(3 - gamma_val, 3 - gamma_val, 4 - gamma_val, -r_norm)
-logger.info("✅ Hypergeometrie-Lookup-Tabelle fertig gebaut!")
+logger.info("Hypergeometrie-Lookup-Tabelle fertig gebaut")
 
 
 @njit(fastmath=True, inline='always')
@@ -130,7 +129,7 @@ def get_log_bounds(bounds):
 
 
 def Phi(r, rho_0, r_s, gamma):
-    """Gravitational potential for gNFW"""
+    """Gravitationspotential für gNFW"""
     
     G = 4.302e-6  # kpc (km/s)^2 / M_sun
     if r < 1e-6:
@@ -189,7 +188,10 @@ def mass_gnfw_analytic_scalar(r, rho_0, r_s, gamma):
     x = r / r_s
     
     if abs(gamma - 0.0) < 1e-5:
-        return 4 * np.pi * G * rho_0 * r_s**3 * (np.log(1 + x) - r * (3 * r + r_s) / (2 * (r + r_s)**2))
+        numerator = (2*x**2 + 4*x + 2) * np.log(x + 1) - 3*x**2 - 2*x
+        denominator = 2 * x**3 * (x**2 + 2*x + 1)
+        pre = 12 * np.pi * G * rho_0 * r_s**3 / (3 - gamma)
+        return pre * (x**(3 - gamma)) * numerator / denominator
     elif abs(gamma - 1.0) < 1e-5:
         return 4 * np.pi * G * rho_0 * r_s**3 * (np.log(1 + x) - r / (r + r_s))
     else:
@@ -217,8 +219,9 @@ def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, a = 32):
 @njit(fastmath=True)
 def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 32):
     epsilon = 1e-3
-    R_max = 16 * r_pl
-    r3d = np.linspace(r + epsilon, R_max, 128)
+    R_max = 25 * r_pl
+    #r3d = np.linspace(r + epsilon, R_max, 4*a)
+    r3d = np.logspace(np.log10(r + epsilon), np.log10(R_max), 4*a)
     delta = r3d**2 - r**2
     valid = delta > 0
     r3d_valid = r3d[valid]
@@ -226,21 +229,22 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 32):
     
     for i in range(len(r3d_valid)):
         r_i = r3d_valid[i]
-        if r_i < 2 * r_s:
+        if r_i < 1 * r_s:
             N_points = 4*a
-        elif r_i < 10 * r_s:
+        elif r_i < 5 * r_s:
             N_points = 2*a
         else:
             N_points = 1*a
         
         r_arr = np.linspace(r_i + 1e-5, R_max, N_points)
+        #r_arr = np.logspace(np.log10(r_i + 1e-5), np.log10(R_max),N_points)
         M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
         integrand = plummer_density(r_arr, r_pl) * M_arr / (r_arr * r_arr)
         try:
             integrals[i] = np.trapezoid(integrand, r_arr)
         except:
             # Fallback auf feste 100-Punkte-Integration
-            r_arr = np.linspace(r_i+1e-5, R_max, 64)
+            r_arr = np.logspace(np.log10(r_i + 1e-5), np.log10(R_max),N_points)
             M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
             integrand = plummer_density(r_arr, r_pl) * M_arr / (r_arr * r_arr)
             integrals[i] = np.trapezoid(integrand, r_arr)
@@ -258,7 +262,7 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 32):
 _sigma_los_cache = {}
 
 def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, a = 32):
-    key = (tuple(r_proj), rho_0, r_s, gamma, r_pl)
+    key = ( rho_0, r_s, gamma, r_pl)
     if key in _sigma_los_cache:
         return _sigma_los_cache[key]
 
@@ -271,21 +275,32 @@ def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, a = 32):
 # =====================
 
 @njit(fastmath=True, parallel=True)
-def logL_single_star_numba(r_proj, v_los, sigmas):
+def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight=False, weight_scale=2):
     ll = 0.0
-    delta_v=2.0 # km/s velocity measurement-error
     for i in prange(r_proj.size):
         s2 = sigmas[i]**2
-        ll += -0.5 * (np.log(2 * np.pi * (s2+delta_v**2)) + (v_los[i]**2) / (s2+delta_v**2))
+        dv2 = delta_v[i]**2
+        s2dv2 = s2 + dv2
+        v2   = v_los[i] **2
+        ll_star = -0.5 * (np.log(2 * np.pi * s2dv2) + v2 / s2dv2)
+        if use_weight:
+            weight = np.exp(-0.5 * (r_proj[i] / r_pl*weight_scale)**2)
+        else:
+            weight = 1.0
+        ll += weight * ll_star
     return ll
 
-
-
-
-def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, max_runtime=300, maxiter=50, popsize=15, seed=35, a=32):
+def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, delta_v=None, max_runtime=300, maxiter=50, popsize=15, seed=35, a=32):
     # Transformiere bounds in log10-space
     log_bounds = get_log_bounds(bounds)    
     start_time = time.time()
+    if delta_v is None:
+        n_stars = len(r_proj)
+        delta_v = np.full(n_stars, 2.0)
+    elif np.isscalar(delta_v):
+        n_stars = len(r_proj)
+        delta_v = np.full(n_stars, delta_v)
+
 
     def negL_log(pars_log):
         try:
@@ -301,17 +316,17 @@ def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, max_runtime=300, 
             if not np.all(np.isfinite(sigmas)):
                 return 1e10
                 
-            ll = logL_single_star_numba(r_proj, v_los, sigmas)
+            ll = logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v)
             if not np.isfinite(ll):
                 return 1e10
             
             log_prior_rho0 = -0.5 * ((np.log10(rho_0) - np.log10(rho_0_glob)) / 0.5)**2
             log_prior_rs = -0.5 * ((np.log10(r_s) - np.log10(r_s_glob)) / 0.3)**2  
             log_prior_gamma = -0.5 * ((gamma - gamma_glob) / 0.2)**2
-            return -logL_single_star_numba(r_proj, v_los, sigmas) #- log_prior_rho0 - log_prior_rs - log_prior_gamma
+            
+            return -logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v) #- log_prior_rho0 - log_prior_rs - log_prior_gamma
         except Exception:
             return 1e10
-
 
     def callback(xk, convergence):
         elapsed = time.time() - start_time
@@ -643,8 +658,8 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
         rs=r_s_glob ,       # [kpc]
         gamma=gamma_glob ,    # inner slope
         rstar=r_p_glob ,    # [kpc]
-        rlim=15*r_p_glob ,     # [kpc]
-        vlim=70, #v,   # [km/s]
+        rlim=10*r_p_glob ,     # [kpc]
+        vlim=40, #v,   # [km/s]
         beta=0        # anisotropy
     ) #Cusp/Core gamma=1/0 ; I/II r_s=1/0.2
     
@@ -654,14 +669,14 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
 
     profiles = []
     r_vals = np.logspace(-3, 1, 512)
-
     for i in range(num_samples):
         logger.info(f"→ Sample {i+1}/{num_samples} für N={sample_size}")
+        start_sample = time.perf_counter()
         try:
             _sigma_los_cache.clear()
             samples = rejection_sample(model_class=model,samplesize=sample_size,r_vr_vt=True)
         except Exception as e:
-            logger.info(f"⚠️ Fehler beim Sampling: {e}")
+            logger.info(f" Fehler beim Sampling: {e}")
             continue
 
         samples = np.array(samples)
@@ -678,34 +693,61 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
         rho0_true, rs_true, gamma_true, r_pl_true = rho_0_glob ,r_p_glob ,gamma_glob , r_p_glob
 
         # Binned Dispersionsmittelwerte & Fehler berechnen (wie im Code)
-        n_bins_t = min(int(np.sqrt(sample_size)),15)
-        bins_t = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins_t+1)
+        if sample_size < 1000:
+            n_bins_t = min(int(np.sqrt(sample_size)), 15)
+            bins_t = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins_t+1)
+        else:
+            n_bins_core = 25      # 25 Bins bei r < 1.0 kpc
+            n_bins_outer = 12     # 12 Bins bei r >= 1.0 kpc
+            r_boundary = 1.0
+            
+            # Erstelle zwei separate Bin-Arrays
+            bins_core = np.linspace(r_proj.min()*0.9, r_boundary, n_bins_core)
+            bins_outer = np.logspace(np.log10(r_boundary), np.log10(r_proj.max()*1.1), n_bins_outer)
+            
+            bins_t = np.unique(np.concatenate([bins_core, bins_outer]))
+            logger.info(f"Adaptive Binning: {len(bins_t)} Bins total (Core: {n_bins_core}, Outer: {n_bins_outer})")
+        
         r_centers = 0.5 * (bins_t[:-1] + bins_t[1:])
         sigmas_true = sigma_los_vectorized(r_proj, rho0_true, rs_true, gamma_true, r_pl_true)
-        ll_true = logL_single_star_numba(r_proj, v_los, sigmas_true)
+        n_stars = len(r_proj)
+        delta_v = np.full(n_stars, 2.0)
+        ll_true = logL_single_star_numba(r_proj, v_los, r_pl, sigmas_true, delta_v)
 #------------------------   
 
         use_single_star = (sample_size <= 100000)
         bounds = glob_bounds
 
         if use_single_star:
-            logger.info("🔬 Verwende beschleunigten Single-Star-Fit")
+            logger.info(" Verwende beschleunigten Single-Star-Fit")
             start = time.perf_counter()
             if sample_size < 1000:
-                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=100, popsize=15, seed=75, a=32)
-            elif sample_size < 10000:
-                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=25, popsize=5, seed=75, a=32)
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=20 , popsize=15, seed=75, a=32)
+            elif sample_size < 5000:
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=15, popsize=5, seed=75, a=32)
             else:
-                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=10, popsize=3, seed=75, a=16)
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=10, popsize=3, seed=75, a=20)
             end = time.perf_counter()
             logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
         
         else:
-            logger.info("📊 Verwende binned Likelihood")
-            # √N-Binning
-            n_bins = min(int(np.sqrt(sample_size)),15)
-            # 1. Bin-Grenzen und Zentren
-            bins = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins+1)
+            logger.info(" Verwende binned Likelihood")
+            
+            if sample_size < 1000:
+                n_bins = min(int(np.sqrt(sample_size)), 15)
+                bins = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins+1)
+            else:
+                n_bins_core = 25      # 25 Bins bei r < 1.0 kpc
+                n_bins_outer = 12     # 12 Bins bei r >= 1.0 kpc
+                r_boundary = 1.0
+                
+                # Erstelle zwei separate Bin-Arrays
+                bins_core = np.linspace(r_proj.min()*0.9, r_boundary, n_bins_core)
+                bins_outer = np.logspace(np.log10(r_boundary), np.log10(r_proj.max()*1.1), n_bins_outer)
+
+                bins = np.unique(np.concatenate([bins_core, bins_outer]))
+                logger.info(f"Adaptive Binning: {len(bins)} Bins total (Core: {n_bins_core}, Outer: {n_bins_outer})")
+            
             r_centers = 0.5 * (bins[:-1] + bins[1:])
             dr = np.gradient(r_centers)
             area_cache = 2 * np.pi * r_centers * dr
@@ -738,12 +780,12 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
 #-------------------- Heatmap
         rho0_vals = np.linspace(np.log10(bounds[0][0]), np.log10(bounds[0][1]), 50)
         rs_vals = np.linspace(np.log10(bounds[1][0]), np.log10(bounds[1][1]), 50)
-        if i==0 and sample_size <= 5000:
+        if i==2 and sample_size <= 500:
             heatmap_file = f"heatmaps/heatmap_N{sample_size}_i{i}.png"
-            compute_heatmap(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed, heatmap_file, n_processes=4, grid_resolution=35)
+            compute_heatmap(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed, heatmap_file, n_processes=4, grid_resolution=40)
             #compute_heatmap_adaptive(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed,r_proj.min(), r_proj.max(), heatmap_file, coarse_resolution=10, fine_resolution=20, n_processes=4)
 
-        if i==0 and sample_size > 5000:
+        if i==2 and sample_size > 500:
             heatmap_file = f"heatmaps/heatmap_N{sample_size}_i{i}.png"
             compute_heatmap(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed, heatmap_file, n_processes=2, grid_resolution=20)
             #compute_heatmap_adaptive(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed,r_proj.min(), r_proj.max(), heatmap_file, coarse_resolution=10, fine_resolution=20, n_processes=4)
@@ -759,17 +801,45 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             gamma_fit = to_physical_space(res.x)[2]
             # Modell-Dispersion mit Fit-Parametern
             sigmas_fit_vec = sigma_los_vectorized(r_proj, rho0_fit, rs_fit, gamma_fit, r_pl)
-            ll_fit = logL_single_star_numba(r_proj, v_los, sigmas_fit_vec)
+            n_stars = len(r_proj)
+            delta_v = np.full(n_stars, 2.0)
+            ll_fit = logL_single_star_numba(r_proj, v_los, r_pl, sigmas_fit_vec, delta_v)
             # Berechne mittleren Korrektur-Faktor
             diff_sigma = sigmas_fit_vec - sigmas_true
             mean_diff = np.mean(diff_sigma)
             std_diff = np.std(diff_sigma)
             factor_ratio = sigmas_fit_vec / sigmas_true
             
+            #sigma_los plotting
+            if i==0:
+                r_smooth = np.logspace(np.log10(0.01), np.log10(2.0), 100)
+                sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl)
+                sigma_true_smooth = sigma_los_vectorized(r_smooth, rho0_true, rs_true, gamma_true, r_pl_true)
+                plt.figure(figsize=(8, 6))
+                plt.plot(r_smooth, sigma_fit_smooth, 'r-', linewidth=2.5,
+                         label=f'Fit: ρ₀={rho0_fit:.1e}, rs={rs_fit:.2f}, γ={gamma_fit:.2f}')
+                plt.plot(r_proj, sigmas_fit_vec, 'go', markersize=5, alpha=0.7)
+                plt.plot(r_smooth, sigma_true_smooth, 'b-', linewidth=2.5,
+                         label='True')
+                plt.plot(r_proj, sigmas_true, 'yo', markersize=5, alpha=0.7)
+                plt.xlabel('Projected Radius r [kpc]', fontsize=12)
+                plt.ylabel(r'$\sigma_{\mathrm{los}}$ [km/s]', fontsize=12)
+                plt.xscale('log')
+                plt.yscale('log')
+                plt.grid(True, alpha=0.3, which='both')
+                plt.legend(fontsize=10)
+                plt.title('Velocity Dispersion Profile')
+                plt.tight_layout()
+                plt.savefig(f"heatmaps/Sigma_los_Vergleich{sample_size}.png", dpi=150, bbox_inches='tight')
+                plt.close()
+                logger.info(" Plot gespeichert: Sigma_los_Vergleich.png")
+            
+            
+            
             # Log-Likelihood für Fit-Parameter
             logger.info(f"Likelihood True Params: {ll_true:.2f}")
             logger.info(f"Likelihood Fit Params: {ll_fit:.2f}")
-            logger.info(f"✅ Fit {i+1}: rho_0={rho0_fit:.2e}, r_s={rs_fit:.2f}, gamma={gamma_fit:.2f}")
+            logger.info(f" Fit {i+1}: rho_0={rho0_fit:.2e}, r_s={rs_fit:.2f}, gamma={gamma_fit:.2f}")
             
             
 # --------------------- Standard J-Faktor (Punkt-Schätzer)
@@ -818,7 +888,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
                     'log10_J_point': j_result['log10_J']
                     })
         else:
-            logger.info(f"❌ Fit {i+1} fehlgeschlagen")
+            logger.info(f" Fit {i+1} fehlgeschlagen")
             if not np.isfinite(res.x[0]):
                 logger.info("rho_0 infinite")
             if not np.isfinite(res.x[1]):
@@ -846,6 +916,8 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
                     'log10_J_point': float('nan')
                     })
         
+        end_sample = time.perf_counter()
+        logger.info(f"Sampling dauerte {end_sample - start_sample:.4f} Sekunden")
     if not profiles:
         return r_vals, np.full((1, len(r_vals)), np.nan)
     return r_vals, np.array(profiles)  
@@ -873,7 +945,6 @@ def plot_profiles_all_sizes():
         if np.all(np.isnan(profiles)):
             ax.set_title(f"{label}\n(kein gültiges Profil)")
             continue
-        #comprehensive_bias_analysis_and_plots(sample_size)
         p16 = np.percentile(profiles, 16, axis=0)
         p50 = np.percentile(profiles, 50, axis=0)
         p84 = np.percentile(profiles, 84, axis=0)
@@ -887,7 +958,7 @@ def plot_profiles_all_sizes():
         ax.set_ylim(1e2, 2e11)
         ax.set_title(label)
     
-    fig.suptitle("Figure 1: DM-Dichteprofil-Rekonstruktion je Samplegröße", fontsize=14)
+    fig.suptitle(f"DM-Dichteprofil-Rekonstruktion je Samplegröße γ={gamma_glob:.1f}, $r_s$={r_s_glob:.1f}", fontsize=14)
     fig.supxlabel(r"$r$ [kpc]")
     fig.supylabel(r"$\rho_{\mathrm{DM}}(r)$ [M$_\odot$/kpc$^3$]")
     plt.tight_layout(rect=[0, 0.03, 1, 0.95])
@@ -911,579 +982,5 @@ if __name__ == "__main__":
     from multiprocessing import freeze_support
     freeze_support()                   # nötig, falls EXE gebaut wird
     main()
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-# =============================================================================
-# VOLLSTÄNDIGE BIAS-ANALYSE UND KORREKTUR-PLOTS
-# Analysiert ALLE Größen: Parameter, sigma_los, DM-Dichte + Bias-korrigierte Plots
-# =============================================================================
-
-
-def comprehensive_bias_analysis_and_plots(sample_size):
-    # Lade Daten für diese Sample-Size
-    try:
-        df = pd.read_csv(CSV_FILE)
-        subset = df[(df['sample_size'] == sample_size) & df['mean_factor'].notna()]
-    except Exception as e:
-        logger.info(f"❌ Fehler beim Laden: {e}")
-        return None
-    
-    # Wahre Parameter
-    TRUE_RHO0 = rho_0_glob
-    TRUE_RS = r_s_glob 
-    TRUE_GAMMA = gamma_glob
-    r_pl = r_p_glob
-
-    
-    # =========================
-    # 1. PARAMETER BIAS-ANALYSE
-    # =========================
-    
-    param_results = {}
-    param_data = [
-        ('rho0_fit', TRUE_RHO0, 'ρ₀', 'M☉/kpc³'),
-        ('rs_fit', TRUE_RS, 'r_s', 'kpc'),
-        ('gamma_fit', TRUE_GAMMA, 'γ', '')
-    ]
-    
-    for param_col, true_val, label, unit in param_data:
-        if param_col not in subset.columns:
-            continue
-            
-        fitted_vals = subset[param_col].values
-        
-        
-        if len(fitted_vals) < 3:
-            continue
-        
-        # Statistiken
-        fitted_mean = np.mean(fitted_vals)
-        fitted_std = np.std(fitted_vals)
-        abs_bias = fitted_mean - true_val
-        rel_bias = (fitted_mean - true_val) / true_val
-        
-        # Lineare Beziehung: fitted = a * true + b
-        linear_slope = fitted_mean / true_val  # Da true_val konstant
-        linear_intercept = fitted_mean - linear_slope * true_val
-        
-        # Signifikanz
-        t_stat, p_val = stats.ttest_1samp(fitted_vals, true_val)
-        
-        # Korrektur-Faktoren
-        mult_correction = true_val / fitted_mean
-        add_correction = true_val - fitted_mean
-        
-        logger.info(f"  {label} ({unit}):")
-        logger.info(f"    Wahr: {true_val:.3e}, Fit: {fitted_mean:.3e} ± {fitted_std:.3e}")
-        logger.info(f"    Linearer Fehler: {label}_fit = {linear_slope:.4f} × {label}_true + {linear_intercept:.3e}")
-        logger.info(f"    Absoluter Bias: {abs_bias:+.3e}")
-        logger.info(f"    Relativer Bias: {rel_bias*100:+.2f}%")
-        logger.info(f"    Signifikanz: t={t_stat:.3f}, p={p_val:.6f}")
-        logger.info(f"    Korrektur: {label}_corrected = {mult_correction:.4f} × {label}_fit + {add_correction:.3e}")
-        
-        param_results[param_col] = {
-            'true_val': true_val,
-            'fitted_mean': fitted_mean,
-            'fitted_std': fitted_std,
-            'linear_slope': linear_slope,
-            'linear_intercept': linear_intercept,
-            'mult_correction': mult_correction,
-            'add_correction': add_correction,
-            'rel_bias': rel_bias
-        }
-    
-    # =========================
-    # 2. SIGMA_LOS BIAS-ANALYSE
-    # =========================
-    
-    r_grid = np.logspace(-2, 0.5, 50)
-    
-    # CSV-Daten laden
-    df = pd.read_csv(CSV_FILE)
-    subset = df[(df['sample_size'] == sample_size) & 
-                df['rho0_fit'].notna() & 
-                df['rs_fit'].notna() & 
-                df['gamma_fit'].notna()]
-    
-    if len(subset) == 0:
-        logger.info("Keine erfolgreichen Fits gefunden.")
-        return None
-    
-    # Wahre Parameter
-    rho0_true = rho_0_glob
-    rs_true = r_s_glob
-    gamma_true = gamma_glob
-    
-    # Wahres Sigma-Profil
-    sigma_true = sigma_los_vectorized(r_grid, rho0_true, rs_true, gamma_true, r_pl)
-    
-    # Arrays für alle Fit-Profile sammeln
-    all_sigma_true = []
-    all_sigma_fit = []
-    
-    for idx, row in subset.iterrows():
-        rho0_fit = row['rho0_fit']
-        rs_fit = row['rs_fit'] 
-        gamma_fit = row['gamma_fit']
-        
-        sigma_fit = sigma_los_vectorized(r_grid, rho0_fit, rs_fit, gamma_fit, r_pl)
-        
-        # Für jeden Radius-Punkt sammeln
-        all_sigma_true.extend(sigma_true)
-        all_sigma_fit.extend(sigma_fit)
-    
-    # Lineare Regression: sigma_fit = a * sigma_true + b
-    all_sigma_true = np.array(all_sigma_true)
-    all_sigma_fit = np.array(all_sigma_fit)
-    
-    # Methode 1: scipy.stats.linregress (einfachste)
-    slope, intercept, r_value, p_value, std_err = stats.linregress(all_sigma_true, all_sigma_fit)
-    
-    # Methode 2: numpy.polyfit (Alternative)
-    # coeffs = np.polyfit(all_sigma_true, all_sigma_fit, 1)
-    # slope, intercept = coeffs
-    
-    # Statistiken
-    r_squared = r_value**2
-    
-    logger.info(f"Lineare Bias-Korrektur für Sample-Size {sample_size}:")
-    logger.info(f"sigma_fit = {slope:.4f} * sigma_true + {intercept:.3e}")
-    logger.info(f"R² = {r_squared:.4f}, p-Wert = {p_value:.2e}")
-    logger.info(f"Standardfehler der Steigung = {std_err:.4f}")
-    
-    # Bias-korrigierte Version: sigma_corrected = (sigma_fit - b) / a
-    def apply_bias_correction(sigma_fit_values):
-        return (sigma_fit_values - intercept) / slope
-    
-    bias_results={
-        'slope': slope,
-        'intercept': intercept, 
-        'r_squared': r_squared,
-        'p_value': p_value,
-        'std_err': std_err,
-        'correction_function': apply_bias_correction}
-
-    os.makedirs("bias_analysis", exist_ok=True)
-
-    r_grid = np.logspace(-2, 0.5, 50)
-    
-    all_sigma_true = []
-    all_sigma_fit = []
-    
-    for idx, row in subset.iterrows():
-        sigma_fit = sigma_los_vectorized(r_grid, row['rho0_fit'], row['rs_fit'], row['gamma_fit'], r_pl)
-        all_sigma_true.extend(sigma_true)
-        all_sigma_fit.extend(sigma_fit)
-    
-    # Plotting
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 6))
-    
-    # Scatter plot mit Regression
-    ax1.scatter(all_sigma_true, all_sigma_fit, alpha=0.6, s=1)
-    
-    # Regressionslinie
-    x_line = np.linspace(min(all_sigma_true), max(all_sigma_true), 100)
-    y_line = bias_results['slope'] * x_line + bias_results['intercept']
-    ax1.plot(x_line, y_line, 'r-', linewidth=2, 
-             label=f'Fit: y = {bias_results["slope"]:.3f}x + {bias_results["intercept"]:.2e}')
-    
-    # Ideale 1:1 Linie
-    ax1.plot(x_line, x_line, 'k--', alpha=0.7, label='Ideal (1:1)')
-    
-    ax1.set_xlabel('σ_true [km/s]')
-    ax1.set_ylabel('σ_fit [km/s]') 
-    ax1.set_title(f'Linear Bias Analysis (N={len(subset)})')
-    ax1.legend()
-    ax1.grid(True, alpha=0.3)
-    
-    # Residuen-Plot
-    residuals = np.array(all_sigma_fit) - (bias_results['slope'] * np.array(all_sigma_true) + bias_results['intercept'])
-    ax2.scatter(all_sigma_true, residuals, alpha=0.6, s=1)
-    ax2.axhline(0, color='red', linestyle='--')
-    ax2.set_xlabel('σ_true [km/s]')
-    ax2.set_ylabel('Residuals [km/s]')
-    ax2.set_title('Residuals')
-    ax2.grid(True, alpha=0.3)
-    
-    plt.tight_layout()
-    plt.savefig(os.path.join("bias_analysis", f"linear_bias_analysis_{sample_size}.png"), dpi=150)
-    plt.close()
-    
-    # =========================
-    # 3. DM-DICHTE BIAS-ANALYSE
-    # =========================
-    
-    logger.info("📊 DM-DICHTE BIAS-ANALYSE:")
-    logger.info("-" * 25)
-    
-    # Berechne DM-Dichte-Profile für repräsentativen Radius-Bereich
-    r_test = np.logspace(-2, 1, 20)  # 0.01 bis 10 kpc
-    
-    # Wahre DM-Dichte
-    rho_true = gnfw_density_vectorized(r_test, TRUE_RHO0, TRUE_RS, TRUE_GAMMA)
-    
-    # Mittlere gefittete Parameter für DM-Dichte
-    if all(key in param_results for key in ['rho0_fit', 'rs_fit', 'gamma_fit']):
-        rho0_fit_mean = param_results['rho0_fit']['fitted_mean']
-        rs_fit_mean = param_results['rs_fit']['fitted_mean']  
-        gamma_fit_mean = param_results['gamma_fit']['fitted_mean']
-        
-        # Gefittete DM-Dichte
-        rho_fit_profile = gnfw_density_vectorized(r_test, rho0_fit_mean, rs_fit_mean, gamma_fit_mean)
-        
-        # Bias-korrigierte DM-Dichte
-        rho0_corrected = rho0_fit_mean * param_results['rho0_fit']['mult_correction']
-        rs_corrected = rs_fit_mean * param_results['rs_fit']['mult_correction']  
-        gamma_corrected = gamma_fit_mean * param_results['gamma_fit']['mult_correction']
-        
-        rho_corrected_profile = gnfw_density_vectorized(r_test, rho0_corrected, rs_corrected, gamma_corrected)
-        
-        # DM-Dichte Bias-Statistiken
-        rho_rel_diff = (rho_fit_profile - rho_true) / rho_true
-        rho_mean_bias = np.mean(rho_rel_diff) * 100
-        rho_std_bias = np.std(rho_rel_diff) * 100
-        
-        logger.info(f"  Mittlerer relativer Bias: {rho_mean_bias:+.2f}% ± {rho_std_bias:.2f}%")
-        logger.info(f"  Bias-Range: {np.min(rho_rel_diff)*100:+.1f}% bis {np.max(rho_rel_diff)*100:+.1f}%")
-        
-        density_results = {
-            'r_test': r_test,
-            'rho_true': rho_true,
-            'rho_fit': rho_fit_profile,
-            'rho_corrected': rho_corrected_profile,
-            'mean_bias_percent': rho_mean_bias
-        }
-    else:
-        logger.info("  ⚠️  Nicht genügend Parameter-Daten für DM-Dichte-Analyse")
-        density_results = None
-    
-    # =========================
-    # 4. ERSTELLE KORREKTUR-PLOTS
-    # =========================
-    
-    r_grid = np.logspace(-2, 0.5, 50)
-    r_density = np.logspace(-2, 1, 20)
-    
-    # Wahre Profile
-    
-    logger.info(f"Erstelle {len(subset)} individuelle Fit-Plots...")
-    
-    for idx, row in subset.iterrows():
-        # Fit-Profile
-        sigma_fit = sigma_los_vectorized(r_grid, row['rho0_fit'], row['rs_fit'], row['gamma_fit'], r_pl)
-        rho_fit = gnfw_density_vectorized(r_density, row['rho0_fit'], row['rs_fit'], row['gamma_fit'])
-        
-        # Linear bias-korrigierte Profile
-        sigma_corrected = bias_results['correction_function'](sigma_fit)
-        # Für Dichte: analoge Korrektur (falls gewünscht, separate Analyse nötig)
-        
-        # Plot erstellen
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 6))
-        
-        # Sigma_los
-        ax1.loglog(r_grid, sigma_true, 'k-', linewidth=2, label='True')
-        ax1.loglog(r_grid, sigma_fit, 'r--', linewidth=2, label='Fit')
-        ax1.loglog(r_grid, sigma_corrected, 'g-', linewidth=2, label='Linear Bias-korrigiert')
-        ax1.set_xlabel('Radius [kpc]')
-        ax1.set_ylabel('σ_los [km/s]')
-        ax1.set_title(f'σ_los - Realization {int(row["realization"])}')
-        ax1.legend()
-        ax1.grid(True, alpha=0.3)
-        
-        # DM-Dichte
-        ax2.loglog(r_density, rho_true, 'k-', linewidth=2, label='True')
-        ax2.loglog(r_density, rho_fit, 'r--', linewidth=2, label='Fit')
-        ax2.set_xlabel('Radius [kpc]')
-        ax2.set_ylabel('ρ [M☉/kpc³]')
-        ax2.set_title(f'DM-Dichte - Realization {int(row["realization"])}')
-        ax2.legend()
-        ax2.grid(True, alpha=0.3)
-        
-        plt.tight_layout()
-        filename = f"profile_fit_{sample_size}_{int(row['realization']):03d}.png"
-        plt.savefig(os.path.join("bias_analysis", filename), dpi=150, bbox_inches='tight')
-        plt.close()
-        
-    logger.info("Plots gespeichert in: bias_analysis")
-    
-    return {
-        'sample_size': sample_size,
-        'n_fits': len(subset),
-        'parameters': param_results,
-        'sigma': bias_results,
-        'density': density_results
-    }
-
-def gnfw_density_vectorized(r, rho_0, r_s, gamma):
-    """
-    Berechnet gNFW Dichte-Profil (vektorisiert)
-    """
-    x = r / r_s
-    return rho_0 / (x**gamma * (1 + x)**(3 - gamma))
-
-
-def create_bias_correction_plots(sample_size, param_results, sigma_results, density_results, r_pl):
-    
-    fig = plt.figure(figsize=(20, 15))
-    
-    # =========================
-    # Plot 1: Parameter Bias (2x2 Grid oben links)
-    # =========================
-    
-    gs = fig.add_gridspec(3, 4, hspace=0.3, wspace=0.3)
-    
-    # Parameter Bias Balkendiagramm
-    ax1 = fig.add_subplot(gs[0, 0])
-    
-    param_names = []
-    rel_biases = []
-    colors = ['red', 'green', 'blue']
-    
-    for i, (param_col, data) in enumerate(param_results.items()):
-        param_name = param_col.replace('_fit', '')
-        param_names.append(param_name)
-        rel_biases.append(data['rel_bias'] * 100)
-    
-    bars = ax1.bar(param_names, rel_biases, color=colors[:len(param_names)], alpha=0.7)
-    ax1.axhline(0, color='black', linestyle='--', alpha=0.7)
-    ax1.set_ylabel('Relativer Bias [%]')
-    ax1.set_title(f'Parameter Bias (N={sample_size})')
-    ax1.grid(True, alpha=0.3)
-    
-    # Werte auf Balken anzeigen
-    for bar, bias in zip(bars, rel_biases):
-        height = bar.get_height()
-        ax1.text(bar.get_x() + bar.get_width()/2., height + np.sign(height)*0.5,
-                f'{bias:+.1f}%', ha='center', va='bottom' if height > 0 else 'top')
-    
-    # =========================
-    # Plot 2: Sigma_los Profile
-    # =========================
-    
-    ax2 = fig.add_subplot(gs[0, 1:3])
-    
-    # Erstelle Radius-Grid für Sigma-Profile
-    r_sigma = np.logspace(-2, 0.5, 50)  # 0.01 bis ~3 kpc
-    
-    # Wahre Parameter für Sigma-Berechnung
-    TRUE_RHO0 = rho_0_glob
-    TRUE_RS = r_s_glob
-    TRUE_GAMMA = gamma_glob
-    
-    # Berechne Sigma-Profile
-    sigma_true = sigma_los_vectorized(r_sigma, TRUE_RHO0, TRUE_RS, TRUE_GAMMA, r_pl)
-    
-    # Gefittete Parameter (Mittelwerte)
-    if all(key in param_results for key in ['rho0_fit', 'rs_fit', 'gamma_fit']):
-        rho0_fit = param_results['rho0_fit']['fitted_mean']
-        rs_fit = param_results['rs_fit']['fitted_mean']
-        gamma_fit = param_results['gamma_fit']['fitted_mean']
-        
-        sigma_fit = sigma_los_vectorized(r_sigma, rho0_fit, rs_fit, gamma_fit, r_pl)
-        
-        # Bias-korrigierte Parameter
-        rho0_corrected = rho0_fit * param_results['rho0_fit']['mult_correction']
-        rs_corrected = rs_fit * param_results['rs_fit']['mult_correction']
-        gamma_corrected = gamma_fit * param_results['gamma_fit']['mult_correction']
-        
-        sigma_param_corrected = sigma_los_vectorized(r_sigma, rho0_corrected, rs_corrected, gamma_corrected, r_pl)
-        
-        # Sigma-direkt-korrigiert
-        sigma_direct_corrected = sigma_fit * sigma_results['mult_correction'] + sigma_results['add_correction']
-        
-        # Plots
-        ax2.loglog(r_sigma, sigma_true, 'k-', linewidth=3, label='True Profile', alpha=0.8)
-        ax2.loglog(r_sigma, sigma_fit, 'r--', linewidth=2, label=f'Fit Profile (Bias: {sigma_results["mult_bias_percent"]:+.1f}%)')
-        ax2.loglog(r_sigma, sigma_param_corrected, 'g:', linewidth=2, label='Parameter-corrected')
-        ax2.loglog(r_sigma, sigma_direct_corrected, 'b:', linewidth=2, label='σ-direct-corrected')
-        
-    else:
-        # Nur wahres Profil falls Parameter fehlen
-        ax2.loglog(r_sigma, sigma_true, 'k-', linewidth=3, label='True Profile')
-        ax2.text(0.5, 0.5, 'Parameter fehlen\\nfür Fit-Profile', 
-                transform=ax2.transAxes, ha='center', va='center',
-                bbox=dict(boxstyle="round,pad=0.3", facecolor="yellow", alpha=0.7))
-    
-    ax2.set_xlabel('Projected Radius r [kpc]')
-    ax2.set_ylabel('σ_los [km/s]')
-    ax2.set_title(f'σ_los Profile Comparison (N={sample_size})')
-    ax2.legend()
-    ax2.grid(True, alpha=0.3)
-    
-    # =========================
-    # Plot 3: DM-Dichte Profile
-    # =========================
-    
-    ax3 = fig.add_subplot(gs[0, 3])
-    
-    if density_results is not None:
-        r_test = density_results['r_test']
-        rho_true = density_results['rho_true']
-        rho_fit = density_results['rho_fit'] 
-        rho_corrected = density_results['rho_corrected']
-        
-        ax3.loglog(r_test, rho_true, 'k-', linewidth=3, label='True Density', alpha=0.8)
-        ax3.loglog(r_test, rho_fit, 'r--', linewidth=2, 
-                  label=f'Fit Density (Bias: {density_results["mean_bias_percent"]:+.1f}%)')
-        ax3.loglog(r_test, rho_corrected, 'g:', linewidth=2, label='Bias-corrected')
-        
-        ax3.set_xlabel('Radius r [kpc]')
-        ax3.set_ylabel('ρ(r) [M☉/kpc³]')
-        ax3.set_title('DM Density Profile')
-        ax3.legend()
-        ax3.grid(True, alpha=0.3)
-    else:
-        ax3.text(0.5, 0.5, 'DM-Dichte\\nAnalyse nicht\\nmöglich', 
-                transform=ax3.transAxes, ha='center', va='center',
-                bbox=dict(boxstyle="round,pad=0.3", facecolor="yellow", alpha=0.7))
-        ax3.set_title('DM Density (N/A)')
-    
-    # =========================
-    # Plot 4: Bias-Trends (untere Reihe)
-    # =========================
-    
-    # Sigma Bias vs Radius
-    ax4 = fig.add_subplot(gs[1, :2])
-    
-    if all(key in param_results for key in ['rho0_fit', 'rs_fit', 'gamma_fit']):
-        factor_ratio = sigma_fit / sigma_true
-        diff_ratio = sigma_fit - sigma_true
-        
-        ax4.semilogx(r_sigma, factor_ratio, 'o-', markersize=3, alpha=0.7, label='σ_fit / σ_true')
-        ax4.axhline(1.0, color='black', linestyle='--', alpha=0.7, label='Perfect (1.0)')
-        ax4.axhline(sigma_results['factor_mean'], color='red', linestyle=':', 
-                   label=f'Mean: {sigma_results["factor_mean"]:.3f}')
-        
-        ax4_twin = ax4.twinx()
-        ax4_twin.semilogx(r_sigma, diff_ratio, 's-', markersize=3, alpha=0.7, color='orange', label='σ_fit - σ_true')
-        ax4_twin.axhline(0.0, color='gray', linestyle='--', alpha=0.7)
-        ax4_twin.axhline(sigma_results['diff_mean'], color='orange', linestyle=':', 
-                        label=f'Mean: {sigma_results["diff_mean"]:.2f}')
-        
-        ax4.set_xlabel('Radius r [kpc]')
-        ax4.set_ylabel('Multiplicative Bias', color='blue')
-        ax4_twin.set_ylabel('Additive Bias [km/s]', color='orange')
-        ax4.set_title('Sigma Bias vs Radius')
-        ax4.legend(loc='upper left')
-        ax4_twin.legend(loc='upper right')
-        ax4.grid(True, alpha=0.3)
-    
-    # DM-Dichte Bias vs Radius  
-    ax5 = fig.add_subplot(gs[1, 2:])
-    
-    if density_results is not None:
-        rho_rel_diff = (rho_fit - rho_true) / rho_true * 100
-        
-        ax5.semilogx(r_test, rho_rel_diff, 'o-', markersize=4, color='purple', alpha=0.7)
-        ax5.axhline(0, color='black', linestyle='--', alpha=0.7)
-        ax5.axhline(density_results['mean_bias_percent'], color='red', linestyle=':', 
-                   label=f'Mean: {density_results["mean_bias_percent"]:+.1f}%')
-        
-        ax5.set_xlabel('Radius r [kpc]')
-        ax5.set_ylabel('Density Relative Bias [%]')
-        ax5.set_title('DM Density Bias vs Radius')
-        ax5.legend()
-        ax5.grid(True, alpha=0.3)
-    
-    # =========================
-    # Plot 5: Korrektur-Zusammenfassung (Textbox)
-    # =========================
-    
-    ax6 = fig.add_subplot(gs[2, :])
-    ax6.axis('off')
-    
-    # Erstelle Zusammenfassungstext
-    correction_text = f"""BIAS-KORREKTUR-ZUSAMMENFASSUNG für N = {sample_size}
-
-📊 PARAMETER-KORREKTUREN:"""
-    
-    for param_col, data in param_results.items():
-        param_name = param_col.replace('_fit', '')
-        correction_text += f"\\n   {param_name}_c = {data['mult_correction']:.4f} × {param_name}_fit"
-        if abs(data['add_correction']) > 1e-10:
-            correction_text += f" + {data['add_correction']:.3e}"
-    
-    correction_text += f"""
-
-📊 SIGMA_LOS-KORREKTUREN:
-   σ_cor = {sigma_results['mult_correction']:.4f} × σ_fit + {sigma_results['add_correction']:.3f}
-   Multiplikativer Bias: {sigma_results['mult_bias_percent']:+.2f}%
-
-"""
-    
-    ax6.text(0.05, 0.95, correction_text, transform=ax6.transAxes, 
-            fontsize=11, verticalalignment='top', fontfamily='monospace',
-            bbox=dict(boxstyle="round,pad=0.5", facecolor="lightblue", alpha=0.8))
-    
-    # Speichere Plot
-    plt.suptitle(f'Comprehensive Bias Analysis and Correction - Sample Size N = {sample_size}', 
-                fontsize=16, y=0.98)
-    
-    filename = f'bias_analysis_N{sample_size}.png'
-    plt.savefig(filename, dpi=150, bbox_inches='tight', facecolor='white')
-    plt.close()
-    
-    logger.info(f"✅ Plot gespeichert: {filename}")
-
-# =========================
-# HAUPT-ANALYSE-FUNKTION
-# =========================
-
-def run_comprehensive_bias_analysis(sample_sizes_to_analyze=None):
-    """
-    Führt vollständige Bias-Analyse für gewünschte Sample-Sizes durch
-    """
-    
-    if sample_sizes_to_analyze is None:
-        # Automatisch alle verfügbaren Sample-Sizes aus CSV
-        try:
-            df = pd.read_csv(CSV_FILE)
-            sample_sizes_to_analyze = sorted(df['sample_size'].unique())
-            logger.info(f"Analysiere alle verfügbaren Sample-Sizes: {sample_sizes_to_analyze}")
-        except:
-            logger.info("❌ CSV-Datei nicht gefunden! Verwende Default-Sizes.")
-            sample_sizes_to_analyze = [20, 100, 1000,10000]
-    
-    logger.info("\\n STARTE VOLLSTÄNDIGE BIAS-ANALYSE")
-    logger.info("=" * 50)
-    
-    all_results = []
-    
-    for sample_size in sample_sizes_to_analyze:
-        results = comprehensive_bias_analysis_and_plots(sample_size)
-        if results:
-            all_results.append(results)
-    
-    logger.info("\\n✅ VOLLSTÄNDIGE BIAS-ANALYSE ABGESCHLOSSEN")
-    logger.info("=" * 50)
-    logger.info("Generierte Dateien:")
-    for size in sample_sizes_to_analyze:
-        logger.info(f"  - bias_analysis_N{size}.png")
-    
-    return all_results 
-    
-    
-    
-    
-    
     
     

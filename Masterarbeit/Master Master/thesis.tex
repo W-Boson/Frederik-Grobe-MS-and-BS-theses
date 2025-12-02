@@ -1,0 +1,39 @@
+\input{header.tex}
+
+%\usepackage[
+%backend=biber,   % use modern biber backend
+%autolang=hyphen, % load hyphenation rules for if language of bibentry is not
+% german, has to be loaded with \setotherlanguages
+% in the references.bib use langid={en} for english sources
+%]{biblatex}
+  % replace u.a. with et al.
+
+\subject{Bachelorarbeit der Physik}
+\title{Der Spinor-Helizitäts-Formalismus und Amplituden der QCD}
+\date{Bearbeitungszeit: 11. März 2021 bis 17. Mai 2021}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\pagenumbering{Roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\input{content/motivation_oh.tex}
+\input{content/mathFormulierung_oh.tex}
+%\input{content/polarprob_oh.tex}
+\input{content/klassisch_oh.tex}
+\input{content/farbladung_oh.tex}
+\input{content/amplituden_oh.tex}
+\input{content/diskussion.tex}
+
+\appendix
+% Hier beginnt der Anhang, nummeriert in lateinischen Buchstaben
+%\input{content/a_anhang.tex}
+\newpage
+\printbibliography
+\cleardoublepage
+\input{content/eid_versicherung.tex}
+\end{document}

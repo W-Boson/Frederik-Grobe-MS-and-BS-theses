@@ -1,0 +1,30 @@
+\section{Optimierungsmethoden}
+\label{sec:Optimierung}
+
+% Differential Evolution
+Die Standardmethode für globale Optimierung ohne Gradienten ist Differential Evolution:
+\begin{verbatim}
+from scipy.optimize import differential_evolution
+
+def fit_dark_matter(r_proj, v_los, r_pl, bounds):
+    ...
+\end{verbatim}
+
+Parameter-Empfehlungen, Vorteile und Nachteile wie im Haupttext erläutert ("popsize", "maxiter", "strategy", Robustheit, Rechenaufwand).
+
+% Multi-Start Nelder-Mead
+Lokale Methoden mit effektivem Startpunkt-Handling:
+\begin{verbatim}
+from scipy.optimize import minimize
+
+def multi_start_fit(r_proj, v_los, r_pl, bounds, n_starts=5):
+    ...
+\end{verbatim}
+
+% Zwei-Phasen-Strategie: Global gefolgt von lokalem Feintuning (z.B. DE -> L-BFGS-B).
+
+% Heatmap-Berechnung und Parallelisierung
+Visualisierung der Likelihood-Landschaft als Hilfsmittel für die Interpretation – idealerweise mit Thread- oder Process-basiertem Parallelismus.
+
+% Konvergenzprobleme und Debugging
+Typische Fehlerquellen: divergierende Fits, lokale Minima, langsame Konvergenz; Lösung: Profiling, adaptivere Verfahren, restriktivere Parameterbounds.

@@ -1,0 +1,263 @@
+\documentclass{beamer}
+\usetheme{CambridgeUS} % Alternativ: Madrid, Berkeley, Copenhagen, Darmstadt, etc.
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{physics}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+
+\title{Rekonstruktion Dunkler-Materie-Dichteprofile\\ in Zwerggalaxien mit Mock-Daten}
+\author{Frederik Grobe}
+\institute{TU Dortmund, Physik E5b}
+\date{\today}
+
+\begin{document}
+	
+	% ==========================
+	\begin{frame}
+		\titlepage
+		\includegraphics[height= 0.8cm]{tu_logo.jpg}
+	\end{frame}
+	
+	% ==========================
+	\begin{frame}{Motivation}
+		\begin{itemize}
+			\item Zwergsphäroidale Galaxien (dSphs) sind ideale Objekte zur indirekten DM-Detektion
+			\item J-Faktor-Abschätzung basiert auf Dynamik von Sternen
+			\item Wie zuverlässig sind Constraints, wenn nur wenige Sterne bekannt sind?
+			\item Ziel: Untersuchung der Rekonstruktionsgüte von DM-Profilen aus Mock-Daten
+			\item Verbesserung von Analysen auf existenten unzureichenden Daten
+		\end{itemize}
+	\end{frame}
+	
+	% ==========================
+	\begin{frame}{Theorie: DM-Dichteprofile}
+		\begin{itemize}
+			\item Einasto-Profil zur Berechnung der DM-Dichteverteilung:
+			\[
+			\rho(r) = \rho_2 \exp\left[ -\frac{3}{\alpha} \left( \left( \frac{r}{r_2} \right)^\alpha - 1 \right) \right]
+			\]
+			mit freien Parametern $(\rho_2, r_2, \alpha)$
+			\item Rekonstruktion aus Line-of-Sight-Dispersion $\sigma_\text{los}(r)$ via Jeans-Analyse
+			\item Minimierung der binned-$\sigma_{los}$-Likelihood:
+			\[
+			-2 \ln \mathcal{L} = \sum_i \left( \frac{\sigma_{los, \text{obs}}(R_i) - \sigma_{los, \text{model}}(R_i)}{\delta \sigma_i} \right)^2
+			\]
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Jeans-Analyse \& DM-Profil-Fit}
+		\begin{itemize}
+			\item \textbf{Ziel:} Rekonstruktion des DM-Profils $\rho(r)$ aus simulierten Sternbewegungen
+			\item \textbf{Ansatz:} sphärische, stationäre Jeans-Gleichung (isotrop):
+			\[
+			\frac{d(\nu \sigma_r^2)}{dr} = -\nu \frac{GM(r)}{r^2}
+			\]
+			\item \textbf{Tracer-Stern-Dichte:} Plummer-Profil
+			\[
+			\nu(r) \propto \left(1 + \frac{r^2}{r_\text{pl}^2} \right)^{-2.5}
+			\]
+		\end{itemize}
+	\end{frame}
+	
+	
+	\begin{frame}{Strigari-Frenk-White Modell}
+		\begin{itemize}
+			\item Gravitationspotential $\Phi(r)$ verwendet von StarSampler zur Modellierung der Sternenverteilung
+			\item Beruht auf einer modifizierten NFW-Massenverteilung:
+			\[
+			\rho(r) \propto \frac{1}{r^\gamma \left(1 + (r/r_s)^\alpha \right)^{(\beta - \gamma)/\alpha}}
+			\]
+			\begin{itemize}
+				\item Spezialfall: NFW mit $(\alpha, \beta, \gamma) = (1, 3, 1)$
+				\item Cusp I nutzt: $(\alpha=1, \beta=3, \gamma=1)$ → ebenfalls NFW-artig
+				\item Core III nutzt: $(\alpha=1, \beta=3, \gamma=0)$
+			\end{itemize}
+		\end{itemize}
+	\end{frame}
+	
+	
+	\begin{frame}{StarSampler: Phasenraum-Sampling}
+		\begin{itemize}
+			\item \textbf{Ziel:} Erzeugung realistischer Sternverteilungen im 6D-Phasenraum
+			\item \textbf{Verfahren:} Rejection Sampling basierend auf einer Verteilungsfunktion (DF) $f(E, J)$
+			\item \textbf{DF-Form:} 
+			\[
+			f(E, J) \propto E^a (J_b^2 + J^2)^d \left[1 + e \left(\frac{J}{J_b}\right)^q \right]^r \exp(b_0 E + b_1 E^\alpha)
+			\]
+			\item \textbf{Input:} SFW-Modell (Strigari-Frenk-White Potential), DF-Parameter
+			\item \textbf{Output:} Sterne als $(x, y, z, v_r, v_\theta, v_\phi)$ – Sampling wahlweise in Kugel- oder Kartesischen Koordinaten
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Funktionsweise: Rejection Sampling in StarSampler}
+	\begin{itemize}
+		\item Ziel: Ziehen von Sternen gemäß der Phasenraum-DF $f(E, J)$
+		\item Sampling über:
+		\begin{enumerate}
+			\item Ziehe zufällige Position $\vec{x}$ innerhalb $r_\text{lim}$ und berechne $\Phi(\vec{x})$
+			\item Ziehe zufällige Geschwindigkeit $\vec{v}$ innerhalb zulässiger Totalenergie
+			\item Berechne $f(E, J)$ für diesen Punkt
+			\item Akzeptiere Stichprobe mit Wahrscheinlichkeit $f / f_\text{max}$
+		\end{enumerate}
+		\item Ergebnis: Verteilung von $(x, y, z, v_r, v_\theta, v_\phi)$ gemäß gewünschter DF
+		\item Vorteil: keine Notwendigkeit zur analytischen Inversion der Verteilungsfunktion
+	\end{itemize}
+\end{frame}
+	
+\begin{frame}{Verwendete Modellparameter (Cusp I)}
+	\vspace{-0.4cm}
+	\[
+	f(E, J) \propto E^a (J_b^2 + J^2)^d \left[1 + e \left(\frac{J}{J_b}\right)^\rho \right]^r \exp(b_0 E + b_1 E^\alpha)
+	\]
+	\begin{table}[ht]
+		\begin{tabular}{l l l}
+			\toprule
+			\textbf{Parameter} & \textbf{Wert} & \textbf{Beschreibung} \\
+			\midrule
+			$a$ & 5.3   & Energieabhängigkeit \\
+			$d$ & -3.74 & Kernsteigung \\
+			$e$ & 0.948 & Asymmetrie (Rotation) \\
+			$\rho$ & 6.43  & Steilheit der J-Abhängigkeit \\
+			$r$ & 3.0 & J-Modulation (mit $e$, $q$) \\
+			$J_b$ & 0.286 & Drehimpulsskala \\
+			$b_0$ & 0 & lineare $E$-Komponente \\
+			$b_1$ & -14.0 & exponentielle $E^\alpha$-Komponente \\
+			$\alpha$ & 1 & Exponent von $E$ \\
+			$(E_c)$ & 0.268 & (Abschneide-Energie) \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+\end{frame}
+	
+	\begin{frame}{Analyse: Von DF zum DM-Profil}
+	\begin{center}
+		\begin{tikzpicture}[
+			node distance=0.2cm,
+			every node/.style={
+				draw,
+				rectangle,
+				minimum height=1cm,
+				text width=6.2cm,
+				align=center,
+				font=\small
+			},
+			>=stealth
+			]
+			
+			\node (df)      [fill=blue!10]   {DF $f(E, J)$ mit Cusp-I-Parametern};
+			\node (sample)  [below=of df, fill=green!10] {Sampling via StarSampler\\(Rejection Sampling)};
+			\node (mock)    [below=of sample, fill=yellow!10] {Mock-Sterne: Position + Geschwindigkeit};
+			\node (proj)    [below=of mock, fill=orange!10] {Projektion auf $r_\text{proj}$, $v_\text{los}$};
+			\node (fit)     [below=of proj, fill=red!10] {Fit von $\sigma_\text{los}(R)$ mit binned Likelihood};
+			\node (rho)     [below=of fit, fill=purple!10] {Rekonstruktion von $\rho_{\text{DM}}(r)$};
+			
+			\draw[->] (df)      -- (sample);
+			\draw[->] (sample)  -- (mock);
+			\draw[->] (mock)    -- (proj);
+			\draw[->] (proj)    -- (fit);
+			\draw[->] (fit)     -- (rho);
+			
+		\end{tikzpicture}
+	\end{center}
+\end{frame}
+	
+	% ==========================
+	\begin{frame}{Mock-Daten: Cusp I Modell}
+		\begin{itemize}
+			\item Generiert mit StarSampler (Shen(2019))
+			\item Modellparameter: \texttt{Cusp I} aus Chang(2021) (Einasto + Plummer)
+			\item \textbf{Cusp I:} $\rho_0 = 6.4 \times 10^7~M_\odot/\mathrm{kpc}^3$, $r_s = 1.0$ kpc, $\gamma = 1.0$, $M_{200} = 1.9\times10^9~M_\odot$, $c_{200} = 25.8$, $\sigma_p = 14.6$ km/s, $\beta = 0$
+			\item Simuliert für verschiedene Samplegrößen: 20, 100, 1000, 10\,000 Sterne
+			\item Fit über binned-$\sigma_\text{los}$-Likelihood
+		\end{itemize}
+	\end{frame}
+	
+
+	
+	
+	% ==========================
+	\begin{frame}{Figure 1: Dichteprofile aus Mock-Samples}
+		\begin{figure}
+			\includegraphics[width=0.7\linewidth]{CuspI.png}
+			\caption{DM-Dichteprofil verschiedener Mock-Daten; gestrichelt: Wahres Profil (Cusp I).}
+		\end{figure}
+	\end{frame}
+	
+		% ==========================
+	\begin{frame}{Figure 2: Dichteprofile aus Mock-Samples}
+		\begin{figure}
+			\includegraphics[width=0.7\linewidth]{CoreIII.png}
+			\caption{DM-Dichteprofil verschiedener Mock-Daten; gestrichelt: Wahres Profil (Core III).}
+		\end{figure}
+	\end{frame}
+	
+	% ==========================
+	\begin{frame}{Streuung \& Samplegröße}
+		\begin{itemize}
+			\item Unsicherheitsband enthält 68\% der modellierten Profile
+			\item Kleine Samples (20–100 Sterne) führen zu großer Streuung in rekonstruiertem Profil $\to$ deutlich höhere J-Faktor Unsicherheiten als in Literatur ($\pm$1-2 statt $\pm 0.1$)
+			\item Ab $\sim$1000 Sternen: Unsicherheitsband kollabiert um das True-Profil
+			\item Mock-basierte Analyse erlaubt Quantifizierung der Unsicherheiten
+			\item Zuverlässige J-Faktor-Bestimmung benötigt $>$1000 Sterne
+			\item Beobachtungsstrategie: Für kleine Datensätze ist ein breites radiales Spektrum wichtig; für größere Datensätze ein Fokus auf zentrale Regionen (vgl. Fig. 10 in Chang(2021))
+		\end{itemize}
+	\end{frame}
+	
+	% ==========================
+	
+	\begin{frame}{Ursa Minor}
+		\begin{figure}
+			\begin{itemize}
+				\item ursprüngliche Analyse mit 313 verifizierten Sternen (2016); neue Vermessung mit Daten für 892 Sterne
+				\item Starkes Limit für Galactic Center Excess (GCE), da hoher J-Faktor von ca. 19
+				\item Erhöhung der Unsicherheit des logarithmischen J-Faktors auf den Ergebnissen von 0.2 zu 1 würde die Unsicherheit des J-Faktors auf etwa verzehnfachen
+				\item aus Chang(2021) Untersuchung unklar, ob robustere Daten der zentralen Region, oder des gesamten räumlichen Spektrums nützlicher wären
+			\end{itemize}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Ursa Minor}
+		\begin{figure}
+			\includegraphics[width=0.6\linewidth]{ursaminor_stars.png}
+			\caption{LoS Ansicht der Member-Sterne Ursa Minors.}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Ursa Minor}
+		\begin{figure}
+			\includegraphics[width=0.6\linewidth]{ursaminor_dm.png}
+			\caption{Modelliertes DM-Profil.}
+		\end{figure}
+	\end{frame}
+	
+	\begin{frame}{Ursa Minor}
+		\begin{figure}
+			\includegraphics[width=0.6\linewidth]{ursaminor_geschw.png}
+			\caption{Binned Jeans-Analyse der LoS-Geschwindigkeiten.}
+		\end{figure}
+	\end{frame}
+
+
+
+
+	
+	% ==========================
+	\begin{frame}{Ausblick}
+		\begin{itemize}
+			\item Untersuchung des Einflusses der Wahl der Mock-Modellparameter
+			\item Fit der Modellparameter anhand der Stern-Populationseigenschaften
+			\item Anwendung auf weitere dSphs (z.B. Ursa Major II, Draco)
+			\item Kombination von dSphs Daten untereinander und mit Mock-Daten
+			\item Erweiterung um anisotrope Modelle, Untersuchung des Einflusses
+			\item Nutzung von MCMC zur Unsicherheitsabschätzung in den Modellparametern
+			\item Einarbeitung von Hintergrund-Einflüssen in den J-Faktor
+		\end{itemize}
+	\end{frame}
+	
+\end{document}

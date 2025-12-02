@@ -1,0 +1,17 @@
+\section{Performance-Optimierung}
+\label{sec:Performance}
+
+% Profiling und Bottleneck-Identifikation
+Profiling von Python-Programmen identifiziert Hotspots wie verschachtelte Loops, unnötige Funktionsaufrufe und Array-Kopien.
+
+% Numba JIT-Compilation und Parallelisierung
+Numba übersetzt Python-Code in nativen Maschinencode. Typische Steigerungen der Rechengeschwindigkeit um einen Faktor 10-100 sind möglich. Parallelisierung (z.B. mit prange) bringt auf modernen Multi-Core-Systemen weitere Faktoren.
+
+% Vektorisierung und Caching
+Skalare Routinen sollten durch vektorisierte Methoden ersetzt werden. Funktionscaching und Memoization helfen bei wiederholter Auswertung teurer Integrale.
+
+% Adaptive Integration
+Effizientere Quadraturmethoden ersetzen starre Rasterungen. Adaptive Verfahren sparen Rechenzeit bei gleichbleibender Genauigkeit.
+
+% Best Practices
+Profiling vor Optimierung; inkrementelles Vorgehen; Validierung nach jeder Änderung; Ressourcenschonung und Fokus auf Hauptflaschenhälse.

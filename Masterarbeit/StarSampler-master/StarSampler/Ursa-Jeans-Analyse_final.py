@@ -42,20 +42,6 @@ if not logger.hasHandlers():  # Verhindert doppelte Handler
     logger.addHandler(ch)
     logger.addHandler(fh)
 
-CSV_FILE = 'diagnostic_statistics.csv'
-CSV_FIELDS = [
-'sample_size', 'realization',
-'mean_factor', 'std_factor', 'min_factor', 'max_factor',
-'mean_diff', 'std_diff',
-'ll_true', 'll_fit', 'rho0_fit', 'rs_fit', 'gamma_fit','log10_J_point'
-]
-# Falls Datei noch nicht existiert, erstelle sie mit Header
-if not os.path.exists(CSV_FILE):
-    with open(CSV_FILE, 'w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=CSV_FIELDS)
-        writer.writeheader()
-
-
 r_fine = np.logspace(-4, 0, 2048)    
 r_coarse = np.logspace(0, 2, 2048)   
 R_GRID = np.concatenate([r_fine, r_coarse[1:]])   
@@ -65,7 +51,7 @@ HYP = np.zeros((len(R_GRID), len(GAMMA_GRID)))
 for i, r_norm in enumerate(R_GRID):
     for j, gamma_val in enumerate(GAMMA_GRID):
         HYP[i, j] = hyp2f1(3 - gamma_val, 3 - gamma_val, 4 - gamma_val, -r_norm)
-logger.info("✅ Hypergeometrie-Lookup-Tabelle fertig gebaut!")
+logger.info(" Hypergeometrie-Lookup-Tabelle fertig gebaut!")
 
 
 
@@ -205,7 +191,7 @@ plt.show()
 # ---------------------------
 # J-Factor Berechnung
 # ---------------------------
-print("\n🌟 Berechne J-Factor...")
+print("\n Berechne J-Factor...")
 
 # Parameter aus Fit extrahieren
 rho0_fit, rs_fit, gamma_fit = to_physical_space(res.x)
@@ -225,7 +211,7 @@ j_result = compute_j_factor_angular(
 )
 
 # Ergebnisse ausgeben
-print("\n📊 J-FACTOR ERGEBNIS:")
+print("\n J-FACTOR ERGEBNIS:")
 print(f"   log₁₀(J) = {j_result['log10_J']:.2f}")
 print(f"   J = {j_result['J_factor']:.2e} GeV²/cm⁵")
 print(f"   R_max verwendet = {j_result['R_max_used']:.3f} kpc")
@@ -237,7 +223,7 @@ print(f"   Distanz = {j_result['distance_kpc']:.1f} kpc")
 
 # Zusätzlich: Fit-Statistiken ausgeben
 ll_fit = logL_single_star_numba(r_proj, v_los, sigma_fit_data)
-print(" \n📊 Fit-Statistiken:")
+print(" \n Fit-Statistiken:")
 print(f"   Log-Likelihood: {ll_fit:.2f}")
 print(f"   ρ₀ = {rho0_fit:.2e} M☉/kpc³")  
 print(f"   rs = {rs_fit:.3f} kpc")
