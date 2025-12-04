@@ -294,7 +294,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     if compute_jfactor:
         print(f"\n Computing J-factor...")
         j_result = compute_j_factor_angular(
-            R_max=10.0,
+            r_3d_max=25*config['plummer_radius_kpc'],
             rho_0=rho0_fit,
             r_s=rs_fit,
             gamma=gamma_fit,

@@ -58,7 +58,7 @@ CSV_FIELDS = [
 'sample_size', 'realization',
 'mean_factor', 'std_factor', 'min_factor', 'max_factor',
 'mean_diff', 'std_diff',
-'ll_true', 'll_fit', 'rho0_fit', 'rs_fit', 'gamma_fit','log10_J_point'
+'ll_true', 'll_fit', 'rho0_fit', 'rs_fit', 'gamma_fit', 'log10_J_point'
 ]
 # Falls Datei noch nicht existiert, erstelle sie mit Header
 if not os.path.exists(CSV_FILE):
@@ -324,7 +324,7 @@ def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, delta_v=None, max
             log_prior_rs = -0.5 * ((np.log10(r_s) - np.log10(r_s_glob)) / 0.3)**2  
             log_prior_gamma = -0.5 * ((gamma - gamma_glob) / 0.2)**2
             
-            return -logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v) #- log_prior_rho0 - log_prior_rs - log_prior_gamma
+            return -ll #- log_prior_rho0 - log_prior_rs - log_prior_gamma
         except Exception:
             return 1e10
 
@@ -362,60 +362,111 @@ def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, delta_v=None, max
 # =====================
 
 @njit(fastmath=True, parallel=True)
-def gaussian_logL_numba(sigma_o, sigma_m, err_o):
-    s = 0.0
-    for i in prange(len(sigma_o)):
-        diff = sigma_o[i] - sigma_m[i]
-        var = err_o[i] * err_o[i]
-        s += (diff * diff) / var + np.log(2.0 * np.pi * var)
-    return -0.5 * s
-
-def logL_binned(params, r_proj, v_los, r_pl, gamma_fixed, bins, r_centers, dr, area_cache, nu_cache, valid, r_valid, sigma_o, err_o, counts_valid):
+def logL_binned_numba(sigma_mean, vlos_mean, sigma_err, vlos_err, deltav=2.0):
+    ll = 0.0
+    dv2 = deltav * deltav
     
+    for i in prange(len(sigma_mean)):
+        sigma_m = sigma_mean[i]
+        vlos_m = vlos_mean[i]
+        s2dv2 = sigma_m*sigma_m + dv2
+
+        v2 = vlos_m * vlos_m
+        llstar = -0.5 * (np.log(2.0 * np.pi * s2dv2) + v2 / s2dv2)
+        ll += llstar
     
-    # 6. Erwartete Modellwerte pro validem Bin
-    rho0, rs = params
-
-    # Cache Fläche & Plummer-Dichte vorab, falls nicht übergeben
-    if area_cache is None or nu_cache is None or len(area_cache) != len(r_centers):
-        dr = np.gradient(r_centers)
-        area_cache = 2.0 * np.pi * r_centers * dr
-        nu_cache = plummer_density(r_centers, r_pl)
-
-    # Nutze gefilterte Bins aus Cache
-    area = area_cache[valid]
-    nu = nu_cache[valid]
-
-    # Erwartete Counts (strikt abgesichert gegen 0)
-    lam = np.clip(area * nu * len(r_proj) / np.sum(nu * area), 1e-10, None)
-
-    # σ_los Modell
-    sigma_m = sigma_los_model_cached(r_valid, rho0, rs, gamma_fixed, r_pl)
-
-    # 7. Gaussian-LogLikelihood (robust via Numba)
-    # Bei sehr kleinen Fehlern numerisch stabilisieren
-    err_o_stable = np.maximum(err_o, 1e-3)
-    gauss = gaussian_logL_numba(sigma_o, sigma_m, err_o_stable)
-
-    # 8. Poisson-LogLikelihood
-    poisson = np.sum(counts_valid * np.log(lam) - lam - gammaln(counts_valid + 1))
-
-    return gauss + poisson
+    return -ll
 
 
 
-def fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=50, popsize=5, seed=35):
-    log_bounds = get_log_bounds(bounds)
-    start_time = time.time()
 
+
+def fit_dark_matter_binned_fast(r_proj, v_los, r_pl, bounds, maxruntime=300, maxiter=30, popsize=5, seed=35, a=32):
+    n_sample = len(r_proj)
+    if n_sample <= 1000:
+        n_bins_core = max(int(np.sqrt(n_sample)), 8)
+        n_bins_outer = 10
+        r_boundary = 1.0
+    else:
+        n_bins_core = 25
+        n_bins_outer = 12
+        r_boundary = 1.0
+        
+    bins_core = np.linspace(r_proj.min() * 0.9, r_boundary, n_bins_core)
+    bins_outer = np.logspace(np.log10(r_boundary), np.log10(r_proj.max() * 1.1), n_bins_outer)
+    bins = np.unique(np.concatenate([bins_core, bins_outer]))
+    
+    r_centers = 0.5 * (bins[:-1] + bins[1:])
+    dr = np.gradient(r_centers)
+    
+    area_cache = 2.0 * np.pi * r_centers * dr
+    nu_cache = plummer_density(r_centers, r_pl)
+    
+    logger.info(f"Binned: {len(r_centers)} Bins erstellt")
+    
+    # Berechnen Sie Bin-Statistiken
+    sigma_obs_bin, _, _ = binned_statistic(r_proj, v_los, statistic='std', bins=bins)
+    vlos_mean_bin, _, _ = binned_statistic(r_proj, v_los, statistic='mean', bins=bins)
+    count_bin, _, _ = binned_statistic(r_proj, v_los, statistic='count', bins=bins)
+    
+    sigma_err = sigma_obs_bin / np.sqrt(np.maximum(count_bin, 2))
+    vlos_err = sigma_obs_bin / np.sqrt(np.maximum(count_bin, 2))
+
+    valid = (count_bin > 1) & np.isfinite(sigma_obs_bin) & np.isfinite(vlos_mean_bin)
+    
+    r_valid = r_centers[valid]
+    sigma_obs_valid = sigma_obs_bin[valid]
+    sigma_err_valid = sigma_err[valid]
+    vlos_mean_valid = vlos_mean_bin[valid]
+    vlos_err_valid = vlos_err[valid]
+    counts_valid = count_bin[valid]
+    
+    nvalid = np.sum(valid)
+    logger.info(f"Binned: {nvalid} gültige Bins, {np.sum(counts_valid):.0f} Sterne")
+    if nvalid < 5:
+        logger.error("Zu wenige gültige Bins!")
+        return None
+    
+    logbounds = get_log_bounds(bounds)
+    starttime = time.time()
+    
+    def neglogL_plog(plog):
+        try:
+            rho_0, r_s, gamma = to_physical_space(plog)
+            if not np.isfinite(rho_0) or not np.isfinite(r_s):
+                return 1e10
+            if rho_0 <= 0 or r_s <= 0:
+                return 1e10
+            
+            sigmas = sigma_los_model_cached(r_valid, rho_0, r_s, gamma, r_pl, a)
+            
+            if not np.all(np.isfinite(sigmas)):
+                return 1e10
+            
+            ll = logL_binned_numba(sigmas, vlos_mean_valid, sigma_err_valid, vlos_err_valid, delta_v=2.0)
+            
+            if not np.isfinite(ll):
+                return 1e10
+            return ll
+        except Exception:
+            return 1e10
+    
     def callback(xk, convergence):
-        if time.time() - start_time > max_runtime:
-            logger.info(f"⚠️ Binned-Fit abgebrochen nach {max_runtime}s")
+        elapsed = time.time() - starttime
+        if elapsed > maxruntime:
+            logger.info(f"Abbruch nach {elapsed:.1f}s")
             return True
-
-    res = differential_evolution(neg_logL, log_bounds, maxiter=maxiter, popsize=popsize, seed=seed, callback=callback, tol=0.01)
-    res_local = minimize(neg_logL, res.x, bounds=log_bounds, method="L-BFGS-B")
-    return res_local
+        return False
+    
+    res = differential_evolution(neglogL_plog, logbounds, maxiter=maxiter,popsize=popsize, seed=seed, callback=callback, tol=0.1)
+    
+    res_local = minimize(neglogL_plog, res.x, bounds=logbounds, method='L-BFGS-B', options={'maxiter': 20000, 'ftol': 1e-4})
+    
+    if res_local.fun < res.fun:
+        logger.info(f"Polishing: {(res.fun - res_local.fun)/res.fun*100:.2f}% Verbesserung")
+        return res_local
+    
+    return res
 
 
 # =====================
@@ -556,9 +607,8 @@ def compute_heatmap_adaptive(rho0_vals, rs_vals, r_proj, v_los, r_pl, gamma_fixe
     return fine_heatmap
 
 
-
 # =============================================================================
-# J-FAKTOR BERECHNUNG FÜR DARK MATTER ANNIHILATION
+# J-FAKTOR BERECHNUNG
 # =============================================================================
 
 @njit(fastmath=True, cache=True)
@@ -584,7 +634,7 @@ def compute_j_factor_profile(R_array, rho_0, r_s, gamma, r_3d_max, N_s=200):
         if R < r_3d_max:
             s_max = np.sqrt(r_3d_max**2 - R**2)
         else:
-            s_max = 0.1 * r_s
+            J_profile[i] = 0.0
             
         if s_max > 0.01:
             s_points = np.linspace(-s_max, s_max, N_s)
@@ -597,18 +647,18 @@ def compute_j_factor_profile(R_array, rho_0, r_s, gamma, r_3d_max, N_s=200):
     
     return J_profile
 
-def compute_j_factor_angular(R_max, rho_0, r_s, gamma, alpha_max, distance_kpc, 
+def compute_j_factor_angular(r_3d_max, rho_0, r_s, gamma, alpha_max, distance_kpc, 
                            N_R=100, N_s=500, integration_method='adaptive'):
 
     # Konvertiere Winkel zu projiziertem Radius
     alpha_rad = np.radians(alpha_max)
     R_max_angle = distance_kpc * np.tan(alpha_rad)
-    R_effective = min(R_max, R_max_angle)
+    R_effective = min(r_3d_max, R_max_angle)
 
     if integration_method == 'adaptive':
         # Adaptive Integration mit scipy
         def integrand_1d(R):
-            J_R = compute_j_factor_profile(np.array([R]), rho_0, r_s, gamma, r_3d_max=5*r_s, N_s=N_s)[0]
+            J_R = compute_j_factor_profile(np.array([R]), rho_0, r_s, gamma, r_3d_max=r_3d_max, N_s=N_s)[0]
             return R * J_R
 
     # Integration nur über R, phi analytisch als 2π
@@ -619,8 +669,8 @@ def compute_j_factor_angular(R_max, rho_0, r_s, gamma, alpha_max, distance_kpc,
 
     else:
         # Fixed Grid Integration
-        R_points = np.linspace(0.001, R_effective, N_R)  # Avoid R=0
-        J_profile = compute_j_factor_profile(R_points, rho_0, r_s, gamma,r_3d_max=5*r_s, N_s=N_s)
+        R_points = np.linspace(0.001, R_effective, N_R)
+        J_profile = compute_j_factor_profile(R_points, rho_0, r_s, gamma,r_3d_max=r_3d_max, N_s=N_s)
 
         # Integration über Ringe: ∫₀^R_max J(R') * R' dR' * 2π
         integrand_R = J_profile * R_points
@@ -634,6 +684,7 @@ def compute_j_factor_angular(R_max, rho_0, r_s, gamma, alpha_max, distance_kpc,
     conversion_factor = (M_sun_GeV**2) / (kpc_cm**5)
     J_GeV_cm5 = J_integrated * conversion_factor
 
+    
     return {
         'J_factor': J_GeV_cm5,
         'log10_J': np.log10(J_GeV_cm5),
@@ -641,7 +692,6 @@ def compute_j_factor_angular(R_max, rho_0, r_s, gamma, alpha_max, distance_kpc,
         'alpha_max': alpha_max,
         'distance_kpc': distance_kpc
     }
-
 
 
 
@@ -692,23 +742,23 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
         # True-Werte setzen
         rho0_true, rs_true, gamma_true, r_pl_true = rho_0_glob ,r_p_glob ,gamma_glob , r_p_glob
 
-        # Binned Dispersionsmittelwerte & Fehler berechnen (wie im Code)
-        if sample_size < 1000:
-            n_bins_t = min(int(np.sqrt(sample_size)), 15)
-            bins_t = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins_t+1)
-        else:
-            n_bins_core = 25      # 25 Bins bei r < 1.0 kpc
-            n_bins_outer = 12     # 12 Bins bei r >= 1.0 kpc
-            r_boundary = 1.0
-            
-            # Erstelle zwei separate Bin-Arrays
-            bins_core = np.linspace(r_proj.min()*0.9, r_boundary, n_bins_core)
-            bins_outer = np.logspace(np.log10(r_boundary), np.log10(r_proj.max()*1.1), n_bins_outer)
-            
-            bins_t = np.unique(np.concatenate([bins_core, bins_outer]))
-            logger.info(f"Adaptive Binning: {len(bins_t)} Bins total (Core: {n_bins_core}, Outer: {n_bins_outer})")
+        ## Binned Dispersionsmittelwerte & Fehler berechnen
+        #if sample_size < 1000:
+        #    n_bins_t = min(int(np.sqrt(sample_size)), 15)
+        #    bins_t = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins_t+1)
+        #else:
+        #    n_bins_core = 25      # 25 Bins bei r < 1.0 kpc
+        #    n_bins_outer = 12     # 12 Bins bei r >= 1.0 kpc
+        #    r_boundary = 1.0
+        #    
+        #    # Erstelle zwei separate Bin-Arrays
+        #    bins_core = np.linspace(r_proj.min()*0.9, r_boundary, n_bins_core)
+        #    bins_outer = np.logspace(np.log10(r_boundary), np.log10(r_proj.max()*1.1), n_bins_outer)
+        #    
+        #    bins_t = np.unique(np.concatenate([bins_core, bins_outer]))
+        #    logger.info(f"Adaptive Binning: {len(bins_t)} Bins total (Core: {n_bins_core}, Outer: {n_bins_outer})")
+        #r_centers = 0.5 * (bins_t[:-1] + bins_t[1:])
         
-        r_centers = 0.5 * (bins_t[:-1] + bins_t[1:])
         sigmas_true = sigma_los_vectorized(r_proj, rho0_true, rs_true, gamma_true, r_pl_true)
         n_stars = len(r_proj)
         delta_v = np.full(n_stars, 2.0)
@@ -719,7 +769,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
         bounds = glob_bounds
 
         if use_single_star:
-            logger.info(" Verwende beschleunigten Single-Star-Fit")
+            logger.info(" Verwende Single-Star-Fit")
             start = time.perf_counter()
             if sample_size < 1000:
                 res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=20 , popsize=15, seed=75, a=32)
@@ -731,61 +781,21 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
         
         else:
-            logger.info(" Verwende binned Likelihood")
-            
-            if sample_size < 1000:
-                n_bins = min(int(np.sqrt(sample_size)), 15)
-                bins = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins+1)
-            else:
-                n_bins_core = 25      # 25 Bins bei r < 1.0 kpc
-                n_bins_outer = 12     # 12 Bins bei r >= 1.0 kpc
-                r_boundary = 1.0
-                
-                # Erstelle zwei separate Bin-Arrays
-                bins_core = np.linspace(r_proj.min()*0.9, r_boundary, n_bins_core)
-                bins_outer = np.logspace(np.log10(r_boundary), np.log10(r_proj.max()*1.1), n_bins_outer)
-
-                bins = np.unique(np.concatenate([bins_core, bins_outer]))
-                logger.info(f"Adaptive Binning: {len(bins)} Bins total (Core: {n_bins_core}, Outer: {n_bins_outer})")
-            
-            r_centers = 0.5 * (bins[:-1] + bins[1:])
-            dr = np.gradient(r_centers)
-            area_cache = 2 * np.pi * r_centers * dr
-            nu_cache = plummer_density(r_centers, r_pl)
-            # 2. Beobachtete σ_los und Counts pro Bin
-            sigma_obs, _, _ = binned_statistic(r_proj, v_los, statistic='std', bins=bins)
-            counts, _, _ = binned_statistic(r_proj, v_los, statistic='count', bins=bins)
-            # 3. Fehlerabschätzung nur für Bins mit ≥2 Sternen
-            sigma_err = np.where(counts > 1,sigma_obs / np.sqrt(counts), np.inf)
-            # 4. Valid-Prüfung (z.B. mind. 5 valide Bins)
-            valid = (counts > 1) & np.isfinite(sigma_obs) & np.isfinite(sigma_err)
-            if np.sum(valid) < 5:
-                return -np.inf  # zu wenige valide Bins
-            # 5. Filter valide Bins
-            r_valid = r_centers[valid]
-            sigma_o = sigma_obs[valid]
-            err_o = sigma_err[valid]
-            counts_valid = counts[valid].astype(np.int64)
-            logger.info("Anzahl valider Bins:", np.sum(valid), "von", len(r_centers))
-            logger.info("Gesamtzahl Sterne in validen Bins:", np.sum(counts_valid))
-            def neg_logL(p_log):
-                rho0, rs, gamma = to_physical_space(p_log)
-                return -logL_binned((rho0, rs), r_proj, v_los, r_pl, gamma, bins, r_centers, dr, area_cache, nu_cache, valid, r_valid, sigma_o, err_o, counts_valid)
-            
+            logger.info("Verwende Binned Likelihood")
             start = time.perf_counter()
-            res = fit_dark_matter_binned(neg_logL, bounds, max_runtime=300, maxiter=30, popsize=5, seed=35)
+            res = fit_dark_matter_binned_fast(r_proj, v_los, r_pl, bounds, maxruntime=300, maxiter=10, popsize=3, seed=75, a=20)
             end = time.perf_counter()
-            logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
+            logger.info(f"Binned-Fit dauerte {end-start:.2f}s")
         
 #-------------------- Heatmap
         rho0_vals = np.linspace(np.log10(bounds[0][0]), np.log10(bounds[0][1]), 50)
         rs_vals = np.linspace(np.log10(bounds[1][0]), np.log10(bounds[1][1]), 50)
-        if i==2 and sample_size <= 500:
+        if i==0 and sample_size <= 500:
             heatmap_file = f"heatmaps/heatmap_N{sample_size}_i{i}.png"
             compute_heatmap(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed, heatmap_file, n_processes=4, grid_resolution=40)
             #compute_heatmap_adaptive(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed,r_proj.min(), r_proj.max(), heatmap_file, coarse_resolution=10, fine_resolution=20, n_processes=4)
 
-        if i==2 and sample_size > 500:
+        if i==0 and sample_size > 500:
             heatmap_file = f"heatmaps/heatmap_N{sample_size}_i{i}.png"
             compute_heatmap(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed, heatmap_file, n_processes=2, grid_resolution=20)
             #compute_heatmap_adaptive(rho0_vals, rs_vals,r_proj, v_los,r_pl, gamma_fixed,r_proj.min(), r_proj.max(), heatmap_file, coarse_resolution=10, fine_resolution=20, n_processes=4)
@@ -844,11 +854,11 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             
 # --------------------- Standard J-Faktor (Punkt-Schätzer)
             j_result = compute_j_factor_angular(
-                R_max=3.0,  # kpc
+                r_3d_max=5 * r_pl,  
                 rho_0=rho0_fit,
                 r_s=rs_fit, 
                 gamma=gamma_fit,
-                alpha_max=0.5,  # degrees, standard für dwarf studies
+                alpha_max=0.5,  # degrees, Standardwert
                 distance_kpc=50,  # Angenommene Distanz für Mock
                 N_R=100,
                 N_s=150,
