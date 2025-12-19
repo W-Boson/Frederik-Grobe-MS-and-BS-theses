@@ -31,13 +31,13 @@ class Model:
         # sampler_input: [nX, nV, Xlim, Vlim]
         #   we sample (r, v_r, v_t)
         self.nX, self.nV = 1, 2
-        self.Xlim = [0.0, rlim]
+        self.Xlim = [1e-3, rlim]
         self.Vlim = [0.0, vlim]
         self.sampler_input = [self.nX, self.nV, self.Xlim, self.Vlim]
         self.beta = beta
     
 # Gitter für r
-        self.r_grid = np.linspace(0, rlim, 1000)
+        self.r_grid = np.logspace(-3, np.log10(rlim), 600)
         self._precompute_sigmas(self.r_grid)
 
     def _precompute_sigmas(self, r_grid):
@@ -97,8 +97,14 @@ class Model:
         # einmalige Integration für gegebenen r_i
         R_MAX = 25*self.rstar
         def g(r): return r**(2*self.beta) # g(r) für konstantes β
-        
-        r_arr = np.linspace(r_i + 1e-3, R_MAX, 128)
+        epsilon = min(1e-3, 0.1*r_i)
+        if r_i < self.rstar:
+            r_arr = np.linspace(r_i + 1e-5, R_MAX, 516)
+        elif r_i < 5 * self.rstar:
+            r_arr = np.linspace(r_i + 1e-5, R_MAX, 256)
+        else:
+            r_arr = np.linspace(r_i + 1e-5, R_MAX, 64)
+        #r_arr = np.logspace(np.log10(r_i + epsilon), np.log10(R_MAX), 128)
         integrand_vals = np.array([self.M_enc2(rp)/rp**2 * self.nu(rp) * g(rp) for rp in r_arr])
         num = np.trapezoid(integrand_vals, r_arr)
         
@@ -159,6 +165,6 @@ class Model:
             jac_velocity = vt_i
             gaussian = np.exp(-vr_i**2/(2*sr2) - vt_i**2/(2*st2))
         
-            return norm * jac_spatial * jac_velocity * gaussian
+            return norm * jac_velocity * gaussian * jac_spatial
     
         return np.vectorize(f_single)(r, vr, vt)

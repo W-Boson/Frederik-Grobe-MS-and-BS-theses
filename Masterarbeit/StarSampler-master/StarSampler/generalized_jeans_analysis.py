@@ -13,8 +13,9 @@ import time
 from Jeans_Analyse_final import (
     fit_dark_matter, gnfw_density, to_physical_space, 
     sigma_los_vectorized, logL_single_star_numba, 
-    compute_j_factor_angular
+    compute_j_factor_angular, calculate_sigma_los_radial
 )
+from simple_stellar_plot import plot_stellar_positions_2d
 
 # ============================================================
 # GALAXY CONFIGURATION DATABASE
@@ -26,8 +27,17 @@ GALAXY_CONFIG = {
         'ra_center_deg': (15 + 9/60 + 7.7/3600) * 15,  # 15h09m07.7s
         'dec_center_deg': 67 + 13/60 + 4/3600,         # 67°13′04″
         'distance_kpc': 76.0,
+        'plummer_radius_kpc': 0.208,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)],
+        'alpha_max': 0.5,  # J-factor integration angle [deg]
+    },
+    'ursa_minor_mock': {
+        'name': 'Ursa Minor',
+        'ra_center_deg': (15 + 9/60 + 7.7/3600) * 15,  # 15h09m07.7s
+        'dec_center_deg': 67 + 13/60 + 4/3600,         # 67°13′04″
+        'distance_kpc': 76.0,
         'plummer_radius_kpc': 0.23,
-        'bounds': [(1e5, 1e8), (0.1, 10.0), (-1, 2.9)],
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
     },
     'carina': {
@@ -36,7 +46,7 @@ GALAXY_CONFIG = {
         'dec_center_deg': -(50 + 57/60 + 58/3600),      # -50°57′58″
         'distance_kpc': 105.0,
         'plummer_radius_kpc': 0.26,
-        'bounds': [(1e5, 1e8), (0.1, 10.0), (-1, 2.9)],
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)],
         'alpha_max': 0.5,
     },
     'fornax': {
@@ -45,7 +55,7 @@ GALAXY_CONFIG = {
         'dec_center_deg': -(34 + 26/60 + 57/3600),      # -34°26′57″
         'distance_kpc': 147.0,
         'plummer_radius_kpc': 0.71,
-        'bounds': [(1e5, 1e8), (0.1, 10.0), (-1, 2.9)],
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)],
         'alpha_max': 0.8,
     },
     'sculptor': {
@@ -54,7 +64,7 @@ GALAXY_CONFIG = {
         'dec_center_deg': -(33 + 42/60 + 32/3600),      # -33°42′32″
         'distance_kpc': 86.0,
         'plummer_radius_kpc': 0.29,
-        'bounds': [(1e5, 1e8), (0.1, 10.0), (-1, 2.9)],
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)],
         'alpha_max': 0.5,
     },
     'sextans': {
@@ -63,7 +73,7 @@ GALAXY_CONFIG = {
         'dec_center_deg': -(1 + 36/60 + 53/3600),       # -01°36′53″
         'distance_kpc': 86.0,
         'plummer_radius_kpc': 0.70,
-        'bounds': [(1e5, 1e8), (0.1, 10.0), (-1, 2.9)],
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)],
         'alpha_max': 0.5,
     },
     'draco': {
@@ -72,7 +82,7 @@ GALAXY_CONFIG = {
     'dec_center_deg': 57.915,
     'distance_kpc': 76.0,
     'plummer_radius_kpc': 0.22,
-    'bounds': [(1e5, 1e8), (0.1, 10.0), (-1, 2.9)],
+    'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)],
     'alpha_max': 0.5,
 }
 }
@@ -202,31 +212,66 @@ def load_mmfs_data(filename, galaxy_key):
         'n_stars': len(r_proj)
     }
 
+
+def load_mock_data(csv_filename, v_sys_kms=None, filter_members=True):
+    # Load CSV
+    df = pd.read_csv(csv_filename)
+    
+    print(f" Total stars in catalog: {len(df)}")
+    
+    # Extract projected radii
+    r_proj = df['r_proj_kpc'].astype(float).to_numpy()
+    x = df['x_kpc'].to_numpy()
+    y = df['y_kpc'].to_numpy()
+    z = df['z_kpc'].to_numpy()
+    positions = np.vstack([x, y, z])
+    
+    # Extract velocities (with observational errors)
+    v_los = df['v_los_obs_kms'].astype(float).to_numpy()
+    dv_los = df['dv_los_kms'].astype(float).to_numpy()
+    
+    # Calculate systemic velocity
+    if v_sys_kms is None:
+        v_mean = np.mean(v_los)
+    else:
+        v_mean = v_sys_kms
+    
+    # Center velocities on systemic velocity
+    v_los_centered = v_los - v_mean
+    
+    # Extract metallicities (with observational errors)
+    feh = df['feh_obs'].astype(float).to_numpy()
+    dfeh = df['dfeh'].astype(float).to_numpy()
+    
+    # Extract other useful data
+    is_binary = df['is_binary'].astype(float).to_numpy()
+    population = df['population'].astype(float).to_numpy()
+    
+    return {
+        'r_proj': r_proj,
+        'v_los': v_los,
+        'v_los_centered': v_los_centered,
+        'dv_los': dv_los,
+        'v_mean': v_mean,
+        'feh': feh,
+        'dfeh': dfeh,
+        'is_binary': is_binary,
+        'population': population,
+        'n_stars': len(r_proj),
+        'positions': positions
+    }
+
+
+
+
+
+
 # ============================================================
 # ANALYSIS PIPELINE
 # ============================================================
 
 def analyze_galaxy(data_file, galaxy_key, data_format='keck', 
                    plot=True, compute_jfactor=True):
-    """
-
-    Parameters:
-    -----------
-    data_file : str
-        Path to CSV data file
-    galaxy_key : str
-        Key from GALAXY_CONFIG
-    data_format : str
-        'keck' or 'mmfs'
-    plot : bool
-        Generate diagnostic plots
-    compute_jfactor : bool
-        Calculate J-factor for dark matter searches
-
-    Returns:
-    --------
-    dict : Analysis results including fit parameters and J-factor
-    """
 
     print(f"\n{'='*60}")
     print(f"  JEANS ANALYSIS: {GALAXY_CONFIG[galaxy_key]['name']}")
@@ -234,10 +279,20 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
 
     # Load data
     print(f" Loading data from {data_file}...")
+    config = GALAXY_CONFIG[galaxy_key]
     if data_format == 'keck':
         data = load_keck_data(data_file, galaxy_key)
+        if plot:
+            plot_stellar_distribution(data, GALAXY_CONFIG[galaxy_key])
     elif data_format == 'mmfs':
         data = load_mmfs_data(data_file, galaxy_key)
+        if plot:
+            plot_stellar_distribution(data, GALAXY_CONFIG[galaxy_key])
+    elif data_format == 'mock':
+        data = load_mock_data(data_file)
+        if plot:
+            plot_stellar_positions_2d(data['positions'], sample_size=data['n_stars'],r_pl=config['plummer_radius_kpc'],
+                save_path=None)
     else:
         raise ValueError(f"Unknown data format: {data_format}")
 
@@ -250,12 +305,9 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     r_pl_median = np.median(data['r_proj'])*0.7463
     print(f"  Plummer radius (median): {r_pl_median:.3f} kpc")
 
-    # Plot stellar positions
-    if plot:
-        plot_stellar_distribution(data, GALAXY_CONFIG[galaxy_key])
+    
 
     # Fit dark matter profile
-    config = GALAXY_CONFIG[galaxy_key]
     print(f"\n🔬 Fitting gNFW profile...")
     print(f"  Bounds: ρ₀ = [{config['bounds'][0][0]:.0e}, {config['bounds'][0][1]:.0e}] M☉/kpc³")
     print(f"          rs = [{config['bounds'][1][0]:.2f}, {config['bounds'][1][1]:.2f}] kpc")
@@ -263,8 +315,8 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
 
     start = time.perf_counter()
     res = fit_dark_matter(
-        data['r_proj'], data['v_los'], config['plummer_radius_kpc'], config['bounds'],
-        data['r_proj'].min(), data['r_proj'].max(),
+        data['r_proj'], data['v_los_centered'], config['plummer_radius_kpc'], config['bounds'],
+        data['r_proj'].min(), data['r_proj'].max(), delta_v= data['dv_los'],
         max_runtime=300, maxiter=30, popsize=5, seed=42
     )
     end = time.perf_counter()
@@ -340,7 +392,7 @@ def plot_stellar_distribution(data, config):
     delta_dec_kpc = (data['dec'] - dec0) * 60 * (dist * np.tan(np.radians(1/60)))
 
     plt.figure(figsize=(7, 7))
-    plt.scatter(delta_ra_kpc, delta_dec_kpc, s=8, alpha=0.6, color='purple')
+    plt.scatter(delta_ra_kpc, delta_dec_kpc, s=3, alpha=0.7, color='purple')
     plt.axhline(0, color='gray', lw=0.5, ls='--')
     plt.axvline(0, color='gray', lw=0.5, ls='--')
     plt.gca().invert_xaxis()
@@ -374,25 +426,38 @@ def plot_fit_results(data, res, r_pl, config):
     plt.show()
 
     # Figure 2: Velocity dispersion profile
-    r_smooth = np.logspace(np.log10(0.01), np.log10(2.0), 100)
-    sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl)
-    sigma_fit_data = sigma_los_vectorized(data['r_proj'], rho0_fit, rs_fit, gamma_fit, r_pl)
+    
+    nbins = max(int(np.sqrt(len(data['r_proj']))/2), 5)  # Auto Bin-Anzahl
+    r_obs, sigma_obs, sigma_intr, sigma_err, count = calculate_sigma_los_radial(data['r_proj'], data['v_los_centered'], vlos_err=data['dv_los'], nbins=nbins)
+    r_smooth = np.logspace(np.log10(r_pl*0.01), np.log10(r_pl*15), 200)
+    sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl, a=32)
+    #sigma_true_smooth = sigma_los_vectorized(r_smooth, rho0_true, rs_true, gamma_true, r_pl, a=32)
 
-    plt.figure(figsize=(8, 6))
-    plt.plot(r_smooth, sigma_fit_smooth, 'r-', linewidth=2.5,
-             label=f'Fit: ρ₀={rho0_fit:.1e}, rs={rs_fit:.2f}, γ={gamma_fit:.2f}')
-    plt.plot(data['r_proj'], sigma_fit_data, 'go', markersize=5, alpha=0.7,
-             label=f'Model at {data["n_stars"]} data points')
-    plt.xlabel('Projected Radius r [kpc]', fontsize=12)
-    plt.ylabel(r'$\sigma_{\mathrm{los}}$ [km/s]', fontsize=12)
-    plt.xscale('log')
-    plt.yscale('log')
-    plt.grid(True, alpha=0.3, which='both')
-    plt.legend(fontsize=10)
-    plt.title(f'{config["name"]}: Velocity Dispersion Profile\n' +
-              f'r_pl = {r_pl:.3f} kpc', fontsize=11)
+    fig, ax = plt.subplots(figsize=(10, 7))
+    #ax.plot(r_smooth, sigma_true_smooth, 'b--', linewidth=2.5, label=f'True: ρ₀={rho0_true:.2e}, r_s={rs_true:.2f}, γ={gamma_true:.2f}', alpha=0.6)
+
+    ax.plot(r_smooth, sigma_fit_smooth, 'r-', linewidth=2.5, label=f'Fit: ρ₀={rho0_fit:.2e}, r_s={rs_fit:.2f}, γ={gamma_fit:.2f}')
+
+    ax.errorbar(r_obs, sigma_obs, yerr=sigma_err, fmt='o', color='darkblue', markersize=7, capsize=5, capthick=2, label='Beobachtet (roh)', alpha=0.8, elinewidth=2)
+
+    if np.any(np.abs(sigma_obs - sigma_intr) > 0.01):  # nur wenn unterschiedlich
+        ax.errorbar(r_obs, sigma_intr, yerr=sigma_err, fmt='s', color='darkgreen', markersize=6, capsize=4, capthick=1.5, label='Intrinsic (Messfehler korr.)', alpha=0.6, elinewidth=1.5)
+
+    if len(data['r_proj']) < 10000:
+        ax.scatter(data['r_proj'], np.abs(data['v_los_centered']), alpha=0.2, s=15, color='gray', label='Einzelne Sterne')
+
+    ax.set_xlabel('Projected Radius $r$ [kpc]', fontsize=13)
+    ax.set_ylabel('Line-of-sight dispersion $\\sigma_{los}$ [km/s]', fontsize=13)
+    ax.set_xscale('log')
+    ax.set_yscale('linear')
+    ax.grid(True, alpha=0.3, which='both', linestyle='-', linewidth=0.5)
+    ax.legend(fontsize=10, loc='best')
+    title_str = 'Velocity Dispersion Profile '
+    ax.set_title(title_str, fontsize=12)
     plt.tight_layout()
-    plt.show()
+    plt.show
+    
+
 
 # ============================================================
 # BATCH ANALYSIS FOR MULTIPLE GALAXIES
@@ -435,6 +500,7 @@ if __name__ == "__main__":
         'sculptor': ('MMFS_Spectroscopy_Sculptor.csv', 'mmfs'),
         'sextans': ('MMFS_Spectroscopy_Sextans.csv', 'mmfs'),
         'draco': ('Draco_Walker2023_MMFS_Format.csv', 'mmfs')
+        #,'ursa_minor_mock': ('mock_ursa_minor_complete.csv', 'mock')
     }
 
     results = batch_analyze(files)

@@ -65,7 +65,6 @@ def create_complete_mock_catalog(galaxy_params, dm_params,
         # Tier 3
         f_binary=galaxy_params.get('f_binary', 0.0),
         v_binary_rms=galaxy_params.get('v_binary_rms', 3.0),
-        f_contaminant=galaxy_params.get('f_contaminant', 0.0),
         
         # Limits
         rlim=galaxy_params.get('rlim', 10.0),
@@ -112,15 +111,7 @@ def create_complete_mock_catalog(galaxy_params, dm_params,
         model.v_binary_rms
     )
     
-    # 3d) Kontaminanten
-    x, y, z, vx, vy, vz, feh, is_member = add_contaminants(
-        x, y, z, vx, vy, vz, feh,
-        model.f_contaminant,
-        model.Xlim[1],
-        model.Vlim[1]
-    )
-    
-    # Update r_3d, r_proj nach Kontaminanten
+    # Update r_3d, r_proj
     r_3d = np.sqrt(x**2 + y**2 + z**2)
     r_proj = np.sqrt(x**2 + y**2)
     
@@ -164,11 +155,10 @@ def create_complete_mock_catalog(galaxy_params, dm_params,
         'dfeh': dfeh,
         
         # Flags
-        'is_member': is_member,
         'is_binary': np.concatenate([is_binary, np.zeros(N_total - len(is_binary), dtype=bool)]),
         'population': np.concatenate([population, np.full(N_total - len(population), -1)])
     })
     
-    print(f"✓ Created {N_total} stars ({np.sum(is_member)} members, {N_total - np.sum(is_member)} contaminants)")
+    print(f"✓ Created {N_total} stars)")
     
     return mock_catalog

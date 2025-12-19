@@ -27,11 +27,11 @@ import time
 import pandas as pd
 
 #True-Werte
-gamma_glob=1.0
+gamma_glob=0.0
 r_s_glob=1.0
 r_p_glob=r_s_glob
 rho_0_glob=6.4e7
-glob_bounds=[(1e5, 1e10), (0.1, 10.0), (-1, 2.9)]
+glob_bounds=[(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9)]
 #glob_bounds=[(1e5, 1e10), (0.1, 10.0), (-1, 2.9)]
 
 
@@ -218,7 +218,7 @@ def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, a = 32):
 
 @njit(fastmath=True)
 def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 32):
-    epsilon = 1e-3
+    epsilon = min(1e-3, 0.1*r)
     R_max = 25 * r_pl
     #r3d = np.linspace(r + epsilon, R_max, 4*a)
     r3d = np.logspace(np.log10(r + epsilon), np.log10(R_max), 4*a)
@@ -240,14 +240,8 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 32):
         #r_arr = np.logspace(np.log10(r_i + 1e-5), np.log10(R_max),N_points)
         M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
         integrand = plummer_density(r_arr, r_pl) * M_arr / (r_arr * r_arr)
-        try:
-            integrals[i] = np.trapezoid(integrand, r_arr)
-        except:
-            # Fallback auf feste 100-Punkte-Integration
-            r_arr = np.logspace(np.log10(r_i + 1e-5), np.log10(R_max),N_points)
-            M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
-            integrand = plummer_density(r_arr, r_pl) * M_arr / (r_arr * r_arr)
-            integrals[i] = np.trapezoid(integrand, r_arr)
+        integrals[i] = np.trapezoid(integrand, r_arr)
+        
     
     nusigma_r2 = integrals
     delta_valid = delta[valid]
@@ -256,7 +250,7 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 32):
     #denom = np.trapezoid(nu_arr * r3d_valid / np.sqrt(delta[valid]), r3d_valid)
     denom = plummer_surface_density(r, r_pl)
     
-    return np.sqrt(num / denom)
+    return np.sqrt(2.0 * num / denom)
 
 
 _sigma_los_cache = {}
@@ -320,11 +314,7 @@ def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, delta_v=None, max
             if not np.isfinite(ll):
                 return 1e10
             
-            log_prior_rho0 = -0.5 * ((np.log10(rho_0) - np.log10(rho_0_glob)) / 0.5)**2
-            log_prior_rs = -0.5 * ((np.log10(r_s) - np.log10(r_s_glob)) / 0.3)**2  
-            log_prior_gamma = -0.5 * ((gamma - gamma_glob) / 0.2)**2
-            
-            return -ll #- log_prior_rho0 - log_prior_rs - log_prior_gamma
+            return -ll
         except Exception:
             return 1e10
 
@@ -694,6 +684,31 @@ def compute_j_factor_angular(r_3d_max, rho_0, r_s, gamma, alpha_max, distance_kp
     }
 
 
+def calculate_sigma_los_radial(rproj, vlos, vlos_err=None, nbins=20, r_min=None, r_max=None):
+    
+    if np.isscalar(vlos_err):
+        vlos_err_array = np.full_like(vlos, float(vlos_err))  # [2.0, 2.0, 2.0, ...]
+    else:
+        vlos_err_array = np.asarray(vlos_err)
+    
+    # Bin-Grenzen definieren
+    if r_min is None:
+        r_min = np.min(rproj) * 0.9
+    if r_max is None:
+        r_max = np.max(rproj) * 1.1
+    
+    # Logarithmische Bins
+    bins = np.logspace(np.log10(r_min), np.log10(r_max), nbins + 1)
+    r_centers = 0.5 * (bins[:-1] + bins[1:])
+    sigma_obs, _, _ = binned_statistic(rproj, vlos, statistic='std', bins=bins)
+    count, _, _ = binned_statistic(rproj, vlos, statistic='count', bins=bins)
+    sigma_los_err = sigma_obs / np.sqrt(np.maximum(2 * (count - 1), 1))
+    vlos_err_sq, _, _ = binned_statistic(rproj, vlos_err_array**2, statistic='mean', bins=bins)
+    sigma_intr_sq = np.maximum(sigma_obs**2 - vlos_err_sq, 0)
+    sigma_intr = np.sqrt(sigma_intr_sq)
+    
+    return r_centers, sigma_obs, sigma_intr, sigma_los_err, count
+
 
 # =====================
 # Mock-Erzeugung & Fit
@@ -719,6 +734,8 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
 
     profiles = []
     r_vals = np.logspace(-3, 1, 512)
+    main_seed = 42
+    rng = np.random.RandomState(main_seed)
     for i in range(num_samples):
         logger.info(f"→ Sample {i+1}/{num_samples} für N={sample_size}")
         start_sample = time.perf_counter()
@@ -741,23 +758,6 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
  #----------------------------       
         # True-Werte setzen
         rho0_true, rs_true, gamma_true, r_pl_true = rho_0_glob ,r_p_glob ,gamma_glob , r_p_glob
-
-        ## Binned Dispersionsmittelwerte & Fehler berechnen
-        #if sample_size < 1000:
-        #    n_bins_t = min(int(np.sqrt(sample_size)), 15)
-        #    bins_t = np.logspace(np.log10(r_proj.min()*0.9), np.log10(r_proj.max()*1.1), n_bins_t+1)
-        #else:
-        #    n_bins_core = 25      # 25 Bins bei r < 1.0 kpc
-        #    n_bins_outer = 12     # 12 Bins bei r >= 1.0 kpc
-        #    r_boundary = 1.0
-        #    
-        #    # Erstelle zwei separate Bin-Arrays
-        #    bins_core = np.linspace(r_proj.min()*0.9, r_boundary, n_bins_core)
-        #    bins_outer = np.logspace(np.log10(r_boundary), np.log10(r_proj.max()*1.1), n_bins_outer)
-        #    
-        #    bins_t = np.unique(np.concatenate([bins_core, bins_outer]))
-        #    logger.info(f"Adaptive Binning: {len(bins_t)} Bins total (Core: {n_bins_core}, Outer: {n_bins_outer})")
-        #r_centers = 0.5 * (bins_t[:-1] + bins_t[1:])
         
         sigmas_true = sigma_los_vectorized(r_proj, rho0_true, rs_true, gamma_true, r_pl_true)
         n_stars = len(r_proj)
@@ -767,23 +767,24 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
 
         use_single_star = (sample_size <= 100000)
         bounds = glob_bounds
+        random_seed = rng.randint(0, 2**31)
 
         if use_single_star:
             logger.info(" Verwende Single-Star-Fit")
             start = time.perf_counter()
             if sample_size < 1000:
-                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=20 , popsize=15, seed=75, a=32)
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=20 , popsize=15, seed=random_seed, a=32)
             elif sample_size < 5000:
-                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=15, popsize=5, seed=75, a=32)
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=15, popsize=5, seed=random_seed, a=32)
             else:
-                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=10, popsize=3, seed=75, a=20)
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=8, popsize=4, seed=random_seed, a=32)
             end = time.perf_counter()
             logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
         
         else:
             logger.info("Verwende Binned Likelihood")
             start = time.perf_counter()
-            res = fit_dark_matter_binned_fast(r_proj, v_los, r_pl, bounds, maxruntime=300, maxiter=10, popsize=3, seed=75, a=20)
+            res = fit_dark_matter_binned_fast(r_proj, v_los, r_pl, bounds, maxruntime=300, maxiter=15, popsize=5, seed=random_seed, a=32)
             end = time.perf_counter()
             logger.info(f"Binned-Fit dauerte {end-start:.2f}s")
         
@@ -821,28 +822,40 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             factor_ratio = sigmas_fit_vec / sigmas_true
             
             #sigma_los plotting
-            if i==0:
-                r_smooth = np.logspace(np.log10(0.01), np.log10(2.0), 100)
-                sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl)
-                sigma_true_smooth = sigma_los_vectorized(r_smooth, rho0_true, rs_true, gamma_true, r_pl_true)
-                plt.figure(figsize=(8, 6))
-                plt.plot(r_smooth, sigma_fit_smooth, 'r-', linewidth=2.5,
-                         label=f'Fit: ρ₀={rho0_fit:.1e}, rs={rs_fit:.2f}, γ={gamma_fit:.2f}')
-                plt.plot(r_proj, sigmas_fit_vec, 'go', markersize=5, alpha=0.7)
-                plt.plot(r_smooth, sigma_true_smooth, 'b-', linewidth=2.5,
-                         label='True')
-                plt.plot(r_proj, sigmas_true, 'yo', markersize=5, alpha=0.7)
-                plt.xlabel('Projected Radius r [kpc]', fontsize=12)
-                plt.ylabel(r'$\sigma_{\mathrm{los}}$ [km/s]', fontsize=12)
-                plt.xscale('log')
-                plt.yscale('log')
-                plt.grid(True, alpha=0.3, which='both')
-                plt.legend(fontsize=10)
-                plt.title('Velocity Dispersion Profile')
+            if i<=10:
+                nbins = max(int(np.sqrt(len(r_proj))/2), 5)  # Auto Bin-Anzahl
+                r_obs, sigma_obs, sigma_intr, sigma_err, count = calculate_sigma_los_radial(r_proj, v_los, vlos_err=2.0, nbins=nbins)
+                r_smooth = np.logspace(np.log10(r_pl*0.01), np.log10(r_pl*15), 200)
+                sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl, a=32)
+                sigma_true_smooth = sigma_los_vectorized(r_smooth, rho0_true, rs_true, gamma_true, r_pl, a=32)
+    
+                fig, ax = plt.subplots(figsize=(10, 7))
+                ax.plot(r_smooth, sigma_true_smooth, 'b--', linewidth=2.5, label=f'True: ρ₀={rho0_true:.2e}, r_s={rs_true:.2f}, γ={gamma_true:.2f}', alpha=0.6)
+    
+                ax.plot(r_smooth, sigma_fit_smooth, 'r-', linewidth=2.5, label=f'Fit: ρ₀={rho0_fit:.2e}, r_s={rs_fit:.2f}, γ={gamma_fit:.2f}')
+    
+                ax.errorbar(r_obs, sigma_obs, yerr=sigma_err, fmt='o', color='darkblue', markersize=7, capsize=5, capthick=2, label='Beobachtet (roh)', alpha=0.8, elinewidth=2)
+    
+                if np.any(np.abs(sigma_obs - sigma_intr) > 0.01):  # nur wenn unterschiedlich
+                    ax.errorbar(r_obs, sigma_intr, yerr=sigma_err, fmt='s', color='darkgreen', markersize=6, capsize=4, capthick=1.5, label='Intrinsic (Messfehler korr.)', alpha=0.6, elinewidth=1.5)
+
+                ax.scatter(r_proj, np.abs(v_los), alpha=0.2, s=15, color='gray', label='Einzelne Sterne')
+                ax.set_xlabel('Projected Radius $r$ [kpc]', fontsize=13)
+                ax.set_ylabel('Line-of-sight dispersion $\\sigma_{los}$ [km/s]', fontsize=13)
+                ax.set_xscale('log')
+                ax.set_yscale('linear')
+                ax.grid(True, alpha=0.3, which='both', linestyle='-', linewidth=0.5)
+                ax.legend(fontsize=10, loc='best')
+                
+                title_str = f'Velocity Dispersion Profile (N={len(r_proj)} Sterne, {nbins} Bins)\n'
+                title_str += f'Sample-Größe: {sample_size} | Realisierung: {i+1}'
+                ax.set_title(title_str, fontsize=12)
+    
                 plt.tight_layout()
-                plt.savefig(f"heatmaps/Sigma_los_Vergleich{sample_size}.png", dpi=150, bbox_inches='tight')
+                plt.savefig(f'heatmaps/SigmalosVergleich_{sample_size}_{i:02d}.png', dpi=150, bbox_inches='tight')
+                logger.info(f'Sigma_los Vergleich Plot gespeichert (i={i})')
                 plt.close()
-                logger.info(" Plot gespeichert: Sigma_los_Vergleich.png")
+                
             
             
             

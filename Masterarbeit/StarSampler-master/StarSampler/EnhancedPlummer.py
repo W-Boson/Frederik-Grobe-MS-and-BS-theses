@@ -18,11 +18,6 @@ from scipy.interpolate import interp1d
 from scipy.special import hyp2f1
 
 class EnhancedModel:
-    """
-    Enhanced Plummer + gNFW mit realistischen Galaxie-Parametern
-    
-    Compatible mit StarSampler rejection_sample()
-    """
     
     def __init__(self,
                  # ===== Basis DM + Stellar =====
@@ -53,9 +48,6 @@ class EnhancedModel:
                  f_binary=0.0,
                  v_binary_rms=3.0,     # [km/s]
                  
-                 # ===== Tier 3: Kontamination =====
-                 f_contaminant=0.0,
-                 
                  # ===== Sampling limits =====
                  rlim=10.0, vlim=30.0):
         
@@ -84,7 +76,6 @@ class EnhancedModel:
         # Tier 3
         self.f_binary = f_binary
         self.v_binary_rms = v_binary_rms
-        self.f_contaminant = f_contaminant
         
         # StarSampler interface (MUSS vorhanden sein!)
         self.nX, self.nV = 1, 2
@@ -149,7 +140,7 @@ class EnhancedModel:
     
     def _sigma2_r_scalar(self, r_i):
         """Radial velocity dispersion"""
-        R_MAX = 16*self.rstar
+        R_MAX = 25*self.rstar
         def g(r): return r**(2*self.beta)
         
         r_arr = np.linspace(r_i + 1e-3, R_MAX, 128)

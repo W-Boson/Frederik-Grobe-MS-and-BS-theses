@@ -26,7 +26,7 @@ def plot_stellar_positions_2d(positions, sample_size, r_pl=1.0, save_path=None):
     plt.figure(figsize=(8, 8))
     
     # Scatter plot eingefärbt nach projiziertem Radius
-    scatter = plt.scatter(x, y, c=r_proj, s=6, alpha=0.7, cmap='viridis', edgecolors='none')
+    scatter = plt.scatter(x, y, c=r_proj, s=3, alpha=0.7, cmap='viridis', edgecolors='none')
     
     # Füge Kreise für charakteristische Radien hinzu
     if len(r_proj) > 0:
@@ -77,5 +77,6 @@ def plot_stellar_positions_2d(positions, sample_size, r_pl=1.0, save_path=None):
     if save_path:
         plt.savefig(save_path, dpi=300, bbox_inches='tight')
         print(f"Plot gespeichert: {save_path}")
-    
-    plt.close()
+        plt.close()
+    else:
+        plt.show()

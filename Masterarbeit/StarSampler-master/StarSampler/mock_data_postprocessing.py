@@ -150,68 +150,7 @@ def add_binary_motion(vx, vy, vz, f_binary, v_binary_rms):
     
     return vx_new, vy_new, vz_new, is_binary
 
-def add_contaminants(x, y, z, vx, vy, vz, feh, 
-                    f_contaminant, rlim, vlim):
-    """
-    Füge Kontaminanten hinzu (MW Hintergrund)
-    
-    Parameters:
-    -----------
-    x, y, z : arrays [kpc]
-    vx, vy, vz : arrays [km/s]
-    feh : array [dex]
-    f_contaminant : float
-        Contaminant fraction
-    rlim, vlim : float
-        Sampling limits
-    
-    Returns:
-    --------
-    x_all, y_all, z_all, vx_all, vy_all, vz_all, feh_all
-    is_member : array (bool)
-    """
-    N_stars = len(x)
-    N_cont = int(f_contaminant * N_stars)
-    is_member = np.ones(N_stars + N_cont, dtype=bool)
-    
-    if N_cont == 0:
-        return x, y, z, vx, vy, vz, feh, is_member
-    
-    # Generiere Kontaminanten
-    r_cont = np.random.uniform(0, rlim, N_cont)
-    theta_cont = np.arccos(np.random.uniform(-1, 1, N_cont))
-    phi_cont = np.random.uniform(0, 2*np.pi, N_cont)
-    
-    x_cont = r_cont * np.sin(theta_cont) * np.cos(phi_cont)
-    y_cont = r_cont * np.sin(theta_cont) * np.sin(phi_cont)
-    z_cont = r_cont * np.cos(theta_cont)
-    
-    # Geschwindigkeit: Höhere Dispersion
-    sigma_cont = vlim * 0.5
-    vx_cont = np.random.normal(0, sigma_cont, N_cont)
-    vy_cont = np.random.normal(0, sigma_cont, N_cont)
-    vz_cont = np.random.normal(0, sigma_cont, N_cont)
-    
-    # Metallizität: MW-ähnlich
-    feh_cont = np.random.normal(-0.8, 0.3, N_cont)
-    
-    # Kombiniere
-    x_all = np.concatenate([x, x_cont])
-    y_all = np.concatenate([y, y_cont])
-    z_all = np.concatenate([z, z_cont])
-    vx_all = np.concatenate([vx, vx_cont])
-    vy_all = np.concatenate([vy, vy_cont])
-    vz_all = np.concatenate([vz, vz_cont])
-    feh_all = np.concatenate([feh, feh_cont])
-    
-    is_member[:N_stars] = True
-    is_member[N_stars:] = False
-    
-    return x_all, y_all, z_all, vx_all, vy_all, vz_all, feh_all, is_member
-
-def add_observational_errors(vz, feh, 
-                             v_los_err_mean=2.5, 
-                             feh_err_mean=0.15):
+def add_observational_errors(vz, feh,v_los_err_mean=2.5, feh_err_mean=0.15):
     """
     Addiere realistische Beobachtungsfehler
     
