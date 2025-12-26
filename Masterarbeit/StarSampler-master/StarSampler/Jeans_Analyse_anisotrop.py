@@ -213,14 +213,14 @@ def mass_gnfw_vectorized(r_array, rho_0, r_s, gamma):
 #------------------
 
 @njit(fastmath=True, parallel=True)
-def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, beta, a = 32):
+def sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, beta, q=1, a = 32):
     sigmas = np.empty(r_proj.shape)
     for i in prange(r_proj.size):
-        sigmas[i] = sigma_los_scalar_fast(r_proj[i], rho_0, r_s, gamma, r_pl, beta, a)
+        sigmas[i] = sigma_los_scalar_fast(r_proj[i], rho_0, r_s, gamma, r_pl, beta, q, a)
     return sigmas
 
 @njit(fastmath=True)
-def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, beta_param, a=32):
+def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, beta_param, q=1, a=32):
     
     epsilon = min(1e-3, 0.1*r)
     R_max = 25 * r_pl
@@ -242,7 +242,8 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, beta_param, a=32):
         r_arr = np.linspace(r_i + 1e-5, R_max, N_points)
         #r_arr = np.logspace(np.log10(r_i + epsilon), np.log10(R_max),N_points)
         M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
-        nu_arr = plummer_density(r_arr, r_pl)
+        r_arel = np.sqrt((q + 1) / (2*q)) * r_arr
+        nu_arr = plummer_density(r_arel, r_pl)
         g_rarr = r_arr**(2*beta_param)
         
         integrand = nu_arr * M_arr * g_rarr / r_arr**2
@@ -260,17 +261,18 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, beta_param, a=32):
     # Integration: ∫ ν σ_r² [1 - β R²/r²] r/√(r²-R²) dr
     integrand_los = nusigma_r2 * beta_weights * r3d_valid / np.sqrt(delta_valid)
     num = np.trapezoid(integrand_los, r3d_valid)
-    denom = plummer_surface_density(r, r_pl)
+    r_el = np.sqrt((q + 1) / (2*q)) * r
+    denom = plummer_surface_density(r_el, r_pl)
     
     return np.sqrt(2.0 * num / denom)
 
 _sigma_los_cache = {}
-def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, beta, a = 32):
+def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, beta, q=1, a = 32):
     key = (tuple(r_proj), rho_0, r_s, gamma, r_pl)
     if key in _sigma_los_cache:
         return _sigma_los_cache[key]
 
-    result = sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, beta)
+    result = sigma_los_vectorized(r_proj, rho_0, r_s, gamma, r_pl, beta, q, a)
     _sigma_los_cache[key] = result
     return result
 
@@ -295,7 +297,7 @@ def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight
         ll += weight * ll_star
     return ll
 
-def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, delta_v=None, max_runtime=300, maxiter=50, popsize=15, seed=35, a=32):
+def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, delta_v=None, q=1, max_runtime=300, maxiter=50, popsize=15, seed=35, a=32):
     # Transformiere bounds in log10-space
     log_bounds = get_log_bounds(bounds)    
     start_time = time.time()
@@ -316,7 +318,7 @@ def fit_dark_matter(r_proj, v_los, r_pl, bounds, r_min, r_max, delta_v=None, max
             if rho_0 <= 0 or r_s <= 0:
                 return 1e10
                 
-            sigmas = sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, beta, a)
+            sigmas = sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, beta, q, a)
             
             if not np.all(np.isfinite(sigmas)):
                 return 1e10
@@ -439,7 +441,7 @@ def fit_dark_matter_binned_fast(r_proj, v_los, r_pl, bounds, maxruntime=300, max
     return res
 
 @njit(fastmath=True, parallel=True)
-def logL_binned_fast(params, r_centers, r_pl, area_cache, nu_cache, valid, r_valid, sigma_o, err_o, counts_valid, a=32):
+def logL_binned_fast(params, r_centers, r_pl, area_cache, nu_cache, valid, r_valid, sigma_o, err_o, counts_valid,  q=1, a=32):
     rho_0, r_s, gamma, beta = params
     
     if not np.isfinite(rho_0) or not np.isfinite(r_s):
@@ -447,7 +449,7 @@ def logL_binned_fast(params, r_centers, r_pl, area_cache, nu_cache, valid, r_val
     if rho_0 <= 0 or r_s <= 0:
         return 1e10
     
-    sigmas = sigma_los_model_cached(r_valid, rho_0, r_s, gamma, r_pl, beta, a)
+    sigmas = sigma_los_model_cached(r_valid, rho_0, r_s, gamma, r_pl, beta, q, a)
     
     if not np.all(np.isfinite(sigmas)):
         return 1e10
@@ -483,7 +485,7 @@ def build_sigma_interpolator(r_proj, r_pl, gamma_fixed, beta, bounds, grid_resol
     sigma_grid = np.empty((len(rho0_grid), len(rs_grid), len(r_proj)))
     for i, rho0 in enumerate(rho0_grid):
         for j, rs in enumerate(rs_grid):
-            sigma_grid[i, j] = sigma_los_model_cached(r_proj, rho0, rs, gamma_fixed, r_pl, beta)
+            sigma_grid[i, j] = sigma_los_model_cached(r_proj, rho0, rs, gamma_fixed, r_pl, beta, q=1)
     return RegularGridInterpolator(
         (np.log10(rho0_grid), np.log10(rs_grid)),
         sigma_grid, method='linear', bounds_error=False, fill_value=None)

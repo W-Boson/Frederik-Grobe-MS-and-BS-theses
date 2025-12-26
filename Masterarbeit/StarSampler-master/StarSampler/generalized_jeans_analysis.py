@@ -103,8 +103,8 @@ def load_keck_data(filename, galaxy_key):
     df = pd.read_csv(filename)
 
     # Extract coordinates
-    ra = df[' ra'].astype(float).to_numpy()
-    dec = df[' dec'].astype(float).to_numpy()
+    ra = df['ra'].astype(float).to_numpy()
+    dec = df['dec'].astype(float).to_numpy()
 
     # Angular distance calculation
     ra0 = config['ra_center_deg']
@@ -119,12 +119,12 @@ def load_keck_data(filename, galaxy_key):
     r_proj_all = delta_arcmin * (config['distance_kpc'] * np.tan(np.radians(1/60)))
 
     # Membership filter
-    members = df[' mem_dsph'].astype(str).str.strip() == "1.00"
+    members = df['mem_dsph'].astype(str).str.strip() == "1.00"
 
     # Extract member data
     r_proj = r_proj_all[members]
-    v_los = df.loc[members, ' vlos'].astype(float).to_numpy()
-    dv_los = df.loc[members, ' vlos_error'].astype(float).to_numpy()
+    v_los = df.loc[members, 'vlos'].astype(float).to_numpy()
+    dv_los = df.loc[members, 'vlos_error'].astype(float).to_numpy()
 
     v_mean = np.mean(v_los)
     v_los_centered = v_los - v_mean

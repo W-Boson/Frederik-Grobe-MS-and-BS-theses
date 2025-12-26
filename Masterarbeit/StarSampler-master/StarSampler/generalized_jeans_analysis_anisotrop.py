@@ -26,54 +26,70 @@ GALAXY_CONFIG = {
         'ra_center_deg': (15 + 9/60 + 7.7/3600) * 15,  # 15h09m07.7s
         'dec_center_deg': 67 + 13/60 + 4/3600,         # 67°13′04″
         'distance_kpc': 76.0,
-        'plummer_radius_kpc': 0.23,
-        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)],
+        'half_mass_radius_kpc': 0.15,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
+        'q': 0.44
+    },
+    'ursa_minor_mock': {
+        'name': 'Ursa Minor',
+        'ra_center_deg': (15 + 9/60 + 7.7/3600) * 15,  # 15h09m07.7s
+        'dec_center_deg': 67 + 13/60 + 4/3600,         # 67°13′04″
+        'distance_kpc': 76.0,
+        'half_mass_radius_kpc': 0.15,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,  # J-factor integration angle [deg]
+        'q': 0.44
     },
     'carina': {
         'name': 'Carina',
         'ra_center_deg': (6 + 41/60 + 36.7/3600) * 15,  # 06h41m36.7s
         'dec_center_deg': -(50 + 57/60 + 58/3600),      # -50°57′58″
         'distance_kpc': 105.0,
-        'plummer_radius_kpc': 0.26,
-        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)],
+        'half_mass_radius_kpc': 0.137,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
+        'q': 0.67
     },
     'fornax': {
         'name': 'Fornax',
         'ra_center_deg': (2 + 39/60 + 59.3/3600) * 15,  # 02h39m59.3s
         'dec_center_deg': -(34 + 26/60 + 57/3600),      # -34°26′57″
         'distance_kpc': 147.0,
-        'plummer_radius_kpc': 0.71,
-        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)],
+        'half_mass_radius_kpc': 0.339,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.8,
+        'q': 0.70
     },
     'sculptor': {
         'name': 'Sculptor',
         'ra_center_deg': (1 + 0/60 + 9.4/3600) * 15,    # 01h00m09.4s
         'dec_center_deg': -(33 + 42/60 + 32/3600),      # -33°42′32″
         'distance_kpc': 86.0,
-        'plummer_radius_kpc': 0.29,
-        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)],
+        'half_mass_radius_kpc': 0.094,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
+        'q': 0.68
     },
     'sextans': {
         'name': 'Sextans',
         'ra_center_deg': (10 + 13/60 + 3/3600) * 15,    # 10h13m03s
         'dec_center_deg': -(1 + 36/60 + 53/3600),       # -01°36′53″
         'distance_kpc': 86.0,
-        'plummer_radius_kpc': 0.70,
-        'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)],
+        'half_mass_radius_kpc':0.294,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
+        'q': 0.65
     },
     'draco': {
     'name': 'Draco',
     'ra_center_deg': 260.06,
     'dec_center_deg': 57.915,
     'distance_kpc': 76.0,
-    'plummer_radius_kpc': 0.22,
-    'bounds': [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)],
+    'half_mass_radius_kpc':0.120,
+    'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
     'alpha_max': 0.5,
+    'q': 0.71
 }
 }
 
@@ -93,8 +109,8 @@ def load_keck_data(filename, galaxy_key):
     df = pd.read_csv(filename)
 
     # Extract coordinates
-    ra = df[' ra'].astype(float).to_numpy()
-    dec = df[' dec'].astype(float).to_numpy()
+    ra = df['ra'].astype(float).to_numpy()
+    dec = df['dec'].astype(float).to_numpy()
 
     # Angular distance calculation
     ra0 = config['ra_center_deg']
@@ -109,12 +125,16 @@ def load_keck_data(filename, galaxy_key):
     r_proj_all = delta_arcmin * (config['distance_kpc'] * np.tan(np.radians(1/60)))
 
     # Membership filter
-    members = df[' mem_dsph'].astype(str).str.strip() == "1.00"
+    first_val = df['mem_dsph'].iloc[0]
+    if isinstance(first_val, str):
+        members = df['mem_dsph'].astype(str).str.strip() == "1.00"
+    else:
+        members = df['mem_dsph'] >= 0.99
 
     # Extract member data
     r_proj = r_proj_all[members]
-    v_los = df.loc[members, ' vlos'].astype(float).to_numpy()
-    dv_los = df.loc[members, ' vlos_error'].astype(float).to_numpy()
+    v_los = df.loc[members, 'vlos'].astype(float).to_numpy()
+    dv_los = df.loc[members, 'vlos_error'].astype(float).to_numpy()
 
     v_mean = np.mean(v_los)
     v_los_centered = v_los - v_mean
@@ -122,6 +142,10 @@ def load_keck_data(filename, galaxy_key):
     # Coordinates for plotting
     ra_members = ra[members]
     dec_members = dec[members]
+    
+    #Plummer-Radius berechnen
+    factor = (0.5**(-2/3) - 1)**(-0.5)
+    r_pl = factor * config['half_mass_radius_kpc']
 
     return {
         'r_proj': r_proj,
@@ -133,6 +157,7 @@ def load_keck_data(filename, galaxy_key):
         'dec': dec_members,
         'ra_center': ra0,
         'dec_center': dec0,
+        'r_pl': r_pl,
         'n_stars': len(r_proj)
     }
 
@@ -188,6 +213,10 @@ def load_mmfs_data(filename, galaxy_key):
     
     v_mean = np.mean(v_los)
     v_los_centered = v_los - v_mean
+    
+    #Plummer-Radius berechnen
+    factor = (0.5**(-2/3) - 1)**(-0.5)
+    r_pl = factor * config['half_mass_radius_kpc']
 
     return {
         'r_proj': r_proj,
@@ -199,6 +228,7 @@ def load_mmfs_data(filename, galaxy_key):
         'dec': dec[members].to_numpy(),
         'ra_center': ra0,
         'dec_center': dec0,
+        'r_pl': r_pl,
         'n_stars': len(r_proj)
     }
 
@@ -256,17 +286,16 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
 
     # Fit dark matter profile
     config = GALAXY_CONFIG[galaxy_key]
-    print(f"\n🔬 Fitting gNFW profile...")
+    print("\n🔬 Fitting gNFW profile...")
     print(f"  Bounds: ρ₀ = [{config['bounds'][0][0]:.0e}, {config['bounds'][0][1]:.0e}] M☉/kpc³")
     print(f"          rs = [{config['bounds'][1][0]:.2f}, {config['bounds'][1][1]:.2f}] kpc")
     print(f"          γ = [{config['bounds'][2][0]:.2f}, {config['bounds'][2][1]:.2f}]")
 
     start = time.perf_counter()
     res = fit_dark_matter(
-        data['r_proj'], data['v_los_centered'], config['plummer_radius_kpc'], config['bounds'],
-        data['r_proj'].min(), data['r_proj'].max(), delta_v= data['dv_los'],
-        max_runtime=300, maxiter=30, popsize=5, seed=42
-    )
+        data['r_proj'], data['v_los_centered'], data['r_pl'], config['bounds'],
+        data['r_proj'].min(), data['r_proj'].max(), delta_v= data['dv_los'], q=config['q'],
+        max_runtime=300, maxiter=30, popsize=5, seed=42)
     end = time.perf_counter()
 
     print(f" Fit completed in {end - start:.2f} seconds")
@@ -275,27 +304,27 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     # Extract parameters
     rho0_fit, rs_fit, gamma_fit, beta_fit = to_physical_space(res.x)
 
-    print(f" \n FIT RESULTS:")
+    print(" \n FIT RESULTS:")
     print(f"  ρ₀ = {rho0_fit:.2e} M☉/kpc³")
     print(f"  rs = {rs_fit:.3f} kpc")
     print(f"  γ = {gamma_fit:.3f}")
     print(f"  β = {beta_fit:.3f}")
 
     # Compute likelihood
-    sigma_fit = sigma_los_vectorized(data['r_proj'], rho0_fit, rs_fit, gamma_fit, config['plummer_radius_kpc'], beta_fit)
-    ll_fit = logL_single_star_numba(data['r_proj'], data['v_los_centered'], config['plummer_radius_kpc'], sigma_fit, data['dv_los'])
+    sigma_fit = sigma_los_vectorized(data['r_proj'], rho0_fit, rs_fit, gamma_fit, data['r_pl'], beta_fit, config['q'])
+    ll_fit = logL_single_star_numba(data['r_proj'], data['v_los_centered'], data['r_pl'], sigma_fit, data['dv_los'])
     print(f"  Log-Likelihood: {ll_fit:.2f}")
 
     # Plot results
     if plot:
-        plot_fit_results(data, res, config['plummer_radius_kpc'], config)
+        plot_fit_results(data, res, data['r_pl'], config)
 
     # J-factor calculation
     j_result = None
     if compute_jfactor:
-        print(f"\n Computing J-factor...")
+        print("\n Computing J-factor...")
         j_result = compute_j_factor_angular(
-            r_3d_max=25*config['plummer_radius_kpc'],
+            r_3d_max=25*data['r_pl'],
             rho_0=rho0_fit,
             r_s=rs_fit,
             gamma=gamma_fit,
@@ -318,7 +347,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         'rs': rs_fit,
         'gamma': gamma_fit,
         'beta': beta_fit,
-        'r_pl': config['plummer_radius_kpc'],
+        'r_pl': data['r_pl'],
         'r_pl_median': r_pl_median,
         'log_likelihood': ll_fit,
         'fit_success': res.success,
@@ -380,7 +409,7 @@ def plot_fit_results(data, res, r_pl, config):
     nbins = max(int(np.sqrt(len(data['r_proj']))/2), 5)  # Auto Bin-Anzahl
     r_obs, sigma_obs, sigma_intr, sigma_err, count = calculate_sigma_los_radial(data['r_proj'], data['v_los_centered'], vlos_err=data['dv_los'], nbins=nbins)
     r_smooth = np.logspace(np.log10(r_pl*0.01), np.log10(r_pl*15), 200)
-    sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl, beta_fit, a=32)
+    sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl, beta_fit, config['q'], a=32)
     #sigma_true_smooth = sigma_los_vectorized(r_smooth, rho0_true, rs_true, gamma_true, r_pl, a=32)
 
     fig, ax = plt.subplots(figsize=(10, 7))
@@ -445,6 +474,7 @@ if __name__ == "__main__":
 
     files = {
         'ursa_minor': ('table_keck_v2.csv', 'keck'),
+        'ursa_minor_mock': ('mock_umi_keck_format.csv', 'keck'),
         'carina': ('MMFS_Spectroscopy_Carina.csv', 'mmfs'),
         'fornax': ('MMFS_Spectroscopy_Fornax.csv', 'mmfs'),
         'sculptor': ('MMFS_Spectroscopy_Sculptor.csv', 'mmfs'),
