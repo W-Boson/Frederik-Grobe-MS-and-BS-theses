@@ -15,6 +15,8 @@ from Jeans_Analyse_anisotrop import (
     sigma_los_vectorized, logL_single_star_numba, 
     compute_j_factor_angular, calculate_sigma_los_radial
 )
+from jeans_metallicity import analyze_galaxy_with_metallicity
+
 
 # ============================================================
 # GALAXY CONFIGURATION DATABASE
@@ -295,7 +297,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     res = fit_dark_matter(
         data['r_proj'], data['v_los_centered'], data['r_pl'], config['bounds'],
         data['r_proj'].min(), data['r_proj'].max(), delta_v= data['dv_los'], q=config['q'],
-        max_runtime=300, maxiter=30, popsize=5, seed=42)
+        max_runtime=1600, maxiter=30, popsize=5, seed=42)
     end = time.perf_counter()
 
     print(f" Fit completed in {end - start:.2f} seconds")
@@ -422,7 +424,7 @@ def plot_fit_results(data, res, r_pl, config):
     if np.any(np.abs(sigma_obs - sigma_intr) > 0.01):  # nur wenn unterschiedlich
         ax.errorbar(r_obs, sigma_intr, yerr=sigma_err, fmt='s', color='darkgreen', markersize=6, capsize=4, capthick=1.5, label='Intrinsic (Messfehler korr.)', alpha=0.6, elinewidth=1.5)
 
-    if len(data['r_proj']) < 5000:
+    if len(data['r_proj']) < 15000:
         ax.scatter(data['r_proj'], np.abs(data['v_los_centered']), alpha=0.2, s=15, color='gray', label='Einzelne Sterne')
 
     ax.set_xlabel('Projected Radius $r$ [kpc]', fontsize=13)

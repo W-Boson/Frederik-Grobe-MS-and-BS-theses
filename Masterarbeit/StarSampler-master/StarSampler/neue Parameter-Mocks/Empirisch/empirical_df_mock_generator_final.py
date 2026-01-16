@@ -496,7 +496,7 @@ if __name__ == "__main__":
     generator = EmpiricalDFMockGenerator(props, random_seed=42)
     
     # === MOCK GENERIEREN ===
-    mock = generator.generate_mock_population(N_stars=1000, verbose=True)
+    mock = generator.generate_mock_population(N_stars=10000, verbose=True)
     
     # === VALIDIERUNG ===
     generator.validate_mock_data(mock)
