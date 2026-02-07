@@ -19,64 +19,117 @@ from scipy import stats
 from scipy.interpolate import interp1d
 from scipy.integrate import quad
 import warnings
+from Jeans_Analyse_anisotrop import (
+    to_physical_space, sigma_los_vectorized, calculate_sigma_los_radial
+)
 
 warnings.filterwarnings('ignore')
+
+
+# ============================================================
+# ADAPTIVE POPULATION FINDER
+# ============================================================
+
+class PopulationFinder:
+    def __init__(self, feh_array, feh_err_array=None):
+        self.feh_raw = np.asarray(feh_array)
+        valid_mask = ~np.isnan(self.feh_raw)
+        self.feh = self.feh_raw[valid_mask]
+        if len(self.feh) == 0:
+            raise ValueError("No valid [Fe/H] data!")
+        self.n_stars = len(self.feh)
+    
+    def find_populations(self, n_populations=2, method='auto'):
+        
+        # Methode 1: Quantile (immer verfügbar)
+        q_boundaries = np.percentile(self.feh, 
+                                   np.linspace(100/(n_populations+1), 
+                                              100*n_populations/(n_populations+1), 
+                                              n_populations-1))
+        
+        # Methode 2: Histogram-Lücken (robuster)
+        hist, bin_edges = np.histogram(self.feh, bins=min(20, self.n_stars//5))
+        # Finde Täler zwischen Peaks
+        valley_idx = np.where((hist[1:-1] < hist[:-2]) & (hist[1:-1] < hist[2:]))[0] + 1
+        hist_boundaries = bin_edges[valley_idx][:n_populations-1]
+        
+        if len(hist_boundaries) == 0:
+            hist_boundaries = q_boundaries
+        
+        # Konsensus
+        boundaries = np.median([q_boundaries, hist_boundaries], axis=0).tolist()
+        return boundaries
+    
+    def split_by_boundaries(self, boundaries):
+        """Create population masks from boundaries"""
+        boundaries = sorted(boundaries)
+        populations = {}
+        all_boundaries = [-np.inf] + boundaries + [np.inf]
+        
+        for pop_id in range(len(boundaries) + 1):
+            lo = all_boundaries[pop_id]
+            hi = all_boundaries[pop_id + 1]
+            pop_mask = (self.feh >= lo) & (self.feh < hi)
+            n_stars = np.sum(pop_mask)
+            
+            if n_stars == 0:
+                continue
+            
+            feh_pop = self.feh[pop_mask]
+            populations[pop_id] = {
+                'mask': pop_mask,
+                'boundaries': (lo, hi),
+                'feh_min': float(np.min(feh_pop)),
+                'feh_max': float(np.max(feh_pop)),
+                'feh_mean': float(np.mean(feh_pop)),
+                'feh_std': float(np.std(feh_pop)),
+                'n_stars': int(n_stars),
+                'fraction': float(n_stars / len(self.feh)),
+                'label': f'Pop {pop_id}: [{lo:.2f}, {hi:.2f})'
+            }
+        
+        return populations
 
 # ============================================================
 # METALLICITY UTILITY FUNCTIONS
 # ============================================================
 
-def classify_metallicity_population(feh, feh_err=None):
-    """
-    Classify stars into populations based on [Fe/H].
-    
-    Parameters:
-    -----------
-    feh : array-like
-        [Fe/H] metallicity values
-    feh_err : array-like, optional
-        Metallicity measurement errors
-        
-    Returns:
-    --------
-    dict : Classification with population types and boundaries
-    
-    Notes:
-    ------
-    Standard dSph populations:
-    - Population II (old): [Fe/H] < -1.5 (α-rich, ~10 Gyr)
-    - Intermediate: -1.5 <= [Fe/H] < -0.8
-    - Younger: [Fe/H] >= -0.8 (closer to solar)
-    """
+def classify_metallicity_population(feh, feh_err=None, mode='adaptive', adaptive=True, n_populations=2, print_stats = True):
     feh_valid = feh[~np.isnan(feh)]
-    
     if len(feh_valid) == 0:
         return {'error': 'No valid [Fe/H] measurements'}
-    
+
     result = {
-        'n_total': len(feh),
-        'n_measured': len(feh_valid),
-        'n_missing': np.sum(np.isnan(feh)),
-        'feh_min': np.min(feh_valid),
-        'feh_max': np.max(feh_valid),
-        'feh_median': np.median(feh_valid),
-        'feh_mean': np.mean(feh_valid),
-        'feh_std': np.std(feh_valid),
+        'n_total': len(feh), 'n_measured': len(feh_valid),
+        'feh_min': np.min(feh_valid), 'feh_max': np.max(feh_valid),
+        'feh_median': np.median(feh_valid), 'feh_mean': np.mean(feh_valid),
+        'mode': mode, 'adaptive': adaptive
     }
     
-    # Population definitions
-    pop2_mask = feh_valid < -1.5
-    intermediate_mask = (feh_valid >= -1.5) & (feh_valid < -0.8)
-    younger_mask = feh_valid >= -0.8
+    print(f"   [Fe/H] range: [{result['feh_min']:.2f}, {result['feh_max']:.2f}]")
+    print(f"   Median [Fe/H]: {result['feh_median']:.2f}")
     
-    result['pop2_count'] = np.sum(pop2_mask)
-    result['intermediate_count'] = np.sum(intermediate_mask)
-    result['younger_count'] = np.sum(younger_mask)
-    
-    result['pop2_fraction'] = result['pop2_count'] / result['n_measured']
-    result['intermediate_fraction'] = result['intermediate_count'] / result['n_measured']
-    result['younger_fraction'] = result['younger_count'] / result['n_measured']
-    
+    # ADAPTIV IMMER VERSUCHEN
+    if adaptive:
+        print("   → Computing ADAPTIVE boundaries...")
+        try:
+            finder = PopulationFinder(feh, feh_err)
+            adaptive_boundaries = finder.find_populations(n_populations=n_populations)
+            populations = finder.split_by_boundaries(adaptive_boundaries)
+            result['boundaries'] = {'type': 'adaptive', 'values': adaptive_boundaries}
+            result['populations'] = populations
+            bound_str = ", ".join(f"{b:.3f}" for b in adaptive_boundaries)
+            if print_stats == True:
+                print(f"✅ Adaptive boundaries: [{bound_str}]")
+                print_population_statistics(populations, prefix="   ")
+            
+            return result
+            
+        except Exception as e:
+            print(f"   ⚠️ Adaptive failed ({e}) → Skip fixed!")
+
+    print("   → Using basic statistics (no populations)")
+    result['boundaries'] = {'type': 'none'}
     return result
 
 def estimate_age_from_metallicity(feh, feh_err=None):
@@ -93,82 +146,93 @@ def estimate_age_from_metallicity(feh, feh_err=None):
     
     return age_Gyr
 
-def weight_by_metallicity(feh, method='old_stars', alpha_weight=1.5):
+def weight_by_metallicity(feh, method='old_stars', alpha_weight=1.5, adaptive=False, n_populations=2):
     """
-    Compute star weights based on [Fe/H].
+    Compute star weights based on [Fe/H] - JETZT AUCH ADAPTIV!
     
-    Parameters:
-    -----------
+    Parameters
+    ----------
     feh : array
-        Metallicity [Fe/H] values (may contain NaN)
+        [Fe/H] values (may contain NaN)
     method : str
-        - 'old_stars': Down-weight young stars, up-weight old stars
-        - 'exponential': exp((feh + 2.0) / 0.5) normalization
-        - 'none': All stars equal weight
+        'old_stars', 'exponential', 'none'
     alpha_weight : float
-        Strength of weighting (only for 'old_stars')
-        
-    Returns:
-    --------
+        Strength (1.2-2.0)
+    adaptive : bool  ← NEU!
+        True: Verwende PopulationFinder-Grenzen
+        False: Feste Grenzen (-1.5/-0.8)
+    n_populations : int
+        Für adaptive=True (default=2)
+    
+    Returns
+    -------
     weights : array
-        Normalized weights (sum = N_stars)
+    boundaries : list  ← NEU!
+        Gefundene Grenzen [z.B. -1.85]
+    populations : dict
+        Populations-Info
     """
     N = len(feh)
     weights = np.ones(N)
     
     if method == 'none':
-        return weights
+        return weights, [-1.5], {}
     
-    # Mask of valid metallicity measurements
     valid_mask = ~np.isnan(feh)
+    feh_val = feh[valid_mask]
+    
+    boundaries = [-1.5, -0.8]  # Default feste Grenzen
+    populations = {}
+    
+    if adaptive and np.sum(valid_mask) >= 10:
+        print("⚙️ Computing ADAPTIVE boundaries for weighting...")
+        try:
+            finder = PopulationFinder(feh)
+            boundaries = finder.find_populations(n_populations=n_populations)
+            populations = finder.split_by_boundaries(boundaries)
+            print(f"   Adaptive boundaries: {boundaries}")
+        except:
+            print("⚠️ Adaptive failed → Using fixed boundaries")
     
     if method == 'old_stars':
-        # Old, metal-poor stars get weight > 1
-        # Young, metal-rich stars get weight < 1
-        # [Fe/H] < -1.5: weight = alpha_weight
-        # [Fe/H] > -0.8: weight = 1/alpha_weight
-        # Linear interpolation between
-        
-        feh_val = feh[valid_mask]
         w_valid = np.ones(len(feh_val))
         
-        # Old population
-        old_mask = feh_val < -1.5
-        w_valid[old_mask] = alpha_weight
+        # ADAPTIV: Nutze gefundene Grenzen
+        n_bounds = len(boundaries)
+        all_bounds = [-np.inf] + boundaries + [np.inf]
         
-        # Intermediate
-        inter_mask = (feh_val >= -1.5) & (feh_val < -0.8)
-        w_valid[inter_mask] = np.interp(
-            feh_val[inter_mask],
-            [-1.5, -0.8],
-            [alpha_weight, 1.0/alpha_weight]
-        )
-        
-        # Young
-        young_mask = feh_val >= -0.8
-        w_valid[young_mask] = 1.0 / alpha_weight
+        for i in range(len(all_bounds)):
+            lo, hi = all_bounds[i], all_bounds[i+1]
+            pop_mask = (feh_val >= lo) & (feh_val < hi)
+            
+            if i == 0:  # ÄLTESTE Population
+                w_valid[pop_mask] = alpha_weight ** (1 + i)
+            elif i == len(all_bounds) - 2:  # JÜNGSSTE
+                w_valid[pop_mask] = 1.0 / alpha_weight ** (1 + i)
+            else:  # Intermediate: Linear Interpolation
+                w_valid[pop_mask] = np.interp(feh_val[pop_mask], [lo, hi], 
+                                            [alpha_weight ** i, 1.0 / alpha_weight ** i])
         
         weights[valid_mask] = w_valid
         
-        # Missing [Fe/H]: Use median weight
+        # NaN: Median-Gewicht
         if np.any(~valid_mask):
-            median_weight = np.median(w_valid)
-            weights[~valid_mask] = median_weight
+            weights[~valid_mask] = np.median(w_valid)
     
     elif method == 'exponential':
-        # Exponential weighting: prefer metal-poor stars
-        feh_val = feh[valid_mask]
+        # Exponential immer gleich (unabhängig von Grenzen)
         weights[valid_mask] = np.exp((feh_val + 2.0) / 0.5)
-        
-        # Missing values
         if np.any(~valid_mask):
-            median_weight = np.median(weights[valid_mask])
-            weights[~valid_mask] = median_weight
+            weights[~valid_mask] = np.median(weights[valid_mask])
     
-    # Normalize to sum = N
+    # Normalisiere: mean(weights) = 1
     weights = weights / np.mean(weights)
     
-    return weights
+    print(f"   Weights: [{weights.min():.2f}, {weights.max():.2f}] (mean={weights.mean():.2f})")
+    if adaptive:
+        print(f"   Populations: {len(populations)}")
+    
+    return weights, boundaries, populations
 
 def apply_weighted_jeans(r_proj, v_los_centered, dv_los, weights, 
                         r_pl, bounds, q=0.7):
@@ -346,43 +410,95 @@ def combine_bin_results_bayesian(bin_results, method='evidence'):
 # ============================================================
 # POPULATION-SEPARATED ANALYSIS
 # ============================================================
-
-def split_by_metallicity_populations(data, pop_edges=None):
+def split_by_metallicity_populations(data, pop_edges=None, adaptive=False, n_populations=2):
     """
     Split stars into distinct metallicity populations.
     
     Parameters:
     -----------
     data : dict
-        Data dict with 'feh' key
-    pop_edges : list of tuples or None
-        Population boundaries, e.g. [(-inf, -2.0), (-2.0, -1.5), (-1.5, inf)]
-        If None, uses standard dSph populations
-        
+        Data dictionary with 'feh' key
+    pop_edges : list, optional
+        Fixed boundaries (old method, ignored if adaptive=True)
+    adaptive : bool
+        Use adaptive boundary finding (GMM/K-means consensus)
+    n_populations : int
+        2 or 3 (only if adaptive=True)
+    
     Returns:
     --------
-    dict : Population masks and statistics
+    dict : populations {pop_id: {mask, boundaries, feh_mean, ...}}
     """
-    feh = data.get('feh')
-    if feh is None:
-        return {'error': 'No metallicity data'}
     
+    feh = data.get('feh')
+    
+    if feh is None:
+        print("⚠️ Warning: No 'feh' key in data dictionary")
+        return {}
+    
+    feh = np.asarray(feh)
+    feh_valid = ~np.isnan(feh)
+    
+    if np.sum(feh_valid) == 0:
+        print(f"⚠️ Warning: All [Fe/H] values are NaN - no populations to create")
+        return {}
+    
+    # ADAPTIVE METHOD (NEW)
+    if adaptive:
+        try:
+            finder = PopulationFinder(feh, feh_err_array=data.get('feh_error', None))
+            boundaries = finder.find_populations(n_populations=n_populations, method='auto')
+            
+            # Create mask dict for all feh values (not just valid)
+            populations = {}
+            all_boundaries = [-np.inf] + sorted(boundaries) + [np.inf]
+            
+            for pop_id in range(len(boundaries) + 1):
+                lo = all_boundaries[pop_id]
+                hi = all_boundaries[pop_id + 1]
+                
+                # Apply mask to original (full) feh array
+                pop_mask = (feh >= lo) & (feh < hi) & feh_valid
+                n_stars = np.sum(pop_mask)
+                
+                if n_stars == 0:
+                    continue
+                
+                feh_pop = feh[pop_mask]
+                
+                populations[pop_id] = {
+                    'mask': pop_mask,
+                    'boundaries': (lo, hi),
+                    'feh_min': float(np.nanmin(feh_pop)),
+                    'feh_max': float(np.nanmax(feh_pop)),
+                    'feh_mean': float(np.nanmean(feh_pop)),
+                    'feh_median': float(np.nanmedian(feh_pop)),
+                    'n_stars': int(n_stars),
+                    'fraction': float(n_stars / np.sum(feh_valid)),
+                    'label': f'Pop {pop_id}: [{lo:.2f}, {hi:.2f})'
+                }
+            
+            print(f"✅ Adaptive boundaries: {[f'{b:.3f}' for b in boundaries]}")
+            return populations
+        
+        except Exception as e:
+            print(f"⚠️ Adaptive method failed ({e}), falling back to fixed boundaries")
+    
+    # FIXED METHOD (OLD - DEFAULT)
     if pop_edges is None:
-        # Standard dSph populations
         pop_edges = [
-            (-np.inf, -2.0),      # Extremely old
-            (-2.0, -1.5),         # Old, Population II
-            (-1.5, -0.8),         # Intermediate
-            (-0.8, np.inf)        # Younger/metal-rich
+            (-np.inf, -2.0),
+            (-2.0, -1.5),
+            (-1.5, -0.8),
+            (-0.8, np.inf)
         ]
     
     populations = {}
-    feh_valid = ~np.isnan(feh)
     
     for i, (lo, hi) in enumerate(pop_edges):
         pop_mask = (feh >= lo) & (feh < hi) & feh_valid
-        
         n_stars = np.sum(pop_mask)
+        
         if n_stars == 0:
             continue
         
@@ -391,72 +507,58 @@ def split_by_metallicity_populations(data, pop_edges=None):
         populations[i] = {
             'mask': pop_mask,
             'feh_range': (lo, hi),
-            'feh_min': feh_pop.min(),
-            'feh_max': feh_pop.max(),
-            'feh_mean': feh_pop.mean(),
-            'feh_median': np.median(feh_pop),
-            'n_stars': n_stars,
-            'fraction': n_stars / np.sum(feh_valid),
+            'feh_min': float(np.nanmin(feh_pop)),
+            'feh_max': float(np.nanmax(feh_pop)),
+            'feh_mean': float(np.nanmean(feh_pop)),
+            'feh_median': float(np.nanmedian(feh_pop)),
+            'n_stars': int(n_stars),
+            'fraction': float(n_stars / np.sum(feh_valid)),
             'label': f'[Fe/H] ∈ [{lo:.1f}, {hi:.1f})'
         }
     
+    if len(populations) == 0:
+        print(f"⚠️ Warning: No populations found in data")
+        return {}
+    
     return populations
 
-def analyze_populations_separately(data, galaxy_key, populations, 
-                                  fit_func=None, config=None):
-    """
-    Perform Jeans analysis for each population separately.
-    """
+
+def analyze_populations_separately(data, galaxy_key, populations, fit_func=None, config=None):
     pop_results = {}
     
     for pop_id, pop_info in populations.items():
         mask = pop_info['mask']
         n_stars = pop_info['n_stars']
         
-        print(f"\n  Population {pop_id}: {pop_info['label']}")
-        print(f"    {n_stars} stars ({100*pop_info['fraction']:.1f}%)")
-        print(f"    [Fe/H] range: [{pop_info['feh_min']:.2f}, {pop_info['feh_max']:.2f}]")
+        print(f"   Pop {pop_id} ({pop_info['label']}): {n_stars} stars [{pop_info['feh_min']:.2f}, {pop_info['feh_max']:.2f}]")
         
         if n_stars < 10:
-            print(f"    ⚠️  Too few stars, skipping fit")
+            print(f"   ⚠️ Skip: Too few stars (<10)")
             continue
         
-        # Extract population data
         r_proj_pop = data['r_proj'][mask]
         v_los_pop = data['v_los_centered'][mask]
         dv_los_pop = data['dv_los'][mask]
         
-        # Perform fit
         try:
-            if fit_func is None:
-                print("    Warning: fit_func not provided")
-                continue
+            res_pop = fit_func(r_proj_pop, v_los_pop, data['r_pl'], config['bounds'],
+                             r_proj_pop.min(), r_proj_pop.max(), delta_v=dv_los_pop,
+                             q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42)
             
-            res_pop = fit_func(
-                r_proj_pop, v_los_pop, data['r_pl'],
-                config['bounds'],
-                r_proj_pop.min(), r_proj_pop.max(),
-                delta_v=dv_los_pop,
-                q=config['q'],
-                max_runtime=120,
-                maxiter=20,
-                seed=42 + pop_id
-            )
-            
-            pop_results[pop_id] = {
-                'pop_info': pop_info,
-                'fit_result': res_pop,
-                'r_proj': r_proj_pop,
-                'v_los': v_los_pop,
-                'dv_los': dv_los_pop
-            }
-            
-            print(f"    ✓ Fit successful")
-        
+            if res_pop.success:
+                pop_results[pop_id] = {
+                    'pop_info': pop_info, 'fit_result': res_pop,
+                    'r_proj': r_proj_pop, 'v_los': v_los_pop, 'dv_los': dv_los_pop
+                }
+                print(f"   ✅ Fit successful")
+            else:
+                print(f"   ⚠️ Fit failed")
+                
         except Exception as e:
-            print(f"    ✗ Fit failed: {e}")
+            print(f"   💥 Fit error: {e}")
             continue
     
+    print(f"   → {len(pop_results)}/{len(populations)} successful fits")
     return pop_results
 
 # ============================================================
@@ -508,20 +610,24 @@ def plot_metallicity_diagnostics(data, galaxy_name='Galaxy'):
                   alpha=0.5, s=30, c=feh_valid, cmap='RdYlBu_r')
         
         # Binned mean
-        n_bins = 5
-        feh_bins = np.linspace(feh_valid.min(), feh_valid.max(), n_bins+1)
-        bin_centers = (feh_bins[:-1] + feh_bins[1:]) / 2
-        bin_sigma = []
-        
-        for i in range(n_bins):
-            mask = (feh_valid >= feh_bins[i]) & (feh_valid < feh_bins[i+1])
-            if np.sum(mask) > 0:
-                bin_sigma.append(np.mean(sigma_los_star[~np.isnan(feh)][mask]))
-            else:
-                bin_sigma.append(np.nan)
-        
-        ax.plot(bin_centers, bin_sigma, 'r-o', linewidth=2, 
-                markersize=8, label='Binned mean')
+        bin_centers = []
+        bin_means = []
+        bin_stds = []
+        bin_ns = []
+        for i in range(10):
+            sigma_in_bin = sigma_los_star[~np.isnan(feh)]
+            bin_centers.append((feh_valid[i] + feh_valid[i+1])/2)
+            bin_means.append(np.mean(sigma_in_bin))
+            bin_stds.append(np.std(sigma_in_bin))
+            bin_ns.append(len(sigma_in_bin))
+
+        bin_centers = np.array(bin_centers)
+        bin_means = np.array(bin_means)
+        bin_stds = np.array(bin_stds)
+        bin_ns = np.array(bin_ns)
+        bin_errs = bin_stds / np.sqrt(bin_ns)  # Standard Error
+
+        ax.errorbar(bin_centers, bin_means, yerr=bin_errs, fmt='ro', markersize=8, capsize=5, label='Binned mean ± SE', linewidth=2)
         
         ax.set_xlabel('[Fe/H]')
         ax.set_ylabel('|v_los| [km/s]')
@@ -544,178 +650,323 @@ def plot_metallicity_diagnostics(data, galaxy_name='Galaxy'):
     plt.tight_layout()
     plt.show()
 
-def plot_population_spatial_distribution(data, populations, galaxy_name='Galaxy'):
+
+def plot_population_spatial_distribution(data, populations, galaxy_name='Galaxy', 
+                                        show_info=True, figsize=None):
     """
     Plot spatial distribution of different metallicity populations.
+    
+    Parameters:
+    -----------
+    data : dict
+        Data dictionary with 'r_proj', 'ra', 'dec' keys
+    populations : dict
+        From split_by_metallicity_populations()
+    galaxy_name : str
+        Galaxy name for title
+    show_info : bool
+        Show population statistics on plot
+    figsize : tuple
+        Figure size (auto-calculated if None)
     """
-    if 'r_proj' not in data or 'ra' not in data:
-        print("Missing spatial data")
+    
+    # ✅ BUGFIX: Check if populations exist
+    if not populations or len(populations) == 0:
+        print(f"⚠️ Warning: No populations to plot (empty dict)")
         return
     
-    fig, axes = plt.subplots(1, len(populations), figsize=(4*len(populations), 4))
-    if len(populations) == 1:
+    # ✅ BUGFIX: Check if r_proj exists
+    if 'r_proj' not in data:
+        print("⚠️ Warning: Missing 'r_proj' data in data dictionary")
+        return
+    
+    n_pops = len(populations)
+    
+    # Auto-size figure based on number of populations
+    if figsize is None:
+        figsize = (5 * n_pops, 5)
+    
+    fig, axes = plt.subplots(1, n_pops, figsize=figsize)
+    
+    # ✅ BUGFIX: axes must always be iterable
+    if n_pops == 1:
         axes = [axes]
     
-    colors = plt.cm.viridis(np.linspace(0, 1, len(populations)))
+    colors = plt.cm.viridis(np.linspace(0, 1, n_pops))
     
-    for ax, (pop_id, pop_info) in zip(axes, sorted(populations.items())):
+    print(f"\n{'='*70}")
+    print(f"📊 Spatial Distribution: {galaxy_name} ({n_pops} populations)")
+    print(f"{'='*70}\n")
+    
+    for color_idx, (pop_id, pop_info) in enumerate(sorted(populations.items())):
+        ax = axes[color_idx]
+        color = colors[color_idx]
+        
         mask = pop_info['mask']
+        n_pop_stars = pop_info['n_stars']
+        feh_mean = pop_info['feh_mean']
+        feh_min = pop_info['feh_min']
+        feh_max = pop_info['feh_max']
         
-        # Calculate projected coordinates from ra, dec
-        ra0 = data.get('ra_center', np.median(data['ra']))
-        dec0 = data.get('dec_center', np.median(data['dec']))
-        distance = data.get('distance_kpc', 100)  # Default if not provided
+        print(f"Population {pop_id}:")
+        print(f"  [Fe/H] = {feh_mean:.3f} dex (range: {feh_min:.3f} to {feh_max:.3f})")
+        print(f"  N = {n_pop_stars} stars ({100*pop_info['fraction']:.1f}%)")
         
-        delta_ra = (data['ra'][mask] - ra0) * 60 * np.cos(np.radians(dec0))
-        delta_dec = (data['dec'][mask] - dec0) * 60
+        # ✅ Try to use real coordinates, fallback to synthetic
+        use_synthetic = False
         
-        # Convert arcmin to kpc
-        delta_ra_kpc = delta_ra * distance * np.tan(np.radians(1/60))
-        delta_dec_kpc = delta_dec * distance * np.tan(np.radians(1/60))
+        if 'ra' in data and 'dec' in data and 'ra_center' in data and 'dec_center' in data:
+            try:
+                ra0 = data['ra_center']
+                dec0 = data['dec_center']
+                distance = data.get('distance_kpc', 100)
+                
+                ra_pop = data['ra'][mask]
+                dec_pop = data['dec'][mask]
+                
+                # Calculate differences in arcmin
+                delta_ra = (ra_pop - ra0) * 60 * np.cos(np.radians(dec0))
+                delta_dec = (dec_pop - dec0) * 60
+                
+                # Convert to kpc
+                delta_ra_kpc = delta_ra * distance * np.tan(np.radians(1/60))
+                delta_dec_kpc = delta_dec * distance * np.tan(np.radians(1/60))
+                
+                print(f"  ✓ Using real RA/Dec coordinates")
+                
+            except (TypeError, KeyError, IndexError) as e:
+                print(f"  ℹ️ Real coordinates failed, using synthetic")
+                use_synthetic = True
+        else:
+            use_synthetic = True
         
-        ax.scatter(delta_ra_kpc, delta_dec_kpc, s=40, alpha=0.6, 
-                  color=colors[pop_id], edgecolor='black', linewidth=0.5,
-                  label=f"{pop_info['n_stars']} stars")
+        # Fallback: Synthetic coordinates from r_proj
+        if use_synthetic:
+            r_pop = data['r_proj'][mask]
+            np.random.seed(int(pop_id))
+            theta = np.random.uniform(0, 2*np.pi, len(r_pop))
+            delta_ra_kpc = r_pop * np.cos(theta)
+            delta_dec_kpc = r_pop * np.sin(theta)
+            print(f"  ℹ️ Using synthetic coordinates from r_proj")
         
+        # ========== SCATTER PLOT ==========
+        ax.scatter(delta_ra_kpc, delta_dec_kpc, s=50, alpha=0.6,
+                  color=color, edgecolor='black', linewidth=0.5,
+                  label=f"{n_pop_stars} stars")
+        
+        # ========== COORDINATE AXES ==========
         ax.axhline(0, color='gray', lw=0.5, ls='--', alpha=0.5)
         ax.axvline(0, color='gray', lw=0.5, ls='--', alpha=0.5)
         
-        ax.set_xlabel('Δ RA [kpc]')
-        ax.set_ylabel('Δ Dec [kpc]')
-        ax.set_title(f"{pop_info['label']}")
+        # ========== LABELS & FORMATTING ==========
+        ax.set_xlabel('Δ RA [kpc]', fontsize=11, fontweight='bold')
+        ax.set_ylabel('Δ Dec [kpc]', fontsize=11, fontweight='bold')
+        
+        # ========== TITLE WITH [Fe/H] INFO ==========
+        title_text = f"Pop {pop_id}\n[Fe/H] = {feh_mean:.3f} dex"
+        if show_info:
+            title_text += f"\n({100*pop_info['fraction']:.0f}%)"
+        
+        ax.set_title(title_text, fontsize=12, fontweight='bold', 
+                    bbox=dict(boxstyle='round', facecolor=color, alpha=0.3))
+        
         ax.axis('equal')
-        ax.grid(alpha=0.2)
-        ax.legend()
+        ax.grid(True, alpha=0.2, linestyle=':')
+        ax.legend(fontsize=10, loc='upper right')
+        
+        # ========== STYLING ==========
+        for spine in ax.spines.values():
+            spine.set_edgecolor(color)
+            spine.set_linewidth(2)
     
-    fig.suptitle(f'{galaxy_name}: Spatial Distribution by Metallicity', 
-                 fontsize=14, fontweight='bold')
+    # ========== OVERALL FIGURE INFO ==========
+    fig.suptitle(f'{galaxy_name}: Spatial Distribution by Metallicity',
+                fontsize=14, fontweight='bold', y=1.02)
+    
     plt.tight_layout()
     plt.show()
+    
+    print(f"{'='*70}\n")
 
-def plot_population_kinematics(data, populations, galaxy_name='Galaxy'):
-    """
-    Compare kinematic properties across populations.
-    """
-    fig, axes = plt.subplots(2, 2, figsize=(12, 10))
-    fig.suptitle(f'{galaxy_name}: Kinematics by Metallicity', 
-                 fontsize=14, fontweight='bold')
+
+def plot_population_kinematics(data, populations, galaxy_name, config, full_results):
     
-    colors = plt.cm.viridis(np.linspace(0, 1, len(populations)))
+    n_pops = len(populations)
+    colors = plt.cm.viridis(np.linspace(0, 1, n_pops))
+    combined = full_results.get('combined_results', {})
+
+    # === FIG 1: σ_los(r) PROFILES (wie bisher) ===
+    fig1, axes1 = plt.subplots(1, n_pops + 1, figsize=(6*(n_pops+1), 6))
+    if n_pops + 1 == 1: axes1 = [axes1]
     
-    # 1. Velocity vs radius
-    ax = axes[0, 0]
-    for (pop_id, pop_info), color in zip(sorted(populations.items()), colors):
-        mask = pop_info['mask']
-        ax.scatter(data['r_proj'][mask], np.abs(data['v_los_centered'][mask]),
-                  s=30, alpha=0.5, color=color, label=f"Pop {pop_id}")
-    ax.set_xlabel('Projected Radius [kpc]')
-    ax.set_ylabel('|v_los| [km/s]')
-    ax.set_xscale('log')
-    ax.legend()
-    ax.grid(alpha=0.3)
-    ax.set_title('Velocity vs Radius')
+    r_smooth = np.logspace(-1.5, np.log10(data['r_proj'].max()*2), 100)
     
-    # 2. Velocity histogram
-    ax = axes[0, 1]
-    for (pop_id, pop_info), color in zip(sorted(populations.items()), colors):
-        mask = pop_info['mask']
-        v_pop = data['v_los_centered'][mask]
-        ax.hist(v_pop, bins=15, alpha=0.5, label=f"Pop {pop_id}", 
-               color=color, edgecolor='black')
-    ax.set_xlabel('v_los [km/s]')
-    ax.set_ylabel('Count')
-    ax.legend()
-    ax.grid(alpha=0.3)
-    ax.set_title('Velocity Distribution')
-    
-    # 3. Dispersion profile (binned)
-    ax = axes[1, 0]
-    n_r_bins = 4
-    for (pop_id, pop_info), color in zip(sorted(populations.items()), colors):
+    for i, (pop_id, pop_info) in enumerate(sorted(populations.items())):
         mask = pop_info['mask']
         r_pop = data['r_proj'][mask]
         v_pop = data['v_los_centered'][mask]
-        
-        if len(r_pop) < n_r_bins:
-            print(f"Population {pop_id}: Too few stars for radial binning")
-            continue
-        
-        r_bins = np.logspace(np.log10(r_pop.min()), np.log10(r_pop.max()), n_r_bins+1)
-        r_centers = (r_bins[:-1] * r_bins[1:])**0.5
-        sigma_binned = []
-        
-        for r_lo, r_hi in zip(r_bins[:-1], r_bins[1:]):
-            mask_r = (r_pop >= r_lo) & (r_pop < r_hi)
-            if np.sum(mask_r) > 2:
-                sigma_binned.append(np.std(v_pop[mask_r]))
-            else:
-                sigma_binned.append(np.nan)
-        
-        ax.plot(r_centers, sigma_binned, 'o-', color=color, 
-               linewidth=2, markersize=6, label=f"Pop {pop_id}")
-    
-    ax.set_xlabel('Projected Radius [kpc]')
-    ax.set_ylabel('σ_los [km/s]')
-    ax.set_xscale('log')
-    ax.legend()
-    ax.grid(alpha=0.3)
-    ax.set_title('Velocity Dispersion Profile')
-    
-    # 4. Error distribution
-    ax = axes[1, 1]
-    for (pop_id, pop_info), color in zip(sorted(populations.items()), colors):
-        mask = pop_info['mask']
         dv_pop = data['dv_los'][mask]
-        ax.scatter(data['r_proj'][mask], dv_pop, s=20, alpha=0.4, 
-                  color=color, label=f"Pop {pop_id}")
-    ax.set_xlabel('Projected Radius [kpc]')
-    ax.set_ylabel('v_los error [km/s]')
-    ax.set_xscale('log')
-    ax.legend()
-    ax.grid(alpha=0.3)
-    ax.set_title('Measurement Uncertainty')
+        
+        # Binned σ_los
+        nbins_pop = max(3, int(np.sqrt(len(r_pop))))
+        r_obs, sigma_obs, _, sigma_err, _ = calculate_sigma_los_radial(
+            r_pop, v_pop, dv_pop, nbins=nbins_pop
+        )
+        axes1[i].errorbar(r_obs, sigma_obs, yerr=sigma_err, fmt='o', 
+                         color=colors[i], capsize=5, label=f'Pop {pop_id}')
+        
+        # Fit curve (falls vorhanden)
+        if pop_id in full_results.get('pop_results', {}):
+            fit_res = full_results['pop_results'][pop_id]['fit_result']
+            rho0, rs, gamma, beta = to_physical_space(fit_res.x)
+            sigma_fit = sigma_los_vectorized(r_smooth, rho0, rs, gamma, data['r_pl'], beta, config['q'])
+            axes1[i].plot(r_smooth, sigma_fit, '-', color=colors[i], lw=3, 
+                         label=f'Fit ρ₀={rho0:.1e}')
+        
+        axes1[i].set_xscale('log')
+        axes1[i].set_xlabel('r_proj [kpc]')
+        axes1[i].set_ylabel('σ_los [km/s]')
+        axes1[i].set_title(f'Pop {pop_id} FeH={pop_info["feh_mean"]:.2f}')
+        axes1[i].grid(alpha=0.3)
+        axes1[i].legend()
     
+    # Combined (rechts)
+    r_total_obs, sigma_total_obs, _, sigma_total_err, _ = calculate_sigma_los_radial(
+        data['r_proj'], data['v_los_centered'], data['dv_los'], nbins=10
+    )
+    axes1[-1].errorbar(r_total_obs, sigma_total_obs, yerr=sigma_total_err, fmt='o', 
+                      color='darkgreen', capsize=6, label='Total Observed')
+    if combined:
+        rho0_c, rs_c, gamma_c, beta_c = combined['rho0'], combined['rs'], combined['gamma'], combined['beta']
+        sigma_c = sigma_los_vectorized(r_smooth, rho0_c, rs_c, gamma_c, data['r_pl'], beta_c, config['q'])
+        axes1[-1].plot(r_smooth, sigma_c, 'k-', lw=4, label=f'Combined ρ₀={rho0_c:.1e}')
+    axes1[-1].set_xscale('log')
+    axes1[-1].set_xlabel('r_proj [kpc]')
+    axes1[-1].set_ylabel('σ_los [km/s]')
+    axes1[-1].set_title('COMBINED')
+    axes1[-1].grid(alpha=0.3)
+    axes1[-1].legend()
+    fig1.suptitle(f'{galaxy_name}: σ_los(r) by Population', fontsize=16)
+    plt.tight_layout()
+    plt.show()
+    
+    # === FIG 2: VELOCITY DISTRIBUTIONS ===
+    fig2, ax2 = plt.subplots(1, 1, figsize=(8, 6))
+    colors = plt.cm.viridis(np.linspace(0, 1, n_pops))
+    for i, (popid, popinfo) in enumerate(sorted(populations.items())):
+        mask = popinfo['mask']
+        vpop = data['v_los_centered'][mask]
+        ax2.hist(vpop, bins=30, alpha=0.6, color=colors[i], edgecolor='black', density=True, 
+                 label=f'Pop {popid} (FeH={popinfo["fehmean"]:.2f}, N={len(vpop)})')
+        ax2.axvline(np.mean(vpop), color=colors[i], lw=2, ls='--', alpha=0.8)
+        ax2.axvline(np.median(vpop), color=colors[i], lw=2, ls='-', alpha=0.8)
+    ax2.set_xlabel('v_los [km/s]')
+    ax2.set_ylabel('Density')
+    ax2.set_title('All Populations v_los Distributions (overlaid)')
+    ax2.grid(alpha=0.3)
+    ax2.legend()
+    plt.tight_layout()
+    plt.show()
+    
+    # === FIG 3: r vs v_los SCATTER ===
+    fig3, ax3 = plt.subplots(1, 1, figsize=(8, 6))
+    colors = plt.cm.viridis(np.linspace(0, 1, n_pops))
+    for i, (popid, popinfo) in enumerate(sorted(populations.items())):
+        mask = popinfo['mask']
+        rpop = data['rproj'][mask]
+        vpop = data['vloscentered'][mask]
+        ax3.scatter(rpop, vpop, s=15, alpha=0.6, c=[colors[i]], label=f'Pop {popid} (FeH={popinfo["fehmean"]:.2f})', edgecolors='none')
+    ax3.set_xscale('log')
+    ax3.set_xlabel('r_proj [kpc]')
+    ax3.set_ylabel('v_los [km/s]')
+    ax3.set_title('All Populations (overlaid)')
+    ax3.grid(alpha=0.3)
+    ax3.legend()
     plt.tight_layout()
     plt.show()
 
-def plot_weight_comparison(feh, methods=['none', 'old_stars', 'exponential']):
+
+
+
+
+
+def print_population_statistics(populations, galaxy_name="Galaxy", prefix=""):
+    """Pretty-print population statistics table. NEU: Mit Prefix!"""
+    print(f"{prefix}{'='*80}")
+    print(f"{prefix}POPULATION STATISTICS: {galaxy_name}")
+    print(f"{prefix}{'='*80}")
+    print(f"{prefix}{'Pop':<4} {'[Fe/H] mean':<12} {'Range':<18} {'N stars':<8} {'%':<6}")
+    print(f"{prefix}{'-'*80}")
+    
+    for pop_id in sorted(populations.keys()):
+        pop = populations[pop_id]
+        print(f"{prefix}{pop_id:<4d} {pop['feh_mean']:<12.3f} "
+              f"[{pop['feh_min']:<6.3f}, {pop['feh_max']:<6.3f}] "
+              f"{pop['n_stars']:<8d} {100*pop['fraction']:<6.1f}%")
+    
+    print(f"{prefix}{'='*80}")
+
+
+def plot_weight_comparison(feh, boundaries=None, methods=['none', 'old_stars'], 
+                          alpha_weight=1.5, figsize=(12, 5)):
     """
-    Compare different weighting schemes visually.
+    Plot_weights mit ADAPTIVEN Grenzen (boundaries aus PopulationFinder)!
+    
+    Parameters
+    ----------
+    feh : array
+        [Fe/H] Werte
+    boundaries : list  ← NEU!
+        Adaptive Grenzen z.B. [-1.85] aus weight_by_metallicity
+    methods : list
+        'none', 'old_stars' (mit boundaries)
     """
     feh_valid = feh[~np.isnan(feh)]
     n_methods = len(methods)
     
-    fig, axes = plt.subplots(1, n_methods, figsize=(5*n_methods, 4))
+    fig, axes = plt.subplots(1, n_methods, figsize=figsize)
     if n_methods == 1:
         axes = [axes]
     
     for ax, method in zip(axes, methods):
-        w = weight_by_metallicity(feh, method=method, alpha_weight=1.5)
+        if method == 'none':
+            w = np.ones_like(feh_valid)
+            title = 'Equal Weights'
+        else:  # old_stars mit adaptiven Grenzen!
+            w, _, _ = weight_by_metallicity(
+                feh, method='old_stars', alpha_weight=alpha_weight, 
+                adaptive=True if boundaries is None else False  # boundaries vorgegeben
+            )
+            title = f'Old Stars (α={alpha_weight})'
+            if boundaries:
+                title += f'\nBoundaries: {boundaries}'
+        
         w_valid = w[~np.isnan(feh)]
         
-        # Scatter plot
-        scatter = ax.scatter(feh_valid, w_valid, c=w_valid, s=60, 
-                           cmap='RdYlGn', alpha=0.7, edgecolor='black', linewidth=0.5)
+        # Scatter
+        scatter = ax.scatter(feh_valid, w_valid, c=w_valid, s=60, cmap='RdYlGn_r', 
+                           alpha=0.7, edgecolor='black', lw=0.5)
         
-        ax.axhline(1.0, color='red', linestyle='--', linewidth=1.5, alpha=0.7, label='Equal weight')
-        ax.axhline(w_valid.mean(), color='blue', linestyle=':', linewidth=1.5, alpha=0.7, 
-                  label=f'Mean: {w_valid.mean():.3f}')
+        # Hilfslinien
+        ax.axhline(1.0, color='red', ls='--', lw=2, alpha=0.8, label='w=1.0')
+        ax.axhline(w_valid.mean(), color='blue', ls=':', lw=2, alpha=0.8, 
+                  label=f'Mean={w_valid.mean():.2f}')
         
-        # Add population zones
-        ax.axvspan(-np.inf, -1.5, alpha=0.1, color='blue', label='Pop II ([Fe/H]<-1.5)')
-        ax.axvspan(-1.5, -0.8, alpha=0.1, color='gray', label='Intermediate')
-        ax.axvspan(-0.8, np.inf, alpha=0.1, color='orange', label='Younger')
+        # ADAPTIVE Grenzen markieren
+        if boundaries:
+            for b in boundaries:
+                ax.axvline(b, color='orange', ls='-', lw=2, alpha=0.8, 
+                          label=f'{b:.2f}')
         
         ax.set_xlabel('[Fe/H]')
         ax.set_ylabel('Weight')
-        ax.set_title(f'Method: {method}')
-        ax.set_ylim([0.3, 3.0])
-        ax.grid(alpha=0.3, which='both')
-        ax.legend(fontsize=8, loc='best')
-        
-        plt.colorbar(scatter, ax=ax, label='Weight value')
+        ax.set_title(title, fontweight='bold')
+        ax.set_ylim([0.2, 3.5])
+        ax.grid(alpha=0.3)
+        ax.legend(fontsize=9)
+        plt.colorbar(scatter, ax=ax, label='Weight')
     
-    fig.suptitle('Weighting Scheme Comparison', fontsize=14, fontweight='bold')
+    fig.suptitle(f'Adaptive Weighting Schemes | N={len(feh_valid)} stars', fontsize=14)
     plt.tight_layout()
     plt.show()
 
@@ -745,205 +996,204 @@ def sigma_los_hierarchical(r, feh, rho0, rs, gamma, beta, r_pl,
 # INTEGRATION WITH EXISTING CODE
 # ============================================================
 
-def extend_data_with_metallicity(data, feh_array, feh_err_array):
-    """
-    Add metallicity information to existing data dict.
-    """
-    data['feh'] = feh_array
-    data['feh_error'] = feh_err_array
+def combine_population_results(pop_results, method='evidence'):
+    if len(pop_results) == 0:
+        raise ValueError("No population results to combine!")
     
-    # Metallicity statistics
-    pop_info = classify_metallicity_population(feh_array, feh_err_array)
-    data['metallicity_info'] = pop_info
+    pop_ids = sorted(pop_results.keys())
+    n_pops = len(pop_ids)
     
-    return data
-
-def analyze_galaxy_with_metallicity(data, galaxy_key, data_format='keck',
-                                   plot=True, metallicity_method='weighted',
-                                   config=None, fit_dark_matter=None):
-    """
-    Extended analyze_galaxy with metallicity integration.
+    # Extrahiere Parameter aus erfolgreichen Fits
+    rho0_list, rs_list, gamma_list, beta_list, logL_list, n_stars_list = [], [], [], [], [], []
     
-    Parameters:
-    -----------
-    data : dict
-        Data dictionary from load_keck_data or load_mmfs_data (with 'feh' key)
-    galaxy_key, data_format : str
-        Standard Jeans analysis parameters
-    plot : bool
-        Generate diagnostic plots
-    metallicity_method : str
-        - 'weighted': Use metallicity-weighted Jeans analysis (recommended)
-        - 'populations': Separate populations with shared DM profile
-        - 'binned': Separate analysis per [Fe/H] bin with Bayesian combination
-        - 'hierarchical': Model σ([Fe/H])
-        - 'none': Ignore metallicity (baseline)
-    config : dict
-        Galaxy configuration
-    fit_dark_matter : callable
-        Your existing fit_dark_matter function
+    for pop_id in pop_ids:
+        fit_result = pop_results[pop_id]['fit_result']
+        pop_info = pop_results[pop_id]['pop_info']
         
-    Returns:
-    --------
-    dict : Standard results + metallicity-specific results
-    """
+        rho0, rs, gamma, beta = to_physical_space(fit_result.x)
+        rho0_list.append(rho0)
+        rs_list.append(rs)
+        gamma_list.append(gamma)
+        beta_list.append(beta)
+        logL_list.append(fit_result.fun)  # Negative log-likelihood
+        n_stars_list.append(pop_info['n_stars'])
     
-    print(f"\n{'='*60}")
-    print(f" JEANS ANALYSIS WITH METALLICITY: {galaxy_key}")
-    print(f" Method: {metallicity_method}")
-    print(f"{'='*60}\n")
+    # Gewichte berechnen
+    if method == 'evidence':
+        logL_array = np.array(logL_list)
+        evidence_weights = np.exp(logL_array - np.max(logL_array))  # Stabilisiert
+        weights = evidence_weights / np.sum(evidence_weights)
+    elif method == 'population':
+        weights = np.array(n_stars_list) / np.sum(n_stars_list)
+    else:  # equal
+        weights = np.ones(n_pops) / n_pops
     
-    print(" 📊 Metallicity Classification:")
-    if 'metallicity_info' in data:
-        info = data['metallicity_info']
-        print(f"  Total stars: {info['n_total']}")
-        print(f"  With [Fe/H]: {info['n_measured']} ({100*info['n_measured']/info['n_total']:.1f}%)")
-        print(f"  [Fe/H] range: [{info['feh_min']:.2f}, {info['feh_max']:.2f}]")
-        print(f"  Population II ([Fe/H] < -1.5): {info['pop2_count']} ({100*info['pop2_fraction']:.1f}%)")
-        print(f"  Intermediate: {info['intermediate_count']} ({100*info['intermediate_fraction']:.1f}%)")
-        print(f"  Younger ([Fe/H] >= -0.8): {info['younger_count']} ({100*info['younger_fraction']:.1f}%)")
+    # GEWICHTETE MITTELWERTE (FIX!)
+    rho0_combined = np.average(rho0_list, weights=weights)
+    rs_combined = np.average(rs_list, weights=weights)
+    gamma_combined = np.average(gamma_list, weights=weights)
+    beta_combined = np.average(beta_list, weights=weights)
     
-    results = {
-        'galaxy': config['name'] if config else galaxy_key,
-        'metallicity_method': metallicity_method,
-        'data_stats': data.get('metallicity_info', {})
+    # Unsicherheiten (gewichtete Standardabweichung)
+    rho0_std = np.sqrt(np.average((np.array(rho0_list) - rho0_combined)**2, weights=weights))
+    rs_std = np.sqrt(np.average((np.array(rs_list) - rs_combined)**2, weights=weights))
+    gamma_std = np.sqrt(np.average((np.array(gamma_list) - gamma_combined)**2, weights=weights))
+    beta_std = np.sqrt(np.average((np.array(beta_list) - beta_combined)**2, weights=weights))
+    
+    print(f"\n📊 COMBINED RESULTS ({method}):")
+    print(f"   ρ₀ = {rho0_combined:.2e} ± {rho0_std:.2e}")
+    print(f"   rs  = {rs_combined:.3f} ± {rs_std:.3f}")
+    print(f"   γ   = {gamma_combined:.3f} ± {gamma_std:.3f}")
+    print(f"   β   = {beta_combined:.3f} ± {beta_std:.3f}")
+    
+    return {
+        'method': method, 'n_populations': n_pops, 'weights': dict(zip(pop_ids, weights)),
+        'rho0': rho0_combined, 'rho0_std': rho0_std,
+        'rs': rs_combined, 'rs_std': rs_std,
+        'gamma': gamma_combined, 'gamma_std': gamma_std,
+        'beta': beta_combined, 'beta_std': beta_std,
+        'individual_rho0': dict(zip(pop_ids, rho0_list)),
+        'individual_rs': dict(zip(pop_ids, rs_list)),
+        'individual_gamma': dict(zip(pop_ids, gamma_list)),
+        'individual_beta': dict(zip(pop_ids, beta_list))
     }
+
+
+def print_combined_results_table(pop_results, combined_results, galaxy_name='Galaxy'):
     
-    if metallicity_method == 'weighted':
-        # Apply metallicity weighting
-        if 'feh' in data:
-            weights = weight_by_metallicity(data['feh'], method='old_stars', alpha_weight=1.5)
-            print(f"\n ⚖️  Applying metallicity weights (old_stars method)")
-            print(f"   Weight range: [{weights.min():.3f}, {weights.max():.3f}]")
-            print(f"   Mean weight: {weights.mean():.3f}")
-            
-            r_proj, v_los_centered, dv_los_weighted = apply_weighted_jeans(
-                data['r_proj'], data['v_los_centered'], data['dv_los'], 
-                weights, data['r_pl'], config['bounds'], q=config['q']
-            )
-            
-            # Proceed with fit using dv_los_weighted
-            if fit_dark_matter:
-                res = fit_dark_matter(r_proj, v_los_centered, data['r_pl'],
-                                     config['bounds'], r_proj.min(), r_proj.max(),
-                                     delta_v=dv_los_weighted, q=config['q'])
-                results['fit_result'] = res
-                results['weights'] = weights
+    print(f"\n{'='*100}")
+    print(f"📊 JEANS ANALYSIS RESULTS BY POPULATION: {galaxy_name}")
+    print(f"{'='*100}\n")
     
-    elif metallicity_method == 'populations':
-        # Analyze separate populations
-        if 'feh' in data:
-            print(f"\n 👥 Analyzing separate metallicity populations:")
-            populations = split_by_metallicity_populations(data)
-            pop_results = analyze_populations_separately(data, galaxy_key, populations,
-                                                        fit_func=fit_dark_matter,
-                                                        config=config)
-            results['populations'] = populations
-            results['population_fits'] = pop_results
+    # Tabellen-Header
+    print(f"{'Pop':<6} {'[Fe/H]':<12} {'Stars':<8} {'log10(ρ₀)':<14} {'rs [kpc]':<12} {'γ':<10} {'β':<10}")
+    print(f"{'-'*100}")
     
-    elif metallicity_method == 'binned':
-        print(f"\n 📦 Binned analysis:")
-        bin_results = analyze_metallicity_bins(data, galaxy_key, n_bins=3,
-                                             fit_func=fit_dark_matter, 
-                                             config=config)
-        combo = combine_bin_results_bayesian(bin_results, method='population')
-        results['bin_results'] = bin_results
-        results['combination'] = combo
+    # Individual populations
+    pop_ids = sorted(pop_results.keys())
+    for pop_id in pop_ids:
+        pop_info = pop_results[pop_id]['pop_info']
+        fit_result = pop_results[pop_id]['fit_result']
+        
+        rho0, rs, gamma, beta = to_physical_space(fit_result.x)
+        
+        feh_mean = pop_info['feh_mean']
+        n_stars = pop_info['n_stars']
+        log10_rho0 = np.log10(rho0)
+        
+        print(f"{pop_id:<6.0f} {feh_mean:<12.3f} {n_stars:<8.0f} {log10_rho0:<14.3f} {rs:<12.3f} {gamma:<10.3f} {beta:<10.3f}")
     
+    # Combined results
+    print(f"{'-'*100}")
+    print(f"{'COMB':<6} {'-':<12} {'(all)':<8} {np.log10(combined_results['rho0']):<14.3f} {combined_results['rs']:<12.3f} {combined_results['gamma']:<10.3f} {combined_results['beta']:<10.3f}")
+    
+    print(f"\n{'='*100}\n")
+    
+    # Statistics
+    print(f"📈 COMBINATION STATISTICS:\n")
+    print(f" Method: {combined_results['method'].upper()}")
+    
+    print(f"\n Population Weights:")
+    for pop_id, w in combined_results['weights'].items():
+        print(f"  Pop {pop_id}: {w:.1%}")
+    
+    print(f"\n Parameter Ranges (min - max across populations):")
+    rho0_list = list(combined_results['individual_rho0'].values())
+    rs_list = list(combined_results['individual_rs'].values())
+    gamma_list = list(combined_results['individual_gamma'].values())
+    beta_list = list(combined_results['individual_beta'].values())
+    
+    print(f"  log10(ρ₀): {np.log10(min(rho0_list)):.3f} - {np.log10(max(rho0_list)):.3f}")
+    print(f"  rs:        {min(rs_list):.3f} - {max(rs_list):.3f} kpc")
+    print(f"  γ:         {min(gamma_list):.3f} - {max(gamma_list):.3f}")
+    print(f"  β:         {min(beta_list):.3f} - {max(beta_list):.3f}")
+    
+    # Delta from combined
+    print(f"\n Deviations from combined result (%):")
+    for pop_id in pop_ids:
+        rho0_delta = 100 * (combined_results['individual_rho0'][pop_id] - combined_results['rho0']) / combined_results['rho0']
+        rs_delta = 100 * (combined_results['individual_rs'][pop_id] - combined_results['rs']) / combined_results['rs']
+        gamma_delta = 100 * (combined_results['individual_gamma'][pop_id] - combined_results['gamma']) / combined_results['gamma']
+        beta_delta = 100 * (combined_results['individual_beta'][pop_id] - combined_results['beta']) / combined_results['beta']
+        
+        print(f"  Pop {pop_id}: Δlog10(ρ₀)={rho0_delta:+.1f}%, Δrs={rs_delta:+.1f}%, Δγ={gamma_delta:+.1f}%, Δβ={beta_delta:+.1f}%")
+
+
+
+def analyze_populations_with_combination(data, galaxy_key, config, fit_dark_matter, 
+                                          n_populations=2, combination_method='evidence',
+                                          plot=True):
+    print(f"\n{'='*80}")
+    print(f"🔬 POPULATION-BASED JEANS ANALYSIS: {config['name']}")
+    print(f"{'='*80}\n")
+    
+    met_info = classify_metallicity_population(
+        data['feh'], data.get('feh_error'), 
+        mode='adaptive', print_stats= False
+        )
     if plot:
-        plot_metallicity_diagnostics(data, galaxy_name=config.get('name', galaxy_key) if config else galaxy_key)
-        
-        if metallicity_method in ['weighted', 'populations'] and 'feh' in data:
-            plot_weight_comparison(data['feh'], methods=['none', 'old_stars', 'exponential'])
-        
-        if metallicity_method == 'populations' and 'feh' in data:
-            populations = split_by_metallicity_populations(data)
-            plot_population_spatial_distribution(data, populations, 
-                                               galaxy_name=config.get('name', galaxy_key) if config else galaxy_key)
-            plot_population_kinematics(data, populations,
-                                      galaxy_name=config.get('name', galaxy_key) if config else galaxy_key)
+        plot_metallicity_diagnostics(data, config.get('name', galaxy_key))
     
-    return results
-
-# ============================================================
-# EXAMPLE USAGE
-# ============================================================
-
-if __name__ == "__main__":
     
-    print("""
-    ╔════════════════════════════════════════════════════════╗
-    ║   Metallicity-Integrated Jeans Analysis                ║
-    ║   For Dwarf Spheroidal Galaxies                        ║
-    ╚════════════════════════════════════════════════════════╝
+    # Find populations
+    print(f"\n Find {n_populations} adaptive populations")
+    print("-" * 80)
     
-    This module provides four approaches to include metallicity:
-    
-    1. WEIGHTED ANALYSIS ⭐ (Recommended)
-    ────────────────────────────────────
-    Old, metal-poor stars ([Fe/H] < -1.5) get higher weight.
-    Single Jeans fit with importance weighting.
-    - Pros: Maximum statistical power, no sample fragmentation
-    - Cons: Assumes shared DM profile for all populations
-    Use: analyze_galaxy_with_metallicity(..., metallicity_method='weighted')
-    
-    2. POPULATION-SEPARATED ANALYSIS
-    ────────────────────────────────
-    Independent Jeans fits for each [Fe/H] population.
-    Compare kinematic/spatial properties between populations.
-    - Pros: Directly compare populations, diagnostic insights
-    - Cons: Smaller samples, more free parameters
-    Use: analyze_galaxy_with_metallicity(..., metallicity_method='populations')
-    Plots: plot_population_spatial_distribution(), plot_population_kinematics()
-    
-    3. BINNED ANALYSIS  
-    ──────────────────
-    Equal-population bins in [Fe/H], separate fits per bin.
-    Combine results with Evidence or population weighting.
-    - Pros: Balance between weighted and fully separate
-    - Cons: Artificial bin boundaries
-    Use: analyze_galaxy_with_metallicity(..., metallicity_method='binned')
-    
-    4. HIERARCHICAL MODEL
-    ─────────────────────
-    Kinematic dispersion σ depends on [Fe/H].
-    Single fit with metallicity-dependent σ_los(r, [Fe/H]).
-    - Pros: Physical connection between age and kinematics
-    - Cons: Requires age-[Fe/H] calibration
-    Use: sigma_los_hierarchical()
-    
-    ────────────────────────────────────────────────────────
-    
-    QUICK START EXAMPLE:
-    
-    from generalized_jeans_analysis_anisotrop import load_keck_data
-    
-    # Load data with metallicity
-    data = load_keck_data('table_keck_v2.csv', 'ursa_minor')
-    
-    # Check population composition
-    pop_info = classify_metallicity_population(data['feh'])
-    print(pop_info)
-    
-    # Weighted analysis
-    results = analyze_galaxy_with_metallicity(
-        data, 'ursa_minor',
-        metallicity_method='weighted',
-        config=GALAXY_CONFIG['ursa_minor'],
-        fit_dark_matter=fit_dark_matter,
-        plot=True
+    populations = split_by_metallicity_populations(
+        data, 
+        adaptive=True, 
+        n_populations=n_populations
     )
     
-    # or: Population-separated analysis
-    results = analyze_galaxy_with_metallicity(
-        data, 'ursa_minor',
-        metallicity_method='populations',
-        config=GALAXY_CONFIG['ursa_minor'],
-        fit_dark_matter=fit_dark_matter,
-        plot=True  # Plots spatial & kinematic distributions
+    if not populations or len(populations) == 0:
+        raise ValueError("Could not identify populations!")
+    
+    
+    
+    # SCHRITT 4: Separate Jeans analysis
+    print(f"\nSCHRITT 3: Separate Jeans analysis per population")
+    print("-" * 80)
+    
+    pop_results = analyze_populations_separately(
+        data, galaxy_key, populations,
+        fit_func=fit_dark_matter,
+        config=config
     )
     
-    # Compare weights
-    plot_weight_comparison(data['feh'], 
-                          methods=['none', 'old_stars', 'exponential'])
-    """)
+    if not pop_results or len(pop_results) == 0:
+        raise ValueError("No successful fits!")
+    
+    print(f"✅ Completed fits for {len(pop_results)} populations")
+    
+    # SCHRITT 5: Combine results
+    print(f"\nSCHRITT 4: Combine results ({combination_method} weighting)")
+    print("-" * 80)
+    
+    combined = combine_population_results(pop_results, method=combination_method)
+    
+    # SCHRITT 6: Print comparison table
+    print(f"\nSCHRITT 5: Results comparison")
+    print("-" * 80)
+    
+    print_combined_results_table(pop_results, combined, galaxy_name=config['name'])
+    
+    # SCHRITT 3: Plot population info
+    if plot:
+        print("📊 Generating enhanced plots...")
+        try:
+            plot_population_spatial_distribution(data, populations, galaxy_name=config['name'])
+            full_results = {'combined_results': combined,'pop_results': pop_results}
+            plot_population_kinematics(data, populations, config['name'], config, full_results)
+        except Exception as e:
+            print(f"⚠️ Warning: Could not generate plots: {e}")
+    
+    
+    return {
+        'metallicity_info': met_info,
+        'populations': populations,
+        'pop_results': pop_results,
+        'combined_results': combined,
+        'galaxy': config['name'],
+        'combination_method': combination_method,
+    }
+

@@ -7,6 +7,7 @@ import pandas as pd
 from scipy.interpolate import interp1d
 from typing import Tuple, Optional
 import warnings
+from scipy.stats import binned_statistic
 
 warnings.filterwarnings('ignore')
 
@@ -16,28 +17,38 @@ class GalaxyProperties:
     Galaxis-Eigenschaften
     """
     def __init__(self,
-                 r_h: float = 0.365,
-                 sigma_r: float = 9.8,
-                 q: float = 0.55,
+                 r_p: float = 0.5,
+                 sigma_r: float = 10,
+                 q: float = 1,
                  pa_deg: float = 0.0,
-                 metallicity_mean: float = -1.8,
-                 metallicity_sigma: float = 0.4,
+                 metallicity_mean: float = 0,
+                 metallicity_sigma: float = 0.5,
                  beta: float = 0.0,
                  include_rotation: bool = False,
                  v_rot: float = 0.0,
                  include_metallicity: bool = True,
-                 include_anisotropy: bool = True):
+                 include_anisotropy: bool = True,
+                 multi_pop: bool = False,
+                 ra_center=0,
+                 dec_center=0,
+                 distance_kpc=100):
         
-        self.r_h = r_h  # Half-light radius [kpc]
         self.sigma_r = sigma_r  # Radiale Geschwindigkeitsdispersion sigma_r [km/s]
         self.q = q  # Achsenverhältnis (b/a)
         self.pa_rad = np.radians(pa_deg)
         self.pa_deg = pa_deg
         
+        self.ra_center=ra_center
+        self.dec_center=dec_center
+        self.distance_kpc=distance_kpc
+        
         # === r_pl aus r_h ===
-        factor = (0.5**(-2/3) - 1)**(-0.5)
-        self.r_pl = factor * r_h
-        print(f"✓ Plummer-Radius berechnet: r_pl = {self.r_pl:.6f} kpc")
+        #self.r_h = r_h  # Half-light radius [kpc]
+        #factor = (0.5**(-2/3) - 1)**(0.5)
+        #self.r_pl = factor * r_h
+        #print(f"✓ Plummer-Radius berechnet: r_pl = {self.r_pl:.6f} kpc")
+        
+        self.r_pl = r_p
         
         # Kinematik
         self.beta = beta  # Anisotropie
@@ -48,6 +59,7 @@ class GalaxyProperties:
         self.metallicity_mean = metallicity_mean
         self.metallicity_sigma = metallicity_sigma
         self.include_metallicity = include_metallicity
+        self.multi_pop = multi_pop
         
         # Anisotropie
         self.include_anisotropy = include_anisotropy
@@ -234,17 +246,13 @@ class EmpiricalDFMockGenerator:
         y_sph = r * np.sin(theta) * np.sin(phi)
         z_sph = r * np.cos(theta)
         
-        # === ANWENDE ACHSENVERHÄLTNIS q (STAUCHUNG) ===
-        # Das ist der entscheidende Schritt: y wird mit q gestaucht!
-        x = x_sph
-        y = y_sph * self.q  # ← y-Richtung mit q skaliert
-        z = z_sph
+        y_sph = y_sph * self.q  # y-Richtung mit q skaliert
         
         cos_pa = np.cos(self.props.pa_rad)
         sin_pa = np.sin(self.props.pa_rad)
         
-        x = x * cos_pa - y * sin_pa
-        y = x * sin_pa + y * cos_pa
+        x = x_sph * cos_pa - y_sph * sin_pa
+        y = x_sph * sin_pa + y_sph * cos_pa
         z = z_sph
         
         return r, x, y, z
@@ -305,22 +313,22 @@ class EmpiricalDFMockGenerator:
             v_rot = self.props.v_rot
         
         # Koordinaten im Rotations-Ebene (x–z-Ebene, Rotationsachse = y)
-        # Winkel im x–z-Plane: φ_rot = atan2(x, z)
-        phi_rot = np.arctan2(x, z)
-        v_rot_x = v_rot * np.sin(phi_rot)
-        v_rot_z = -v_rot * np.cos(phi_rot)
-        v_rot_y = np.zeros_like(v_rot_x)
+        # Winkel im x–y-Plane: φ_rot = atan2(x, y)
+        phi_rot = np.arctan2(y,x)
+        v_rot_x = -v_rot * np.sin(phi_rot)
+        v_rot_y = v_rot * np.cos(phi_rot)
+        v_rot_z = np.zeros_like(v_rot_x)
         
         
-        vx = v_disp_x + v_rot_x
-        vy = v_disp_y + v_rot_y
-        vz = v_disp_z + v_rot_z
+        vx_sph = v_disp_x + v_rot_x
+        vy_sph = v_disp_y + v_rot_y
+        vz_sph = v_disp_z + v_rot_z
         
         cos_pa = np.cos(self.props.pa_rad)
         sin_pa = np.sin(self.props.pa_rad)
-        vx = vx * cos_pa - vy * sin_pa
-        vy = vx * sin_pa + vy * cos_pa
-        vz = vz
+        vx = vx_sph * cos_pa - vy_sph * sin_pa
+        vy = vx_sph * sin_pa + vy_sph * cos_pa
+        vz = vz_sph
         
         v_los = vz
         
@@ -377,21 +385,35 @@ class EmpiricalDFMockGenerator:
         
         print("\n" + "="*60 + "\n")
 
-
-    def export_mock_to_keck_format(self, mock_df, ra_center: float = 227.27, dec_center: float = 67.23, distance_kpc: float = 76.0, output_filename: str = "mock_umi_keck_format.csv"):
+    
+    def export_mock_to_keck_format(self, mock_df, output_filename: str = None, verbose: bool = True):
         """
         Exportiere Mock-Daten im Keck/DEIMOS Format
         """
         
-        # Konvertiere projizierte Koordinaten zurück zu RA/DEC
-        delta_deg_per_kpc = np.degrees(1.0 / (distance_kpc * np.tan(np.radians(1/60))))
-        delta_ra = mock_df['x'].values * delta_deg_per_kpc / np.cos(np.radians(dec_center))
-        delta_dec = mock_df['y'].values * delta_deg_per_kpc
+        ra_center = self.props.ra_center
+        dec_center = self.props.dec_center
+        distance_kpc = self.props.distance_kpc
         
-        ra = ra_center + delta_ra
-        dec = dec_center + delta_dec
+        # === Default Filename ===
+        if output_filename is None:
+            output_filename = "mock_galaxy_keck_format.csv"
         
-        # Erstelle CSV-DataFrame im Keck-Format
+        # === Konvertiere kartesische Koordinaten zu Ra/Dec ===
+        arcsec_per_kpc = 206265 / distance_kpc  # 206265 arcsec/rad
+        arcmin_per_kpc = arcsec_per_kpc / 60    # arcmin/kpc
+        
+        delta_ra_arcmin = mock_df['x'].values * arcmin_per_kpc / np.cos(np.radians(dec_center))
+        delta_dec_arcmin = mock_df['y'].values * arcmin_per_kpc
+        
+        # Konvertiere zu Grad für RA/Dec-Spalten
+        delta_ra_deg = delta_ra_arcmin / 60.0
+        delta_dec_deg = delta_dec_arcmin / 60.0
+        
+        ra = ra_center + delta_ra_deg
+        dec = dec_center + delta_dec_deg
+        
+        # === Erstelle CSV-DataFrame im Keck-Format ===
         mock_keck = pd.DataFrame({
             'id': np.arange(1, len(mock_df) + 1),
             'source_id': -1,
@@ -408,22 +430,311 @@ class EmpiricalDFMockGenerator:
             'feh_error': mock_df['[Fe/H]_error'].values,
             'feh_unique': mock_df['[Fe/H]'].values,
             'feh_error_unique': mock_df['[Fe/H]_error'].values,
-            'mem_dsph': 1.00,
+            'mem_dsph': ' 1.00',
             'mem_mr': -1,
             'comments': '',
         })
         
-        # Speichere CSV
         mock_keck.to_csv(output_filename, index=False)
         
-        
+        if verbose:
+            print(f"\n✅ Mock-Daten exportiert!")
+            print(f"📁 Datei: {output_filename}")
+            print(f"   Sterne: {len(mock_keck)}")
+            print(f"\n🌍 Koordinaten:")
+            print(f"   RA  (Zentrum): {ra_center:.4f}° → Range: {ra.min():.4f} - {ra.max():.4f}°")
+            print(f"   Dec (Zentrum): {dec_center:.4f}° → Range: {dec.min():.4f} - {dec.max():.4f}°")
+            print(f"   Entfernung: {distance_kpc:.1f} kpc")
+            print(f"\n📊 Kinematik:")
+            print(f"   v_los: mean={mock_df['v_los'].mean():.1f}, σ={mock_df['v_los'].std():.1f} km/s")
+            print(f"   [Fe/H]: mean={mock_df['[Fe/H]'].mean():.2f}, σ={mock_df['[Fe/H]'].std():.2f}")
         
         return mock_keck
     
-    def export_mock_to_keck_format(self, mock_df, ra_center: float = 227.27, dec_center: float = 67.23, distance_kpc: float = 76.0, output_filename: str = "mock_umi_keck_format.csv"):
+    
+    
+# ============================================================================
+# TWO-POPULATION EXTENSION
+# ============================================================================
+
+class PopulationProperties:
+    """Eigenschaften einer stellaren Population"""
+    def __init__(self,
+                 name: str = "Population",
+                 r_p: float = 0.268,
+                 sigma_r: float = 6.6,
+                 q: float = 0.67,
+                 pa_deg: float = 65,
+                 metallicity_mean: float = -2.0,
+                 metallicity_sigma: float = 0.35,
+                 beta: float = 0.0,
+                 fraction: float = 1.0,
+                 include_rotation: bool = True,
+                 v_rot: float = 0.0,
+                 include_metallicity: bool = True,
+                 include_anisotropy: bool = True,
+                 ra_center=0,
+                 dec_center=0,
+                 distance_kpc=100):
+        
+        self.sigma_r = sigma_r  # Radiale Geschwindigkeitsdispersion sigma_r [km/s]
+        self.q = q  # Achsenverhältnis (b/a)
+        self.pa_rad = np.radians(pa_deg)
+        self.pa_deg = pa_deg
+        
+        self.ra_center=ra_center
+        self.dec_center=dec_center
+        self.distance_kpc=distance_kpc
+        
+        self.name = name
+        self.sigma_r = sigma_r
+        self.q = q
+        self.pa_rad = np.radians(pa_deg)
+        self.pa_deg = pa_deg
+        #factor = (0.5**(-2/3) - 1)**(-0.5)
+        #self.r_pl = factor * r_h
+        self.r_pl = r_p
+        self.beta = beta
+        self.include_rotation = include_rotation
+        self.v_rot = v_rot
+        self.metallicity_mean = metallicity_mean
+        self.metallicity_sigma = metallicity_sigma
+        self.include_metallicity = include_metallicity
+        self.include_anisotropy = include_anisotropy
+        self.fraction = fraction
+        
+        print(f"✓ Population '{name}' initialisiert: r_pl={r_p:.3f}, σ={sigma_r:.1f}, fraction={fraction*100:.0f}%")
+
+
+class EmpiricalDFMockGeneratorWithPopulations:
+    """Two-Population Mock-Generator"""
+    
+    def __init__(self, pop1: PopulationProperties, pop2: PopulationProperties, 
+                 random_seed: int = 42):
+        
+        self.pop1 = pop1
+        self.pop2 = pop2
+        np.random.seed(random_seed)
+        
+        print("\n" + "="*70)
+        print(f"📊 Two-Population Generator: {pop1.name} + {pop2.name}")
+        print("="*70 + "\n")
+        
+        self._setup_population_models()
+        
+    def _setup_population_models(self):
+        """Setup räumliche und kinematische Modelle"""
+        
+        for pop in [self.pop1, self.pop2]:
+            # Plummer CDF
+            r_grid = np.logspace(-3, np.log10(10*pop.r_pl), 1000)
+            r_norm = r_grid / pop.r_pl
+            cdf_values = (r_norm**3) / (3.0 * (1 + r_norm**2)**(3/2))
+            cdf_norm = cdf_values / cdf_values[-1]
+            
+            # Inverse CDF für Sampling via Inverse Transform Sampling
+            # ✅ KORREKTUR: fill_value mit Skalaren (nicht Array!)
+            cdf_inv = interp1d(
+                cdf_norm, r_grid, 
+                kind='linear',
+                bounds_error=False,
+                fill_value=(r_grid[0], r_grid[-1])  # ✅ Skalare Werte!
+            )
+            
+            setattr(pop, 'r_grid', r_grid)
+            setattr(pop, 'cdf_norm', cdf_norm)
+            setattr(pop, 'cdf_inv_3d', cdf_inv)
+            
+            # Kinematik
+            def sigma_r_profile(r, pop=pop):
+                return pop.sigma_r * np.ones_like(r)
+            
+            setattr(pop, 'sigma_r_func', sigma_r_profile)
+            
+            if pop.include_anisotropy:
+                factor = (1 - pop.beta) * 2
+                sigma_t_func = lambda r, factor=factor, pop=pop: np.sqrt(factor) * pop.sigma_r_func(r)
+            else:
+                pop.beta = 0.0
+                sigma_t_func = lambda r, pop=pop: np.sqrt(2) * pop.sigma_r_func(r)
+            
+            setattr(pop, 'sigma_t_func', sigma_t_func)
+    
+    def _sample_spatial_positions(self, N_stars: int, pop: PopulationProperties):
+        """Sample räumliche Positionen mit pa_deg und q-Stauchung - KORRIGIERT"""
+        
+        # === Sample sphärische Radien aus Plummer-CDF ===
+        u = np.random.uniform(0, 1, N_stars)
+        r = pop.cdf_inv_3d(u)
+        
+        # === Random Winkel (sphärisch) ===
+        theta = np.arccos(np.random.uniform(-1, 1, N_stars))  # Polar angle
+        phi = np.random.uniform(0, 2*np.pi, N_stars)          # Azimuthal angle
+        
+        # === Konvertiere zu kartesisch (sphärisch) ===
+        x_sph = r * np.sin(theta) * np.cos(phi)
+        y_sph = r * np.sin(theta) * np.sin(phi)
+        z_sph = r * np.cos(theta)
+        
+        # === Stauchung mit q in y-Richtung ===
+        y_sph = y_sph * pop.q
+        
+        # === Position Angle Rotation (pa_rad) ===
+        cos_pa = np.cos(pop.pa_rad)
+        sin_pa = np.sin(pop.pa_rad)
+        
+        x = x_sph * cos_pa - y_sph * sin_pa
+        y = x_sph * sin_pa + y_sph * cos_pa
+        z = z_sph
+        
+        return r, x, y, z
+    
+    def _sample_velocities_full(self, r, R_proj, x, y, z, pop):
+        """Sample Geschwindigkeiten"""
+
+        sigma_r = pop.sigma_r_func(r)
+        sigma_t = pop.sigma_t_func(r)
+    
+        # --- 1. DISPERSION (Zufällige Komponenten) ---
+        v_r = np.random.normal(0, sigma_r, size=len(r))
+        v_t1 = np.random.normal(0, sigma_t, size=len(r))
+        v_t2 = np.random.normal(0, sigma_t, size=len(r))
+        
+        r_hat_x = x / r
+        r_hat_y = y / r
+        r_hat_z = z / r
+        
+        kx, ky, kz = 0.0, 0.0, 1.0  # z-Achse
+        t1_x = ky * r_hat_z - kz * r_hat_y
+        t1_y = kz * r_hat_x - kx * r_hat_z
+        t1_z = kx * r_hat_y - ky * r_hat_x
+        t1_norm = np.sqrt(t1_x**2 + t1_y**2 + t1_z**2)
+        
+        # Fallback für r || z-Achse
+        mask = t1_norm == 0
+        t1_x[mask], t1_y[mask], t1_z[mask] = 1.0, 0.0, 0.0
+        t1_norm[mask] = 1.0
+        
+        t1_x /= t1_norm
+        t1_y /= t1_norm
+        t1_z /= t1_norm
+        
+        t2_x = r_hat_y * t1_z - r_hat_z * t1_y
+        t2_y = r_hat_z * t1_x - r_hat_x * t1_z
+        t2_z = r_hat_x * t1_y - r_hat_y * t1_x
+        
+        # Zusammensetzen der Dispersion in 3D
+        v_disp_x = v_r * r_hat_x + v_t1 * t1_x + v_t2 * t2_x
+        v_disp_y = v_r * r_hat_y + v_t1 * t1_y + v_t2 * t2_y
+        v_disp_z = v_r * r_hat_z + v_t1 * t1_z + v_t2 * t2_z
+        
+        # --- 2. ROTATION um z-Achse (LoS) ---
+        v_rot = 0.0
+        if pop.include_rotation and pop.v_rot > 0:
+            v_rot = pop.v_rot
+            
+        # Positionswinkel in der x-y-Ebene
+        phi_rot = np.arctan2(y, x)
+                
+        # Tangentiale Rotationsgeschwindigkeit
+        v_rot_x = -v_rot * np.sin(phi_rot)
+        v_rot_y = v_rot * np.cos(phi_rot)
+        v_rot_z = np.zeros_like(v_rot_x)
+            
+        # --- 3. SUMME: Dispersion + Rotation ---
+        vx_sph = v_disp_x + v_rot_x
+        vy_sph = v_disp_y + v_rot_y
+        vz_sph = v_disp_z + v_rot_z
+        
+        # --- 4. Position Angle Rotation ---
+        cos_pa = np.cos(pop.pa_rad)
+        sin_pa = np.sin(pop.pa_rad)
+            
+        vx = vx_sph * cos_pa - vy_sph * sin_pa
+        vy = vx_sph * sin_pa + vy_sph * cos_pa
+        vz = vz_sph
+    
+        v_los = vz
+        
+        return v_los, vx, vy, vz
+    
+    
+    def _sample_metallicity(self, R_proj, pop):
+        """Sample Metallizität"""
+        if pop.include_metallicity:
+            return np.random.normal(pop.metallicity_mean, pop.metallicity_sigma, size=len(R_proj))
+        else:
+            return np.full(len(R_proj), pop.metallicity_mean)
+    
+    def _add_kinematic_errors(self, v_los, error_sigma=2.0):
+        return np.random.normal(0, error_sigma, size=len(v_los))
+    
+    def _add_metallicity_errors(self, fe_h, error_sigma=0.15):
+        return np.random.normal(0, error_sigma, size=len(fe_h))
+    
+    def generate_mock_population(self, N_stars: int, verbose: bool = True):
+        """Generiere Mock aus beiden Populationen"""
+        
+        if verbose:
+            print(f"🌟 Generiere {N_stars} Sterne...\n")
+        
+        all_data = []
+        
+        for pop in [self.pop1, self.pop2]:
+            N_pop = int(N_stars * pop.fraction)
+            
+            if verbose:
+                print(f"  ► {pop.name}: {N_pop} Sterne")
+            
+            r, x, y, z = self._sample_spatial_positions(N_pop, pop)
+            R_proj = np.sqrt(x**2 + y**2)
+            v_los, vx, vy, vz = self._sample_velocities_full(r, R_proj, x, y, z, pop)
+            fe_h = self._sample_metallicity(R_proj, pop)
+            v_los_error = self._add_kinematic_errors(v_los)
+            fe_h_error = self._add_metallicity_errors(fe_h)
+            
+            pop_data = pd.DataFrame({
+                'population': np.full(N_pop, pop.name),
+                'r': r,
+                'x': x,
+                'y': y,
+                'z': z,
+                'R_proj': R_proj,
+                'v_los': v_los,
+                'v_los_error': v_los_error,
+                'vx': vx,
+                'vy': vy,
+                'vz': vz,
+                '[Fe/H]': fe_h,
+                '[Fe/H]_error': fe_h_error,
+            })
+            
+            all_data.append(pop_data)
+            
+            if verbose:
+                print(f"     σ_los={v_los.std():.1f} km/s, [Fe/H]={fe_h.mean():.2f}\n")
+        
+        mock_data = pd.concat(all_data, ignore_index=True)
+        
+        if verbose:
+            print("✅ Mock erfolgreich generiert!\n")
+        
+        return mock_data
+    
+    def export_mock_to_keck_format(self, mock_df, output_filename: str = None, verbose: bool = True):
         """
         Exportiere Mock-Daten im Keck/DEIMOS Format
         """
+        
+        ra_center = self.pop1.ra_center
+        dec_center = self.pop1.dec_center
+        distance_kpc = self.pop1.distance_kpc
+        
+        # === Default Filename ===
+        if output_filename is None:
+            output_filename = "mock_galaxy_keck_format.csv"
+        
+        # === Konvertiere kartesische Koordinaten zu Ra/Dec ===
         arcsec_per_kpc = 206265 / distance_kpc  # 206265 arcsec/rad
         arcmin_per_kpc = arcsec_per_kpc / 60    # arcmin/kpc
         
@@ -437,13 +748,13 @@ class EmpiricalDFMockGenerator:
         ra = ra_center + delta_ra_deg
         dec = dec_center + delta_dec_deg
         
-        # Erstelle CSV-DataFrame im Keck-Format
+        # === Erstelle CSV-DataFrame im Keck-Format ===
         mock_keck = pd.DataFrame({
             'id': np.arange(1, len(mock_df) + 1),
             'source_id': -1,
             'megacam_id': -1,
-            'ra': ra,      # Jetzt ~227.2° ± 0.01°
-            'dec': dec,    # Jetzt ~67.22° ± 0.01°
+            'ra': ra,
+            'dec': dec,
             'mask': 'mock',
             'mjd': 55000.0,
             'vlos': mock_df['v_los'].values,
@@ -457,16 +768,25 @@ class EmpiricalDFMockGenerator:
             'mem_dsph': ' 1.00',
             'mem_mr': -1,
             'comments': '',
-            })
+        })
         
         mock_keck.to_csv(output_filename, index=False)
-    
-        print(f"\n✅ Mock-Daten exportiert!")
-        print(f"📁 Datei: {output_filename}")
-        print(f" Sterne: {len(mock_keck)}")
-        print(f" RA range: {ra.min():.4f} - {ra.max():.4f} deg")    # ~227.19 - 227.35°
-        print(f" DEC range: {dec.min():.4f} - {dec.max():.4f} deg")  # ~67.20 - 67.26°
+        
+        if verbose:
+            print(f"\n✅ Mock-Daten exportiert!")
+            print(f"📁 Datei: {output_filename}")
+            print(f"   Sterne: {len(mock_keck)}")
+            print(f"\n🌍 Koordinaten:")
+            print(f"   RA  (Zentrum): {ra_center:.4f}° → Range: {ra.min():.4f} - {ra.max():.4f}°")
+            print(f"   Dec (Zentrum): {dec_center:.4f}° → Range: {dec.min():.4f} - {dec.max():.4f}°")
+            print(f"   Entfernung: {distance_kpc:.1f} kpc")
+            print(f"\n📊 Kinematik:")
+            print(f"   v_los: mean={mock_df['v_los'].mean():.1f}, σ={mock_df['v_los'].std():.1f} km/s")
+            print(f"   [Fe/H]: mean={mock_df['[Fe/H]'].mean():.2f}, σ={mock_df['[Fe/H]'].std():.2f}")
+        
         return mock_keck
+    
+
     
     
     
@@ -478,35 +798,155 @@ class EmpiricalDFMockGenerator:
 if __name__ == "__main__":
     
     # === SETUP MIT KONSTANTER ROTATION UM GESTAUCHTE ACHSE ===
-    props = GalaxyProperties(
-        r_h=0.15,           # Half-light radius [kpc]
-        sigma_r=9.8,         # Geschwindigkeitsdispersion [km/s]
-        q=0.44,              # Achsenverhältnis (für UMi)
-        pa_deg=28.8,
-        metallicity_mean=-1.8,
-        metallicity_sigma=0.4,
-        beta=0.58,          # Isotrope Kinetik
-        include_rotation=True,      # ← AKTIVIERT!
-        v_rot=2.5,                  # ← Konstante Rotationsgeschwindigkeit [km/s]
+    #Ursa Minor (Munoz 2018)
+    #props = GalaxyProperties(
+    #    r_p=0.407,           # Half-light radius [kpc]
+    #    sigma_r=9.5,         # Geschwindigkeitsdispersion [km/s]
+    #    q=0.45,              # Achsenverhältnis
+    #    pa_deg=40,
+    #    metallicity_mean=-2.13,
+    #    metallicity_sigma=0.34,
+    #    beta=-0.3,           # Anisotropie
+    #    include_rotation=True,      
+    #    v_rot=2.5,           # Konstante Rotationsgeschwindigkeit [km/s]
+    #    include_metallicity=True,
+    #    include_anisotropy=True,
+    #    multi_pop=True,   
+    #    ra_center=227.24,
+    #    dec_center=67.22,
+    #    distance_kpc=76.0
+    #)
+    
+    #Ursa Minor (Pace 2020)
+    props1 = GalaxyProperties(
+        r_p=0.447,           # Half-light radius [kpc]
+        sigma_r=8.7,         # Geschwindigkeitsdispersion [km/s]
+        q=0.41,              # Achsenverhältnis
+        pa_deg=40,
+        metallicity_mean=-2.13,
+        metallicity_sigma=0.35,
+        beta=-0.3,           # Anisotropie
+        include_rotation=True,      
+        v_rot=0.03,           # Konstante Rotationsgeschwindigkeit [km/s]
         include_metallicity=True,
-        include_anisotropy=True
+        include_anisotropy=True,
+        multi_pop=True,   
+        ra_center=227.24,
+        dec_center=67.22,
+        distance_kpc=76.0
     )
+    
+    #Carina
+    props1 = GalaxyProperties(
+    r_p = 0.308,           
+    sigma_r = 6.6,        
+    q = 0.67,             
+    pa_deg = 30,          
+    metallicity_mean = -1.72,      
+    metallicity_sigma = 0.33,
+    beta = 0.1,
+    include_rotation = True,
+    v_rot = -9.56,
+    include_metallicity = True,
+    include_anisotropy = True,
+    multi_pop=True,
+    ra_center=100.41,
+    dec_center=-50.96,
+    distance_kpc=105.0
+)
+    
+    #Fornax
+    props = GalaxyProperties(
+        r_p = 0.838,           
+        sigma_r=11.7,       
+        q=0.71,            
+        pa_deg=45,
+        metallicity_mean=-1.04,
+        metallicity_sigma=0.33,
+        beta=0.0,        
+        include_rotation=True,      
+        v_rot=-2.77,            
+        include_metallicity=True,
+        include_anisotropy=True,
+        multi_pop=True,   
+        ra_center=39.96,
+        dec_center=-34.50,
+        distance_kpc=147.0
+    )
+    
+    #Sculptor
+    props1 = GalaxyProperties(
+        r_p=0.280,           
+        sigma_r=9.2,        
+        q=0.67,            
+        pa_deg=-2,
+        metallicity_mean=-1.68,
+        metallicity_sigma=0.46,
+        beta=0.4,         
+        include_rotation=True,      
+        v_rot=-3.00,                  
+        include_metallicity=True,
+        include_anisotropy=True,
+        multi_pop=True,   
+        ra_center=15.02,
+        dec_center=-33.72,
+        distance_kpc=86.0
+    )
+    
+    #Sextans
+    props1 = GalaxyProperties(
+        r_p=0.413,           
+        sigma_r=7.9,         
+        q=0.70,              
+        pa_deg=33,
+        metallicity_mean=-1.94,
+        metallicity_sigma=0.47,
+        beta=-0.3,         
+        include_rotation=True,      
+        v_rot=-0.61,                 
+        include_metallicity=True,
+        include_anisotropy=True,
+        multi_pop=False,   
+        ra_center=153.26,
+        dec_center=-1.61,
+        distance_kpc=86.0
+    )
+    
+    #Draco
+    props0 = GalaxyProperties(
+        r_p=0.214,           
+        sigma_r=9.1,         
+        q=0.71,              
+        pa_deg=87,
+        metallicity_mean=-1.98,
+        metallicity_sigma=0.42,
+        beta=-0.4,         
+        include_rotation=True,      
+        v_rot=0.95,                 
+        include_metallicity=True,
+        include_anisotropy=True,
+        multi_pop=False,   
+        ra_center=260.07,
+        dec_center=57.92,
+        distance_kpc=76.0
+    )
+    
     
     # === GENERATOR ===
     generator = EmpiricalDFMockGenerator(props, random_seed=42)
     
     # === MOCK GENERIEREN ===
-    mock = generator.generate_mock_population(N_stars=10000, verbose=True)
+    mock = generator.generate_mock_population(N_stars=5000, verbose=True)
     
     # === VALIDIERUNG ===
     generator.validate_mock_data(mock)
 
     # === LITERATURWERTE (UMi) ===
     umi_literature = {
-        'r_h': 0.365,           # Half-light radius [kpc]
-        'sigma_v': 9.8,         # Geschwindigkeitsdispersion [km/s]
-        'q': 0.44,              # Achsenverhältnis
-        'beta_z': 0.0,          # Anisotropie
+        'r_pl': 0.402,           # Half-light radius [kpc]
+        'sigma_v': 9.5,         # Geschwindigkeitsdispersion [km/s]
+        'q': 0.45,              # Achsenverhältnis
+        'beta_z': -0.3,          # Anisotropie
     }
     
     print("\n" + "="*60)
@@ -514,9 +954,9 @@ if __name__ == "__main__":
     print("="*60)
     
     print("\n📋 EINGABEPARAMETER vs. LITERATUR:")
-    print(f"  r_h:")
-    print(f"    Input: {props.r_h:.3f} kpc")
-    print(f"    Literatur: {umi_literature['r_h']:.3f} kpc ✓")
+    print(f"  r_pl:")
+    print(f"    Input: {props.r_pl:.3f} kpc")
+    print(f"    Literatur: {umi_literature['r_pl']:.3f} kpc ✓")
     
     print(f"\n  σ_v:")
     print(f"    Input: {props.sigma_r:.1f} km/s")
@@ -537,12 +977,17 @@ if __name__ == "__main__":
     
     r_h_from_mock = np.median(mock['R_proj'])
     sigma_los_from_mock = mock['v_los'].std()
-    q_from_mock = mock['y'].std() / mock['x'].std()
+    cos_pa = np.cos(props.pa_rad)
+    sin_pa = np.sin(props.pa_rad)
+    x_orig = mock['x'] * cos_pa + mock['y'] * sin_pa
+    y_orig = -mock['x'] * sin_pa + mock['y'] * cos_pa
+
+    q_from_mock = y_orig.std() / x_orig.std()
     
     print(f"\n  r_h (Half-light radius):")
-    print(f"    Erwartet: {props.r_h:.3f} kpc")
+    print(f"    Erwartet: {props.r_pl:.3f} kpc")
     print(f"    Generiert: {r_h_from_mock:.3f} kpc")
-    print(f"    Abweichung: {abs(r_h_from_mock - props.r_h)/props.r_h*100:.1f}%")
+    print(f"    Abweichung: {abs(r_h_from_mock - props.r_pl)/props.r_pl*100:.1f}%")
     
     print(f"\n  σ_los (Line-of-Sight Dispersion):")
     print(f"    Erwartet: {props.sigma_r:.1f} km/s")
@@ -631,20 +1076,417 @@ if __name__ == "__main__":
     print("  ✓ Kinematik-Plot gespeichert: mock_kinematics.png")
     plt.show()
     
-
-
     # === EXPORT ===
-    mock_keck = generator.export_mock_to_keck_format(
-    mock,
-    ra_center=227.27,
-    dec_center=67.23,
-    distance_kpc=76.0,
-    output_filename="mock_umi_keck_format.csv"
-)
+    mock_keck = generator.export_mock_to_keck_format(mock, output_filename="mock_keck_format_Draco.csv")
     
     print("\n✅ Alle Plots und Analysen abgeschlossen!")
 
 
 
+    if props.multi_pop == True:
 
+    #Ursa Minor
+        # Metal-rich
+        pop_mr1 = PopulationProperties(
+            name="Metal-rich",
+            r_p=0.444,
+            sigma_r=4.9,
+            q=0.25,
+            pa_deg=40,
+            metallicity_mean=-2.05,
+            metallicity_sigma=0.26,
+            beta=-0.3,
+            fraction=0.35,
+            v_rot=0.03,
+            ra_center=227.24,
+            dec_center=67.22,
+            distance_kpc=76.0
+            )
+        # Metal-poor
+        pop_mp1 = PopulationProperties(
+            name="Metal-poor",
+            r_p=0.457,
+            sigma_r=11.5,
+            q=0.67,
+            pa_deg=40,
+            metallicity_mean=-2.29,
+            metallicity_sigma=0.36,
+            beta=-0.3,
+            fraction=0.65,
+            v_rot=0.03
+            )
+        
+    #Carina
+        # Metal-rich (jung)
+        pop_mr0 = PopulationProperties(
+            name="Metal-rich",
+            r_p=0.287,
+            sigma_r=7.6,
+            q=0.79,
+            pa_deg=30,
+            metallicity_mean=-1.75,
+            metallicity_sigma=0.21,
+            beta=-0.3,
+            fraction=0.57,
+            v_rot=0.03,
+            ra_center=100.41,
+            dec_center=-50.96,
+            distance_kpc=105.0
+            )
+        # Metal-poor (alt)
+        pop_mp0 = PopulationProperties(
+            name="Metal-poor",
+            r_p=0.425,
+            sigma_r=10.4,
+            q=0.71,
+            pa_deg=30,
+            metallicity_mean=-2.15,
+            metallicity_sigma=0.28,
+            beta=-0.3,
+            fraction=0.43,
+            v_rot=0.03
+            )
+        
+    #Fornax (Amorisco 2012)
+        # Metal-rich (jung)
+        pop_mr = PopulationProperties(
+            name="Metal-rich",
+            r_p=0.556,
+            sigma_r=10.0,
+            q=0.71,
+            pa_deg=45,
+            metallicity_mean=-0.86,
+            metallicity_sigma=0.23,
+            beta=-0.0,
+            fraction=0.60,
+            v_rot=-2.77,
+            ra_center=39.96,
+            dec_center=-34.50,
+            distance_kpc=147.0
+            )
+        # Metal-poor (alt)
+        pop_mp = PopulationProperties(
+            name="Metal-poor",
+            r_p=0.860,
+            sigma_r=14.4,
+            q=0.71,
+            pa_deg=45,
+            metallicity_mean=-1.32,
+            metallicity_sigma=0.29,
+            beta=-0.0,
+            fraction=0.40,
+            v_rot=-2.77
+            )
+        
+    #Sculptor Amorisco 2012b , Battaglia 2008
+        # Metal-rich (jung)
+        pop_mr0 = PopulationProperties(
+            name="Metal-rich",
+            r_p=0.217,
+            sigma_r=5.5,
+            q=0.67,
+            pa_deg=-2,
+            metallicity_mean=-1.4,
+            metallicity_sigma=0.6,
+            beta=0.4,
+            fraction=0.30,
+            v_rot=-3.00,
+            ra_center=15.02,
+            dec_center=-33.72,
+            distance_kpc=86.0
+            )
+        # Metal-poor (alt)
+        pop_mp0 = PopulationProperties(
+            name="Metal-poor",
+            r_p=0.341,
+            sigma_r=10.6,
+            q=0.67,
+            pa_deg=-2,
+            metallicity_mean=-2.0,
+            metallicity_sigma=0.6,
+            beta=0.4,
+            fraction=0.70,
+            v_rot=-3.00
+            )
+        
 
+        gen_two = EmpiricalDFMockGeneratorWithPopulations(pop_mr, pop_mp, random_seed=42)
+        mock_two = gen_two.generate_mock_population(N_stars=5000, verbose=False)
+
+        print(f"Two-Pop Mock: {len(mock_two)} Sterne")
+        print(f"Populationen: {mock_two['population'].unique()}\n")
+        
+        # Trenne
+        mr = mock_two[mock_two['population'] == 'Metal-rich']
+        mp = mock_two[mock_two['population'] == 'Metal-poor']
+        
+        print(f"Metal-rich ({len(mr)} Sterne):")
+        print(f"  σ_los = {mr['v_los'].std():.1f} km/s (erwartet 5.2)")
+        print(f"  [Fe/H] = {mr['[Fe/H]'].mean():.2f} ± {mr['[Fe/H]'].std():.2f}")
+        print(f"  R_proj = {mr['R_proj'].mean():.3f} kpc\n")
+        
+        print(f"Metal-poor ({len(mp)} Sterne):")
+        print(f"  σ_los = {mp['v_los'].std():.1f} km/s (erwartet 8.5)")
+        print(f"  [Fe/H] = {mp['[Fe/H]'].mean():.2f} ± {mp['[Fe/H]'].std():.2f}")
+        print(f"  R_proj = {mp['R_proj'].mean():.3f} kpc\n")
+        
+        # Korrelation
+        corr = np.corrcoef(mock_two['[Fe/H]'], mock_two['v_los'])[0, 1]
+        print(f"Correlation [Fe/H]-σ_los: {corr:.3f} (negativ = gut!)\n")
+        
+        
+        metal_rich = mock_two[mock_two['population'] == 'Metal-rich']
+        metal_poor = mock_two[mock_two['population'] == 'Metal-poor']
+        
+        
+        
+        positions = np.array([mock_two['x'].values, mock_two['y'].values, mock_two['z'].values])
+        plot_stellar_plot_2d = plot_stellar_positions_2d(
+            positions=positions,
+            sample_size=len(mock),
+            r_pl=generator.props.r_pl,
+            save_path='mock_2_stellar_positions.png'
+        )
+        
+        
+        
+        # ============================================================================
+        # PLOT 1: Radiale Profile
+        # ============================================================================
+        
+        fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+        
+        # Surface density
+        ax = axes[0, 0]
+        for data, label, color in [(metal_rich, 'Metal-rich', 'blue'), 
+                                   (metal_poor, 'Metal-poor', 'red'),
+                                   (mock_two, 'Combined', 'black')]:
+            r_bins = np.linspace(0, data['R_proj'].max(), 15)
+            counts, bin_edges = np.histogram(data['R_proj'], bins=r_bins)
+            r_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
+            bin_areas = np.pi * (bin_edges[1:]**2 - bin_edges[:-1]**2)
+            density = counts / bin_areas
+            ax.plot(r_centers, density, 'o-', label=label, color=color, linewidth=2)
+        ax.set_xlabel('R_proj [kpc]')
+        ax.set_ylabel('Surface Density [stars/kpc²]')
+        ax.set_title('Surface Density Profile')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+        
+        # Velocity dispersion
+        ax = axes[0, 1]
+        for data, label, color in [(metal_rich, 'Metal-rich', 'blue'), 
+                                   (metal_poor, 'Metal-poor', 'red'),
+                                   (mock_two, 'Combined', 'black')]:
+            r_bins = np.linspace(0, data['R_proj'].max(), 12)
+            sigma, _, _ = binned_statistic(data['R_proj'], data['v_los'], 
+                                   statistic='std', bins=r_bins)
+            r_centers = (r_bins[:-1] + r_bins[1:]) / 2
+            ax.plot(r_centers, sigma, 'o-', label=label, color=color, linewidth=2)
+        ax.set_xlabel('R_proj [kpc]')
+        ax.set_ylabel('σ_los [km/s]')
+        ax.set_title('Velocity Dispersion')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+
+        # Mean velocity
+        ax = axes[0, 2]
+        for data, label, color in [(metal_rich, 'Metal-rich', 'blue'), 
+                                   (metal_poor, 'Metal-poor', 'red'),
+                                   (mock_two, 'Combined', 'black')]:
+            r_bins = np.linspace(0, data['R_proj'].max(), 12)
+            v_mean, _, _ = binned_statistic(data['R_proj'], data['v_los'], 
+                                            statistic='mean', bins=r_bins)
+            r_centers = (r_bins[:-1] + r_bins[1:]) / 2
+            ax.plot(r_centers, v_mean, 'o-', label=label, color=color, linewidth=2)
+        ax.axhline(0, color='gray', linestyle=':')
+        ax.set_xlabel('R_proj [kpc]')
+        ax.set_ylabel('Mean v_los [km/s]')
+        ax.set_title('Mean Velocity')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+
+        # Metallicity
+        ax = axes[1, 0]
+        for data, label, color in [(metal_rich, 'Metal-rich', 'blue'), 
+                                   (metal_poor, 'Metal-poor', 'red'),
+                                   (mock_two, 'Combined', 'black')]:
+            r_bins = np.linspace(0, data['R_proj'].max(), 12)
+            feh_mean, _, _ = binned_statistic(data['R_proj'], data['[Fe/H]'], 
+                                              statistic='mean', bins=r_bins)
+            r_centers = (r_bins[:-1] + r_bins[1:]) / 2
+            ax.plot(r_centers, feh_mean, 'o-', label=label, color=color, linewidth=2)
+        ax.set_xlabel('R_proj [kpc]')
+        ax.set_ylabel('[Fe/H]')
+        ax.set_title('Mean Metallicity')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+
+        # Half-light radii
+        ax = axes[1, 1]
+        r_h_mr = np.percentile(metal_rich['R_proj'], 50)
+        r_h_mp = np.percentile(metal_poor['R_proj'], 50)
+        r_h_all = np.percentile(mock_two['R_proj'], 50)
+        ax.bar(['Metal-rich', 'Metal-poor', 'Combined'], 
+               [r_h_mr, r_h_mp, r_h_all], 
+               color=['blue', 'red', 'black'], alpha=0.7, edgecolor='black')
+        ax.set_ylabel('Half-light Radius [kpc]')
+        ax.set_title('r_h Comparison')
+        ax.grid(True, alpha=0.3, axis='y')
+        
+        # Anisotropy
+        ax = axes[1, 2]
+        for data, label, color in [(metal_rich, 'Metal-rich', 'blue'), 
+                                   (metal_poor, 'Metal-poor', 'red'),
+                                   (mock_two, 'Combined', 'black')]:
+            r_bins = np.linspace(0, data['R_proj'].max(), 12)
+            sigma_r, _, _ = binned_statistic(data['R_proj'], data['v_los'], 
+                                             statistic='std', bins=r_bins)
+        v_tan = np.sqrt(data['vx']**2 + data['vy']**2)
+        sigma_t, _, _ = binned_statistic(data['R_proj'], v_tan, 
+                                         statistic='std', bins=r_bins)
+        beta = 1 - sigma_t**2 / (2*sigma_r**2 + 1e-10)
+        r_centers = (r_bins[:-1] + r_bins[1:]) / 2
+        ax.plot(r_centers, beta, 'o-', label=label, color=color, linewidth=2)
+        ax.axhline(0, color='gray', linestyle=':')
+        ax.set_xlabel('R_proj [kpc]')
+        ax.set_ylabel('Anisotropy β')
+        ax.set_title('Velocity Anisotropy')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+
+        plt.tight_layout()
+        plt.savefig('two_pop_radial_profiles.png', dpi=300, bbox_inches='tight')
+        plt.show()
+
+# ============================================================================
+# PLOT 2: Räumliche Verteilung
+# ============================================================================
+
+        fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+
+        # Face-on (x-y)
+        ax = axes[0]
+        ax.scatter(metal_rich['x'], metal_rich['y'], alpha=0.5, s=15, label='Metal-rich', color='blue')
+        ax.scatter(metal_poor['x'], metal_poor['y'], alpha=0.5, s=15, label='Metal-poor', color='red')
+        ax.set_xlabel('x [kpc]')
+        ax.set_ylabel('y [kpc]')
+        ax.set_title('Face-on (x-y)')
+        ax.axis('equal')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+
+        # Edge-on (x-z)
+        ax = axes[1]
+        ax.scatter(metal_rich['x'], metal_rich['z'], alpha=0.5, s=15, label='Metal-rich', color='blue')
+        ax.scatter(metal_poor['x'], metal_poor['z'], alpha=0.5, s=15, label='Metal-poor', color='red')
+        ax.set_xlabel('x [kpc]')
+        ax.set_ylabel('z [kpc]')
+        ax.set_title('Edge-on (x-z)')
+        ax.axis('equal')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+        
+        # R_proj histogram
+        ax = axes[2]
+        ax.hist(metal_rich['R_proj'], bins=20, alpha=0.6, label='Metal-rich', color='blue', edgecolor='black')
+        ax.hist(metal_poor['R_proj'], bins=20, alpha=0.6, label='Metal-poor', color='red', edgecolor='black')
+        ax.set_xlabel('R_proj [kpc]')
+        ax.set_ylabel('Counts')
+        ax.set_title('Radius Distribution')
+        ax.legend()
+        ax.grid(True, alpha=0.3, axis='y')
+        
+        plt.tight_layout()
+        plt.savefig('two_pop_spatial.png', dpi=300, bbox_inches='tight')
+        plt.show()
+
+# ============================================================================
+# PLOT 3: Kinematische Streudiagramme
+# ============================================================================
+
+        fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+
+        # v_los Histogramme
+        ax = axes[0, 0]
+        ax.hist(metal_rich['v_los'], bins=25, alpha=0.6, label='Metal-rich', color='blue', edgecolor='black')
+        ax.hist(metal_poor['v_los'], bins=25, alpha=0.6, label='Metal-poor', color='red', edgecolor='black')
+        ax.axvline(0, color='gray', linestyle='--', alpha=0.5)
+        ax.set_xlabel('v_los [km/s]')
+        ax.set_ylabel('Counts')
+        ax.set_title('Line-of-Sight Velocity')
+        ax.legend()
+        ax.grid(True, alpha=0.3, axis='y')
+        
+        # v_los vs R_proj
+        ax = axes[0, 1]
+        ax.scatter(metal_rich['R_proj'], metal_rich['v_los'], alpha=0.5, s=15, label='Metal-rich', color='blue')
+        ax.scatter(metal_poor['R_proj'], metal_poor['v_los'], alpha=0.5, s=15, label='Metal-poor', color='red')
+        ax.axhline(0, color='gray', linestyle='--', alpha=0.5)
+        ax.set_xlabel('R_proj [kpc]')
+        ax.set_ylabel('v_los [km/s]')
+        ax.set_title('Velocity vs Radius')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+
+        # v_los vs [Fe/H]
+        ax = axes[0, 2]
+        ax.scatter(metal_rich['[Fe/H]'], metal_rich['v_los'], alpha=0.5, s=15, label='Metal-rich', color='blue')
+        ax.scatter(metal_poor['[Fe/H]'], metal_poor['v_los'], alpha=0.5, s=15, label='Metal-poor', color='red')
+        ax.axhline(0, color='gray', linestyle='--', alpha=0.5)
+        ax.set_xlabel('[Fe/H]')
+        ax.set_ylabel('v_los [km/s]')
+        ax.set_title('Velocity vs Metallicity')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+        
+        # Metallicity Histogramme
+        ax = axes[1, 0]
+        ax.hist(metal_rich['[Fe/H]'], bins=20, alpha=0.6, label='Metal-rich', color='blue', edgecolor='black')
+        ax.hist(metal_poor['[Fe/H]'], bins=20, alpha=0.6, label='Metal-poor', color='red', edgecolor='black')
+        ax.set_xlabel('[Fe/H]')
+        ax.set_ylabel('Counts')
+        ax.set_title('Metallicity Distribution')
+        ax.legend()
+        ax.grid(True, alpha=0.3, axis='y')
+        
+        # vx-vy
+        ax = axes[1, 1]
+        ax.scatter(metal_rich['vx'], metal_rich['vy'], alpha=0.5, s=15, label='Metal-rich', color='blue')
+        ax.scatter(metal_poor['vx'], metal_poor['vy'], alpha=0.5, s=15, label='Metal-poor', color='red')
+        ax.axhline(0, color='gray', linestyle='--', alpha=0.3)
+        ax.axvline(0, color='gray', linestyle='--', alpha=0.3)
+        ax.set_xlabel('vx [km/s]')
+        ax.set_ylabel('vy [km/s]')
+        ax.set_title('Velocity Space (vx-vy)')
+        ax.legend()
+        ax.grid(True, alpha=0.3)
+
+        # Summary table
+        ax = axes[1, 2]
+        ax.axis('off')
+        summary_text = f"""
+        Metal-rich ({len(metal_rich)} stars):
+            r_h = {np.percentile(metal_rich['R_proj'], 50):.3f} kpc
+            σ_los = {metal_rich['v_los'].std():.1f} km/s
+            [Fe/H] = {metal_rich['[Fe/H]'].mean():.2f}±{metal_rich['[Fe/H]'].std():.2f}
+            
+        Metal-poor ({len(metal_poor)} stars):
+            r_h = {np.percentile(metal_poor['R_proj'], 50):.3f} kpc
+            σ_los = {metal_poor['v_los'].std():.1f} km/s
+            [Fe/H] = {metal_poor['[Fe/H]'].mean():.2f}±{metal_poor['[Fe/H]'].std():.2f}
+                
+        Combined ({len(mock_two)} stars):
+            r_h = {np.percentile(mock_two['R_proj'], 50):.3f} kpc
+            σ_los = {mock_two['v_los'].std():.1f} km/s
+        """
+        ax.text(0.1, 0.9, summary_text, fontsize=10, family='monospace', 
+                verticalalignment='top', bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
+                    
+        plt.tight_layout()
+        plt.savefig('two_pop_kinematics.png', dpi=300, bbox_inches='tight')
+        plt.show()
+        
+        # === EXPORT ===
+        mock_keck = generator.export_mock_to_keck_format(mock_two, output_filename="two_pop_mock_Draco.csv")
+        print("\n Alle Plots und Analysen abgeschlossen!")

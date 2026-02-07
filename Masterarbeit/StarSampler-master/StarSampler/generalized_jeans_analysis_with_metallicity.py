@@ -25,8 +25,16 @@ from jeans_metallicity import (
     split_by_metallicity_populations,
     plot_metallicity_diagnostics,
     plot_population_spatial_distribution,
-    plot_population_kinematics
+    plot_population_kinematics,
+    plot_weight_comparison,
+    print_population_statistics,
+    combine_population_results,
+    print_combined_results_table,
+    analyze_populations_with_combination
 )
+
+import os
+DATA_DIR = os.path.join(os.path.dirname(__file__), "Galaxie-Daten")
 
 # ============================================================
 # GALAXY CONFIGURATION DATABASE
@@ -35,75 +43,175 @@ from jeans_metallicity import (
 GALAXY_CONFIG = {
     'ursa_minor': {
         'name': 'Ursa Minor',
-        'ra_center_deg': (15 + 9/60 + 7.7/3600) * 15,  # 15h09m07.7s
-        'dec_center_deg': 67 + 13/60 + 4/3600,  # 67°13′04″
+        'ra_center_deg': 227.24, #(15 + 9/60 + 7.7/3600) * 15  15h09m07.7s
+        'dec_center_deg': 67.22, # 67 + 13/60 + 4/3600,        67°13′04″
         'distance_kpc': 76.0,
-        'half_mass_radius_kpc': 0.15,
+        'plummer_radius_kpc': 0.447,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
-        'q': 0.44
+        'q': 0.41
     },
     'ursa_minor_mock': {
-        'name': 'Ursa Minor (Mock)',
-        'ra_center_deg': (15 + 9/60 + 7.7/3600) * 15,
-        'dec_center_deg': 67 + 13/60 + 4/3600,
+        'name': 'Ursa Minor',
+        'ra_center_deg': 227.24, #(15 + 9/60 + 7.7/3600) * 15  15h09m07.7s
+        'dec_center_deg': 67.22, # 67 + 13/60 + 4/3600,        67°13′04″
         'distance_kpc': 76.0,
-        'half_mass_radius_kpc': 0.15,
+        'plummer_radius_kpc': 0.447,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
-        'alpha_max': 0.5,
-        'q': 0.44
+        'alpha_max': 0.5,  # J-factor integration angle [deg]
+        'q': 0.41
+    },
+    'ursa_minor_mock_2': {
+        'name': 'Ursa Minor',
+        'ra_center_deg': 227.24, #(15 + 9/60 + 7.7/3600) * 15  15h09m07.7s
+        'dec_center_deg': 67.22, # 67 + 13/60 + 4/3600,        67°13′04″
+        'distance_kpc': 76.0,
+        'plummer_radius_kpc': 0.447,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,  # J-factor integration angle [deg]
+        'q': 0.41
     },
     'carina': {
         'name': 'Carina',
-        'ra_center_deg': (6 + 41/60 + 36.7/3600) * 15,
-        'dec_center_deg': -(50 + 57/60 + 58/3600),
+        'ra_center_deg': 100.41,
+        'dec_center_deg': -50.96,
         'distance_kpc': 105.0,
-        'half_mass_radius_kpc': 0.137,
+        'plummer_radius_kpc': 0.308,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,
+        'q': 0.67,
+        'feh_mean': -1.72,             
+        'feh_uncertainty': 0.33,        
+    },
+    'carina_mock': {
+        'name': 'Carina',
+        'ra_center_deg': 100.41,
+        'dec_center_deg': -50.96,
+        'distance_kpc': 105.0,
+        'plummer_radius_kpc': 0.308,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,
+        'q': 0.67
+    },
+    'carina_mock_2': {
+        'name': 'Carina',
+        'ra_center_deg': 100.41,
+        'dec_center_deg': -50.96,
+        'distance_kpc': 105.0,
+        'plummer_radius_kpc': 0.308,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
         'q': 0.67
     },
     'fornax': {
         'name': 'Fornax',
-        'ra_center_deg': (2 + 39/60 + 59.3/3600) * 15,
-        'dec_center_deg': -(34 + 26/60 + 57/3600),
+        'ra_center_deg': 39.96,
+        'dec_center_deg': -34.50,
         'distance_kpc': 147.0,
-        'half_mass_radius_kpc': 0.339,
+        'plummer_radius_kpc': 0.838,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.8,
-        'q': 0.70
+        'q': 0.71,
+        'feh_mean': -1.04,
+        'feh_uncertainty': 0.33
+    },
+    'fornax_mock': {
+        'name': 'Fornax',
+        'ra_center_deg': 39.96,
+        'dec_center_deg': -34.50,
+        'distance_kpc': 147.0,
+        'plummer_radius_kpc': 0.838,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.8,
+        'q': 0.71
+    },
+    'fornax_mock_2': {
+        'name': 'Fornax',
+        'ra_center_deg': 39.96,
+        'dec_center_deg': -34.50,
+        'distance_kpc': 147.0,
+        'plummer_radius_kpc': 0.838,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.8,
+        'q': 0.71
     },
     'sculptor': {
         'name': 'Sculptor',
-        'ra_center_deg': (1 + 0/60 + 9.4/3600) * 15,
-        'dec_center_deg': -(33 + 42/60 + 32/3600),
+        'ra_center_deg': 15.02,
+        'dec_center_deg': -33.72,
         'distance_kpc': 86.0,
-        'half_mass_radius_kpc': 0.094,
+        'plummer_radius_kpc': 0.280,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.68
+        'q': 0.67,
+        'feh_mean': -1.68,
+        'feh_uncertainty': 0.46
+    },
+    'sculptor_mock': {
+        'name': 'Sculptor',
+        'ra_center_deg': 15.02,
+        'dec_center_deg': -33.72,
+        'distance_kpc': 86.0,
+        'plummer_radius_kpc': 0.280,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,
+        'q': 0.67
+    },
+    'sculptor_mock_2': {
+        'name': 'Sculptor',
+        'ra_center_deg': 15.02,
+        'dec_center_deg': -33.72,
+        'distance_kpc': 86.0,
+        'plummer_radius_kpc': 0.280,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,
+        'q': 0.67
     },
     'sextans': {
         'name': 'Sextans',
-        'ra_center_deg': (10 + 13/60 + 3/3600) * 15,
-        'dec_center_deg': -(1 + 36/60 + 53/3600),
+        'ra_center_deg': 153.26,
+        'dec_center_deg': -1.61,
         'distance_kpc': 86.0,
-        'half_mass_radius_kpc': 0.294,
+        'plummer_radius_kpc': 0.413,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.65
+        'q': 0.70,
+        'feh_mean': -1.94,
+        'feh_uncertainty': 0.47
+    },
+    'sextans_mock': {
+        'name': 'Sextans',
+        'ra_center_deg': 153.26,
+        'dec_center_deg': -1.61,
+        'distance_kpc': 86.0,
+        'plummer_radius_kpc': 0.413,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,
+        'q': 0.70
     },
     'draco': {
         'name': 'Draco',
-        'ra_center_deg': 260.06,
-        'dec_center_deg': 57.915,
+        'ra_center_deg': 260.07,
+        'dec_center_deg': 57.92,
         'distance_kpc': 76.0,
-        'half_mass_radius_kpc': 0.120,
+        'plummer_radius_kpc': 0.214,
+        'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
+        'alpha_max': 0.5,
+        'q': 0.71
+    },
+    'draco_mock': {
+        'name': 'Draco',
+        'ra_center_deg': 260.07,
+        'dec_center_deg': 57.92,
+        'distance_kpc': 76.0,
+        'plummer_radius_kpc': 0.214,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
         'q': 0.71
     }
 }
+
+
 
 # ============================================================
 # DATA LOADING FUNCTIONS
@@ -128,20 +236,8 @@ def clean_metallicity_values(col):
     return col_numeric.to_numpy()
 
 
-
-
-
 def load_keck_data(filename, galaxy_key):
-    """
-    Load Keck/DEIMOS format data
     
-    Expected columns: ra, dec, vlos, vlos_error, mem_dsph
-    Optional: feh_unique, feh_error_unique (or feh, feh_error)
-    
-    Returns:
-    --------
-    dict : Includes 'feh' and 'feh_error' if available
-    """
     config = GALAXY_CONFIG[galaxy_key]
     
     # Read CSV
@@ -181,8 +277,9 @@ def load_keck_data(filename, galaxy_key):
     dec_members = dec[members]
     
     # Plummer radius
-    factor = (0.5**(-2/3) - 1)**(-0.5)
-    r_pl = factor * config['half_mass_radius_kpc']
+    #factor = (0.5**(-2/3) - 1)**(-0.5)
+    #r_pl = factor * config['half_mass_radius_kpc']
+    r_pl = config['plummer_radius_kpc']
     
     # Metallicity loading (if available)
     if 'feh_unique' in df.columns:
@@ -211,6 +308,13 @@ def load_keck_data(filename, galaxy_key):
     feh = feh_all[members]
     feh_err = feh_err_all[members]
     
+    
+    delta_ra = (ra - ra0) * np.cos(np.radians(dec0)) * 60  # arcmin
+    delta_dec = (dec - dec0) * 60  # arcmin
+    distance_kpc = config['distance_kpc']
+    delta_ra_kpc = delta_ra * distance_kpc * np.tan(np.radians(1/60))
+    delta_dec_kpc = delta_dec * distance_kpc * np.tan(np.radians(1/60))
+    
     return {
         'r_proj': r_proj,
         'v_los': v_los,
@@ -221,6 +325,8 @@ def load_keck_data(filename, galaxy_key):
         'dec': dec_members,
         'ra_center': ra0,
         'dec_center': dec0,
+        'delta_ra_kpc': delta_ra_kpc,
+        'delta_dec_kpc': delta_dec_kpc,
         'r_pl': r_pl,
         'n_stars': len(r_proj),
         'feh': feh,
@@ -228,19 +334,92 @@ def load_keck_data(filename, galaxy_key):
     }
 
 
-def load_mmfs_data(filename, galaxy_key):
+def convert_sigfe_to_absolute_feh(sigfe_array, sigfe_err_array, galaxy_key):
     """
-    Load MMFS/Magellan format data
-    
-    Expected columns: Target, RAh, RAm, RAs, DE_sign, DEd, DEm, DEs,
-    VHel, e_VHel, PM
-    Optional: feh, feh_error
-    
-    Returns:
-    --------
-    dict : Includes 'feh' and 'feh_error' if available
+    Konvertiere MMFS ΣFe → absolute [Fe/H] Werte
     """
+    
     config = GALAXY_CONFIG[galaxy_key]
+    
+    feh_anchor = config.get('feh_mean')
+    feh_uncertainty = config.get('feh_uncertainty')
+    
+    # Wenn keine Ankerpunkte definiert: warnen und fallback
+    if feh_anchor is None or feh_uncertainty is None:
+        print(f"⚠️  WARNING: {config.get('name', galaxy_key)} hat keine "
+              f"feh_mean/feh_uncertainty in Config!")
+        print(f"   feh_mean = {feh_anchor}, feh_uncertainty = {feh_uncertainty}")
+        print(f"   Fallback: Verwende SigFe direkt als [Fe/H]-Proxy")
+        
+        # Fallback: SigFe direkt als [Fe/H]-Proxy nutzen
+        valid_mask = ~(np.isnan(sigfe_array) | np.isnan(sigfe_err_array))
+        sigfe_valid = sigfe_array[valid_mask]
+        
+        return {
+            'feh': sigfe_array.copy(),  # Direkter Rückgabe
+            'feh_err': sigfe_err_array.copy(),
+            'feh_anchor': None,
+            'feh_uncertainty': None,
+            'k_calibration': None,
+            'sigfe_mean': np.mean(sigfe_valid) if len(sigfe_valid) > 0 else np.nan,
+            'sigfe_std': np.std(sigfe_valid) if len(sigfe_valid) > 0 else np.nan,
+            'sigfe_sem': np.nan,
+            'n_stars_with_sigfe': len(sigfe_valid),
+            'n_total_stars': len(sigfe_array),
+            'method': 'Direct (kein Ankerpunkt verfügbar)',
+        }
+    
+    valid_mask = ~(np.isnan(sigfe_array) | np.isnan(sigfe_err_array))
+    sigfe_valid = sigfe_array[valid_mask]
+    sigfe_err_valid = sigfe_err_array[valid_mask]
+    
+    if len(sigfe_valid) == 0:
+        raise ValueError(f"Keine gültigen ΣFe Werte in {config.get('name', galaxy_key)}!")
+    
+    # ============================================================
+    # STATISTICS: ΣFe Durchschnitt und Unsicherheit
+    # ============================================================
+    
+    sigfe_mean = np.mean(sigfe_valid)
+    sigfe_std = np.std(sigfe_valid)
+    sigfe_sem = sigfe_std / np.sqrt(len(sigfe_valid))
+    
+    if sigfe_std > 0.001:  # Nur wenn messbare Streuung existiert
+        k_calibration = feh_uncertainty / sigfe_std
+        k_source = f"bestimmt aus σ_[Fe/H]={feh_uncertainty:.3f} / σ_ΣFe={sigfe_std:.4f}"
+    else:
+        # Fallback, wenn keine Streuung: verwende literatur default
+        k_calibration = 5.5  # Walker et al. (2009) default
+        k_source = f"default (keine ΣFe-Streuung gemessen)"
+        print(f"⚠️  ΣFe hat keine messbare Streuung ({sigfe_std:.4f}), "
+              f"verwende k={k_calibration} dex/Å")
+    
+    feh_absolute = feh_anchor + k_calibration * (sigfe_array - sigfe_mean)
+    
+    k_sigma_sigfe = k_calibration * sigfe_err_array
+    feh_err_propagated = np.sqrt(k_sigma_sigfe**2 + feh_uncertainty**2)
+    
+    return {
+        'feh': feh_absolute,
+        'feh_err': feh_err_propagated,
+        'feh_anchor': feh_anchor,
+        'feh_uncertainty': feh_uncertainty,
+        'k_calibration': k_calibration,
+        'sigfe_mean': sigfe_mean,
+        'sigfe_std': sigfe_std,
+        'sigfe_sem': sigfe_sem,
+        'n_stars_with_sigfe': len(sigfe_valid),
+        'n_total_stars': len(sigfe_array),
+        'method': (f'Anchor point with auto-calibrated k={k_calibration:.2f} dex/Å '
+                  f'({k_source})'),
+    }
+
+
+def load_mmfs_data(filename, galaxy_key):
+    
+    config = GALAXY_CONFIG[galaxy_key]
+    
+    # ========== KOORDINATEN UND MITGLIEDSCHAFT ==========
     
     # Read CSV
     df = pd.read_csv(filename)
@@ -280,29 +459,96 @@ def load_mmfs_data(filename, galaxy_key):
     r_proj = r_proj_all[members].to_numpy()
     v_los = v_los_all[members].to_numpy()
     dv_los = dv_los_all[members].to_numpy()
+    
     v_mean = np.mean(v_los)
     v_los_centered = v_los - v_mean
     
     # Plummer radius
-    factor = (0.5**(-2/3) - 1)**(-0.5)
-    r_pl = factor * config['half_mass_radius_kpc']
+    r_pl = config['plummer_radius_kpc']
     
-    # Metallicity loading (if available)
-    if 'feh' in df.columns:
-        feh_all = clean_metallicity_values(df['feh'])
+    # ========== 🆕 METALLIZITÄT: Intelligente Auswahl ==========
+    
+    feh_conversion_info = None
+    feh = np.full(len(df), np.nan)
+    feh_err = np.full(len(df), np.nan)
+    
+    # Prüfe verfügbare Daten
+    has_anchor = ('feh_mean' in config and config['feh_mean'] is not None and 
+                  'feh_uncertainty' in config and config['feh_uncertainty'] is not None)
+    has_sigfe = 'SigFe' in df.columns and 'e_SigFe' in df.columns
+    has_feh = 'feh' in df.columns
+    
+    galaxy_name = config.get('name', galaxy_key)
+    
+    # --- Option 1: ΣFe + Ankerpunkt ---
+    if has_sigfe and has_anchor:
+        print(f"✅ {galaxy_name}: Konvertiere ΣFe → [Fe/H]")
+        print(f"   Ankerpunkt: [Fe/H]_mean = {config['feh_mean']:.2f} ± {config['feh_uncertainty']:.2f} dex")
         
+        # Extrahiere ΣFe Rohdaten (alle Sterne, auch non-members)
+        sigfe_all = df['SigFe'].to_numpy().astype(float)
+        sigfe_err_all = df['e_SigFe'].to_numpy().astype(float)
+        
+        # Konversion
+        conversion_result = convert_sigfe_to_absolute_feh(
+            sigfe_all, sigfe_err_all, galaxy_key)
+        
+        # Speichere Konversions-Info
+        feh_conversion_info = {
+            'method': conversion_result['method'],
+            'k_calibration': conversion_result['k_calibration'],
+            'feh_anchor': conversion_result['feh_anchor'],
+            'feh_uncertainty': conversion_result['feh_uncertainty'],
+            'sigfe_mean': conversion_result['sigfe_mean'],
+            'sigfe_std': conversion_result['sigfe_std'],
+            'n_stars_with_sigfe': conversion_result['n_stars_with_sigfe'],
+        }
+        
+        # Extrahiere für Mitglieder nur
+        feh_all = conversion_result['feh']
+        feh_err_all = conversion_result['feh_err']
+        feh = feh_all[members]
+        feh_err = feh_err_all[members]
+        
+        print(f"   → k_calibration (auto): {conversion_result['k_calibration']:.2f} dex/Å")
+        print(f"   → ΣFe: {conversion_result['sigfe_mean']:.3f} ± {conversion_result['sigfe_std']:.3f} Å")
+        print(f"   → [Fe/H] (member): {np.nanmean(feh):.2f} dex (n={np.sum(~np.isnan(feh))})")
+    
+    # --- Option 2: ΣFe ohne Ankerpunkt ---
+    elif has_sigfe and not has_anchor:
+        print(f"⚠️  {galaxy_name}: ΣFe vorhanden, aber KEIN Ankerpunkt")
+        print(f"   → Verwende ΣFe direkt als [Fe/H]-Proxy (keine absolute Skala)")
+        
+        feh_all = df['SigFe'].to_numpy().astype(float)
+        feh_err_all = df['e_SigFe'].to_numpy().astype(float)
+        feh = feh_all[members]
+        feh_err = feh_err_all[members]
+    
+    # --- Option 3: Existierende [Fe/H] Spalte ---
+    elif has_feh:
+        print(f"ℹ️  {galaxy_name}: Verwende existierende [Fe/H] Spalte (kein ΣFe)")
+        
+        feh_all = clean_metallicity_values(df['feh'])
         if 'feh_error' in df.columns:
             feh_err_all = clean_metallicity_values(df['feh_error'])
         else:
             feh_err_all = np.full(len(df), np.nan)
+        
+        feh = feh_all[members]
+        feh_err = feh_err_all[members]
     
+    # --- Option 4: Keine Metallizitätsdaten ---
     else:
-        feh_all = np.full(len(df), np.nan)
-        feh_err_all = np.full(len(df), np.nan)
+        print(f"⚠️  {galaxy_name}: KEINE Metallizitätsdaten gefunden")
+        print(f"   (weder ΣFe noch [Fe/H] Spalte)")
     
-    # Extract for members only
-    feh = feh_all[members]
-    feh_err = feh_err_all[members]
+    # ========== KOORDINATEN FÜR PLOTTING ==========
+    
+    delta_ra = (ra - ra0) * np.cos(np.radians(dec0)) * 60  # arcmin
+    delta_dec = (dec - dec0) * 60  # arcmin
+    distance_kpc = config['distance_kpc']
+    delta_ra_kpc = delta_ra * distance_kpc * np.tan(np.radians(1/60))
+    delta_dec_kpc = delta_dec * distance_kpc * np.tan(np.radians(1/60))
     
     return {
         'r_proj': r_proj,
@@ -314,27 +560,31 @@ def load_mmfs_data(filename, galaxy_key):
         'dec': dec[members].to_numpy(),
         'ra_center': ra0,
         'dec_center': dec0,
+        'delta_ra_kpc': delta_ra_kpc,
+        'delta_dec_kpc': delta_dec_kpc,
         'r_pl': r_pl,
         'n_stars': len(r_proj),
         'feh': feh,
         'feh_error': feh_err,
+        'feh_conversion_info': feh_conversion_info
     }
+
 
 # ============================================================
 # ANALYSIS PIPELINE
 # ============================================================
 
 def analyze_galaxy(data_file, galaxy_key, data_format='keck',
-                  plot=True, compute_jfactor=True,
-                  metallicity_method='none', alpha_weight=1.5):
+                   plot=True, compute_jfactor=True,
+                   metallicity_method='none', alpha_weight=1.5,
+                   n_populations=2, combination_method='evidence'):
     
-    print(f"\n{'='*70}")
-    print(f" JEANS ANALYSIS: {GALAXY_CONFIG[galaxy_key]['name']}")
-    print(f" Format: {data_format.upper()} | Method: {metallicity_method}")
-    print(f"{'='*70}\n")
+    print(f"\n{'='*80}")
+    print(f"🔬 UNIVERSAL JEANS ANALYSIS: {GALAXY_CONFIG[galaxy_key]['name']}")
+    print(f"   Format: {data_format.upper()} | Method: {metallicity_method}")
+    print(f"{'='*80}\n")
     
-    # Load data
-    print(f" Loading data from {data_file}...")
+    # 1. DATEN LADEN
     if data_format == 'keck':
         data = load_keck_data(data_file, galaxy_key)
     elif data_format == 'mmfs':
@@ -342,138 +592,176 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     else:
         raise ValueError(f"Unknown data format: {data_format}")
     
-    print(f" Loaded {data['n_stars']} member stars")
-    print(f" r_proj range: {data['r_proj'].min():.3f} - {data['r_proj'].max():.3f} kpc")
-    print(f" v_los mean: {data['v_mean']:.1f} km/s")
-    print(f" v_los range: {data['v_los_centered'].min():.2f} - {data['v_los_centered'].max():.2f} km/s")
-    
-    # Estimate Plummer radius (alternative calculation for diagnostics)
-    r_pl_median = np.median(data['r_proj']) * 0.7463
-    print(f" Plummer radius (median): {r_pl_median:.3f} kpc")
-    
-    # Print metallicity info if available
-    if 'feh' in data and not np.all(np.isnan(data['feh'])):
-        met_info = classify_metallicity_population(data['feh'], data['feh_error'])
-        print(f"\n 🌟 Metallicity Information:")
-        print(f"   With [Fe/H] data: {met_info['n_measured']} / {met_info['n_total']} stars ({100*met_info['n_measured']/met_info['n_total']:.1f}%)")
-        if met_info['n_measured'] > 0:
-            print(f"   [Fe/H] range: [{met_info['feh_min']:.2f}, {met_info['feh_max']:.2f}]")
-            print(f"   Median [Fe/H]: {met_info['feh_median']:.2f}")
-            print(f"   Population II ([Fe/H]<-1.5): {met_info['pop2_count']} ({100*met_info['pop2_fraction']:.1f}%)")
-            print(f"   Intermediate: {met_info['intermediate_count']} ({100*met_info['intermediate_fraction']:.1f}%)")
-            print(f"   Younger: {met_info['younger_count']} ({100*met_info['younger_fraction']:.1f}%)")
-        data['metallicity_info'] = met_info
-    else:
-        print(f" No metallicity data available")
-        data['metallicity_info'] = None
-    
-    # Plot stellar positions
-    if plot:
-        plot_stellar_distribution(data, GALAXY_CONFIG[galaxy_key])
-    
-    # Fit dark matter profile
     config = GALAXY_CONFIG[galaxy_key]
     
-    # Prepare velocity error array (with optional metallicity weighting)
-    dv_for_fit = data['dv_los'].copy()
+    print(f"✅ Loaded {data['n_stars']} member stars")
+    print(f"   r_proj: {data['r_proj'].min():.3f}-{data['r_proj'].max():.3f} kpc")
     
-    if metallicity_method == 'weighted' and 'feh' in data:
-        if not np.all(np.isnan(data['feh'])):
-            print(f"\n ⚖️  Applying metallicity weighting")
-            print(f"   Method: old_stars | α={alpha_weight:.1f}")
-            weights = weight_by_metallicity(data['feh'], method='old_stars', alpha_weight=alpha_weight)
-            print(f"   Weight range: [{weights.min():.3f}, {weights.max():.3f}]")
-            print(f"   Mean weight: {weights.mean():.3f}")
-            # Scale errors inversely with weight
-            dv_for_fit = data['dv_los'] / np.sqrt(weights)
+    # 2. METALLIZITÄT-INFO (immer anzeigen)
+    if 'feh' in data and np.sum(~np.isnan(data['feh'])) > 0:
+        if metallicity_method == 'populations':
+            met_info = classify_metallicity_population(data['feh'], mode='populations', n_populations=n_populations)
+            print(f"🌟 [Fe/H] data: {met_info['n_measured']}/{met_info['n_total']} stars")
+            print(f"   Range: [{met_info['feh_min']:.2f}, {met_info['feh_max']:.2f}]")
         else:
-            print(f" Warning: metallicity_method='weighted' but no [Fe/H] data available")
-            metallicity_method = 'none'
+            met_info = classify_metallicity_population(data['feh'], mode='basic')
+            print(f"🌟 [Fe/H] data: {met_info['n_measured']}/{met_info['n_total']} stars")
+            print(f"   Range: [{met_info['feh_min']:.2f}, {met_info['feh_max']:.2f}]")
+        data['metallicity_info'] = met_info
+    else:
+        print("ℹ️  No [Fe/H] data available")
+        data['metallicity_info'] = None
     
-    print("\n🔬 Fitting gNFW profile...")
-    print(f" Bounds: ρ₀ = [{config['bounds'][0][0]:.0e}, {config['bounds'][0][1]:.0e}] M☉/kpc³")
-    print(f" rs = [{config['bounds'][1][0]:.2f}, {config['bounds'][1][1]:.2f}] kpc")
-    print(f" γ = [{config['bounds'][2][0]:.2f}, {config['bounds'][2][1]:.2f}]")
+    if plot:
+        plot_stellar_distribution(data, config)
     
-    start = time.perf_counter()
-    res = fit_dark_matter(
-        data['r_proj'], data['v_los_centered'], data['r_pl'], config['bounds'],
-        data['r_proj'].min(), data['r_proj'].max(), delta_v=dv_for_fit, q=config['q'],
-        max_runtime=1600, maxiter=30, popsize=5, seed=42)
-    end = time.perf_counter()
+    # ========================================
+    # 3. JEANS ANALYSE JE NACH METHODE
+    # ========================================
     
-    print(f" Fit completed in {end - start:.2f} seconds")
-    print(f" Success: {res.success}")
     
-    # Extract parameters
-    rho0_fit, rs_fit, gamma_fit, beta_fit = to_physical_space(res.x)
+    if metallicity_method == 'none':
+        print(f"\n📊 MODE: NONE (Standard Jeans-Analyse)")
+        # Normale Analyse ohne Metallizität
+        dv_fit = data['dv_los']
+        res = fit_dark_matter(
+            data['r_proj'], data['v_los_centered'], data['r_pl'],
+            config['bounds'], data['r_proj'].min(), data['r_proj'].max(),
+            delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42
+        )
+        result_type = 'global'
+        
+    elif metallicity_method == 'weighted':
+        print(f"\n⚖️  MODE: WEIGHTED (alpha={alpha_weight:.1f})")
+        if data['metallicity_info'] is None:
+            print("⚠️  Warning: No [Fe/H] data, falling back to 'none'")
+            return analyze_galaxy(data_file, galaxy_key, data_format, plot, compute_jfactor,
+                                metallicity_method='none')
+        
+        if 'feh' in data and np.sum(~np.isnan(data['feh'])) > 0:
+            adaptive_weight = True
+            met_info = classify_metallicity_population(
+                data['feh'], data.get('feh_error'), 
+                mode='adaptive' if adaptive_weight else 'basic'
+                )
+            data['metallicity_info'] = met_info
+            
+        if metallicity_method == 'weighted':
+            print(f"\n⚖️  MODE: WEIGHTED (adaptive={adaptive_weight}, α={alpha_weight:.1f})")
+            weights, boundaries_used, pop_info = weight_by_metallicity(
+                data['feh'], method='old_stars', alpha_weight=alpha_weight, 
+                adaptive=adaptive_weight
+                )
+            print(f"   Used boundaries: {boundaries_used}")
+            dv_fit = data['dv_los'] / np.sqrt(weights)
+
+        weights = weight_by_metallicity(data['feh'], method='old_stars', alpha_weight=alpha_weight)
+        print(f"   Weights: [{weights.min():.2f}, {weights.max():.2f}] (mean={weights.mean():.2f})")
+        
+        dv_fit = data['dv_los'] / np.sqrt(weights)  # Höheres Gewicht = kleinerer Fehler
+        res = fit_dark_matter(
+            data['r_proj'], data['v_los_centered'], data['r_pl'],
+            config['bounds'], data['r_proj'].min(), data['r_proj'].max(),
+            delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42
+        )
+        result_type = 'weighted'
+        
+    elif metallicity_method in ['populations', 'binned']:
+        print(f"\n👥 MODE: {metallicity_method.upper()} (n={n_populations})")
+        if data['metallicity_info'] is None:
+            print("⚠️  Warning: No [Fe/H] data, falling back to 'none'")
+            return analyze_galaxy(data_file, galaxy_key, data_format, plot, compute_jfactor,
+                                metallicity_method='none')
+        
+        full_results = analyze_populations_with_combination(data=data,galaxy_key=galaxy_key,config=config,fit_dark_matter=fit_dark_matter,n_populations=n_populations, combination_method=combination_method, plot=plot)
+        
+        # Extrahiere kombinierte Parameter für einheitlichen Output
+        combined = full_results['combined_results']
+        rho0_fit, rs_fit, gamma_fit, beta_fit = combined['rho0'], combined['rs'], combined['gamma'], combined['beta']
+        res = None  # Kein einzelnes OptimizeResult, da kombiniert
+        
+        # Speichere Populations-Details
+        result_type = f"{metallicity_method}_combined"
     
-    print(f"\n FIT RESULTS:")
-    print(f" ρ₀ = {rho0_fit:.2e} M☉/kpc³")
-    print(f" rs = {rs_fit:.3f} kpc")
-    print(f" γ = {gamma_fit:.3f}")
-    print(f" β = {beta_fit:.3f}")
+    else:
+        raise ValueError(f"Unknown metallicity_method: {metallicity_method}")
     
-    # Compute likelihood
-    sigma_fit = sigma_los_vectorized(data['r_proj'], rho0_fit, rs_fit, gamma_fit, 
-                                    data['r_pl'], beta_fit, config['q'])
-    ll_fit = logL_single_star_numba(data['r_proj'], data['v_los_centered'], 
-                                   data['r_pl'], sigma_fit, data['dv_los'])
+    # 4. PARAMETER EXTRAKTION (für none/weighted)
+    if res is not None:
+        rho0_fit, rs_fit, gamma_fit, beta_fit = to_physical_space(res.x)
+        ll_fit = res.fun
+        fit_success = res.success
+    else:
+        ll_fit = np.nan
+        fit_success = True
     
-    print(f" Log-Likelihood: {ll_fit:.2f}")
+    print(f"\n✅ FIT RESULTS ({result_type}):")
+    print(f"   ρ₀ = {rho0_fit:.2e} M☉/kpc³")
+    print(f"   rs = {rs_fit:.3f} kpc")
+    print(f"   γ = {gamma_fit:.3f}")
+    print(f"   β = {beta_fit:.3f}")
     
-    # Plot results
     if plot:
         plot_fit_results(data, res, data['r_pl'], config)
     
-    # Additional metallicity diagnostic plots
-    if plot and data['metallicity_info'] is not None:
-        if metallicity_method == 'weighted' and 'feh' in data:
-            print(f"\n 📊 Generating metallicity diagnostic plots...")
-            try:
-                plot_metallicity_diagnostics(data, galaxy_name=config['name'])
-            except Exception as e:
-                print(f" Warning: Could not generate metallicity plots: {e}")
+    if plot and data.get('metallicity_info') is not None:
+        galaxy_name = config['name']
+        
+        if metallicity_method == 'weighted':
+            print("📊 Generating weighted diagnostics...")
+            plot_metallicity_diagnostics(data, galaxy_name)
+            plot_weight_comparison(
+        data['feh'], 
+        boundaries=boundaries_used,  # ← Aus weight_by_metallicity!
+        methods=['none', 'old_stars'],
+        alpha_weight=alpha_weight
+    )
     
-    # J-factor calculation (always from global fit, not population-specific)
     j_result = None
     if compute_jfactor:
-        print(f"\n Computing J-factor...")
+        print(f"\n⭐ Computing J-factor...")
+        
+        # Hole Parameter je nach Modus
+        if metallicity_method in ['none', 'weighted']:
+            rho0_j, rs_j, gamma_j, beta_j = rho0_fit, rs_fit, gamma_fit, beta_fit
+        elif metallicity_method == 'populations':
+            # Aus full_results['combined_results']
+            rho0_j = full_results['combined_results']['rho0']
+            rs_j = full_results['combined_results']['rs'] 
+            gamma_j = full_results['combined_results']['gamma']
+            beta_j = full_results['combined_results']['beta']
+        
         j_result = compute_j_factor_angular(
             r_3d_max=25*data['r_pl'],
-            rho_0=rho0_fit,
-            r_s=rs_fit,
-            gamma=gamma_fit,
+            rho_0=rho0_j, r_s=rs_j, gamma=gamma_j,
             alpha_max=config['alpha_max'],
-            distance_kpc=config['distance_kpc'],
-            N_R=500,
-            N_s=500,
-            integration_method='fixed'
+            distance_kpc=config['distance_kpc']
         )
-        print(f" log₁₀(J) = {j_result['log10_J']:.2f}")
-        print(f" J = {j_result['J_factor']:.2e} GeV²/cm⁵")
-        print(f" Integration angle: {j_result['alpha_max']:.2f}°")
+        print(f"   log₁₀(J) = {j_result['log10_J']:.2f}")
     
-    # Return results
+    # EINHEITLICHER RETURN
     return {
         'galaxy': config['name'],
         'n_stars': data['n_stars'],
-        'rho0': rho0_fit,
-        'rs': rs_fit,
-        'gamma': gamma_fit,
-        'beta': beta_fit,
+        'rho0': rho0_fit if 'rho0_fit' in locals() else full_results['combined_results']['rho0'],
+        'rs': rs_fit if 'rs_fit' in locals() else full_results['combined_results']['rs'],
+        'gamma': gamma_fit if 'gamma_fit' in locals() else full_results['combined_results']['gamma'],
+        'beta': beta_fit if 'beta_fit' in locals() else full_results['combined_results']['beta'],
         'r_pl': data['r_pl'],
-        'r_pl_median': r_pl_median,
-        'log_likelihood': ll_fit,
-        'fit_success': res.success,
+        'log_likelihood': ll_fit if 'll_fit' in locals() else np.nan,
+        'fit_success': fit_success if 'fit_success' in locals() else True,
         'j_factor': j_result,
         'distance_kpc': config['distance_kpc'],
-        # Metallicity information
+        'data_format': data_format,
         'metallicity_method': metallicity_method,
         'alpha_weight': alpha_weight if metallicity_method == 'weighted' else None,
-        'metallicity_info': data.get('metallicity_info', None),
-        'data_format': data_format
+        'metallicity_info': data.get('metallicity_info'),
+        'populations': data.get('populations_adaptive'),
+        'population_results': full_results if metallicity_method == 'populations' else None,
+        'result_type': result_type
     }
+    
+    
 
 # ============================================================
 # PLOTTING FUNCTIONS
@@ -490,7 +778,7 @@ def plot_stellar_distribution(data, config):
     delta_dec_kpc = (data['dec'] - dec0) * 60 * (dist * np.tan(np.radians(1/60)))
     
     plt.figure(figsize=(7, 7))
-    plt.scatter(delta_ra_kpc, delta_dec_kpc, s=8, alpha=0.6, color='purple')
+    plt.scatter(delta_ra_kpc, delta_dec_kpc, s=2, alpha=0.6, color='purple')
     plt.axhline(0, color='gray', lw=0.5, ls='--')
     plt.axvline(0, color='gray', lw=0.5, ls='--')
     plt.gca().invert_xaxis()
@@ -613,36 +901,46 @@ def batch_analyze(galaxy_files_dict, metallicity_method='none', alpha_weight=1.5
 if __name__ == "__main__":
     
     files = {
-        'ursa_minor': ('table_keck_v2.csv', 'keck'),
-         'ursa_minor_mock': ('mock_umi_keck_format.csv', 'keck'),
-         'carina': ('MMFS_Spectroscopy_Carina.csv', 'mmfs'),
-         'fornax': ('MMFS_Spectroscopy_Fornax.csv', 'mmfs'),
-         'sculptor': ('MMFS_Spectroscopy_Sculptor.csv', 'mmfs'),
-         'sextans': ('MMFS_Spectroscopy_Sextans.csv', 'mmfs'),
-         'draco': ('Draco_Walker2023_MMFS_Format.csv', 'mmfs')
+         #'ursa_minor': (os.path.join(DATA_DIR, 'table_keck_v2.csv'), 'keck'),
+         #'ursa_minor_mock': (os.path.join(DATA_DIR, 'mock_keck_format_UMi.csv'), 'keck'),
+         #'ursa_minor_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_UMi.csv'), 'keck'),
+         'carina': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Carina.csv'), 'mmfs'),
+         'carina_mock': (os.path.join(DATA_DIR, 'mock_keck_format_Carina.csv'), 'keck'),
+         'carina_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_Carina.csv'), 'keck'),
+         #'fornax': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Fornax.csv'), 'mmfs'),
+         #'fornax_mock': (os.path.join(DATA_DIR, 'mock_keck_format_fornax.csv'), 'keck'),
+         #'fornax_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_fornax.csv'), 'keck'),
+         #'sculptor': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Sculptor.csv'), 'mmfs'),
+         #'sculptor_mock': (os.path.join(DATA_DIR, 'mock_keck_format_sculptor.csv'), 'keck'),
+         #'sculptor_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_sculptor.csv'), 'keck'),
+         #'sextans': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Sextans.csv'), 'mmfs'),
+         #'sextans_mock': (os.path.join(DATA_DIR, 'mock_keck_format_sextans.csv'), 'keck'),
+         #'draco': (os.path.join(DATA_DIR, 'Draco_Walker2023_MMFS_Format.csv'), 'mmfs'),
+         #'draco_mock': (os.path.join(DATA_DIR, 'mock_keck_format_draco.csv'), 'keck')
     }
+    
     
     
     # ============================================================
     # RUN 1: BASELINE - WITHOUT METALLICITY
     # ============================================================
-    print("\n" + "="*70)
-    print(" JEANS ANALYSIS: BASELINE (NO METALLICITY)")
-    print("="*70)
-    results_baseline = batch_analyze(files, metallicity_method='none')
-    results_baseline.to_csv('jeans_analysis_results_baseline.csv', index=False)
-    print("\n✓ Results saved to jeans_analysis_results_baseline.csv")
-    
-    # ============================================================
-    # RUN 2: WITH METALLICITY WEIGHTING
-    # ============================================================
-    print("\n" + "="*70)
-    print(" JEANS ANALYSIS: WITH METALLICITY WEIGHTING")
-    print("="*70)
-    results_weighted = batch_analyze(files, metallicity_method='weighted', alpha_weight=1.5)
-    results_weighted.to_csv('jeans_analysis_results_weighted.csv', index=False)
-    print("\n✓ Results saved to jeans_analysis_results_weighted.csv")
-    
+    #print("\n" + "="*70)
+    #print(" JEANS ANALYSIS: BASELINE (NO METALLICITY)")
+    #print("="*70)
+    #results_baseline = batch_analyze(files, metallicity_method='none')
+    #results_baseline.to_csv('jeans_analysis_results_baseline.csv', index=False)
+    #print("\n✓ Results saved to jeans_analysis_results_baseline.csv")
+   # 
+   # # ============================================================
+   # # RUN 2: WITH METALLICITY WEIGHTING
+   # # ============================================================
+   # print("\n" + "="*70)
+   # print(" JEANS ANALYSIS: WITH METALLICITY WEIGHTING")
+   # print("="*70)
+   # results_weighted = batch_analyze(files, metallicity_method='weighted', alpha_weight=1.5)
+   # results_weighted.to_csv('jeans_analysis_results_weighted.csv', index=False)
+   # print("\n✓ Results saved to jeans_analysis_results_weighted.csv")
+   # 
     # ============================================================
     # RUN 3: POPULATION-BASED ANALYSIS
     # ============================================================
@@ -653,66 +951,46 @@ if __name__ == "__main__":
     results_populations.to_csv('jeans_analysis_results_populations.csv', index=False)
     print("\n✓ Results saved to jeans_analysis_results_populations.csv")
     
-    # ============================================================
-    # POPULATION SPATIAL DISTRIBUTION PLOTS
-    # ============================================================
-    print("\n" + "="*70)
-    print(" GENERATING POPULATION SPATIAL DISTRIBUTION PLOTS")
-    print("="*70)
     
-    for galaxy_key, (data_file, data_format) in files.items():
-        print(f"\n Generating spatial plots for {galaxy_key}...")
-        
-        # Load data
-        if data_format == 'keck':
-            data = load_keck_data(data_file, galaxy_key)
-        else:
-            data = load_mmfs_data(data_file, galaxy_key)
-        
-        # Generate spatial distribution plots
-        try:
-            plot_population_spatial_distribution(data, GALAXY_CONFIG[galaxy_key])
-            print(f" ✓ Spatial distribution plots generated for {galaxy_key}")
-        except Exception as e:
-            print(f" ⚠️  Warning: Could not generate spatial plots: {e}")
+    
     
     # ============================================================
     # COMPARISON TABLE
     # ============================================================
-    print("\n" + "="*70)
-    print(" COMPARISON: BASELINE vs WEIGHTED vs POPULATIONS")
-    print("="*70 + "\n")
-    
-    for idx, row in results_weighted.iterrows():
-        galaxy = row['galaxy']
-        
-        baseline = results_baseline[results_baseline['galaxy'] == galaxy].iloc[0]
-        weighted = row
-        populations = results_populations[results_populations['galaxy'] == galaxy].iloc[0]
-        
-        print(f"{galaxy}:")
-        print(f"  {'Method':<20} {'ρ₀ [M☉/kpc³]':<20} {'rs [kpc]':<15} {'γ':<10} {'β':<10}")
-        print(f"  {'-'*65}")
-        print(f"  {'BASELINE':<20} {baseline['rho0']:.2e}     {baseline['rs']:.3f}         {baseline['gamma']:.3f}    {baseline['beta']:.3f}")
-        print(f"  {'WEIGHTED (α=1.5)':<20} {weighted['rho0']:.2e}     {weighted['rs']:.3f}         {weighted['gamma']:.3f}    {weighted['beta']:.3f}")
-        print(f"  {'POPULATIONS':<20} {populations['rho0']:.2e}     {populations['rs']:.3f}         {populations['gamma']:.3f}    {populations['beta']:.3f}")
-        print()
-        
-        # Calculate percentage changes
-        print(f"  Percentage changes (WEIGHTED vs BASELINE):")
-        print(f"    ρ₀: {(weighted['rho0']/baseline['rho0']-1)*100:+.1f}%")
-        print(f"    rs: {(weighted['rs']/baseline['rs']-1)*100:+.1f}%")
-        print(f"    γ:  {(weighted['gamma']/baseline['gamma']-1)*100:+.1f}%")
-        print(f"    β:  {(weighted['beta']/baseline['beta']-1)*100:+.1f}%")
-        print()
-        
-        print(f"  Percentage changes (POPULATIONS vs BASELINE):")
-        print(f"    ρ₀: {(populations['rho0']/baseline['rho0']-1)*100:+.1f}%")
-        print(f"    rs: {(populations['rs']/baseline['rs']-1)*100:+.1f}%")
-        print(f"    γ:  {(populations['gamma']/baseline['gamma']-1)*100:+.1f}%")
-        print(f"    β:  {(populations['beta']/baseline['beta']-1)*100:+.1f}%")
-        print()
-    
+#    print("\n" + "="*70)
+#    print(" COMPARISON: BASELINE vs WEIGHTED vs POPULATIONS")
+#    print("="*70 + "\n")
+#    
+#    for idx, row in results_weighted.iterrows():
+#        galaxy = row['galaxy']
+#        
+#        baseline = results_baseline[results_baseline['galaxy'] == galaxy].iloc[0]
+#        weighted = row
+#        populations = results_populations[results_populations['galaxy'] == galaxy].iloc[0]
+#        
+#        print(f"{galaxy}:")
+#        print(f"  {'Method':<20} {'ρ₀ [M☉/kpc³]':<20} {'rs [kpc]':<15} {'γ':<10} {'β':<10}")
+#        print(f"  {'-'*65}")
+#        print(f"  {'BASELINE':<20} {baseline['rho0']:.2e}     {baseline['rs']:.3f}         {baseline['gamma']:.3f}    {baseline['beta']:.3f}")
+#        print(f"  {'WEIGHTED (α=1.5)':<20} {weighted['rho0']:.2e}     {weighted['rs']:.3f}         {weighted['gamma']:.3f}    {weighted['beta']:.3f}")
+#        print(f"  {'POPULATIONS':<20} {populations['rho0']:.2e}     {populations['rs']:.3f}         {populations['gamma']:.3f}    {populations['beta']:.3f}")
+#        print()
+#        
+#        # Calculate percentage changes
+#        print(f"  Percentage changes (WEIGHTED vs BASELINE):")
+#        print(f"    ρ₀: {(weighted['rho0']/baseline['rho0']-1)*100:+.1f}%")
+#        print(f"    rs: {(weighted['rs']/baseline['rs']-1)*100:+.1f}%")
+#        print(f"    γ:  {(weighted['gamma']/baseline['gamma']-1)*100:+.1f}%")
+#        print(f"    β:  {(weighted['beta']/baseline['beta']-1)*100:+.1f}%")
+#        print()
+#        
+#        print(f"  Percentage changes (POPULATIONS vs BASELINE):")
+#        print(f"    ρ₀: {(populations['rho0']/baseline['rho0']-1)*100:+.1f}%")
+#        print(f"    rs: {(populations['rs']/baseline['rs']-1)*100:+.1f}%")
+#        print(f"    γ:  {(populations['gamma']/baseline['gamma']-1)*100:+.1f}%")
+#        print(f"    β:  {(populations['beta']/baseline['beta']-1)*100:+.1f}%")
+#        print()
+#    
     print("="*70)
     print(" ✓ ANALYSIS COMPLETE")
     print("="*70)
