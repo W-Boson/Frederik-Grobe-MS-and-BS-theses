@@ -605,30 +605,30 @@ def plot_metallicity_diagnostics(data, galaxy_name='Galaxy'):
     ax = axes[1, 0]
     v_los = data.get('v_los_centered')
     if v_los is not None:
-        sigma_los_star = np.abs(v_los)  # Rough per-star proxy
-        ax.scatter(feh_valid, sigma_los_star[~np.isnan(feh)], 
-                  alpha=0.5, s=30, c=feh_valid, cmap='RdYlBu_r')
+        # KORRIGIERTE Masken
+        fehvalid = feh[~np.isnan(feh)]
+        sigmalosstar = np.abs(v_los[~np.isnan(feh)])
         
-        # Binned mean
-        bin_centers = []
-        bin_means = []
-        bin_stds = []
-        bin_ns = []
-        for i in range(10):
-            sigma_in_bin = sigma_los_star[~np.isnan(feh)]
-            bin_centers.append((feh_valid[i] + feh_valid[i+1])/2)
-            bin_means.append(np.mean(sigma_in_bin))
-            bin_stds.append(np.std(sigma_in_bin))
-            bin_ns.append(len(sigma_in_bin))
-
-        bin_centers = np.array(bin_centers)
-        bin_means = np.array(bin_means)
-        bin_stds = np.array(bin_stds)
-        bin_ns = np.array(bin_ns)
-        bin_errs = bin_stds / np.sqrt(bin_ns)  # Standard Error
-
-        ax.errorbar(bin_centers, bin_means, yerr=bin_errs, fmt='ro', markersize=8, capsize=5, label='Binned mean ± SE', linewidth=2)
+        # SCATTER (unverändert)
+        ax.scatter(fehvalid, sigmalosstar, alpha=0.5, s=30, c=fehvalid, cmap='RdYlBu_r')
         
+        # BINNING über FeH-Werte
+        n_bins = 8
+        bin_edges = np.linspace(fehvalid.min(), fehvalid.max(), n_bins+1)
+        bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
+        
+        for i in range(n_bins):
+            in_bin = (fehvalid >= bin_edges[i]) & (fehvalid < bin_edges[i+1])
+            if np.sum(in_bin) < 3: 
+                continue
+            sigma_bin = sigmalosstar[in_bin]
+            bin_mean = np.mean(sigma_bin)
+            bin_std = np.std(sigma_bin, ddof=1)
+            bin_n = len(sigma_bin)
+            bin_err = bin_std / np.sqrt(bin_n)
+            ax.errorbar(bin_centers[i], bin_mean, yerr=bin_err, fmt='ro', markersize=8, capsize=5,label='Binned mean ± SE' if i==0 else "", linewidth=2)
+
+        ax.set_xlim(fehvalid.min()-0.1, fehvalid.max()+0.1)
         ax.set_xlabel('[Fe/H]')
         ax.set_ylabel('|v_los| [km/s]')
         ax.set_title('Velocity Dispersion vs [Fe/H]')
@@ -653,22 +653,6 @@ def plot_metallicity_diagnostics(data, galaxy_name='Galaxy'):
 
 def plot_population_spatial_distribution(data, populations, galaxy_name='Galaxy', 
                                         show_info=True, figsize=None):
-    """
-    Plot spatial distribution of different metallicity populations.
-    
-    Parameters:
-    -----------
-    data : dict
-        Data dictionary with 'r_proj', 'ra', 'dec' keys
-    populations : dict
-        From split_by_metallicity_populations()
-    galaxy_name : str
-        Galaxy name for title
-    show_info : bool
-        Show population statistics on plot
-    figsize : tuple
-        Figure size (auto-calculated if None)
-    """
     
     # ✅ BUGFIX: Check if populations exist
     if not populations or len(populations) == 0:
@@ -692,7 +676,7 @@ def plot_population_spatial_distribution(data, populations, galaxy_name='Galaxy'
     if n_pops == 1:
         axes = [axes]
     
-    colors = plt.cm.viridis(np.linspace(0, 1, n_pops))
+    colors = plt.cm.coolwarm(np.linspace(0, 1, n_pops))
     
     print(f"\n{'='*70}")
     print(f"📊 Spatial Distribution: {galaxy_name} ({n_pops} populations)")
@@ -853,35 +837,59 @@ def plot_population_kinematics(data, populations, galaxy_name, config, full_resu
     # === FIG 2: VELOCITY DISTRIBUTIONS ===
     fig2, ax2 = plt.subplots(1, 1, figsize=(8, 6))
     colors = plt.cm.viridis(np.linspace(0, 1, n_pops))
-    for i, (popid, popinfo) in enumerate(sorted(populations.items())):
-        mask = popinfo['mask']
+
+    for i, (pop_id, pop_info) in enumerate(sorted(populations.items())):
+        mask = pop_info['mask']
         vpop = data['v_los_centered'][mask]
-        ax2.hist(vpop, bins=30, alpha=0.6, color=colors[i], edgecolor='black', density=True, 
-                 label=f'Pop {popid} (FeH={popinfo["fehmean"]:.2f}, N={len(vpop)})')
-        ax2.axvline(np.mean(vpop), color=colors[i], lw=2, ls='--', alpha=0.8)
-        ax2.axvline(np.median(vpop), color=colors[i], lw=2, ls='-', alpha=0.8)
+        
+        # Werte berechnen
+        mean_v = np.mean(abs(vpop))
+        median_v = np.median(abs(vpop))
+        n_pop_stars = len(vpop)
+        
+        # Histogramm OHNE Linien
+        ax2.hist(vpop, bins=30, alpha=0.7, color=colors[i], edgecolor='black', 
+                 density=True, 
+                 label=f'Pop {pop_id} FeH={pop_info["feh_mean"]:.2f}, N={n_pop_stars}, μ={mean_v:.1f}, med={median_v:.1f}')
+        
     ax2.set_xlabel('v_los [km/s]')
     ax2.set_ylabel('Density')
-    ax2.set_title('All Populations v_los Distributions (overlaid)')
+    ax2.set_title('All Populations v_los Distributions (overlay)')
     ax2.grid(alpha=0.3)
-    ax2.legend()
+    ax2.legend(fontsize=9, loc='upper right')  # Werte NUR hier!
     plt.tight_layout()
     plt.show()
     
     # === FIG 3: r vs v_los SCATTER ===
-    fig3, ax3 = plt.subplots(1, 1, figsize=(8, 6))
+    fig3, ax3 = plt.subplots(1, 1, figsize=(10, 7))
     colors = plt.cm.viridis(np.linspace(0, 1, n_pops))
-    for i, (popid, popinfo) in enumerate(sorted(populations.items())):
-        mask = popinfo['mask']
-        rpop = data['rproj'][mask]
-        vpop = data['vloscentered'][mask]
-        ax3.scatter(rpop, vpop, s=15, alpha=0.6, c=[colors[i]], label=f'Pop {popid} (FeH={popinfo["fehmean"]:.2f})', edgecolors='none')
+    
+    # REVERSE ORDER: Kleinere Population zuerst (weniger Overplotting)
+    pop_list = sorted(populations.items(), key=lambda x: np.sum(x[1]['mask']))
+    
+    for i, (pop_id, pop_info) in enumerate(pop_list):  # ← SORTED BY N_STARS!
+        mask = pop_info['mask']
+        n_stars = np.sum(mask)
+        r_pop = data['r_proj'][mask]
+        v_pop = data['v_los_centered'][mask]
+        
+        # FIX 1: Jittering für bessere Sichtbarkeit
+        jitter = 0.02 * np.max([r_pop.max(), np.abs(v_pop).max()])
+        rpop_jit = r_pop + jitter * (np.random.rand(len(r_pop)) - 0.5)
+        vpop_jit = v_pop + jitter * (np.random.rand(len(v_pop)) - 0.5)
+        
+        # FIX 2: Edgecolors + kleinere Alpha + Größere Marker
+        ax3.scatter(rpop_jit, vpop_jit, s=25, alpha=0.7, c=colors[i], 
+                    edgecolors='black', linewidth=0.5,  # ← SCHWARZE RÄNDER!
+                    label=f'Pop {pop_id} (FeH={pop_info.get("fehmean",0):.2f}, N={n_stars})',
+                    zorder=10-i)  # ← Z-ORDER: Kleinere Pop oben!
+    
     ax3.set_xscale('log')
     ax3.set_xlabel('r_proj [kpc]')
     ax3.set_ylabel('v_los [km/s]')
-    ax3.set_title('All Populations (overlaid)')
+    ax3.set_title('All Populations: r_proj vs v_los (jittered)')
     ax3.grid(alpha=0.3)
-    ax3.legend()
+    ax3.legend(loc='upper right', fontsize=9, framealpha=0.9,bbox_to_anchor=(0.98, 0.98))
     plt.tight_layout()
     plt.show()
 
@@ -1187,6 +1195,21 @@ def analyze_populations_with_combination(data, galaxy_key, config, fit_dark_matt
         except Exception as e:
             print(f"⚠️ Warning: Could not generate plots: {e}")
     
+    save_galaxy_report(
+        galaxy_name=galaxy_key,
+        method=f'population_{combination_method}',
+        results_dict=combined,
+        metallicity_info=met_info,
+        populations=populations,
+        pop_results=pop_results,
+        combined_results=combined,
+        output_dir=f'./jeans_results/{galaxy_key}'
+    )
+    
+    
+    
+    
+    
     
     return {
         'metallicity_info': met_info,
@@ -1197,3 +1220,98 @@ def analyze_populations_with_combination(data, galaxy_key, config, fit_dark_matt
         'combination_method': combination_method,
     }
 
+
+#-----------------------
+# Dokumentation
+#-----------------------
+import os
+import numpy as np
+import pandas as pd
+    
+def save_galaxy_report(galaxy_name, method, results_dict, metallicity_info=None, populations=None,
+                      pop_results=None, combined_results=None, output_dir='.jeansresults',
+                      config=None, data=None, plot=True):
+    
+    os.makedirs(output_dir, exist_ok=True)
+    
+    # Initialisiere CSV-Daten als List of Dicts
+    csvdata = []
+    
+    # 1. Basis-Info: Galaxy, Method, Timestamp
+    csvdata.append({
+        'Galaxy': galaxy_name,
+        'Method': method,
+        'N_stars_total': data.get('nstars', np.nan) if data else np.nan
+    })
+    
+    # 2. Metallizitäts-Info (robust)
+    if metallicity_info:
+        safe_get = lambda key, default=np.nan: getattr(metallicity_info, key, default) if hasattr(metallicity_info, key) else default
+        csvdata.extend([
+            {'Galaxy': galaxy_name, 'Method': method, 'Parameter': 'N_FeH', 'Value': safe_get('nmeasured'), 'Error': np.nan},
+            {'Galaxy': galaxy_name, 'Method': method, 'Parameter': 'FeH_min', 'Value': safe_get('fehmin'), 'Error': np.nan},
+            {'Galaxy': galaxy_name, 'Method': method, 'Parameter': 'FeH_max', 'Value': safe_get('fehmax'), 'Error': np.nan},
+            {'Galaxy': galaxy_name, 'Method': method, 'Parameter': 'FeH_median', 'Value': safe_get('fehmedian'), 'Error': np.nan}
+        ])
+    
+    # 3. Populations-Info (robust, skip invalid)
+    if pop_results:
+        for pop_id, pop_res in pop_results.items():
+            pop_info = pop_res.get('popinfo', {})
+            nstars_safe = pop_info.get('nstars', np.nan)
+            fehmean_safe = pop_info.get('fehmean', np.nan)
+            if pd.isna(nstars_safe) or nstars_safe < 10:
+                continue  # Skip zu kleine/invalide Pops
+            csvdata.append({
+                'Galaxy': galaxy_name,
+                'Method': f"{method}_Pop{pop_id}",
+                'Parameter': 'N_stars',
+                'Value': nstars_safe,
+                'Error': np.nan,
+                'FeH_mean': fehmean_safe
+            })
+    
+    # 4. Haupt-Jeans-Parameter (mit Std-Dev aus resultsdict)
+    param_map = [('rho0', 'rho0'), ('rs', 'rs'), ('gamma', 'gamma'), ('beta', 'beta')]
+    for param, key in param_map:
+        value = results_dict.get(key, np.nan)
+        error = results_dict.get(f'{key}std', np.nan)
+        csvdata.append({
+            'Galaxy': galaxy_name,
+            'Method': method,
+            'Parameter': param,
+            'Value': value,
+            'Error': error
+        })
+    
+    # 5. Combined/Pop-Details falls vorhanden
+    if combined_results:
+        csvdata.append({
+            'Galaxy': galaxy_name,
+            'Method': f"{method}_combined",
+            'Parameter': 'weights_method',
+            'Value': getattr(combined_results, 'method', 'unknown'),
+            'Error': np.nan
+        })
+    
+    # Erstelle und speichere DataFrame (robust)
+    df = pd.DataFrame(csvdata)
+    df['Value'] = pd.to_numeric(df['Value'], errors='coerce').fillna('N/A')
+    df['Error'] = pd.to_numeric(df['Error'], errors='coerce').fillna('N/A')
+    csvfile = os.path.join(output_dir, f"{galaxy_name}_{method}_.csv")
+    df.to_csv(csvfile, index=False)
+    print(f"✓ CSV gespeichert: {csvfile}")
+    
+    # Markdown-Report generieren
+    mdcontent = f"# Jeans Analysis: {galaxy_name}\n**Method:** {method} \n\n"
+    mdcontent += "### Tabelle\n"
+    headers = '| ' + ' | '.join(df.columns) + ' |\n'
+    separator = '| ' + ' | '.join(['---'] * len(df.columns)) + ' |\n'
+    rows = '\n'.join(['| ' + ' | '.join(df.iloc[i].astype(str)) + ' |' for i in range(len(df))])
+    mdcontent += headers + separator + rows + '\n\n'
+
+    if combined_results:
+        mdcontent += f"### Weights: {getattr(combined_results, 'weights', 'N/A')}\n"
+    
+    print(f"Report für {galaxy_name} komplett!")
+    return csvfile, mdcontent

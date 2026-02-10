@@ -577,7 +577,7 @@ def load_mmfs_data(filename, galaxy_key):
 def analyze_galaxy(data_file, galaxy_key, data_format='keck',
                    plot=True, compute_jfactor=True,
                    metallicity_method='none', alpha_weight=1.5,
-                   n_populations=2, combination_method='evidence'):
+                   n_populations=2, combination_method='population'):
     
     print(f"\n{'='*80}")
     print(f"🔬 UNIVERSAL JEANS ANALYSIS: {GALAXY_CONFIG[galaxy_key]['name']}")
@@ -629,6 +629,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
             config['bounds'], data['r_proj'].min(), data['r_proj'].max(),
             delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42
         )
+        full_results = {'res': res}
         result_type = 'global'
         
     elif metallicity_method == 'weighted':
@@ -664,6 +665,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
             config['bounds'], data['r_proj'].min(), data['r_proj'].max(),
             delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42
         )
+        full_results = {'res': res}
         result_type = 'weighted'
         
     elif metallicity_method in ['populations', 'binned']:
@@ -678,10 +680,11 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         # Extrahiere kombinierte Parameter für einheitlichen Output
         combined = full_results['combined_results']
         rho0_fit, rs_fit, gamma_fit, beta_fit = combined['rho0'], combined['rs'], combined['gamma'], combined['beta']
-        res = None  # Kein einzelnes OptimizeResult, da kombiniert
         
         # Speichere Populations-Details
         result_type = f"{metallicity_method}_combined"
+        
+        res = None
     
     else:
         raise ValueError(f"Unknown metallicity_method: {metallicity_method}")
@@ -702,7 +705,14 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     print(f"   β = {beta_fit:.3f}")
     
     if plot:
-        plot_fit_results(data, res, data['r_pl'], config)
+        if 'combined_results' in full_results:
+            plot_fit_results(data, rho0_fit=full_results['combined_results']['rho0'],
+                     rs_fit=full_results['combined_results']['rs'],
+                     gamma_fit=full_results['combined_results']['gamma'],
+                     beta_fit=full_results['combined_results']['beta'],
+                     r_pl=data['r_pl'], config=config)
+        else:
+            plot_fit_results(data, res, data['r_pl'], config)
     
     if plot and data.get('metallicity_info') is not None:
         galaxy_name = config['name']
@@ -758,6 +768,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         'metallicity_info': data.get('metallicity_info'),
         'populations': data.get('populations_adaptive'),
         'population_results': full_results if metallicity_method == 'populations' else None,
+        'combined_results': full_results.get('combined_results', None) if isinstance(full_results, dict) else None,
         'result_type': result_type
     }
     
@@ -790,9 +801,18 @@ def plot_stellar_distribution(data, config):
     plt.tight_layout()
     plt.show()
 
-def plot_fit_results(data, res, r_pl, config):
-    """Plot density profile and velocity dispersion"""
-    rho0_fit, rs_fit, gamma_fit, beta_fit = to_physical_space(res.x)
+    
+def plot_fit_results(data, res=None, r_pl=None, config=None, rho0_fit=None, rs_fit=None, gamma_fit=None, beta_fit=None):
+    # Priorisiere übergebene Parameter
+    if rho0_fit is not None and rs_fit is not None:
+        # Verwende direkt übergebene physical parameters
+        pass
+    elif res is not None:
+        # Fallback zu res.x
+        rho0_fit, rs_fit, gamma_fit, beta_fit = to_physical_space(res.x)
+    else:
+        print("Warning: No fit parameters available")
+        return    
     
     # Figure 1: Density profile
     r_vals = np.logspace(-2, 1, 100)
@@ -883,15 +903,32 @@ def batch_analyze(galaxy_files_dict, metallicity_method='none', alpha_weight=1.5
     
     # Create summary DataFrame
     df_results = pd.DataFrame(results)
+
+    # Basis-Parameter (bestehend)
     df_results['log10_J'] = df_results['j_factor'].apply(
         lambda x: x['log10_J'] if x else np.nan)
-    
+    df_results['FeH_median'] = df_results['metallicity_info'].apply(
+        lambda x: x.get('fehmedian', np.nan) if x else np.nan)
+    df_results['FeH_range'] = df_results['metallicity_info'].apply(
+        lambda x: f"{x.get('fehmin', np.nan):.2f}-{x.get('fehmax', np.nan):.2f}" 
+        if x else "N/A")
+    df_results['combination_method'] = df_results['combined_results'].apply(
+        lambda x: x.get('method', 'N/A') if x else 'N/A')
+    df_results['Pop1_weight'] = df_results['combined_results'].apply(
+        lambda x: x.get('weights', {}).get(0, np.nan) if x else np.nan)
+    df_results['Pop2_weight'] = df_results['combined_results'].apply(
+        lambda x: x.get('weights', {}).get(1, np.nan) if x else np.nan)
+    output_dir = './jeans_results'
+    os.makedirs(output_dir, exist_ok=True)
+    csv_file = f"{output_dir}/batch_summary_{metallicity_method}.csv"
+    df_results.to_csv(csv_file, index=False)
     print(f"\n{'='*70}")
     print(f" BATCH ANALYSIS SUMMARY ({metallicity_method.upper()})")
-    print(f"{'='*70}\n")
-    
-    print(df_results[['galaxy', 'n_stars', 'rho0', 'rs', 'gamma', 'beta', 'log10_J']].to_string(index=False))
-    
+    print(f"{'='*70}")
+    print(df_results[['galaxy', 'n_stars', 'rho0', 'rs', 'gamma', 'beta', 
+                      'N_FeH', 'FeH_median', 'combination_method']].round(3).to_string(index=False))
+        
+
     return df_results
 
 # ============================================================
@@ -928,8 +965,6 @@ if __name__ == "__main__":
     #print(" JEANS ANALYSIS: BASELINE (NO METALLICITY)")
     #print("="*70)
     #results_baseline = batch_analyze(files, metallicity_method='none')
-    #results_baseline.to_csv('jeans_analysis_results_baseline.csv', index=False)
-    #print("\n✓ Results saved to jeans_analysis_results_baseline.csv")
    # 
    # # ============================================================
    # # RUN 2: WITH METALLICITY WEIGHTING
@@ -938,8 +973,6 @@ if __name__ == "__main__":
    # print(" JEANS ANALYSIS: WITH METALLICITY WEIGHTING")
    # print("="*70)
    # results_weighted = batch_analyze(files, metallicity_method='weighted', alpha_weight=1.5)
-   # results_weighted.to_csv('jeans_analysis_results_weighted.csv', index=False)
-   # print("\n✓ Results saved to jeans_analysis_results_weighted.csv")
    # 
     # ============================================================
     # RUN 3: POPULATION-BASED ANALYSIS
@@ -948,8 +981,6 @@ if __name__ == "__main__":
     print(" JEANS ANALYSIS: POPULATION-BASED (WITH SPATIAL PLOTS)")
     print("="*70)
     results_populations = batch_analyze(files, metallicity_method='populations')
-    results_populations.to_csv('jeans_analysis_results_populations.csv', index=False)
-    print("\n✓ Results saved to jeans_analysis_results_populations.csv")
     
     
     
