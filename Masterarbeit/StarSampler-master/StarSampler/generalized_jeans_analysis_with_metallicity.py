@@ -8,8 +8,6 @@ import logging
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy.special import hyp2f1
-import time
 
 # Import core Jeans functions
 from Jeans_Analyse_anisotrop import (
@@ -35,6 +33,10 @@ from jeans_metallicity import (
 
 import os
 DATA_DIR = os.path.join(os.path.dirname(__file__), "Galaxie-Daten")
+
+output_dir = 'jeans_results'
+os.makedirs(output_dir, exist_ok=True)
+
 
 # ============================================================
 # GALAXY CONFIGURATION DATABASE
@@ -597,98 +599,66 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     print(f"✅ Loaded {data['n_stars']} member stars")
     print(f"   r_proj: {data['r_proj'].min():.3f}-{data['r_proj'].max():.3f} kpc")
     
-    # 2. METALLIZITÄT-INFO (immer anzeigen)
-    if 'feh' in data and np.sum(~np.isnan(data['feh'])) > 0:
-        if metallicity_method == 'populations':
-            met_info = classify_metallicity_population(data['feh'], mode='populations', n_populations=n_populations)
-            print(f"🌟 [Fe/H] data: {met_info['n_measured']}/{met_info['n_total']} stars")
-            print(f"   Range: [{met_info['feh_min']:.2f}, {met_info['feh_max']:.2f}]")
-        else:
-            met_info = classify_metallicity_population(data['feh'], mode='basic')
-            print(f"🌟 [Fe/H] data: {met_info['n_measured']}/{met_info['n_total']} stars")
-            print(f"   Range: [{met_info['feh_min']:.2f}, {met_info['feh_max']:.2f}]")
-        data['metallicity_info'] = met_info
-    else:
-        print("ℹ️  No [Fe/H] data available")
-        data['metallicity_info'] = None
-    
     if plot:
         plot_stellar_distribution(data, config)
-    
+        
     # ========================================
     # 3. JEANS ANALYSE JE NACH METHODE
     # ========================================
     
-    
-    if metallicity_method == 'none':
-        print(f"\n📊 MODE: NONE (Standard Jeans-Analyse)")
-        # Normale Analyse ohne Metallizität
-        dv_fit = data['dv_los']
-        res = fit_dark_matter(
-            data['r_proj'], data['v_los_centered'], data['r_pl'],
-            config['bounds'], data['r_proj'].min(), data['r_proj'].max(),
-            delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42
-        )
-        full_results = {'res': res}
-        result_type = 'global'
-        
-    elif metallicity_method == 'weighted':
-        print(f"\n⚖️  MODE: WEIGHTED (alpha={alpha_weight:.1f})")
-        if data['metallicity_info'] is None:
-            print("⚠️  Warning: No [Fe/H] data, falling back to 'none'")
-            return analyze_galaxy(data_file, galaxy_key, data_format, plot, compute_jfactor,
-                                metallicity_method='none')
-        
-        if 'feh' in data and np.sum(~np.isnan(data['feh'])) > 0:
-            adaptive_weight = True
-            met_info = classify_metallicity_population(
-                data['feh'], data.get('feh_error'), 
-                mode='adaptive' if adaptive_weight else 'basic'
-                )
-            data['metallicity_info'] = met_info
-            
-        if metallicity_method == 'weighted':
-            print(f"\n⚖️  MODE: WEIGHTED (adaptive={adaptive_weight}, α={alpha_weight:.1f})")
-            weights, boundaries_used, pop_info = weight_by_metallicity(
-                data['feh'], method='old_stars', alpha_weight=alpha_weight, 
-                adaptive=adaptive_weight
-                )
-            print(f"   Used boundaries: {boundaries_used}")
-            dv_fit = data['dv_los'] / np.sqrt(weights)
+    if 'feh' in data and np.sum(~np.isnan(data['feh'])) > 0:
+        # FeH-Daten vorhanden
+        if metallicity_method == 'populations':
+            met_info = classify_metallicity_population(data['feh'], n_populations=n_populations)
+            print(f"🌟 [Fe/H] data: {met_info['n_measured']}/{met_info['n_total']} stars")
+            print(f"   Range: [{met_info['feh_min']:.2f}, {met_info['feh_max']:.2f}]")
+        else:
+            met_info = classify_metallicity_population(data['feh'])
+            print(f"🌟 [Fe/H] data: {met_info['n_measured']}/{met_info['n_total']} stars")
+            print(f"   Range: [{met_info['feh_min']:.2f}, {met_info['feh_max']:.2f}]")
 
-        weights = weight_by_metallicity(data['feh'], method='old_stars', alpha_weight=alpha_weight)
-        print(f"   Weights: [{weights.min():.2f}, {weights.max():.2f}] (mean={weights.mean():.2f})")
-        
-        dv_fit = data['dv_los'] / np.sqrt(weights)  # Höheres Gewicht = kleinerer Fehler
-        res = fit_dark_matter(
-            data['r_proj'], data['v_los_centered'], data['r_pl'],
-            config['bounds'], data['r_proj'].min(), data['r_proj'].max(),
-            delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42
-        )
+        data['metallicity_info'] = met_info
+    else:
+        # Keine FeH-Daten
+        print("   No FeH data available")
+        data['metallicity_info'] = None
+
+    if metallicity_method == 'none':
+        print("   MODE: NONE (Standard Jeans)")
+        dv_fit = data['dv_los'].copy()
+        res = fit_dark_matter(data['r_proj'], data['v_los_centered'], data['r_pl'], config['bounds'], data['r_proj'].min(), data['r_proj'].max(), delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42)
         full_results = {'res': res}
-        result_type = 'weighted'
-        
-    elif metallicity_method in ['populations', 'binned']:
-        print(f"\n👥 MODE: {metallicity_method.upper()} (n={n_populations})")
+        result_type = metallicity_method
+    
+    elif metallicity_method == 'weighted':
+        print(f"   MODE: WEIGHTED (alpha={alpha_weight:.1f})")
         if data['metallicity_info'] is None:
-            print("⚠️  Warning: No [Fe/H] data, falling back to 'none'")
-            return analyze_galaxy(data_file, galaxy_key, data_format, plot, compute_jfactor,
-                                metallicity_method='none')
-        
-        full_results = analyze_populations_with_combination(data=data,galaxy_key=galaxy_key,config=config,fit_dark_matter=fit_dark_matter,n_populations=n_populations, combination_method=combination_method, plot=plot)
+            print("   Warning: No FeH data, falling back to 'none'")
+            return analyze_galaxy(data_file, galaxy_key, data_format, plot, compute_jfactor, metallicity_method='none')
+        weights, boundaries_used, pop_info = weight_by_metallicity(data['feh'], method='oldstars', alpha_weight=alpha_weight, adaptive=True)
+        data['boundaries_used'] = boundaries_used
+        print(f"   Weights: [{weights.min():.2f}, {weights.max():.2f}] (mean={weights.mean():.2f})")
+        print(f"   Boundaries: {boundaries_used}")
+        dv_fit = data['dv_los'] * np.sqrt(1.0 / weights)  # Höheres Gewicht → kleinerer Fehler
+        res = fit_dark_matter(data['r_proj'], data['v_los_centered'], data['r_pl'], config['bounds'], data['r_proj'].min(), data['r_proj'].max(), delta_v=dv_fit, q=config['q'], max_runtime=1600, maxiter=30, popsize=5, seed=42)
+        full_results = {'res': res}
+        result_type = metallicity_method
+    
+    elif metallicity_method in ['populations', 'binned']:
+        print(f"   MODE: {metallicity_method.upper()} (n={n_populations})")
+        if data['metallicity_info'] is None:
+            print("   Warning: No FeH data, falling back to 'none'")
+            return analyze_galaxy(data_file, galaxy_key, data_format, plot, compute_jfactor, metallicity_method='none')
+        full_results = analyze_populations_with_combination(data=data, galaxy_key=galaxy_key, config=config, fit_dark_matter=fit_dark_matter, n_populations=n_populations, combination_method=combination_method, plot=plot)
         
         # Extrahiere kombinierte Parameter für einheitlichen Output
         combined = full_results['combined_results']
         rho0_fit, rs_fit, gamma_fit, beta_fit = combined['rho0'], combined['rs'], combined['gamma'], combined['beta']
-        
-        # Speichere Populations-Details
         result_type = f"{metallicity_method}_combined"
-        
         res = None
-    
     else:
         raise ValueError(f"Unknown metallicity_method: {metallicity_method}")
-    
+
     # 4. PARAMETER EXTRAKTION (für none/weighted)
     if res is not None:
         rho0_fit, rs_fit, gamma_fit, beta_fit = to_physical_space(res.x)
@@ -718,15 +688,10 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         galaxy_name = config['name']
         
         if metallicity_method == 'weighted':
-            print("📊 Generating weighted diagnostics...")
+            print("   Generating weighted diagnostics...")
             plot_metallicity_diagnostics(data, galaxy_name)
-            plot_weight_comparison(
-        data['feh'], 
-        boundaries=boundaries_used,  # ← Aus weight_by_metallicity!
-        methods=['none', 'old_stars'],
-        alpha_weight=alpha_weight
-    )
-    
+            plot_weight_comparison(data['feh'],boundaries=data.get('boundaries_used'), current_weights=weights, methods=['none', 'oldstars'], alpha_weight=alpha_weight)
+        
     j_result = None
     if compute_jfactor:
         print(f"\n⭐ Computing J-factor...")
@@ -903,14 +868,12 @@ def batch_analyze(galaxy_files_dict, metallicity_method='none', alpha_weight=1.5
     
     # Create summary DataFrame
     df_results = pd.DataFrame(results)
-
-    # Basis-Parameter (bestehend)
     df_results['log10_J'] = df_results['j_factor'].apply(
         lambda x: x['log10_J'] if x else np.nan)
     df_results['FeH_median'] = df_results['metallicity_info'].apply(
-        lambda x: x.get('fehmedian', np.nan) if x else np.nan)
+        lambda x: x.get('feh_median', np.nan) if x else np.nan)
     df_results['FeH_range'] = df_results['metallicity_info'].apply(
-        lambda x: f"{x.get('fehmin', np.nan):.2f}-{x.get('fehmax', np.nan):.2f}" 
+        lambda x: f"{x.get('feh_min', np.nan):.2f}-{x.get('feh_max', np.nan):.2f}" 
         if x else "N/A")
     df_results['combination_method'] = df_results['combined_results'].apply(
         lambda x: x.get('method', 'N/A') if x else 'N/A')
@@ -918,18 +881,40 @@ def batch_analyze(galaxy_files_dict, metallicity_method='none', alpha_weight=1.5
         lambda x: x.get('weights', {}).get(0, np.nan) if x else np.nan)
     df_results['Pop2_weight'] = df_results['combined_results'].apply(
         lambda x: x.get('weights', {}).get(1, np.nan) if x else np.nan)
+    df_results['N_FeH'] = df_results['metallicity_info'].apply(
+    lambda x: x.get('n_measured', np.nan) if x else np.nan)
+
+    df_summary = pd.DataFrame({
+    'galaxy': df_results['galaxy'].fillna('N/A'),
+    'n_stars': df_results['n_stars'].fillna(0),
+    'rho0': df_results['rho0'].fillna(np.nan),
+    'rs': df_results['rs'].fillna(np.nan),
+    'gamma': df_results['gamma'].fillna(np.nan),
+    'beta': df_results['beta'].fillna(np.nan),
+    'N_FeH': df_results['metallicity_info'].apply(lambda x: x.get('n_measured', np.nan) if x else np.nan),
+    'FeH_median': df_results['metallicity_info'].apply(lambda x: x.get('feh_median', np.nan) if x else np.nan),
+    'FeH_range': df_results['metallicity_info'].apply(
+        lambda x: f"{x.get('feh_min', np.nan):.2f} - {x.get('feh_max', np.nan):.2f}" if x else 'N/A'
+    ),
+    'combination_method': df_results['combined_results'].apply(lambda x: x.get('method', 'N/A') if x else 'N/A')
+    })
+
+    # Speichere Summary
     output_dir = './jeans_results'
-    os.makedirs(output_dir, exist_ok=True)
     csv_file = f"{output_dir}/batch_summary_{metallicity_method}.csv"
-    df_results.to_csv(csv_file, index=False)
+    df_summary.to_csv(csv_file, index=False)
+    print(f"✓ Kompakte Summary gespeichert: {csv_file}")
+    
     print(f"\n{'='*70}")
     print(f" BATCH ANALYSIS SUMMARY ({metallicity_method.upper()})")
     print(f"{'='*70}")
-    print(df_results[['galaxy', 'n_stars', 'rho0', 'rs', 'gamma', 'beta', 
+    print(df_results[['galaxy', 'n_stars', 'rho0', 'rs', 'gamma', 'beta', 'log10_J',
                       'N_FeH', 'FeH_median', 'combination_method']].round(3).to_string(index=False))
         
 
     return df_results
+
+
 
 # ============================================================
 # EXAMPLE USAGE
@@ -969,18 +954,18 @@ if __name__ == "__main__":
    # # ============================================================
    # # RUN 2: WITH METALLICITY WEIGHTING
    # # ============================================================
-   # print("\n" + "="*70)
-   # print(" JEANS ANALYSIS: WITH METALLICITY WEIGHTING")
-   # print("="*70)
-   # results_weighted = batch_analyze(files, metallicity_method='weighted', alpha_weight=1.5)
-   # 
+    print("\n" + "="*70)
+    print(" JEANS ANALYSIS: WITH METALLICITY WEIGHTING")
+    print("="*70)
+    results_weighted = batch_analyze(files, metallicity_method='weighted', alpha_weight=1.5)
+    
     # ============================================================
     # RUN 3: POPULATION-BASED ANALYSIS
     # ============================================================
-    print("\n" + "="*70)
-    print(" JEANS ANALYSIS: POPULATION-BASED (WITH SPATIAL PLOTS)")
-    print("="*70)
-    results_populations = batch_analyze(files, metallicity_method='populations')
+    #print("\n" + "="*70)
+    #print(" JEANS ANALYSIS: POPULATION-BASED (WITH SPATIAL PLOTS)")
+    #print("="*70)
+    #results_populations = batch_analyze(files, metallicity_method='populations')
     
     
     
