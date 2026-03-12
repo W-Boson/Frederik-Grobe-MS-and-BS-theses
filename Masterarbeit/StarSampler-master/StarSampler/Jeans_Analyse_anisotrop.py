@@ -279,6 +279,18 @@ def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, beta, q=1, a = 32):
 # =====================
 # Single Likelihood
 # =====================
+@njit(fastmath=True, parallel=True)
+def logL_weighted_numba(v_los, sigmas, delta_v, weights):
+    """
+    Identisch zu logL_single_star_numba mit use_weight=False,
+    aber mit externem Metallizitäts-Gewicht pro Stern.
+    """
+    ll = 0.0
+    for i in prange(len(v_los)):
+        s2dv2 = sigmas[i]**2 + delta_v[i]**2
+        ll_star = -0.5 * (np.log(2.0 * np.pi * s2dv2) + v_los[i]**2 / s2dv2)
+        ll += weights[i] * ll_star
+    return ll
 
 @njit(fastmath=True, parallel=True)
 def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight=True, weight_scale=2):
@@ -670,7 +682,7 @@ def compute_j_factor_angular(r_3d_max, rho_0, r_s, gamma, alpha_max, distance_kp
         R_pts = np.linspace(0.001, R_effective, N_R)
         y_pts = np.array([integrand_1d(R) for R in R_pts])
         J_integrated_R = np.trapezoid(y_pts, R_pts)
-        J_integrated = 2 * np.pi * J_integrated_R
+        J_integrated = (2 * np.pi / distance_kpc**2) * J_integrated_R
 
     else:
         # Fixed Grid Integration
@@ -679,10 +691,10 @@ def compute_j_factor_angular(r_3d_max, rho_0, r_s, gamma, alpha_max, distance_kp
 
         # Integration über Ringe: ∫₀^R_max J(R') * R' dR' * 2π
         integrand_R = J_profile * R_points
-        J_integrated = 2 * np.pi * np.trapezoid(integrand_R, R_points)
+        J_integrated = (2 * np.pi / distance_kpc**2) * np.trapezoid(integrand_R, R_points)
+        
 
     # Konvertiere Einheiten: [M☉²/kpc⁵] → [GeV²/cm⁵]
-
     M_sun_GeV = 1.118e57  # GeV/cm²
     kpc_cm = 3.086e21     # cm
 

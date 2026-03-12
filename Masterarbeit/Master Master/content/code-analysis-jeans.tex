@@ -1,0 +1,292 @@
+\section{Mathematische Grundlagen der Implementierung}
+
+\subsection{Generalisiertes NFW-Dichteprofil}
+
+Die Code-Implementierung basiert auf dem generalisierten NFW-Profil als fundamentaler Parametrisierung der Dunkle-Materie-Verteilung:
+\begin{equation}
+\rho_{\text{gNFW}}(r) = \frac{\rho_0}{\left(\frac{r}{r_s}\right)^\gamma \left(1 + \frac{r}{r_s}\right)^{3-\gamma}}
+\end{equation}
+
+Die numerische Berechnung erfolgt durch die \texttt{gnfw\_density} Funktion mit Numba-Optimierung zur Vermeidung von Python-Overhead bei vektorisierten Operationen. Die Implementierung behandelt kritische Fälle durch numerische Stabilisierung bei $r \to 0$ und $r \to \infty$.
+
+\subsection{Analytische Massenberechnung}
+
+Für die eingeschlossene Masse $M(<r)$ implementiert der Code drei Berechnungsmethoden:
+
+Spezialfälle mit analytischen Lösungen:
+\begin{align}
+M(<r)|_{\gamma=0} &= 4\pi G \rho_0 r_s^3 \left[\ln(1+x) - \frac{r(3r+r_s)}{2(r+r_s)^2}\right] \\
+M(<r)|_{\gamma=1} &= 4\pi G \rho_0 r_s^3 \left[\ln(1+x) - \frac{r}{r+r_s}\right]
+\end{align}
+
+Allgemeine Lösung via hypergeometrische Funktion:
+\begin{equation}
+M(<r) = \frac{4\pi G \rho_0 r_s^3}{3-\gamma} x^{3-\gamma} \,_2F_1(3-\gamma, 3-\gamma; 4-\gamma; -x)
+\end{equation}
+
+Die Funktion \texttt{mass\_gnfw\_best} wählt automatisch die numerisch stabilste Methode basierend auf dem $\gamma$-Wert, wobei die hypergeometrische Implementierung für $|\gamma - 0| > 10^{-10}$ und $|\gamma - 1| > 10^{-10}$ verwendet wird.
+
+\subsection{Plummer-Stellarverteilung}
+
+Der Code implementiert das 3D-Plummer-Profil für stellare Tracer:
+\begin{equation}
+\nu(r) = \frac{3L}{4\pi r_*^3}\left(1 + \frac{r^2}{r_*^2}\right)^{-5/2}
+\end{equation}
+
+Die korrespondierende projizierte Oberflächenhelligkeit ergibt sich analytisch zu:
+\begin{equation}
+I(R) = \frac{L}{\pi r_*^2}\left(1 + \frac{R^2}{r_*^2}\right)^{-2}
+\end{equation}
+
+Diese Wahl ermöglicht geschlossene analytische Ausdrücke für alle projektionsrelevanten Integrale und minimiert numerische Fehlerakkumulation.
+
+\section{Jeans-Gleichung und Abel-Transformation}
+
+\subsection{Sichtlinien-Geschwindigkeitsdispersion}
+
+Die Kernfunktion \texttt{sigma\_los\_scalar} implementiert die vollständige Abel-Transformation der Jeans-Gleichung:
+\begin{equation}
+\sigma_{\text{los}}^2(R) = \frac{2\int_R^\infty \nu(r)\sigma_r^2(r) \frac{r \, dr}{\sqrt{r^2-R^2}}}{\int_R^\infty \nu(r) \frac{r \, dr}{\sqrt{r^2-R^2}}}
+\end{equation}
+
+wobei $\sigma_r^2(r)$ durch die isotrope Jeans-Gleichung bestimmt wird:
+\begin{equation}
+\nu(r)\sigma_r^2(r) = \int_r^\infty \frac{GM(<\tilde{r})\nu(\tilde{r})}{\tilde{r}^2} d\tilde{r}
+\end{equation}
+
+Numerische Implementierung:
+Die Doppelintegration erfolgt durch adaptives Trapez-Schema mit vordefiniertem Gitter. Die äußere Integration verwendet 100 Stützstellen von $r + \epsilon$ bis $r_{\text{max}} = 20$ kpc, die innere Integration ebenfalls 100 Punkte von $\tilde{r} + 10^{-3}$ bis 15 kpc. Die Regularisierung $\epsilon = 10^{-3}$ verhindert Singularitäten bei $r = R$.
+
+\subsection{Vektorisierung und Caching}
+
+Die Funktion \texttt{sigma\_los\_vectorized} parallelisiert die Berechnung über Numba's \texttt{prange}, während \texttt{sigma\_los\_model\_cached} ein Dictionary-basiertes Caching implementiert. Der Cache-Key
+$$key = (tuple(r_proj), rho_0, r_s, gamma, r_pl)$$
+gewährleistet exakte Parameterübereinstimmung bei wiederholten Funktionsaufrufen während der Optimierung.
+
+\section{Likelihood-Konstruktion und Optimierung}
+
+\subsection{Unbinned Maximum-Likelihood}
+
+Für kleinere Datensätze ($N_* \leq 50$) implementiert der Code eine unbinned Gauss'sche Likelihood:
+\begin{equation}
+\mathcal{L} = \prod_{i=1}^{N_*} \frac{1}{\sqrt{2\pi(\sigma_p^2(R_i) + \Delta v^2)}} \exp\left(-\frac{v_i^2}{2(\sigma_p^2(R_i) + \Delta v^2)}\right)
+\end{equation}
+
+Die Log-Likelihood-Funktion \texttt{logL\_single\_star\_numba} summiert über alle Sterne:
+\begin{equation}
+\ln\mathcal{L} = -\frac{1}{2}\sum_{i=1}^{N_*} \left[\ln(2\pi(\sigma_i^2 + \Delta v^2)) + \frac{v_i^2}{\sigma_i^2 + \Delta v^2}\right]
+\end{equation}
+
+Systemische Geschwindigkeit: Der Code setzt die mittlere Geschwindigkeit $\bar{v} = 0$, was der Annahme entspricht, dass die Zwerggalaxie im Ruhesystem beobachtet wird.
+
+\subsection{Binned Hybrid-Likelihood}
+
+Für größere Datensätze ($N_* > 50$) kombiniert der Code Gauss'sche und Poisson-Likelihoods:
+\begin{align}
+\mathcal{L}_{\text{total}} &= \mathcal{L}_{\text{Gauss}} \times \mathcal{L}_{\text{Poisson}} \\
+\ln\mathcal{L}_{\text{Gauss}} &= -\frac{1}{2}\sum_j \left[\frac{(\sigma_{\text{obs},j} - \sigma_{\text{model},j})^2}{\sigma_{\text{err},j}^2} + \ln(2\pi\sigma_{\text{err},j}^2)\right] \\
+\ln\mathcal{L}_{\text{Poisson}} &= \sum_j \left[n_j \ln\lambda_j - \lambda_j - \ln\Gamma(n_j + 1)\right]
+\end{align}
+
+Die erwarteten Counts pro Bin berechnen sich aus der normierten Plummer-Verteilung:
+\begin{equation}
+\lambda_j = A_j \nu(r_j) \frac{N_*}{\sum_k A_k \nu(r_k)}
+\end{equation}
+wobei $A_j = 2\pi r_j \Delta r_j$ die Ringfläche des j-ten Bins darstellt.
+
+\subsection{Parameter-Transformation und Bounds}
+
+Der Optimierungsalgorithmus arbeitet im Log-Parameterraum zur Gewährleistung physikalischer Positivität:
+\begin{align}
+\theta_{\text{log}} &= (\log_{10}\rho_0, \log_{10}r_s) \\
+\theta_{\text{phys}} &= (10^{\log_{10}\rho_0}, 10^{\log_{10}r_s})
+\end{align}
+
+Die Funktionen \texttt{to\_physical\_space} und \texttt{get\_log\_bounds} handhaben die bidirektionale Transformation zwischen physikalischen und Log-Parametern.
+
+\section{Optimierungsstrategien}
+
+\subsection{Differential Evolution mit Local Refinement}
+
+Der primäre Optimierungsworkflow implementiert einen zweistufigen Ansatz:
+
+Phase 1: Global Search via Differential Evolution
+
+$$res = differential_evolution(negL_log, log_bounds, 
+                           maxiter=50, popsize=5, 
+                           seed=42, callback=callback, tol=0.01)$$
+
+Phase 2: Local Refinement via L-BFGS-B
+
+$$res_local = minimize(negL_log, res.x, bounds=log_bounds, 
+                     method="L-BFGS-B")$$
+
+Diese Strategie kombiniert die Robustheit globaler Suche mit der Präzision gradientenbasierter Verfahren. Der Callback-Mechanismus implementiert adaptive Timeout-Kontrolle (300s maximum).
+
+\subsection{Numerische Stabilisierung}
+
+Likelihood-Regularisierung:
+Die Implementierung stabilisiert numerische Instabilitäten durch:
+\begin{align}
+\sigma_{\text{err}} &\leftarrow \max(\sigma_{\text{err}}, 10^{-3}) \\
+\lambda_j &\leftarrow \max(\lambda_j, 10^{-10})
+\end{align}
+
+Validitätsprüfung:
+Bins werden nur berücksichtigt wenn:
+\begin{equation}
+n_j \geq 2 \text{ und } \sigma_{\text{obs},j}, \sigma_{\text{err},j} \in \mathbb{R}_{\text{finite}}
+\end{equation}
+
+\section{Heatmap-Generierung und Parameter-Exploration}
+
+\subsection{Interpolationsbasierte Beschleunigung}
+
+Die Funktion \texttt{compute\_heatmap} implementiert eine interpolationsbasierte Strategie zur effizienten Likelihood-Evaluation über Parametergitter. Der \texttt{RegularGridInterpolator} berechnet einmalig $\sigma_{\text{los}}$-Werte auf einem $(n_{\rho_0} \times n_{r_s})$-Gitter:
+
+
+$$sigma_grid = np.empty((len(rho0_grid), len(rs_grid), len(r_proj)))
+for i, rho0 in enumerate(rho0_grid):
+    for j, rs in enumerate(rs_grid):
+        sigma_grid[i, j] = sigma_los_model_cached(r_proj, rho0, rs, 
+                                                  gamma_fixed, r_pl)$$
+
+
+Parallelisierung: ThreadPoolExecutor distribuiert Likelihood-Evaluationen über CPU-Kerne:
+
+with ThreadPoolExecutor(max\_workers=n\_processes) as executor:
+    ll\_vals = list(executor.map(fast\_likelihood\_point, grid\_points))
+
+\subsection{Adaptive Refinement}
+
+Die Funktion \texttt{compute\_heatmap\_adaptive} implementiert hierarchische Verfeinerung:
+
+Coarse Phase: $10 \times 10$ Gitter für globale Minimumlokalisation
+Fine Phase: $20 \times 20$ Gitter um identifiziertes Minimum
+
+Die Refinement-Region wird dynamisch bestimmt:
+\begin{align}
+\rho_{0,\text{fine}} &\in [\rho_{0,\text{best}} - \Delta\rho_0, \rho_{0,\text{best}} + \Delta\rho_0] \\
+r_{s,\text{fine}} &\in [r_{s,\text{best}} - \Delta r_s, r_{s,\text{best}} + \Delta r_s]
+\end{align}
+
+wobei $\Delta\rho_0 = (\rho_{0,\text{max}} - \rho_{0,\text{min}})/n_{\text{fine}}$.
+
+\section{Mock-Daten-Generierung und Validierung}
+
+\subsection{STARSAMPLER Integration}
+
+Der Code nutzt das externe STARSAMPLER-Paket zur konsistenten Generierung phasenraumverteilter stellarer Daten. Die \texttt{Model}-Klasse in \texttt{Plummer.py} implementiert die erforderlichen Interfaces:
+
+def DF(self, X, V):
+    """Unbinned phase-space probability density f(r, v\_r, v\_t)"""
+    r = np.atleast\_1d(X[0])
+    vr = np.atleast\_1d(V[0])
+    vt = np.atleast\_1d(V[1])
+    
+    sr2 = self.sigma2\_r\_interp(r)
+    st2 = self.sigma2\_t\_interp(r)
+    
+    norm = self.nu(r) / ((2*np.pi)**1.5 * np.sqrt(sr2) * st2)
+    return norm * np.exp(-vr**2/(2*sr2) - vt**2/(2*st2))
+
+Präcomputation: Die Geschwindigkeitsdispersionen $\sigma_r^2(r)$ und $\sigma_t^2(r)$ werden vorab auf einem regulären Gitter berechnet und durch kubische Spline-Interpolation approximiert.
+
+\subsection{Diagnostische Analyse}
+
+Die \texttt{fit\_mock\_sample} Funktion implementiert umfassende Validierung durch Vergleich von True- und Fit-Parametern:
+
+Faktor-Analyse:
+\begin{align}
+f_{\text{ratio}} &= \frac{\sigma_{\text{fit}}}{\sigma_{\text{true}}} \\
+\Delta\sigma &= \sigma_{\text{fit}} - \sigma_{\text{true}}
+\end{align}
+
+Likelihood-Komparison:
+\begin{align}
+\mathcal{L}_{\text{true}} &= \mathcal{L}(\rho_{0,\text{true}}, r_{s,\text{true}}) \\
+\mathcal{L}_{\text{fit}} &= \mathcal{L}(\rho_{0,\text{fit}}, r_{s,\text{fit}})
+\end{align}
+
+Die Implementierung generiert automatisch diagnostische Plots zur visuellen Validierung der Konvergenz und Parameterrekonstruktion.
+
+\section{Numerische Effizienz und Optimierungen}
+
+\subsection{Cache-Strategien}
+
+Das \texttt{\_sigma\_los\_cache} Dictionary implementiert memoization für wiederholte $\sigma_{\text{los}}$-Berechnungen. Der LRU-Cache für \texttt{\_mass\_gnfw\_analytic\_scalar\_cached} beschleunigt Massenberechnungen während iterativer Optimierung.
+
+Cache-Invalidierung: Explizite \texttt{cache.clear()} Aufrufe zwischen Mock-Realisationen verhindern Memory-Overflow bei Extended-Batch-Verarbeitung.
+
+\subsection{Numba-Optimierung}
+
+Kritische Berechnungsschleifen verwenden Numba's Just-In-Time-Kompilierung:
+- \texttt{@njit} für skalare Funktionen
+- \texttt{@njit(parallel=True)} mit \texttt{prange} für Vektoroperationen
+
+Performance-Gain: Typische Beschleunigungsfaktoren von $10^2$-$10^3$ gegenüber nativer Python-Implementierung.
+
+\subsection{Memory-Management}
+
+Die Implementierung minimiert Speicherallokation durch:
+- Pre-allocated Arrays: \texttt{np.empty(r\_proj.shape)}
+- In-place Operationen: \texttt{np.clip(array, min\_val, None)}
+- Explizite Garbage Collection bei Extended-Loops
+
+\section{Robustheitsmechanismen}
+
+\subsection{Numerische Stabilität}
+
+Singularitätsvermeidung:
+\begin{align}
+x &= \max(r/r_s, 10^{-9}) \quad \text{(Division by zero)} \\
+\sqrt{r^2 - R^2} &\rightarrow \sqrt{\max(r^2 - R^2, \epsilon^2)} \quad \text{(Abel transform)}
+\end{align}
+
+Overflow-Protection:
+Der Code implementiert Checks für finite Werte nach jeder kritischen Berechnung:
+
+if res.success and np.all(np.isfinite(res.x)):
+    # Proceed with analysis
+else:
+    print(f" Fit {i+1} fehlgeschlagen")
+
+\subsection{Adaptive Binning}
+
+Das $\sqrt{N}$-Binning-Schema passt die Bin-Anzahl automatisch an die Datengröße an:
+\begin{equation}
+n_{\text{bins}} = \min(\lfloor\sqrt{N_*}\rfloor, 15)
+\end{equation}
+
+Diese Strategie balanciert statistische Genauigkeit gegen Robustheit bei kleinen Stichproben.
+
+\section{Erweiterte Analysefunktionen}
+
+\subsection{CutoffNormalize Colormap}
+
+Die benutzerdefinierte Normalisierungsklasse implementiert gesättigte Darstellung für Heatmaps:
+
+class CutoffNormalize(colors.Normalize):
+    def __call__(self, value, clip=None):
+        normalized = super().__call__(value, clip)
+        return np.where(normalized >= self.cutoff, 1.0, normalized)
+
+Cutoff-Bestimmung: Dynamischer Schwellwert bei $5/6$ des Maximalwertes zur optimalen Kontrastdarstellung.
+
+\subsection{Multiprocessing Integration}
+
+Die \texttt{freeze\_support()} Funktion ermöglicht Windows-Kompatibilität bei Executable-Generierung. ThreadPoolExecutor ersetzt das veraltete multiprocessing.Pool Interface für verbesserte Stabilität.
+
+\section{Fazit und Erweiterungsmöglichkeiten}
+
+Die implementierte Code-Basis stellt eine robuste, numerisch optimierte Lösung für sphärische Jeans-Modellierung dar. Zentrale Stärken umfassen:
+
+Numerische Exzellenz: Adaptive Algorithmen, Stabilisierungsmechanismen und optimierte Datenstrukturen gewährleisten zuverlässige Konvergenz auch bei schwierigen Parameterregimen.
+
+Computational Efficiency: Parallelisierung, Caching und Numba-Beschleunigung ermöglichen praktikable Runtimes für Extended-Parameter-Studies.
+
+Diagnostische Transparenz: Umfassende Validierungstools und automatische Qualitätskontrolle erleichtern wissenschaftliche Interpretation.
+
+Modularität: Klare Funktionsabgrenzung und standardisierte Interfaces unterstützen zukünftige Methodenerweiterungen und Integration alternativer Likelihood-Formulierungen.
+
+Potentielle Erweiterungen umfassen Implementation alternativer DM-Profile (Einasto, Burkert), Integration von Proper-Motion-Constraints und Entwicklung Bayesianischer Uncertainty-Quantification-Methoden für robuste Posteriorcharakterisierung.

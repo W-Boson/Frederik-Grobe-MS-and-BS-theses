@@ -1,0 +1,5 @@
+Profile,Mean(v_los),Sigma(v_los),Mean(r_3d),Mean(R_proj)
+constant,-0.34,8.65,0.034,0.027
+power_law_steep,0.23,64.14,0.034,0.027
+power_law_flat,-0.32,11.85,0.034,0.027
+exponential,-0.32,7.86,0.034,0.027

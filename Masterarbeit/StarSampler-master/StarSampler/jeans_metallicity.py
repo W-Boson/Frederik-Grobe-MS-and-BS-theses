@@ -30,65 +30,192 @@ warnings.filterwarnings('ignore')
 # ============================================================
 # ADAPTIVE POPULATION FINDER
 # ============================================================
-
 class PopulationFinder:
-    def __init__(self, feh_array, feh_err_array=None):
+    def __init__(self, feh_array, feherr_array=None):
         self.feh_raw = np.asarray(feh_array)
         valid_mask = ~np.isnan(self.feh_raw)
         self.feh = self.feh_raw[valid_mask]
         if len(self.feh) == 0:
-            raise ValueError("No valid [Fe/H] data!")
-        self.n_stars = len(self.feh)
-    
+            raise ValueError("No valid FeH data!")
+        self.nstars = len(self.feh)
+
     def find_populations(self, n_populations=2, method='auto'):
-        
-        # Methode 1: Quantile (immer verfügbar)
-        q_boundaries = np.percentile(self.feh, 
-                                   np.linspace(100/(n_populations+1), 
-                                              100*n_populations/(n_populations+1), 
-                                              n_populations-1))
-        
-        # Methode 2: Histogram-Lücken (robuster)
-        hist, bin_edges = np.histogram(self.feh, bins=min(20, self.n_stars//5))
-        # Finde Täler zwischen Peaks
-        valley_idx = np.where((hist[1:-1] < hist[:-2]) & (hist[1:-1] < hist[2:]))[0] + 1
-        hist_boundaries = bin_edges[valley_idx][:n_populations-1]
-        
+        """
+        Finde Populationsgrenzen. Reihenfolge der Methoden:
+        1. GMM  (primär – robust bei überlappenden Populationen)
+        2. Histogram-Täler (Fallback)
+        3. Quantile (letzter Fallback)
+        """
+
+        # ── Methode 1: GMM ────────────────────────────────────
+        gmm_boundaries = self._find_gmm_boundaries(n_populations)
+
+        # ── Methode 2: Histogram-Täler ────────────────────────
+        hist, bin_edges = np.histogram(self.feh, bins=min(20, self.nstars // 5))
+        valley_idx = np.where(
+            (hist[1:-1] < hist[:-2]) & (hist[1:-1] < hist[2:])
+        )[0] + 1
+        hist_boundaries = bin_edges[valley_idx[:n_populations - 1]]
         if len(hist_boundaries) == 0:
-            hist_boundaries = q_boundaries
+            hist_boundaries = None
+
+        # ── Methode 3: Quantile (immer verfügbar) ─────────────
+        q_boundaries = np.percentile(self.feh, np.linspace(100 / n_populations, 100 * n_populations / (n_populations + 1), n_populations - 1)).tolist()
+
+        # ── Konsens ───────────────────────────────────────────
+        if gmm_boundaries is not None:
+            print(f"   GMM boundaries:       {[f'{b:.3f}' for b in gmm_boundaries]}")
+            if hist_boundaries is not None:
+                print(f"   Histogram boundaries: {[f'{b:.3f}' for b in hist_boundaries]}")
+                max_diff = np.max(np.abs(
+                    np.array(gmm_boundaries) - np.array(hist_boundaries[:n_populations - 1])
+                ))
+                if max_diff < 0.3:
+                    print(f"   → GMM + Histogram stimmen überein (Δ={max_diff:.3f}) ✓")
+                else:
+                    print(f"   → GMM/Histogram weichen ab (Δ={max_diff:.3f}), nutze GMM")
+            self.boundaries = gmm_boundaries
+            return gmm_boundaries
+
+        # GMM fehlgeschlagen → Histogram oder Quantile
+        if hist_boundaries is not None:
+            print(f"   GMM fehlgeschlagen, nutze Histogram: {hist_boundaries.tolist()}")
+            return hist_boundaries.tolist()
+
+        print(f"   Fallback auf Quantile: {q_boundaries}")
+        return q_boundaries
+
+    def _find_gmm_boundaries(self, n_populations):
+        """GMM-basierte Grenzfindung."""
+        try:
+            from sklearn.mixture import GaussianMixture
+
+            X = self.feh.reshape(-1, 1)
+            best_gmm = None
+            best_bic  = np.inf
+
+            for seed in range(5):
+                gmm = GaussianMixture(n_components=n_populations, covariance_type='full', reg_covar=1e-4, n_init=3, random_state=seed)
+                gmm.fit(X)
+                bic = gmm.bic(X)
+                if bic < best_bic:
+                    best_bic = bic
+                    best_gmm = gmm
+
+            sort_idx = np.argsort(best_gmm.means_.flatten())
+            means    = best_gmm.means_.flatten()[sort_idx]
+            weights  = best_gmm.weights_[sort_idx]
+            shared_std = float(np.sqrt(best_gmm.covariances_.flatten()[0]))
+            stds = np.full(n_populations, shared_std)
+            self.fitted_gmm   = best_gmm
+            self.gmm_sort_idx = sort_idx
+
+            print(f"   GMM converged: means={[f'{m:.3f}' for m in means]}, "
+                  f"weights={[f'{w:.2f}' for w in weights]}, "
+                  f"stds={[f'{s:.3f}' for s in stds]}")
+
+            # Grenzen = analytischer Schnittpunkt je zweier Gaußkurven
+            boundaries = []
+            for i in range(n_populations - 1):
+                boundary = self._gmm_intersection(
+                    means[i],   stds[i],   weights[i],
+                    means[i+1], stds[i+1], weights[i+1]
+                )
+                boundaries.append(boundary)
+
+            return boundaries
+
+        except ImportError:
+            print("   sklearn nicht verfügbar, überspringe GMM")
+            return None
+        except Exception as e:
+            print(f"   GMM fehlgeschlagen: {e}")
+            return None
+
+    def _gmm_intersection(self, mu1, sigma1, w1, mu2, sigma2, w2):
+        """Analytischer Schnittpunkt zweier gewichteter Gaußkurven."""
+        from scipy.optimize import brentq
+
+        def diff(x):
+            g1 = w1 * np.exp(-0.5 * ((x - mu1) / sigma1)**2) / sigma1
+            g2 = w2 * np.exp(-0.5 * ((x - mu2) / sigma2)**2) / sigma2
+            return g1 - g2
+
+        try:
+            return brentq(diff, mu1, mu2)
+        except ValueError:
+            # Fallback: gewichteter Mittelpunkt
+            return (w2 * mu1 + w1 * mu2) / (w1 + w2)
+
+    def split_by_map_assignment(self):
+        """Harte Zuweisung via GMM MAP – jeder Stern zur wahrscheinlichsten Population."""
+        if self.fitted_gmm is None:
+            raise RuntimeError("Kein GMM gefittet. Zuerst find_populations() aufrufen.")
+            
+        X = self.feh.reshape(-1, 1)
+        # predict() gibt Komponenten-Index zurück (unsortiert)
+        raw_labels = self.fitted_gmm.predict(X)
+
+        # Auf sortierte Reihenfolge (metalarm=0, metallreich=1) umbilden
+        inv_sort = np.argsort(self.gmm_sort_idx)
+        labels = inv_sort[raw_labels]   # label 0 = ärmste Pop, 1 = reichste Pop
+        boundaries = getattr(self, 'boundaries', None) or []
+        all_boundaries = [-np.inf] + sorted(boundaries) + [np.inf]
         
-        # Konsensus
-        boundaries = np.median([q_boundaries, hist_boundaries], axis=0).tolist()
-        return boundaries
-    
-    def split_by_boundaries(self, boundaries):
-        """Create population masks from boundaries"""
-        boundaries = sorted(boundaries)
+        n_pops = len(self.gmm_sort_idx)
         populations = {}
-        all_boundaries = [-np.inf] + boundaries + [np.inf]
-        
-        for pop_id in range(len(boundaries) + 1):
+        for pop_id in range(n_pops):
+            mask = (labels == pop_id)
+            n_stars = np.sum(mask)
+            if n_stars == 0:
+                continue
+            feh_pop = self.feh[mask]
+            populations[pop_id] = {
+                'mask':             mask,
+                'boundaries':       (all_boundaries[pop_id], all_boundaries[pop_id + 1]),
+                'assignment':       'MAP',
+                'feh_mean':         float(np.mean(feh_pop)),
+                'feh_std':          float(np.std(feh_pop)),
+                'feh_min':          float(np.min(feh_pop)),
+                'feh_max':          float(np.max(feh_pop)),
+                'n_stars':          int(n_stars),
+                'fraction':         float(n_stars / len(self.feh)),
+                'fraction_source':  'count',
+                'label':            f'Pop {pop_id} [MAP]',
+                }
+        return populations
+
+
+
+    def split_by_boundaries(self, boundaries):
+        populations = {}
+        all_boundaries = [-np.inf] + sorted(boundaries) + [np.inf]
+
+        for pop_id in range(len(all_boundaries) - 1):
             lo = all_boundaries[pop_id]
             hi = all_boundaries[pop_id + 1]
             pop_mask = (self.feh >= lo) & (self.feh < hi)
             n_stars = np.sum(pop_mask)
-            
             if n_stars == 0:
                 continue
-            
+
             feh_pop = self.feh[pop_mask]
+            fraction = float(n_stars / len(self.feh))
+            fraction_source = 'count'
+
             populations[pop_id] = {
-                'mask': pop_mask,
-                'boundaries': (lo, hi),
-                'feh_min': float(np.min(feh_pop)),
-                'feh_max': float(np.max(feh_pop)),
-                'feh_mean': float(np.mean(feh_pop)),
-                'feh_std': float(np.std(feh_pop)),
-                'n_stars': int(n_stars),
-                'fraction': float(n_stars / len(self.feh)),
-                'label': f'Pop {pop_id}: [{lo:.2f}, {hi:.2f})'
+                'mask':             pop_mask,
+                'boundaries':       (lo, hi),
+                'feh_min':           float(np.min(feh_pop)),
+                'feh_max':           float(np.max(feh_pop)),
+                'feh_mean':          float(np.mean(feh_pop)),
+                'feh_std':           float(np.std(feh_pop)),
+                'n_stars':           int(n_stars),
+                'fraction':         fraction,
+                'fraction_source':  fraction_source,
+                'label':            f'Pop {pop_id} [{lo:.2f}, {hi:.2f}]',
             }
-        
+
         return populations
 
 # ============================================================
@@ -116,7 +243,9 @@ def classify_metallicity_population(feh, feh_err=None, adaptive=True, n_populati
         try:
             finder = PopulationFinder(feh, feh_err)
             adaptive_boundaries = finder.find_populations(n_populations=n_populations)
-            populations = finder.split_by_boundaries(adaptive_boundaries)
+            populations = (finder.split_by_map_assignment()
+               if finder.fitted_gmm is not None
+               else finder.split_by_boundaries(adaptive_boundaries))
             result['boundaries'] = {'type': 'adaptive', 'values': adaptive_boundaries}
             result['populations'] = populations
             bound_str = ", ".join(f"{b:.3f}" for b in adaptive_boundaries)
@@ -189,7 +318,9 @@ def weight_by_metallicity(feh, method='old_stars', alpha_weight=1.5, adaptive=Fa
         try:
             finder = PopulationFinder(feh)
             boundaries = finder.find_populations(n_populations=n_populations)
-            populations = finder.split_by_boundaries(boundaries)
+            populations = (finder.split_by_map_assignment()
+               if finder.fitted_gmm is not None
+               else finder.split_by_boundaries(boundaries))
             print(f"   Adaptive boundaries: {boundaries}")
         except:
             print("⚠️ Adaptive failed → Using fixed boundaries")
@@ -197,7 +328,6 @@ def weight_by_metallicity(feh, method='old_stars', alpha_weight=1.5, adaptive=Fa
     if method == 'old_stars':
         w_valid = np.ones(len(feh_val))
         
-        # ADAPTIV
         n_bounds = len(boundaries)
         all_bounds = [-np.inf] + boundaries + [np.inf]
         for i in range(len(all_bounds) - 1):
@@ -205,14 +335,14 @@ def weight_by_metallicity(feh, method='old_stars', alpha_weight=1.5, adaptive=Fa
             pop_mask = (feh_val >= lo) & (feh_val < hi)
             if i == 0:
                 # älteste Population
-                w_valid[pop_mask] = alpha_weight**(n_bounds - 1)
+                w_valid[pop_mask] = alpha_weight**(n_bounds)
             elif i == len(all_bounds) - 2:
                 # jüngste Population
                 w_valid[pop_mask] = alpha_weight**0
             else:
-                # Zwischenpopulationen, z.B. linear/logarithmisch abstufen
+                # Zwischenpopulationen
                 idx = i - 1  # 0..nbounds-2
-                w_valid[pop_mask] = np.interp(feh_val[pop_mask],[lo, hi],[alpha_weight**(n_bounds-1-idx), alpha_weight**(n_bounds-2-idx)])
+                w_valid[pop_mask] = np.interp(feh_val[pop_mask],[lo, hi],[alpha_weight**(n_bounds-idx), alpha_weight**(n_bounds-1-idx)])
         
         weights[valid_mask] = w_valid
         
@@ -451,47 +581,29 @@ def split_by_metallicity_populations(data, pop_edges=None, adaptive=False, n_pop
         print(f"⚠️ Warning: All [Fe/H] values are NaN - no populations to create")
         return {}
     
-    # ADAPTIVE METHOD (NEW)
+    
     if adaptive:
         try:
-            finder = PopulationFinder(feh, feh_err_array=data.get('feh_error', None))
-            boundaries = finder.find_populations(n_populations=n_populations, method='auto')
+            finder = PopulationFinder(feh, feherr_array=data.get('feherror', None))
+            adaptive_boundaries = finder.find_populations(n_populations=n_populations, method='auto')
+
             
-            # Create mask dict for all feh values (not just valid)
-            populations = {}
-            all_boundaries = [-np.inf] + sorted(boundaries) + [np.inf]
+            populations = (finder.split_by_map_assignment()
+               if finder.fitted_gmm is not None
+               else finder.split_by_boundaries(adaptive_boundaries))
             
-            for pop_id in range(len(boundaries) + 1):
-                lo = all_boundaries[pop_id]
-                hi = all_boundaries[pop_id + 1]
+            # Masken auf volles feh-Array (inkl. NaN-Einträge) ausdehnen
+            valid_mask = ~np.isnan(feh)
+            for pop_id, pop in populations.items():
+                full_mask = np.zeros(len(feh), dtype=bool)
+                full_mask[valid_mask] = pop['mask']
+                pop['mask'] = full_mask
                 
-                # Apply mask to original (full) feh array
-                pop_mask = (feh >= lo) & (feh < hi) & feh_valid
-                n_stars = np.sum(pop_mask)
-                
-                if n_stars == 0:
-                    continue
-                
-                feh_pop = feh[pop_mask]
-                feh_std = float(np.nanstd(feh_pop))
-                populations[pop_id] = {
-                    'mask': pop_mask,
-                    'boundaries': (lo, hi),
-                    'feh_min': float(np.nanmin(feh_pop)),
-                    'feh_max': float(np.nanmax(feh_pop)),
-                    'feh_mean': float(np.nanmean(feh_pop)),
-                    'feh_std': feh_std,
-                    'feh_median': float(np.nanmedian(feh_pop)),
-                    'n_stars': int(n_stars),
-                    'fraction': float(n_stars / np.sum(feh_valid)),
-                    'label': f'Pop {pop_id}: [{lo:.2f}, {hi:.2f})'
-                }
-            
-            print(f"✅ Adaptive boundaries: {[f'{b:.3f}' for b in boundaries]}")
+            print(f"   Adaptive boundaries: {[f'{b:.3f}' for b in adaptive_boundaries]}")
             return populations
-        
         except Exception as e:
-            print(f"⚠️ Adaptive method failed ({e}), falling back to fixed boundaries")
+                print(f"   Adaptive method failed: {e}, falling back to fixed boundaries")
+    
     
     # FIXED METHOD (OLD - DEFAULT)
     if pop_edges is None:
@@ -550,11 +662,13 @@ def analyze_populations_separately(data, galaxy_key, populations, fit_func=None,
         v_los_pop = data['v_los_centered'][mask]
         dv_los_pop = data['dv_los'][mask]
         
-        if len(r_proj_pop) > 100:
+        #r_pl_pop = data['r_pl']
+        if len(r_proj_pop) < 100:
             factor = (0.5**(-2/3) - 1)**(-0.5)
-            r_pl_pop = factor * np.median(r_proj_pop) 
+            r_pl_pop = factor * np.median(r_proj_pop)
         else:
             r_pl_pop = data['r_pl']
+        
         
         try:
             res_pop = fit_func(r_proj_pop, v_los_pop, r_pl_pop, config['bounds'],
@@ -836,10 +950,31 @@ def plot_population_kinematics(data, populations, galaxy_name, config, full_resu
     )
     axes1[-1].errorbar(r_total_obs, sigma_total_obs, yerr=sigma_total_err, fmt='o', 
                       color='darkgreen', capsize=6, label='Total Observed')
+    #if combined:
+    #    rho0_c, rs_c, gamma_c, beta_c = combined['rho0'], combined['rs'], combined['gamma'], combined['beta']
+    #    sigma_c = sigma_los_vectorized(r_smooth, rho0_c, rs_c, gamma_c, data['r_pl'], beta_c, config['q'])
+    #    axes1[-1].plot(r_smooth, sigma_c, 'k-', lw=4, label=f'Combined ρ₀={rho0_c:.1e}')
+    
     if combined:
-        rho0_c, rs_c, gamma_c, beta_c = combined['rho0'], combined['rs'], combined['gamma'], combined['beta']
-        sigma_c = sigma_los_vectorized(r_smooth, rho0_c, rs_c, gamma_c, data['r_pl'], beta_c, config['q'])
+        weights_dict = combined.get('weights', {})
+        total_w = sum(weights_dict.values())
+        sigma_sq = np.zeros(len(r_smooth))
+    
+        for pop_id in sorted(full_results.get('pop_results', {}).keys()):
+            fit_res = full_results['pop_results'][pop_id]['fit_result']
+            rho0_k, rs_k, gamma_k, beta_k = to_physical_space(fit_res.x)
+            w = weights_dict.get(pop_id, 1.0 / len(weights_dict)) / total_w
+            sigmak = sigma_los_vectorized(r_smooth, rho0_k, rs_k, gamma_k, data['r_pl'], beta_k, config['q'])
+            sigma_sq += w * sigmak**2
+    
+        sigma_c = np.sqrt(sigma_sq)
+        rho0_c = combined['rho0']  # nur für Label
         axes1[-1].plot(r_smooth, sigma_c, 'k-', lw=4, label=f'Combined ρ₀={rho0_c:.1e}')
+    
+    
+    
+    
+    
     axes1[-1].set_xscale('log')
     axes1[-1].set_xlabel('r_proj [kpc]')
     axes1[-1].set_ylabel('σ_los [km/s]')
@@ -930,40 +1065,61 @@ def print_population_statistics(populations, galaxy_name="Galaxy", prefix=""):
     
     print(f"{prefix}{'='*80}")
 
-def plot_weight_comparison(feh, boundaries=None, methods=['none', 'oldstars'], alpha_weight=1.5, figsize=(12, 5), current_weights=None):
-    feh_valid = feh[~np.isnan(feh)]  # Nur gültige FeH
+def plot_weight_comparison(feh, boundaries=None, methods=('oldstars'),
+                           alpha_weight=1.5, figsize=(10, 5), current_weights=None):
+
+    feh_valid = feh[~np.isnan(feh)]
     n_methods = len(methods)
     fig, axes = plt.subplots(1, n_methods, figsize=figsize)
     if n_methods == 1:
         axes = [axes]
+    colors = plt.cm.coolwarm(np.linspace(0, 1, len(feh_valid)))
+    sort_idx = np.argsort(feh_valid)
 
     for ax, method in zip(axes, methods):
-        if method == 'none':
-            w_plot = np.ones_like(feh_valid)
-            title = "Equal Weights"
+        if current_weights is not None:
+            w_plot = current_weights[~np.isnan(feh)]
         else:
-            if current_weights is not None:
-                # Übergabe aus analyze_galaxydata → korrekte Länge
-                w_plot = current_weights[~np.isnan(feh)]
-            else:
-                # Fallback: NUR auf feh_valid aufrufen
-                w_plot, _, _ = weight_by_metallicity(feh_valid, method='oldstars',alpha_weight=alpha_weight, adaptive=False)
-            title = f"Old Stars (α={alpha_weight})"
-
+            w_plot, _, _ = weight_by_metallicity(
+                feh_valid, method=method, alpha_weight=alpha_weight, adaptive=False
+            )
+        title = f'{method} (α={alpha_weight})' if method != 'none' else 'Equal Weights'
         scatter = ax.scatter(feh_valid, w_plot, alpha=0.7, s=20,
+                             c=w_plot, cmap='RdYlBu_r',
                              edgecolor='black', linewidth=0.5)
+        plt.colorbar(scatter, ax=ax, label='Weight')
         if boundaries:
+            all_bounds = [-np.inf] + sorted(boundaries) + [np.inf]
             for b in boundaries:
-                ax.axvline(b, color='orange', ls='-', lw=2, alpha=0.8, label=f'{b:.2f}')
-        ax.set_xlabel('FeH')
+                ax.axvline(b, color='orange', ls='--', lw=2, alpha=0.9)
+                ax.text(b, ax.get_ylim()[1] if ax.get_ylim()[1] > 0 else 3.3,
+                        f'[Fe/H]={b:.2f}',
+                        rotation=90, va='top', ha='right',
+                        fontsize=9, color='darkorange',
+                        bbox=dict(boxstyle='round,pad=0.2', fc='white', alpha=0.7))
+            for i in range(len(all_bounds) - 1):
+                lo, hi = all_bounds[i], all_bounds[i + 1]
+                mask = (feh_valid >= lo) & (feh_valid < hi)
+                if np.sum(mask) == 0:
+                    continue
+                w_mean = np.mean(w_plot[mask])
+                w_med  = np.median(w_plot[mask])
+                n_pop  = np.sum(mask)
+                x_center = np.mean(feh_valid[mask])
+                ax.annotate(
+                    f'Pop {i}\nN={n_pop}\n⟨w⟩={w_mean:.2f}\nmed={w_med:.2f}',
+                    xy=(x_center, w_med),
+                    xytext=(x_center, w_med + 0.35),
+                    fontsize=8, ha='center',
+                    bbox=dict(boxstyle='round', fc='lightyellow', ec='orange', alpha=0.85),
+                    arrowprops=dict(arrowstyle='->', color='gray', lw=1.2)
+                )
+        ax.set_xlabel('[Fe/H]')
         ax.set_ylabel('Weight')
         ax.set_title(title, fontweight='bold')
         ax.set_ylim(0.2, 3.5)
         ax.grid(alpha=0.3)
-        ax.legend(fontsize=9)
-        plt.colorbar(scatter, ax=ax, label='Weight')
-
-    fig.suptitle(f'Adaptive Weighting Schemes (N={len(feh_valid)} stars)', fontsize=14)
+    fig.suptitle(f'Weighting Schemes  |  N={len(feh_valid)} stars', fontsize=13)
     plt.tight_layout()
     plt.show()
 
@@ -1228,7 +1384,7 @@ def save_galaxy_report(galaxy_name, method, results_dict=None, metallicity_info=
             # FeH-Stats ERWEITERT
             feh_median = pop_info.get('feh_median', np.nan)
             feh_mean = pop_info.get('feh_mean', np.nan)
-            feh_std = getattr(pop_info, 'feh_std', np.nan)
+            feh_std = pop_info.get('feh_std', np.nan)
             print(f"   feh_std = {feh_std:.2e}")
             feh_min, feh_max = pop_info.get('feh_min', np.nan), pop_info.get('feh_max', np.nan)
             

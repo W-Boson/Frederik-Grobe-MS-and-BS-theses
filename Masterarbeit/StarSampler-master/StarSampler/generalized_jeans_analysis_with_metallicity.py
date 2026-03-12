@@ -586,6 +586,11 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     print(f"   Format: {data_format.upper()} | Method: {metallicity_method}")
     print(f"{'='*80}\n")
     
+    boundaries_used = None
+    weights = None
+    pop_info = None
+    full_results = {}
+    
     # 1. DATEN LADEN
     if data_format == 'keck':
         data = load_keck_data(data_file, galaxy_key)
@@ -635,7 +640,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         if data['metallicity_info'] is None:
             print("   Warning: No FeH data, falling back to 'none'")
             return analyze_galaxy(data_file, galaxy_key, data_format, plot, compute_jfactor, metallicity_method='none')
-        weights, boundaries_used, pop_info = weight_by_metallicity(data['feh'], method='oldstars', alpha_weight=alpha_weight, adaptive=True)
+        weights, boundaries_used, pop_info = weight_by_metallicity(data['feh'], method='old_stars', alpha_weight=alpha_weight, adaptive=True)
         data['boundaries_used'] = boundaries_used
         print(f"   Weights: [{weights.min():.2f}, {weights.max():.2f}] (mean={weights.mean():.2f})")
         print(f"   Boundaries: {boundaries_used}")
@@ -656,6 +661,11 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         rho0_fit, rs_fit, gamma_fit, beta_fit = combined['rho0'], combined['rs'], combined['gamma'], combined['beta']
         result_type = f"{metallicity_method}_combined"
         res = None
+        boundaries_used = None
+        pops = full_results['populations']
+        if pops:
+            boundaries_used = sorted([popinfo['boundaries'][1] for popid, popinfo in pops.items() if popinfo.get('boundaries', [None, None])[1] != np.inf])
+    
     else:
         raise ValueError(f"Unknown metallicity_method: {metallicity_method}")
 
@@ -690,11 +700,11 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         if metallicity_method == 'weighted':
             print("   Generating weighted diagnostics...")
             plot_metallicity_diagnostics(data, galaxy_name)
-            plot_weight_comparison(data['feh'],boundaries=data.get('boundaries_used'), current_weights=weights, methods=['none', 'oldstars'], alpha_weight=alpha_weight)
+            plot_weight_comparison(data['feh'],boundaries=data.get('boundaries_used'), current_weights=weights, methods=['old_stars'], alpha_weight=alpha_weight)
         
     j_result = None
     if compute_jfactor:
-        print(f"\n⭐ Computing J-factor...")
+        print("\n Computing J-factor...")
         
         # Hole Parameter je nach Modus
         if metallicity_method in ['none', 'weighted']:
@@ -706,10 +716,12 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
             gamma_j = full_results['combined_results']['gamma']
             beta_j = full_results['combined_results']['beta']
         
+        alpha_opt_rad = np.arctan(config['plummer_radius_kpc'] / config['distance_kpc'])
+        alpha_opt_deg = np.degrees(alpha_opt_rad)
         j_result = compute_j_factor_angular(
-            r_3d_max=25*data['r_pl'],
+            r_3d_max=10*data['r_pl'],
             rho_0=rho0_j, r_s=rs_j, gamma=gamma_j,
-            alpha_max=config['alpha_max'],
+            alpha_max= alpha_opt_deg,
             distance_kpc=config['distance_kpc']
         )
         print(f"   log₁₀(J) = {j_result['log10_J']:.2f}")
@@ -717,6 +729,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
     # EINHEITLICHER RETURN
     return {
         'galaxy': config['name'],
+        'galaxy_key': galaxy_key,
         'n_stars': data['n_stars'],
         'rho0': rho0_fit if 'rho0_fit' in locals() else full_results['combined_results']['rho0'],
         'rs': rs_fit if 'rs_fit' in locals() else full_results['combined_results']['rs'],
@@ -730,6 +743,7 @@ def analyze_galaxy(data_file, galaxy_key, data_format='keck',
         'data_format': data_format,
         'metallicity_method': metallicity_method,
         'alpha_weight': alpha_weight if metallicity_method == 'weighted' else None,
+        'boundaries': boundaries_used,
         'metallicity_info': data.get('metallicity_info'),
         'populations': data.get('populations_adaptive'),
         'population_results': full_results if metallicity_method == 'populations' else None,
@@ -891,11 +905,12 @@ def batch_analyze(galaxy_files_dict, metallicity_method='none', alpha_weight=1.5
     'rs': df_results['rs'].fillna(np.nan),
     'gamma': df_results['gamma'].fillna(np.nan),
     'beta': df_results['beta'].fillna(np.nan),
+    'j-Factor (log10)': df_results['log10_J'].fillna(np.nan),
     'N_FeH': df_results['metallicity_info'].apply(lambda x: x.get('n_measured', np.nan) if x else np.nan),
     'FeH_median': df_results['metallicity_info'].apply(lambda x: x.get('feh_median', np.nan) if x else np.nan),
     'FeH_range': df_results['metallicity_info'].apply(
-        lambda x: f"{x.get('feh_min', np.nan):.2f} - {x.get('feh_max', np.nan):.2f}" if x else 'N/A'
-    ),
+        lambda x: f"{x.get('feh_min', np.nan):.2f} - {x.get('feh_max', np.nan):.2f}" if x else 'N/A'),
+    'boundaries': df_results['boundaries'].apply(lambda x: ', '.join([f"{b:.3f}" for b in x]) if x else 'NA'),
     'combination_method': df_results['combined_results'].apply(lambda x: x.get('method', 'N/A') if x else 'N/A')
     })
 
@@ -923,22 +938,22 @@ def batch_analyze(galaxy_files_dict, metallicity_method='none', alpha_weight=1.5
 if __name__ == "__main__":
     
     files = {
-         #'ursa_minor': (os.path.join(DATA_DIR, 'table_keck_v2.csv'), 'keck'),
-         #'ursa_minor_mock': (os.path.join(DATA_DIR, 'mock_keck_format_UMi.csv'), 'keck'),
-         #'ursa_minor_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_UMi.csv'), 'keck'),
+         'ursa_minor': (os.path.join(DATA_DIR, 'table_keck_v2.csv'), 'keck'),
+         'ursa_minor_mock': (os.path.join(DATA_DIR, 'mock_keck_format_UMi.csv'), 'keck'),
+         'ursa_minor_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_UMi.csv'), 'keck'),
          'carina': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Carina.csv'), 'mmfs'),
          'carina_mock': (os.path.join(DATA_DIR, 'mock_keck_format_Carina.csv'), 'keck'),
          'carina_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_Carina.csv'), 'keck'),
-         #'fornax': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Fornax.csv'), 'mmfs'),
-         #'fornax_mock': (os.path.join(DATA_DIR, 'mock_keck_format_fornax.csv'), 'keck'),
-         #'fornax_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_fornax.csv'), 'keck'),
-         #'sculptor': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Sculptor.csv'), 'mmfs'),
-         #'sculptor_mock': (os.path.join(DATA_DIR, 'mock_keck_format_sculptor.csv'), 'keck'),
-         #'sculptor_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_sculptor.csv'), 'keck'),
-         #'sextans': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Sextans.csv'), 'mmfs'),
-         #'sextans_mock': (os.path.join(DATA_DIR, 'mock_keck_format_sextans.csv'), 'keck'),
-         #'draco': (os.path.join(DATA_DIR, 'Draco_Walker2023_MMFS_Format.csv'), 'mmfs'),
-         #'draco_mock': (os.path.join(DATA_DIR, 'mock_keck_format_draco.csv'), 'keck')
+         'fornax': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Fornax.csv'), 'mmfs'),
+         'fornax_mock': (os.path.join(DATA_DIR, 'mock_keck_format_fornax.csv'), 'keck'),
+         'fornax_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_fornax.csv'), 'keck'),
+         'sculptor': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Sculptor.csv'), 'mmfs'),
+         'sculptor_mock': (os.path.join(DATA_DIR, 'mock_keck_format_sculptor.csv'), 'keck'),
+         'sculptor_mock_2': (os.path.join(DATA_DIR, 'two_pop_mock_sculptor.csv'), 'keck'),
+         'sextans': (os.path.join(DATA_DIR, 'MMFS_Spectroscopy_Sextans.csv'), 'mmfs'),
+         'sextans_mock': (os.path.join(DATA_DIR, 'mock_keck_format_sextans.csv'), 'keck'),
+         'draco': (os.path.join(DATA_DIR, 'Draco_Walker2023_MMFS_Format.csv'), 'mmfs'),
+         'draco_mock': (os.path.join(DATA_DIR, 'mock_keck_format_draco.csv'), 'keck')
     }
     
     
@@ -946,14 +961,14 @@ if __name__ == "__main__":
     # ============================================================
     # RUN 1: BASELINE - WITHOUT METALLICITY
     # ============================================================
-    #print("\n" + "="*70)
-    #print(" JEANS ANALYSIS: BASELINE (NO METALLICITY)")
-    #print("="*70)
-    #results_baseline = batch_analyze(files, metallicity_method='none')
-   # 
-   # # ============================================================
-   # # RUN 2: WITH METALLICITY WEIGHTING
-   # # ============================================================
+    print("\n" + "="*70)
+    print(" JEANS ANALYSIS: BASELINE (NO METALLICITY)")
+    print("="*70)
+    results_baseline = batch_analyze(files, metallicity_method='none')
+    
+    # ============================================================
+    # RUN 2: WITH METALLICITY WEIGHTING
+    # ============================================================
     print("\n" + "="*70)
     print(" JEANS ANALYSIS: WITH METALLICITY WEIGHTING")
     print("="*70)
@@ -962,10 +977,10 @@ if __name__ == "__main__":
     # ============================================================
     # RUN 3: POPULATION-BASED ANALYSIS
     # ============================================================
-    #print("\n" + "="*70)
-    #print(" JEANS ANALYSIS: POPULATION-BASED (WITH SPATIAL PLOTS)")
-    #print("="*70)
-    #results_populations = batch_analyze(files, metallicity_method='populations')
+    print("\n" + "="*70)
+    print(" JEANS ANALYSIS: POPULATION-BASED (WITH SPATIAL PLOTS)")
+    print("="*70)
+    results_populations = batch_analyze(files, metallicity_method='populations')
     
     
     
@@ -973,40 +988,74 @@ if __name__ == "__main__":
     # ============================================================
     # COMPARISON TABLE
     # ============================================================
-#    print("\n" + "="*70)
-#    print(" COMPARISON: BASELINE vs WEIGHTED vs POPULATIONS")
-#    print("="*70 + "\n")
-#    
-#    for idx, row in results_weighted.iterrows():
-#        galaxy = row['galaxy']
-#        
-#        baseline = results_baseline[results_baseline['galaxy'] == galaxy].iloc[0]
-#        weighted = row
-#        populations = results_populations[results_populations['galaxy'] == galaxy].iloc[0]
-#        
-#        print(f"{galaxy}:")
-#        print(f"  {'Method':<20} {'ρ₀ [M☉/kpc³]':<20} {'rs [kpc]':<15} {'γ':<10} {'β':<10}")
-#        print(f"  {'-'*65}")
-#        print(f"  {'BASELINE':<20} {baseline['rho0']:.2e}     {baseline['rs']:.3f}         {baseline['gamma']:.3f}    {baseline['beta']:.3f}")
-#        print(f"  {'WEIGHTED (α=1.5)':<20} {weighted['rho0']:.2e}     {weighted['rs']:.3f}         {weighted['gamma']:.3f}    {weighted['beta']:.3f}")
-#        print(f"  {'POPULATIONS':<20} {populations['rho0']:.2e}     {populations['rs']:.3f}         {populations['gamma']:.3f}    {populations['beta']:.3f}")
-#        print()
-#        
-#        # Calculate percentage changes
-#        print(f"  Percentage changes (WEIGHTED vs BASELINE):")
-#        print(f"    ρ₀: {(weighted['rho0']/baseline['rho0']-1)*100:+.1f}%")
-#        print(f"    rs: {(weighted['rs']/baseline['rs']-1)*100:+.1f}%")
-#        print(f"    γ:  {(weighted['gamma']/baseline['gamma']-1)*100:+.1f}%")
-#        print(f"    β:  {(weighted['beta']/baseline['beta']-1)*100:+.1f}%")
-#        print()
-#        
-#        print(f"  Percentage changes (POPULATIONS vs BASELINE):")
-#        print(f"    ρ₀: {(populations['rho0']/baseline['rho0']-1)*100:+.1f}%")
-#        print(f"    rs: {(populations['rs']/baseline['rs']-1)*100:+.1f}%")
-#        print(f"    γ:  {(populations['gamma']/baseline['gamma']-1)*100:+.1f}%")
-#        print(f"    β:  {(populations['beta']/baseline['beta']-1)*100:+.1f}%")
-#        print()
-#    
+    print("\n" + "="*70)
+    print(" COMPARISON: BASELINE vs WEIGHTED vs POPULATIONS")
+    print("="*70 + "\n")
+    
+    comparison_rows = []
+    def pct_change(new, old):
+        if pd.isna(new) or pd.isna(old) or abs(old) < 1e-6:
+            return float('nan')
+        return (new / old - 1) * 100
+
+    for idx, row in results_weighted.iterrows():
+        galaxy_key = row['galaxy_key']
+        galaxy_display = f"{row['galaxy']} ({galaxy_key})"
+        baseline_rows   = results_baseline[results_baseline['galaxy_key'] == galaxy_key]
+        population_rows = results_populations[results_populations['galaxy_key'] == galaxy_key]
+        
+        if baseline_rows.empty or population_rows.empty:
+            print(f"{galaxy_display}: ⚠️  Nicht in allen Methoden vorhanden.")
+            continue
+        baseline    = baseline_rows.iloc[0]
+        weighted    = row
+        populations = population_rows.iloc[0]
+
+        print(f"{galaxy_display}:")
+        print(f"  {'Method':<20} {'ρ₀ [M☉/kpc³]':<20} {'rs [kpc]':<15} {'γ':<10} {'β':<10}")
+        print(f"  {'-'*65}")
+        print(f"  {'BASELINE':<20} {baseline['rho0']:.2e}     {baseline['rs']:.3f}         {baseline['gamma']:.3f}    {baseline['beta']:.3f}")
+        print(f"  {'WEIGHTED (α=1.5)':<20} {weighted['rho0']:.2e}     {weighted['rs']:.3f}         {weighted['gamma']:.3f}    {weighted['beta']:.3f}")
+        print(f"  {'POPULATIONS':<20} {populations['rho0']:.2e}     {populations['rs']:.3f}         {populations['gamma']:.3f}    {populations['beta']:.3f}")
+        print()
+        
+        # Calculate percentage changes
+        print(f"  Percentage changes (WEIGHTED vs BASELINE):")
+        print(f"    ρ₀: {(weighted['rho0']/baseline['rho0']-1)*100:+.1f}%")
+        print(f"    rs: {(weighted['rs']/baseline['rs']-1)*100:+.1f}%")
+        print(f"    γ:  {(weighted['gamma']/baseline['gamma']-1)*100:+.1f}%")
+        print(f"    β:  {(weighted['beta']/baseline['beta']-1)*100:+.1f}%")
+        print()
+        
+        print(f"  Percentage changes (POPULATIONS vs BASELINE):")
+        print(f"    ρ₀: {(populations['rho0']/baseline['rho0']-1)*100:+.1f}%")
+        print(f"    rs: {(populations['rs']/baseline['rs']-1)*100:+.1f}%")
+        print(f"    γ:  {(populations['gamma']/baseline['gamma']-1)*100:+.1f}%")
+        print(f"    β:  {(populations['beta']/baseline['beta']-1)*100:+.1f}%")
+        print()
+        
+        for method_label, res in [('baseline', baseline), ('weighted', weighted), ('populations', populations)]:
+            comparison_rows.append({
+            'galaxy_key':         galaxy_key,
+            'galaxy':             row['galaxy'],
+            'method':             method_label,
+            'rho0':               res['rho0'],
+            'rs':                 res['rs'],
+            'gamma':              res['gamma'],
+            'beta':               res['beta'],
+            'log10J':             res.get('log10_J', np.nan),
+            'n_stars':             res.get('n_stars', np.nan),
+            'pct_rho0_vs_base':   pct_change(res['rho0'],  baseline['rho0'])  if method_label != 'baseline' else np.nan,
+            'pct_rs_vs_base':     pct_change(res['rs'],    baseline['rs'])    if method_label != 'baseline' else np.nan,
+            'pct_gamma_vs_base':  pct_change(res['gamma'], baseline['gamma']) if method_label != 'baseline' else np.nan,
+            'pct_beta_vs_base':   pct_change(res['beta'],  baseline['beta'])  if method_label != 'baseline' else np.nan,
+        })
+
+    df_comparison = pd.DataFrame(comparison_rows)
+    comparison_file = f"{output_dir}/comparison_all_methods.csv"
+    df_comparison.to_csv(comparison_file, index=False)
+    print(f"\nVergleichstabelle gespeichert: {comparison_file}")
+        
     print("="*70)
     print(" ✓ ANALYSIS COMPLETE")
     print("="*70)

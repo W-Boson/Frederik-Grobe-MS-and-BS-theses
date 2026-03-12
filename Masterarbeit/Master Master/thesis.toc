@@ -1,0 +1,90 @@
+\xpg@aux {}{german}
+\contentsline {section}{\numberline {1}Motivation}{1}{section.1}%
+\contentsline {section}{\numberline {2}Einheitensystem und Metrik}{1}{section.2}%
+\contentsline {section}{\numberline {3}Dunkle Materie in Zwerggalaxien}{1}{section.3}%
+\contentsline {section}{\numberline {4}Jeans-Gleichung}{2}{section.4}%
+\contentsline {section}{\numberline {5}Einführung: Das Dunkle Materie Problem}{4}{section.5}%
+\contentsline {section}{\numberline {6}Dunkle Materie Kandidaten}{4}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Standard Cold Dark Matter (CDM)}{4}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Self-Interacting Dark Matter (SIDM)}{4}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Alternative Kandidaten}{4}{subsection.6.3}%
+\contentsline {section}{\numberline {7}Theoretische Dichteprofil-Modelle}{5}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Navarro-Frenk-White (NFW) Profil}{5}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Generalisiertes NFW (gNFW) Profil}{5}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Hernquist/Zhao Profil}{5}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Das Core-Cusp Problem}{5}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Problemstellung}{5}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Baryonische Lösungsansätze}{6}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Physikalische Lösungsansätze}{6}{subsection.8.3}%
+\contentsline {section}{\numberline {9}Jeans-Modellierung: Theoretische Grundlagen}{6}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Kollisionslose Boltzmann-Gleichung}{6}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Jeans-Gleichungen}{6}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Projizierte Geschwindigkeitsdispersion}{6}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Beobachtungstechniken und Herausforderungen}{7}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Kinematische Daten}{7}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Systematische Unsicherheiten}{7}{subsection.10.2}%
+\contentsline {section}{\numberline {11}Likelihood-Analyse und Parameterschätzung}{7}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Unbinned Likelihood}{7}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Bayessche Inferenz}{7}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Model Comparison}{7}{subsection.11.3}%
+\contentsline {section}{\numberline {12}Indirekte Dunkle Materie Detektion}{8}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Astrophysikalischer J-Faktor}{8}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Gamma-Ray Constraints}{8}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Systematische Unsicherheiten}{8}{subsection.12.3}%
+\contentsline {section}{\numberline {13}Aktuelle Resultate und Interpretationen}{8}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Klassische Zwerge}{8}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Ultra-Faint Dwarfs}{8}{subsection.13.2}%
+\contentsline {section}{\numberline {14}Zukunftsperspektiven}{9}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Beobachtungstechnologien}{9}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Theoretische Entwicklungen}{9}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Kritische Stichprobengrößen}{9}{subsection.14.3}%
+\contentsline {section}{\numberline {15}Fazit}{9}{section.15}%
+\contentsline {section}{\numberline {16}Einführung: Das Core-Cusp Problem als fundamentale Herausforderung}{10}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Theoretische Vorhersagen vs. Beobachtungen}{10}{subsection.16.1}%
+\contentsline {subsection}{\numberline {16.2}Physikalische Lösungsansätze}{10}{subsection.16.2}%
+\contentsline {section}{\numberline {17}Jeans-Modellierung: Mathematische Grundlagen}{10}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Kollisionslose Boltzmann-Gleichung}{10}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Abel-Transformation für projizierte Observablen}{11}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}Mass-Anisotropy Degeneracy}{11}{subsection.17.3}%
+\contentsline {section}{\numberline {18}Methodologie: Systematische Mock-Daten-Analyse}{11}{section.18}%
+\contentsline {subsection}{\numberline {18.1}Simulationsrahmen}{11}{subsection.18.1}%
+\contentsline {subsection}{\numberline {18.2}Plummer-Sternverteilung}{11}{subsection.18.2}%
+\contentsline {subsection}{\numberline {18.3}Likelihood-Konstruktion}{12}{subsection.18.3}%
+\contentsline {section}{\numberline {19}Systematische Ergebnisse}{12}{section.19}%
+\contentsline {subsection}{\numberline {19.1}Stichprobengrößen-Abhängigkeit}{12}{subsection.19.1}%
+\contentsline {subsection}{\numberline {19.2}Geschwindigkeitsmessfehler-Einfluss}{12}{subsection.19.2}%
+\contentsline {subsection}{\numberline {19.3}Räumliche Selektion und Informationsgehalt}{12}{subsection.19.3}%
+\contentsline {section}{\numberline {20}Implikationen für Indirekte Dunkle-Materie-Detektion}{13}{section.20}%
+\contentsline {subsection}{\numberline {20.1}Astrophysikalischer J-Faktor}{13}{subsection.20.1}%
+\contentsline {subsection}{\numberline {20.2}Konsequenzen für Fermi-LAT Limits}{13}{subsection.20.2}%
+\contentsline {section}{\numberline {21}Systematische Limitationen und Parameterentartungen}{13}{section.21}%
+\contentsline {subsection}{\numberline {21.1}Fundamentale Entartungen}{13}{subsection.21.1}%
+\contentsline {subsection}{\numberline {21.2}Prior-Sensitivität als methodologische Schwäche}{13}{subsection.21.2}%
+\contentsline {section}{\numberline {22}Vergleich mit alternativen Ansätzen}{14}{section.22}%
+\contentsline {subsection}{\numberline {22.1}Higher-Order Moments}{14}{subsection.22.1}%
+\contentsline {subsection}{\numberline {22.2}Proper Motion Integration}{14}{subsection.22.2}%
+\contentsline {section}{\numberline {23}Experimentelle Strategien und Zukunftsperspektiven}{14}{section.23}%
+\contentsline {subsection}{\numberline {23.1}Optimierte Beobachtungsstrategien}{14}{subsection.23.1}%
+\contentsline {subsection}{\numberline {23.2}Multi-Wavelength Synergien}{14}{subsection.23.2}%
+\contentsline {subsection}{\numberline {23.3}Technologische Entwicklungen}{14}{subsection.23.3}%
+\contentsline {section}{\numberline {24}Theoretische Implikationen}{14}{section.24}%
+\contentsline {subsection}{\numberline {24.1}Galaxy Formation Constraints}{14}{subsection.24.1}%
+\contentsline {subsection}{\numberline {24.2}Dark Matter Physics}{15}{subsection.24.2}%
+\contentsline {section}{\numberline {25}Kritische Bewertung der Methodik}{15}{section.25}%
+\contentsline {subsection}{\numberline {25.1}Fundamentale Annahmen}{15}{subsection.25.1}%
+\contentsline {subsection}{\numberline {25.2}Systematische Unsicherheiten}{15}{subsection.25.2}%
+\contentsline {section}{\numberline {26}Computational Aspects}{15}{section.26}%
+\contentsline {subsection}{\numberline {26.1}Numerical Challenges}{15}{subsection.26.1}%
+\contentsline {subsection}{\numberline {26.2}Algorithmic Developments}{15}{subsection.26.2}%
+\contentsline {section}{\numberline {27}Fazit und Ausblick}{16}{section.27}%
+\contentsline {section}{\numberline {28}Likelihood}{16}{section.28}%
+\contentsline {section}{\numberline {29}StarSampler}{17}{section.29}%
+\contentsline {section}{\numberline {30}Optimierungsmethoden}{17}{section.30}%
+\contentsline {section}{\numberline {31}Performance-Optimierung}{17}{section.31}%
+\contentsline {section}{\numberline {32}Modellierungsalternativen: Plummer und SFW}{19}{section.32}%
+\contentsline {section}{\numberline {33}Eddington-Inversion als Alternativverfahren}{19}{section.33}%
+\contentsline {section}{\numberline {34}Ursa-Minor-Spezifische Analyse}{22}{section.34}%
+\contentsline {section}{\numberline {35}Experimentelle Bandzusammen-Varianten}{22}{section.35}%
+\contentsline {section}{\numberline {36}Mock-Daten}{23}{section.36}%
+\contentsline {section}{\numberline {37}Diskussion}{32}{section.37}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

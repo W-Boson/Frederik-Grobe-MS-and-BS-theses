@@ -1,0 +1,404 @@
+
+╔════════════════════════════════════════════════════════════════════════════════╗
+║         EMPIRICAL MOCK GENERATOR - MATHEMATISCHE FORMELN ÜBERSICHT             ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+INHALT:
+  1. Räumliche Erzeugung (Plummer-Profil)
+  2. Kinematische Erzeugung (Anisotropie + Rotation)
+  3. Chemische Erzeugung (Metallizität)
+  4. Beobachtungsbias (Selektionsfunktion)
+  5. Koordinaten-Transformationen
+  6. Messefehler
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+TEIL 1: RÄUMLICHE ERZEUGUNG
+═══════════════════════════════════════════════════════════════════════════════════
+
+A) Plummer 3D Dichte Profil
+
+   ν(r) = (3M) / (4πb³) × (1 + r²/b²)^(-5/2)
+
+   Wobei:
+   • M = Gesamtsternmasse
+   • b = Plummer scale radius (Parameter: r_s)
+   • r = 3D Radius
+
+   Eigenschaften:
+   • Zentrum: ν(0) = 3M / (4πb³)
+   • Im Schwanz (r >> b): ν(r) ~ r^(-5)
+   • Analytisch integrierbar
+
+───────────────────────────────────────────────────────────────────────────────────
+
+B) 2D Oberflächendichte (Abel-Projektion)
+
+   Σ(R) = ∫_{-∞}^{∞} ν(√(R² + z²)) dz
+
+   Für Plummer (analytisch):
+
+   Σ(R) = (3M) / (4πb²) × (1 + R²/b²)^(-2)
+
+   Wobei:
+   • R = 2D projektion Radius (am Himmel sichtbar)
+   • Integration erfolgt numerisch mit scipy.integrate.quad
+
+───────────────────────────────────────────────────────────────────────────────────
+
+C) Kumulative Verteilungsfunktion (CDF)
+
+   F(R) = ∫_0^R Σ(R') / M_proj dR'
+
+   Wobei M_proj = ∫_0^∞ Σ(R) × 2πR dR = ∫ ν d³r
+
+   Normalisiert: F(0) = 0, F(∞) = 1
+
+   Numerisch: CDF konstruiert aus Σ(R) Gitter durch Akkumulation
+
+───────────────────────────────────────────────────────────────────────────────────
+
+D) Inverse Transform Sampling
+
+   1. Generiere u ~ U[0,1]
+
+   2. R = F^(-1)(u)  ← Inverse CDF
+
+   3. Ergebnis: R ist verteilt nach Σ(R)
+
+   Implementierung: Kubische Spline Interpolation der inversen CDF
+
+───────────────────────────────────────────────────────────────────────────────────
+
+E) Abel Inversion (2D → 3D)
+
+   Exakte Inversionsformel:
+
+   ν(r) = -1/π ∫_r^∞ dΣ/dR × 1/√(R² - r²) dR
+
+   Vereinfachung für Plummer:
+
+   r_3d ≈ R_proj  (+ kleine Störung für numerische Stabilität)
+
+   → Funktioniert weil Plummer symmetrisch ist
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+TEIL 2: KINEMATISCHE ERZEUGUNG
+═══════════════════════════════════════════════════════════════════════════════════
+
+A) Geschwindigkeit-Ellipsoid
+
+   Radiale Komponente:     σ_r = σ_v(r)
+
+   Tangentiale Komponenten: σ_θ = σ_φ = σ_v(r) × √(1 - β_z)
+
+   Wobei β_z ist der Anisotropie-Parameter:
+
+   β_z = 1 - σ_θ²/σ_r²
+
+   Interpretationen:
+   • β_z = 0:     σ_r = σ_θ        (isotrop)
+   • β_z > 0:     σ_r > σ_θ        (radial anisotrop)
+   • β_z < 0:     σ_r < σ_θ        (tangential anisotrop)
+   • -0.5 ≤ β_z ≤ 1    (physikalisch erlaubter Bereich)
+
+───────────────────────────────────────────────────────────────────────────────────
+
+B) Sampling Radiale Komponente
+
+   v_r ~ N(0, σ_r)   [Gauss Verteilung mit Mittel 0, Std σ_r]
+
+   Numerisch:
+   v_r = np.random.normal(0, sigma_v_local)
+
+───────────────────────────────────────────────────────────────────────────────────
+
+C) Sampling Tangentiale Komponente (mit Rotation)
+
+   v_t = v_sys(r) + v_rnd
+
+   Wobei:
+   v_sys(r) = v_rot,max × (1 - exp(-r/r_h))  [systematische Rotation]
+
+   v_rnd ~ N(0, σ_θ)                          [zufällige Komponente]
+
+   Rotation-Profil:
+   • Bei r = 0:    v_sys = 0
+   • Bei r = r_h:  v_sys ≈ 0.63 × v_rot,max
+   • Bei r → ∞:    v_sys → v_rot,max
+
+───────────────────────────────────────────────────────────────────────────────────
+
+D) Projektion auf Line-of-Sight
+
+   v_los = v_r × cos(θ) + v_t × sin(θ)
+
+   Wobei θ ist random orientation:
+   θ = arccos(u),  u ~ U[-1, 1]
+
+   Dies ist die Geschwindigkeit wie sie spektroskopisch gemessen wird!
+
+   Eigenschaften:
+   • E[v_los] = 0  (falls keine globale Rotation)
+   • σ(v_los) ≈ σ_v / √3  (isotrop)
+   • Mit Rotation: σ(v_los) kann auch negative values haben
+
+───────────────────────────────────────────────────────────────────────────────────
+
+E) Dispersions-Profil
+
+   Standard (konstant):
+   σ_v(r) = σ_v,0
+
+   Exponentieller Anstieg:
+   σ_v(r) = σ_v,0 × (1 + α × r/r_h)^(-β)
+
+   Wobei α, β sind freie Parameter (typisch: α=0, β=1)
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+TEIL 3: CHEMISCHE ERZEUGUNG
+═══════════════════════════════════════════════════════════════════════════════════
+
+A) Metallizität Verteilung
+
+   [Fe/H] ~ N(μ, σ²)
+
+   Wobei:
+   μ = metallicity_mean   (z.B. -2.17 dex)
+   σ = metallicity_sigma  (z.B. 0.15 dex)
+
+   Wahrscheinlichkeitsdichte:
+   P([Fe/H]) = 1/√(2πσ²) × exp(-(x - μ)²/(2σ²))
+
+───────────────────────────────────────────────────────────────────────────────────
+
+B) Sampling
+
+   [Fe/H]_i ~ N(metallicity_mean, metallicity_sigma)
+
+   Numerisch:
+   fe_h = np.random.normal(metallicity_mean, metallicity_sigma, N_stars)
+
+   Optional: Räumliche Korrelation
+   [Fe/H](r) = [Fe/H]_const + Δ[Fe/H] × exp(-r/r_met)
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+TEIL 4: BEOBACHTUNGSBIAS (SELEKTIONSFUNKTION)
+═══════════════════════════════════════════════════════════════════════════════════
+
+A) Selektionswahrscheinlichkeit
+
+   P_select(R) = S(R) / max(S)
+
+   Standard Exponential Form:
+   S(R) = exp(-R / R_scale)
+
+   Andere Formen möglich:
+   S(R) = (1 + R²/R_0²)^(-α)     [Power-law]
+   S(R) = exp(-R²/R_scale²)      [Gauss]
+
+───────────────────────────────────────────────────────────────────────────────────
+
+B) Rejection Sampling
+
+   1. Generiere u ~ U[0,1]
+
+   2. Akzeptiere Stern wenn:
+      u < P_select(R)
+
+   3. Ergebnis: Gezählte Sterne folgen Σ(R) × S(R)
+
+───────────────────────────────────────────────────────────────────────────────────
+
+C) Beispiel für S(R) = exp(-R/0.5 kpc)
+
+   R = 0.0 kpc:  S = 1.00    → 100% akzeptiert
+   R = 0.1 kpc:  S = 0.82    → 82% akzeptiert
+   R = 0.5 kpc:  S = 0.37    → 37% akzeptiert
+   R = 1.0 kpc:  S = 0.14    → 14% akzeptiert
+
+   Effekt: Zentrale Sterne überrepräsentiert, äußere Sterne untergehen
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+TEIL 5: KOORDINATEN-TRANSFORMATIONEN
+═══════════════════════════════════════════════════════════════════════════════════
+
+A) Sphärisch zu Kartesisch (Positionen)
+
+   x = r × sin(θ) × cos(φ)
+   y = r × sin(θ) × sin(φ)
+   z = r × cos(θ)
+
+   Wobei:
+   r = 3D Radius (vom Sampling)
+   θ = polar angle ~ arccos(U[-1,1])    [Mittel-Richtung]
+   φ = azimuth angle ~ U[0, 2π]         [Rotation um z-Achse]
+
+   Umkehrung:
+   r = √(x² + y² + z²)
+   θ = arccos(z/r)
+   φ = arctan2(y, x)
+
+───────────────────────────────────────────────────────────────────────────────────
+
+B) Sphärisch zu Kartesisch (Geschwindigkeiten)
+
+   Vereinfachte Projektion (radial):
+
+   vx = v_los × sin(θ) × cos(φ) × sign(v_los)
+   vy = v_los × sin(θ) × sin(φ) × sign(v_los)
+   vz = v_los × cos(θ) × sign(v_los)
+
+   Verifikation:
+   √(vx² + vy² + vz²) = |v_los|  ✓
+
+───────────────────────────────────────────────────────────────────────────────────
+
+C) Beobachtete vs Intrinsische Koordinaten
+
+   Beobachtet:
+   • R_proj ≈ R    [2D Projektion am Himmel]
+   • v_los         [Spektroskopie]
+   • [Fe/H]        [Spektroskopie]
+
+   Intrinsisch:
+   • r_3d          [3D Abstand]
+   • v_r, v_θ, v_φ [3D Bewegung]
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+TEIL 6: MESSEFEHLER
+═══════════════════════════════════════════════════════════════════════════════════
+
+A) Radialgeschwindigkeit Fehler
+
+   ε_v ~ N(0, σ_v_error)
+
+   σ_v_error = 3.0 km/s  [typisch]
+
+   Gemessen = Wahrer Wert + Fehler
+   v_los,obs = v_los,true + ε_v
+
+───────────────────────────────────────────────────────────────────────────────────
+
+B) Metallizität Fehler
+
+   ε_Fe ~ N(0, σ_Fe_error)
+
+   σ_Fe_error = 0.1 dex  [typisch]
+
+   Gemessen = Wahrer Wert + Fehler
+   [Fe/H]_obs = [Fe/H]_true + ε_Fe
+
+───────────────────────────────────────────────────────────────────────────────────
+
+C) Positionsfehler
+
+   ε_x, ε_y, ε_z ~ N(0, σ_pos)
+
+   σ_pos = 0.01 kpc  [typisch für höchstauflösende Astrometrie]
+
+   Gemessen = Wahrer Wert + Fehler
+   x_obs = x_true + ε_x
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+ZUSAMMENFASSUNG: KOMPLETTER WORKFLOW MATHEMATISCH
+═════════════════════════════════════════════════════════════════════════════════════
+
+EINGABE:
+  • N = Anzahl Sterne
+  • Parameter: σ_v, β_z, v_rot, r_h, r_s, [Fe/H]_mean, [Fe/H]_sigma, ...
+
+SCHRITT 1: Räumliche Positionen
+  u_i ~ U[0,1]  →  R_i = F^(-1)(u_i)  →  r_i = Abel^(-1)(R_i)
+
+SCHRITT 2: Geometrische Projektion
+  θ_i ~ arccos(U[-1,1])  →  R_proj,i = r_i × sin(θ_i)
+
+SCHRITT 3: Geschwindigkeiten (Radial)
+  v_r,i ~ N(0, σ_v)
+
+SCHRITT 4: Geschwindigkeiten (Tangential + Rotation)
+  v_rot,i = v_rot,max × (1 - exp(-R_proj,i / r_h))
+  v_t,i ~ N(v_rot,i, σ_v × √(1 - β_z))
+
+SCHRITT 5: Line-of-Sight Projektion
+  θ'_i ~ arccos(U[-1,1])  →  v_los,i = v_r,i cos(θ'_i) + v_t,i sin(θ'_i)
+
+SCHRITT 6: Metallizität
+  [Fe/H]_i ~ N([Fe/H]_mean, [Fe/H]_sigma)
+
+SCHRITT 7: Selektionsbias
+  u'_i ~ U[0,1]  →  accept_i = (u'_i < S(R_proj,i) / max(S))
+
+SCHRITT 8: Kartesische Konvertierung
+  φ_i ~ U[0, 2π]  →  x_i, y_i, z_i, vx_i, vy_i, vz_i
+
+SCHRITT 9: Messefehler
+  ε_v,i ~ N(0, σ_v_error)  →  v_los,obs,i = v_los,i + ε_v,i
+  ε_Fe,i ~ N(0, σ_Fe_error)  →  [Fe/H]_obs,i = [Fe/H]_i + ε_Fe,i
+
+OUTPUT:
+  DataFrame mit N Reihen × 14 Spalten:
+  [r_3d, R_proj, x, y, z, v_los, v_los_error, vx, vy, vz, [Fe/H], [Fe/H]_error, accepted]
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+KRITISCHE PARAMETER
+═════════════════════════════════════════════════════════════════════════════════════
+
+Parameter           | Bereich         | Typisch        | Effekt auf Output
+────────────────────┼─────────────────┼────────────────┼──────────────────────────────
+sigma_v             | 3-20 km/s       | 8.7 km/s       | σ(v_los)
+beta_z              | -0.5 to +0.5    | 0.0-0.2        | Anisotropie
+v_rot               | 0-2 km/s        | 0.2 km/s       | Rot. Profil
+r_h                 | 0.1-1 kpc       | 0.287 kpc      | Größe
+r_s                 | 0.05-0.5 kpc    | 0.214 kpc      | Zentralität
+[Fe/H]_mean         | -3 to -1 dex    | -2.17 dex      | Metallizität
+[Fe/H]_sigma        | 0.1-0.3 dex     | 0.15 dex       | Streuung
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+WICHTIGE EIGENSCHAFTEN
+═════════════════════════════════════════════════════════════════════════════════════
+
+1. NORMALITÄT DER AUSGABEN
+
+   v_los ist NICHT normalverteilt, sondern Projektion von (v_r, v_t)!
+   Aber für isotrope oder schwach anisotrope Systeme ≈ normal
+
+   v_los ≈ N(0, σ_v)  wenn β_z ≈ 0
+
+2. SYMMETRIE
+
+   Das System hat keine intrinsische Rotation um z-Achse
+   v_los ist symmetrisch um 0 (wenn keine globale Rotation)
+
+3. SKALIERING
+
+   Für Plummer: σ_los ~ σ_v / √3  (exakt für isotropes System)
+   Mit Anisotropie: σ_los kann größer sein
+
+4. REPRODUZIERBARKEIT
+
+   Mit random_seed=42 sind zwei Aufrufe identisch
+   Wichtig für wissenschaftliche Reproduzibilität!
+
+═════════════════════════════════════════════════════════════════════════════════════
+
+FEHLERFORTPFLANZUNG
+═════════════════════════════════════════════════════════════════════════════════════
+
+Wenn σ_v mit Fehler gemessen wird: σ_v = 8.7 ± 0.3 km/s
+
+Dann variiert σ(v_los) um etwa:
+Δσ(v_los) ≈ Δσ_v / √3 ≈ 0.1 km/s
+
+Effektiv: Mock ist robust gegen kleine Parameterunsicherheiten
+
+═════════════════════════════════════════════════════════════════════════════════════

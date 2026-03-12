@@ -1,0 +1,553 @@
+Die Analyse der Dunklen Materie in sphäroidalen Zwerggalaxien (\textit{dwarf Spheroidals}, dSphs) 
+stellt eine der vielversprechendsten Methoden dar, um die Eigenschaften von Dunkler Materie auf 
+subgalaktischen Skalen zu untersuchen. dSphs sind nahe, sternarme Satellitengalaxien der 
+Milchstraße, die sich durch außergewöhnlich hohe Masse-zu-Licht-Verhältnisse auszeichnen und 
+damit als nahezu reine Dunkle-Materie-Systeme gelten. Ihre stellare Kinematik -- konkret die 
+gemessenen Radialgeschwindigkeiten einzelner Mitgliedssterne -- kodiert die Tiefen des 
+Gravitationspotentials und erlaubt damit eine direkte Rekonstruktion des Dunkle-Materie-Profils. 
+Die zentralen Werkzeuge dieser Rekonstruktion sind die Jeans-Gleichung sowie ein 
+parametrisches Modell für das Dichtepr\-ofil der Dunklen Materie. Im Folgenden werden die 
+physikalischen und mathematischen Grundlagen dieser Methoden vollständig dargelegt, die 
+schrittweise Weiterentwicklung des Analysecodes beschrieben und die konzeptuellen sowie 
+numerischen Probleme diskutiert, die im Laufe der Implementierung aufgetreten sind.
+
+\bigskip
+
+Die Jeans-Gleichung stellt das kinetische Analogon zur hydrostatischen Gleichgewichtsbedingung 
+dar. Für ein kollisionsloses Sternsystem im stationären, kugelsymmetrischen Gleichgewicht ohne 
+Rotation lautet die sphärische Jeans-Gleichung
+
+\begin{equation}
+	\frac{\mathrm{d}(\nu \sigma_r^2)}{\mathrm{d}r} 
+	+ \frac{2\beta(r)}{r} \nu \sigma_r^2 
+	= -\nu \frac{\mathrm{d}\Phi}{\mathrm{d}r},
+	\label{eq:jeans}
+\end{equation}
+
+wobei $\nu(r)$ die dreidimensionale Sternzahldichte, $\sigma_r^2(r)$ das radiale 
+Geschwindigkeitsdispersionsquadrat, $\beta(r) = 1 - \sigma_\theta^2/\sigma_r^2$ der 
+Osipkov-Merritt-Anisotropieparameter und $\Phi(r)$ das Gravitationspotential bezeichnen. 
+Die Anisotropie $\beta = 0$ entspricht isotropen Bahnen, $\beta > 0$ radial elongierten 
+Orbits und $\beta < 0$ tangential dominierten Systemen. Im vorliegenden Code wird $\beta$ 
+als konstant angenommen, d.\,h.\ $\beta(r) = \mathrm{const}$, was eine erhebliche 
+Vereinfachung gegenüber radial veränderlichen Anisotropieprofilen darstellt, jedoch für 
+dSphs mit eingeschränkter Datenlage eine gängige und gut begründete Approximation ist.
+
+Die formale Lösung von Gleichung~(\ref{eq:jeans}) lautet für konstante Anisotropie
+
+\begin{equation}
+	\nu(r)\,\sigma_r^2(r) = \frac{1}{r^{2\beta}} 
+	\int_r^\infty \nu(r')\,\frac{G\,M(<r')}{r'^2}\,r'^{2\beta}\,\mathrm{d}r',
+	\label{eq:jeans_solution}
+\end{equation}
+
+wobei $M(<r)$ die innerhalb des Radius $r$ eingeschlossene Gesamtmasse bezeichnet. 
+Diese Lösung wird durch die Randbedingung $\nu \sigma_r^2 \to 0$ für $r \to \infty$ 
+fixiert. 
+
+\bigskip
+
+Die beobachtbare Größe ist allerdings nicht $\sigma_r$, sondern die projektierte 
+Sichtlinien-Dispersion $\sigma_\mathrm{los}(R)$ als Funktion des projizierten Radius $R$. 
+Der Zusammenhang ergibt sich durch Integration entlang der Sichtlinie unter Berücksichtigung 
+der Anisotropie,
+
+\begin{equation}
+	\Sigma(R)\,\sigma_\mathrm{los}^2(R) 
+	= 2 \int_R^\infty \left(1 - \beta\frac{R^2}{r^2}\right) 
+	\frac{\nu(r)\,\sigma_r^2(r)\,r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r,
+	\label{eq:sigma_los}
+\end{equation}
+
+wobei $\Sigma(R)$ die projizierte Sternflächendichte bezeichnet. Durch Einsetzen von 
+(\ref{eq:jeans_solution}) in (\ref{eq:sigma_los}) erhält man einen Ausdruck, der direkt 
+von den Dunkel\-materie-Parametern $(\rho_0, r_s, \gamma, \beta)$ abhängt. Die Auswertung 
+dieser Doppelintegrale erfolgt numerisch und ist der rechentechnisch teuerste Schritt 
+der gesamten Analyse.
+
+\bigskip
+
+Das Dichte\-profil der Dunklen Materie wird durch das verallgemeinerte NFW-Profil 
+(\textit{generalized Navarro-Frenk-White}, gNFW) parametrisiert,
+
+\begin{equation}
+	\rho_\mathrm{DM}(r) 
+	= \rho_0 \left(\frac{r}{r_s}\right)^{-\gamma} 
+	\left(1 + \frac{r}{r_s}\right)^{\gamma - 3},
+	\label{eq:gnfw}
+\end{equation}
+
+mit der Zentraldichte $\rho_0$, dem Skalierungsradius $r_s$ und dem inneren Steigungsindex 
+$\gamma$. Im klassischen NFW-Profil gilt $\gamma = 1$ (\textit{Cusp}); für $\gamma = 0$ 
+ergibt sich ein flaches Zentralprofil (\textit{Core}). Die Frage, ob dSphs eher Cusps 
+($\gamma \approx 1$) oder Cores ($\gamma \approx 0$) aufweisen, steht im Zentrum des 
+sogenannten \textit{core-cusp problems} und ist physikalisch hochrelevant, da numerische 
+N-Körper-Simulationen mit kollisionsloser Dunkler Materie konsistent Cusps erzeugen, 
+während beobachtete Zwerggalaxien häufig eher auf Cores hindeuten. Der freie Parameter $\gamma$ 
+erlaubt es, beide Extremfälle sowie beliebige Übergänge zu berücksichtigen. Das Parameterfenster 
+wird zu $\gamma \in [-0{,}1,\, 2{,}9]$ gewählt; ein negativer innerer Steigungsindex entspricht 
+einem Super-Core, während $\gamma \to 3$ dem grenzwertigen Punkt entspricht, an dem die 
+eingeschlossene Masse für $r \to 0$ divergiert.
+
+Die eingeschlossene Masse des gNFW-Profils innerhalb von $r$ lautet
+
+\begin{equation}
+	M(<r) = \frac{4\pi G \rho_0 r_s^3}{3 - \gamma} 
+	\left(\frac{r}{r_s}\right)^{3-\gamma} 
+	{}_2F_1\!\left(3-\gamma,\,3-\gamma;\,4-\gamma;\,-\frac{r}{r_s}\right),
+\end{equation}
+
+wobei ${}_2F_1$ die hypergeometrische Funktion bezeichnet. Die direkte Auswertung dieser 
+Funktion ist numerisch aufwendig und instabil für bestimmte Argumentbereiche. Im implementierten 
+Code wird daher eine bilinear interpolierende Lookup-Tabelle aufgebaut, die für ein feines 
+Gitter aus $(r/r_s, \gamma)$-Werten vorberechnete Werte von ${}_2F_1$ enthält. Diese Tabelle 
+wird einmalig beim Programmstart befüllt und ermöglicht anschließend numerisch stabile und 
+schnelle Auswertungen in der Optimierungsschleife. Für die Spezialfälle $\gamma = 0$, 
+$\gamma = 1$ und $\gamma = 2$ werden analytisch bekannte Ausdrücke verwendet, um 
+Singularitäten in der hypergeometrischen Funktion zu vermeiden.
+
+\bigskip
+
+Für das stellare Dichteprofil wird ein Plummer-Profil angenommen,
+
+\begin{equation}
+	\nu(r) = \frac{3}{4\pi r_\mathrm{pl}^3} 
+	\left(1 + \frac{r^2}{r_\mathrm{pl}^2}\right)^{-5/2},
+	\qquad 
+	\Sigma(R) = \frac{1}{\pi r_\mathrm{pl}^2} 
+	\left(1 + \frac{R^2}{r_\mathrm{pl}^2}\right)^{-2},
+	\label{eq:plummer}
+\end{equation}
+
+wobei $r_\mathrm{pl}$ der Plummer-Radius ist, der aus photometrischen Beobachtungen unabhängig 
+bestimmt wird und im Fit nicht als freier Parameter fungiert. Das Plummer-Profil ist analytisch 
+handhabbar, sphärisch symmetrisch und beschreibt die beobachteten Halblichtradienmessungen der 
+klassischen Milchstraßen-dSphs in guter Näherung. Die Abhängigkeit der Ergebnisse von der Wahl 
+des Sternprofils ist eine bekannte systematische Unsicherheit; für die vorliegende Analyse 
+wird diese Quelle als subdominant gegenüber statistischen Unsicherheiten betrachtet.
+
+\bigskip
+
+Das Integral~(\ref{eq:sigma_los}) wird numerisch auf einem logarithmischen Radius-Gitter 
+ausgewertet. Für jeden projektier\-ten Stern $i$ mit Sichtliniengeschwindigkeit 
+$v_{\mathrm{los},i}$ und projiziertem Radius $R_i$ wird zunächst $\sigma_\mathrm{los}(R_i)$ 
+berechnet. Die innere Integration (über $r'$ in Gleichung~\ref{eq:jeans_solution}) und die 
+äußere Projektion (die Integration in Gleichung~\ref{eq:sigma_los}) werden durch verschachtelte 
+Trapezregel-Integrationen approximiert. Die Anzahl der Stützstellen wird durch den Parameter 
+$a$ gesteuert: im inneren Bereich $r < r_s$ werden $4a$ Punkte verwendet, im mittleren Bereich 
+$r_s \leq r < 5r_s$ sind es $2a$, und im äußeren Bereich schließlich $a$ Punkte. Für die 
+Standardauswertung wird $a = 32$ gewählt, was einen guten Kompromiss zwischen numerischer 
+Genauigkeit und Rechenzeit darstellt. Eine der wesentlichen implementierungstechnischen 
+Fehlerquellen war die versehentliche Übergabe von $a = 3/2 = 1{,}5$ (Python-Gleitkommaergebnis 
+der ganzzahligen Division $3/2$) anstelle von $a = 32$ in den neu entwickelten Fit-Funktionen. 
+Mit lediglich $\lfloor 4 \cdot 1{,}5 \rfloor = 6$ Stützstellen im innersten Bereich liefert 
+das numerische Integral hochgradig fehlerhafte Werte, insbesondere bei steilen 
+Zentralprofilen ($\gamma \gg 1$), und führt zu einer vollständig fehlerhaften 
+Likelihood-Landschaft. Der Optimierer konvergiert in diesem Fall zu physikalisch 
+unsinnigen Parametern nahe der oberen Grenze $\gamma \approx 2{,}9$ und 
+$r_s \approx 4\,\mathrm{kpc}$.
+
+Zur Beschleunigung der wiederholten Auswertung von $\sigma_\mathrm{los}$ bei identischen 
+Parametern wird ein Cache-Mechanismus implementiert. Dieser speichert berechnete 
+$\sigma_\mathrm{los}$-Vektoren als Dictionary mit dem Parameter-Tupel als Schlüssel. 
+Da die Optimierungsalgorithmen dieselben Parameterpunkte jedoch kaum zweimal exakt besuchen, 
+ist der praktische Nutzen des Caches für den Differential-Evolution-Algorithmus 
+gering; er entfaltet seinen Vorteil vorrangig bei der Nachbearbeitung und im Plotting.
+
+\bigskip
+
+Die statistische Grundlage des Fits ist eine unbinnte Einzelstern-Likelihoodfunktion. Für 
+einen Stern mit gemessener Radialgeschwindigkeit $v_{\mathrm{los},i}$, 
+Messungenauigkeit $\delta v_i$ und modellierter Dispersion $\sigma_\mathrm{los}(R_i)$ 
+ergibt sich die individuelle Likelihood unter der Annahme einer Gauß-verteilten 
+Geschwindigkeitsverteilung zu
+
+\begin{equation}
+	\mathcal{L}_i = \frac{1}{\sqrt{2\pi(\sigma_\mathrm{los}^2(R_i) + \delta v_i^2)}} 
+	\exp\!\left(-\frac{v_{\mathrm{los},i}^2}{2(\sigma_\mathrm{los}^2(R_i) + \delta v_i^2)}\right),
+	\label{eq:likelihood_single}
+\end{equation}
+
+wobei die Geschwindigkeiten relativ zum Systemschwerpunkt $v_\mathrm{los} = v - \bar{v}$ 
+zentriert sind. Die Gesamtlog-Likelihood lautet
+
+\begin{equation}
+	\ln\mathcal{L}_\mathrm{ges} = \sum_{i=1}^{N} \ln \mathcal{L}_i 
+	= -\frac{N}{2}\ln(2\pi) 
+	- \frac{1}{2}\sum_{i=1}^{N} 
+	\left[\ln(\sigma_\mathrm{los}^2(R_i) + \delta v_i^2) 
+	+ \frac{v_{\mathrm{los},i}^2}{\sigma_\mathrm{los}^2(R_i) + \delta v_i^2}\right].
+	\label{eq:loglikelihood}
+\end{equation}
+
+Diese Form berücksichtigt explizit, dass die beobachtete Geschwindigkeitsbreite sowohl 
+intrinsische Dynamik als auch instrumentellen Messfehler enthält. Der erste Term im 
+Logarithmus ($\ln \sigma_\mathrm{tot}^2$) bewirkt, dass Modelle mit sehr großer Dispersion 
+nicht beliebig bevorzugt werden -- er wirkt als natürliche Regularisierung. Das Optimierungsproblem 
+besteht in der Minimierung der negativen Log-Likelihood,
+
+\begin{equation}
+	\hat{\boldsymbol{\theta}} 
+	= \arg\min_{\boldsymbol{\theta}} \left[-\ln\mathcal{L}_\mathrm{ges}(\boldsymbol{\theta})\right], 
+	\qquad 
+	\boldsymbol{\theta} = (\log_{10}\rho_0,\, \log_{10}r_s,\, \gamma,\, \beta).
+\end{equation}
+
+Die Parameter $\rho_0$ und $r_s$ werden im logarithmischen Raum optimiert, da sie über 
+viele Größenordnungen variieren können. Die Transformationen $\rho_0 = 10^{x_1}$ und 
+$r_s = 10^{x_2}$ stellen sicher, dass der Suchraum in $(x_1, x_2, \gamma, \beta)$ 
+gleichmäßiger skaliert ist und der Differential-Evolution-Algorithmus effizienter 
+arbeitet.
+
+\bigskip
+
+Als globaler Optimierungsalgorithmus wird Differential Evolution (DE) verwendet, ein 
+evolutionärer Algorithmus, der keine Gradienteninformation benötigt und multimodale 
+Likelihood-Landschaften robust erkunden kann. Der Algorithmus arbeitet mit einer Population 
+von $N_\mathrm{pop} = p \times D$ Kandidatenlösungen ($D = 4$ Dimensionen, Populationsfaktor 
+$p = 5$), die iterativ durch Mutation, Rekombination und Selektion weiterentwickelt werden. 
+Die maximale Anzahl der Generationen wird auf $\mathrm{maxiter} = 30$ begrenzt; zusätzlich 
+wird ein Laufzeit-Callback implementiert, der den Algorithmus nach maximal 
+$t_\mathrm{max} = 1600\,\mathrm{s}$ abbricht. Eine Toleranz von $\mathrm{tol} = 0{,}1$ 
+wird verwendet. Nach der DE-Phase wird optional eine lokale Verfeinerung mit L-BFGS-B 
+durchgeführt, die das globale DE-Minimum als Startpunkt nutzt und eine feinere Konvergenz 
+ermöglicht. In der Batch-Analyse-Version wird auf das L-BFGS-B-Polishing aus 
+Zeitgründen verzichtet.
+
+\bigskip
+
+Die Basisvariante der Analyse (\textit{Methode: none}) behandelt alle Mitgliedssterne 
+ungewichtet und löst das Standard-Jeans-Problem mit der unbinnten Likelihood~(\ref{eq:loglikelihood}). 
+Diese Methode stellt den Referenzfall dar und ist für Datensätze ohne 
+Metallizitätsmessungen oder als Kontrollrechnung geeignet. Sie hat sich in Validierungstests 
+mit synthetischen Datensätzen bekannter Dunkle-Materie-Profile als zuverlässig erwiesen, 
+sofern die Sternenzahl ausreichend groß ist ($N \gtrsim 200$) und keine starke 
+Populationsstruktur im Datensatz vorliegt.
+
+\bigskip
+
+Die Erweiterung um Metallizitätsinformation ist physikalisch motiviert durch die gut etablierte 
+Beobachtung, dass Sterne verschiedener Metallizität in dSphs unterschiedliche 
+räumliche und kinematische Eigenschaften aufweisen. In Galaxien wie Sculptor, Fornax oder 
+Ursa Minor zeigen metallreiche Sterne eine konzentriertere räumliche Verteilung und geringere 
+Geschwindigkeitsdispersion als metallarme Sterne. Dies wird im Rahmen des 
+\textit{stellar population}-Paradigmas als Folge unterschiedlicher Entstehungsgeschichten 
+interpretiert: metallarme Sterne sind typischerweise älter, wurden früher gebildet und haben 
+tiefere Potentialtröge exploriert, während jüngere, metallreichere Populationen oft kompakter 
+und kinetisch kühler sind. Für die Jeans-Analyse hat diese Struktur fundamentale Konsequenzen: 
+eine einheitliche Behandlung aller Sterne verwischt die zugrundeliegende Populationsstruktur 
+und kann zu verzerrten Parameterschätzungen führen, insbesondere hinsichtlich des inneren 
+Steigungsindex $\gamma$.
+
+Der Metallizitätswert $[\mathrm{Fe}/\mathrm{H}]$ dient als Proxy für das Sternalter und damit 
+als Indikator für die zugehörige stellare Population. In Beobachtungsdaten liegt 
+$[\mathrm{Fe}/\mathrm{H}]$ entweder direkt als kalibrierter Wert vor (Keck-DEIMOS-Daten) 
+oder muss aus dem Äquivalentbreitenindex $\Sigma\mathrm{Fe}$ über eine Ankerpunkt-Kalibrierung 
+in absolute Metallizitätswerte umgerechnet werden (MMFS-Daten). Die Kalibrierung folgt
+
+\begin{equation}
+	[\mathrm{Fe}/\mathrm{H}]_i = [\mathrm{Fe}/\mathrm{H}]_\mathrm{mean} 
+	+ k \cdot (\Sigma\mathrm{Fe}_i - \overline{\Sigma\mathrm{Fe}}),
+	\label{eq:feh_calibration}
+\end{equation}
+
+mit dem Kalibrierungsfaktor
+
+\begin{equation}
+	k = \frac{\sigma_{[\mathrm{Fe}/\mathrm{H}]}}{\sigma_{\Sigma\mathrm{Fe}}},
+\end{equation}
+
+wobei $\sigma_{[\mathrm{Fe}/\mathrm{H}]}$ die literaturbasierte Unsicherheit des 
+mittleren $[\mathrm{Fe}/\mathrm{H}]$-Werts und $\sigma_{\Sigma\mathrm{Fe}}$ die 
+empirische Streuung des $\Sigma\mathrm{Fe}$-Indexes in der Stichprobe ist. Der Ankerpunkt 
+$[\mathrm{Fe}/\mathrm{H}]_\mathrm{mean}$ wird aus der Literatur (z.\,B.\ 
+Battaglia et al.\ 2008, Walker et al.\ 2009) entnommen und in der Galaxienkonfiguration 
+hinterlegt. Falls keine messbare Streuung im $\Sigma\mathrm{Fe}$-Index vorhanden ist 
+($\sigma_{\Sigma\mathrm{Fe}} < 10^{-3}$\,Å), wird auf den Literaturwert 
+$k = 5{,}5\,\mathrm{dex}/\mathrm{\AA}$ nach Walker et al.\ (2009) zurückgegriffen. 
+Die Unsicherheit des kalibrierten $[\mathrm{Fe}/\mathrm{H}]$-Werts ergibt sich durch 
+Fehlerfortpflanzung zu
+
+\begin{equation}
+	\sigma_{[\mathrm{Fe}/\mathrm{H}],i} 
+	= \sqrt{(k\,\delta\Sigma\mathrm{Fe}_i)^2 + \sigma_{[\mathrm{Fe}/\mathrm{H}]}^2}.
+\end{equation}
+
+\bigskip
+
+\textbf{Methode 1: Metallizitätsgewichtete Jeans-Analyse.}\quad
+Der erste Erweiterungsansatz modifiziert die Likelihood-Funktion durch die Einführung 
+sternindividueller Gewichte $w_i$, die den Beitrag jedes Sterns zur Gesamtlikelihood 
+skalieren. Die gewichtete Log-Likelihood lautet
+
+\begin{equation}
+	\ln\mathcal{L}_\mathrm{gew} 
+	= \sum_{i=1}^{N} w_i \cdot \ln\mathcal{L}_i,
+	\label{eq:loglikelihood_weighted}
+\end{equation}
+
+wobei $\mathcal{L}_i$ der in Gleichung~(\ref{eq:likelihood_single}) definierte Einzelsternterm 
+ist. Die Gewichte $w_i$ werden so konstruiert, dass metallarme Sterne -- als bevorzugte 
+Tracerpopulation des Gesamtpotentials -- stärker gewichtet werden als metallreiche. Die 
+Grundidee ist, dass ältere, metallarme Sterne über längere Zeiten mit dem Dunkle-Materie-Halo 
+in Wechselwirkung standen und dessen globale Potentialstruktur besser abbilden.
+
+Die adaptive Gewichtung erfolgt in drei Schritten. Zunächst werden die 
+$[\mathrm{Fe}/\mathrm{H}]$-Werte mittels eines Gaussian-Mixture-Modells (GMM) in 
+$n_\mathrm{pop}$ Populationen aufgeteilt. Das GMM wird als
+
+\begin{equation}
+	p([\mathrm{Fe}/\mathrm{H}]) 
+	= \sum_{k=1}^{n_\mathrm{pop}} \pi_k \,\mathcal{N}([\mathrm{Fe}/\mathrm{H}];\,\mu_k,\,\sigma_k^2)
+\end{equation}
+
+angepasst, wobei $\pi_k$, $\mu_k$, $\sigma_k$ die Mischgewichte, Mittelwerte und 
+Standardabweichungen der Komponenten sind. Die optimale Anzahl der Komponenten wird durch 
+das Bayesianische Informationskriterium (BIC) über mehrere zufällige Initialisierungen 
+bestimmt. Populationsgrenzen werden als analytische Schnittpunkte der gewichteten 
+Gaußkurven berechnet: für zwei benachbarte Komponenten $k$ und $k+1$ wird die Grenze 
+$b_{k,k+1}$ als Nullstelle von
+
+\begin{equation}
+	f(x) = \pi_k \frac{1}{\sigma_k}\exp\!\left(-\frac{(x-\mu_k)^2}{2\sigma_k^2}\right) 
+	- \pi_{k+1} \frac{1}{\sigma_{k+1}}\exp\!\left(-\frac{(x-\mu_{k+1})^2}{2\sigma_{k+1}^2}\right)
+	= 0
+\end{equation}
+
+im Intervall $[\mu_k, \mu_{k+1}]$ mittels Brent-Algorithmus bestimmt. Als Fallback werden 
+Histogramm-Täler oder Quantilgrenzen verwendet.
+
+Im zweiten Schritt wird jeder Population ein Gewichtsfaktor zugewiesen. Sei $n_b$ die 
+Gesamtzahl der Grenzen (also $n_b = n_\mathrm{pop} - 1$) und $\alpha > 1$ der 
+Gewichtungsstärke-Parameter, so erhält Population $k$ (sortiert von metallarm $k=0$ 
+bis metallreich $k=n_b$) das Gewicht
+
+\begin{equation}
+	w_k^\mathrm{pop} = \alpha^{n_b - k}.
+	\label{eq:weights_pop}
+\end{equation}
+
+Die metallarmsdte Population erhält also das maximale Gewicht $\alpha^{n_b}$, die 
+metallreichste das Gewicht $\alpha^0 = 1$. Der Parameter $\alpha$ wird typischerweise 
+im Bereich $[1{,}2,\, 2{,}0]$ gewählt; der Standardwert $\alpha = 1{,}5$ entspricht 
+einem moderaten Faktor von $1{,}5$ zwischen benachbarten Populationen. Für Sterne ohne 
+gültigen $[\mathrm{Fe}/\mathrm{H}]$-Wert wird der Mediangewicht der übrigen Sterne verwendet.
+
+Im dritten Schritt werden die Gewichte normiert, sodass
+
+\begin{equation}
+	\bar{w} = \frac{1}{N}\sum_{i=1}^N w_i = 1,
+\end{equation}
+
+was sicherstellt, dass die absolute Skalierung der Likelihood unverändert bleibt und 
+Vergleiche mit der ungewichteten Variante möglich sind. Formal entspricht die gewichtete 
+Likelihood einer Tilting-Approximation der Posterior-Verteilung, bei der die empirische 
+Datenverteilung durch die Gewichte neu gewichtet wird. Der Effekt auf die Optima ist 
+ähnlich wie bei einem Quasipotential, das metallreiche Sterne systematisch unterdrückt.
+
+\bigskip
+
+\textbf{Methode 2: Populationsbasierte Analyse mit gemeinsamem Halo.}\quad
+Der zweite Erweiterungsansatz geht einen Schritt weiter und betrachtet die metallische 
+Populationsstruktur als physikalisch fundamental. Anstatt alle Sterne zu einem einzigen 
+Tracerprofil zusammenzufassen, werden $n_\mathrm{pop}$ distinkte stellare Populationen 
+identifiziert und separat analysiert. Die zentrale physikalische Annahme ist, dass beide 
+Populationen \emph{denselben} Dunkle-Materie-Halo bewohnen, jedoch mit unterschiedlichen 
+intrinsischen Bahnverteilungen. Diese Methode ist konzeptuell verwandt mit der 
+Zwei-Populationen-Analyse von Walker \& Peñarrubia (2011), die gezeigt haben, dass 
+gleichzeitige Modellierung zweier kinematisch distinker Populationen in dSphs den 
+inneren Steigungsindex $\gamma$ mit stark reduzierter Dunkle-Materie-Massenentartung 
+bestimmen kann.
+
+Die statistische Formulierung lautet: gegeben zwei Populationen mit Daten 
+$\mathcal{D}_0 = \{R_i, v_{\mathrm{los},i}, \delta v_i\}_{i \in P_0}$ und 
+$\mathcal{D}_1 = \{R_j, v_{\mathrm{los},j}, \delta v_j\}_{j \in P_1}$, wird die 
+gemeinsame Likelihood maximiert,
+
+\begin{equation}
+	\ln\mathcal{L}_\mathrm{ges}(\rho_0, r_s, \gamma, \beta_0, \beta_1) 
+	= \sum_{i \in P_0} \ln\mathcal{L}_i(\sigma_\mathrm{los}^{(0)}(R_i; \rho_0, r_s, \gamma, r_\mathrm{pl}, \beta_0))
+	+ \sum_{j \in P_1} \ln\mathcal{L}_j(\sigma_\mathrm{los}^{(1)}(R_j; \rho_0, r_s, \gamma, r_\mathrm{pl}, \beta_1)),
+	\label{eq:loglikelihood_shared}
+\end{equation}
+
+wobei $\sigma_\mathrm{los}^{(k)}$ die für Population $k$ berechnete Sichtlinien-Dispersion 
+bezeichnet. Die Haloparameter $(\rho_0, r_s, \gamma)$ sind gemeinsam für beide Populationen, 
+während die Anisotropieparameter $\beta_0$ und $\beta_1$ populations-spezifisch sind. Der 
+Parameterraum ist damit fünfdimensional:
+
+\begin{equation}
+	\boldsymbol{\theta} = (\log_{10}\rho_0,\, \log_{10}r_s,\, \gamma,\, \beta_0,\, \beta_1),
+\end{equation}
+
+mit Suchgrenzen $\beta_0, \beta_1 \in [-0{,}5,\, 0{,}9]$, die aus den gemeinsamen 
+Halo-Grenzen übernommen werden. Die Minimierung von $-\ln\mathcal{L}_\mathrm{ges}$ erfolgt 
+wiederum durch Differential Evolution.
+
+Die Identifikation der Populationen erfolgt über das GMM, wie zuvor beschrieben, mit 
+MAP-Zuordnung (\textit{Maximum A Posteriori}): jeder Stern wird der Komponente zugewiesen, 
+für die seine Zugehörigkeitswahrscheinlichkeit maximal ist. Diese harte Zuordnung ist eine 
+Vereinfachung gegenüber einer vollständig probabilistischen Behandlung, bei der jeder Stern 
+fraktional zu beiden Populationen beitragen würde. Die Robustheit der GMM-Grenzen wird durch 
+Vergleich mit histogrammbasierten Tälern abgesichert; bei einer Abweichung von weniger als 
+$0{,}3\,\mathrm{dex}$ gelten die GMM-Grenzen als robust.
+
+\bigskip
+
+Die Frage, wie die aus dem Shared-Halo-Fit erhaltenen Populationsparameter 
+zusammengefasst werden sollen, um einen einzigen Satz von Dunkelmaterie-Parametern für 
+die J-Faktor-Berechnung zu liefern, ist nichttrivial. Im Shared-Halo-Ansatz ist die Antwort 
+direkt: $(\rho_0, r_s, \gamma)$ sind ohnehin einheitlich, lediglich $(\beta_0, \beta_1)$ 
+sind populationsspezifisch. Der zurückgemeldete Parametersatz verwendet den gemeinsamen 
+Halo direkt. In einer alternativen Implementierungsvariante, bei der beide Populationen 
+vollständig separat gefittet und anschließend kombiniert werden, sind verschiedene 
+Kombinationsschemata denkbar. Eine evidenzgewichtete Kombination nutzt die 
+Log-Likelihood-Werte der Einzelfits:
+
+\begin{equation}
+	w_k^\mathrm{ev} = \frac{\exp(\ln\mathcal{L}_k - \max_j \ln\mathcal{L}_j)}{\sum_j \exp(\ln\mathcal{L}_j - \max_j \ln\mathcal{L}_j)},
+\end{equation}
+
+und der kombinierte Parametersatz ist
+
+\begin{equation}
+	\bar{\theta} = \sum_k w_k^\mathrm{ev}\, \theta_k.
+\end{equation}
+
+Eine populationsgewichtete Variante setzt $w_k^\mathrm{pop} = N_k / N_\mathrm{ges}$ 
+proportional zur Sternenzahl. Beide Varianten sind Approximationen, da die physikalisch 
+korrekte Kombination -- im Sinne eines gemeinsamen Posteriors -- durch den Shared-Halo-Fit 
+geleistet wird, der die Populationen direkt in einer gemeinsamen Likelihood vereint.
+
+\bigskip
+
+Die Berechnung des J-Faktors quantifiziert die dunkle Materiedichte entlang der Sichtlinie 
+und ist für die Interpretation von Suchergebnissen nach Dunkler-Materie-Annihilation in 
+Gammastrahlen-Observatorien (z.\,B.\ Fermi-LAT, CTA) essentiell. Der J-Faktor ist definiert 
+als
+
+\begin{equation}
+	J(\Delta\Omega) = \int_{\Delta\Omega} \mathrm{d}\Omega \int_\mathrm{l.o.s.} 
+	\rho_\mathrm{DM}^2(r)\,\mathrm{d}s,
+	\label{eq:jfactor_def}
+\end{equation}
+
+wobei die Integration über den Raumwinkel $\Delta\Omega$ und entlang der Sichtlinie (l.o.s.) 
+erfolgt. Für ein sphärisch symmetrisches Profil vereinfacht sich dies zu
+
+\begin{equation}
+	J = \frac{2\pi}{d^2} \int_0^{R_\mathrm{max}} R\,\mathrm{d}R 
+	\int_{-s_\mathrm{max}(R)}^{s_\mathrm{max}(R)} 
+	\rho_\mathrm{DM}^2\!\left(\sqrt{R^2 + s^2}\right)\mathrm{d}s,
+	\label{eq:jfactor_2d}
+\end{equation}
+
+wobei $d$ die Entfernung zur Galaxie, $R_\mathrm{max} = d\tan(\alpha_\mathrm{max})$ der 
+projizierte Maximalradius für den Integrationswinkel $\alpha_\mathrm{max}$ und 
+$s_\mathrm{max}(R) = \sqrt{r_\mathrm{3D,max}^2 - R^2}$ die maximale Sichtlinienausdehnung 
+sind. Als optimalen Integrationswinkel wird $\alpha_\mathrm{max} = \arctan(r_\mathrm{pl}/d)$ 
+verwendet, was dem projizierten Plummer-Radius entspricht und das Signal-zu-Untergrund-Verhältnis 
+für Annihilationssignale optimiert. Die Einheitenkonversion von $[\mathrm{M}_\odot^2/\mathrm{kpc}^5]$ 
+nach $[\mathrm{GeV}^2/\mathrm{cm}^5]$ erfolgt über
+
+\begin{equation}
+	J\,[\mathrm{GeV}^2\,\mathrm{cm}^{-5}] = J\,[\mathrm{M}_\odot^2\,\mathrm{kpc}^{-5}] 
+	\times \frac{(1{,}118 \times 10^{57}\,\mathrm{GeV}/\mathrm{M}_\odot)^2}
+	{(3{,}086 \times 10^{21}\,\mathrm{cm}/\mathrm{kpc})^5}.
+\end{equation}
+
+\bigskip
+
+Im Verlauf der Entwicklung traten mehrere systematische und implementierungstechnische 
+Probleme auf, die im Folgenden dokumentiert werden.
+
+\medskip
+
+Das erste Problem betraf die Struktur des Rückgabe-Dictionaries der Analysefunktion. 
+In der ursprünglichen Implementierung der populationsbasierten Methode wurde 
+\texttt{full\_results} direkt auf das Ergebnisobjekt des Shared-Halo-Fits gesetzt 
+(\texttt{full\_results = shared\_result}), während der nachfolgende Code eine 
+verschachtelte Struktur \texttt{full\_results['combined\_results']['rho0']} erwartete. 
+Dies führte zu einem \texttt{KeyError: 'combined\_results'}, da der Schlüssel 
+\texttt{'combined\_results'} im flachen Ergebnis-Dictionary nicht existierte. Die Lösung 
+bestand darin, das Rückgabe-Dictionary explizit mit einem \texttt{'combined\_results'}-Schlüssel 
+zu konstruieren, der die gNFW-Parameter aus dem Shared-Halo-Fit enthält, und damit 
+eine einheitliche Schnittstelle für alle Methoden herzustellen.
+
+\medskip
+
+Das zweite, physikalisch schwerwiegendere Problem betraf die numerische Integration der 
+Sichtlinien-Dispersion in den neuen Fit-Funktionen. Wie oben erläutert, wurde der 
+Integrationsparameter $a$ versehentlich als $a = 3/2 = 1{,}5$ statt $a = 32$ übergeben. 
+Da Python bei $3/2$ eine Gleitkomma-Division durchführt (im Gegensatz zu Python~2, wo 
+Ganzzahldivision das Ergebnis $1$ geliefert hätte), ergab sich ein scheinbar harmloser 
+Parameterwert, der jedoch die Integrationsqualität dramatisch verschlechterte. Die 
+resultierenden $\sigma_\mathrm{los}$-Werte lagen um Faktoren von $10$--$100$ von den 
+korrekten Werten entfernt, was die Likelihood-Landschaft in eine flache, schlecht 
+konditionierte Funktion verwandelte. Der Optimierer konvergierte infolgedessen zu 
+Randlösungen mit $\gamma \approx 2{,}7$--$2{,}9$ und $r_s \approx 3$--$4\,\mathrm{kpc}$, 
+die physikalisch nicht interpretierbar sind und weit außerhalb des für klassische dSphs 
+erwarteten Parameterbereichs ($\gamma \sim 0{,}3$--$1{,}5$, $r_s \sim 0{,}5$--$2\,\mathrm{kpc}$) 
+liegen.
+
+\medskip
+
+Ein drittes Problem betraf die Skalierung der Radialgeschwindigkeitsfehler bei der 
+gewichteten Likelihood. Eine alternative Implementierungsstrategie, die in einem 
+früheren Entwurf verfolgt wurde, skaliert die Messfehler anstelle der Likelihood-Terme:
+
+\begin{equation}
+	\delta v_i^\mathrm{gew} = \frac{\delta v_i}{\sqrt{w_i}}.
+	\label{eq:dv_scaling}
+\end{equation}
+
+Dies entspricht formal einer Umskalierung der effektiven Messungenauigkeit: Sterne mit 
+hohem Gewicht erhalten einen kleineren effektiven Fehler und dominieren damit die 
+Likelihood stärker. Die Methode ist mathematisch äquivalent zur gewichteten 
+Likelihood~(\ref{eq:loglikelihood_weighted}) unter der Annahme, dass alle Terme in 
+$\sigma_\mathrm{tot}^2 = \sigma_\mathrm{los}^2 + \delta v^2$ mit demselben Faktor 
+skaliert werden. Allerdings ist diese Äquivalenz nur exakt, wenn $\delta v \gg \sigma_\mathrm{los}$, 
+was für typische dSph-Beobachtungen ($\sigma_\mathrm{los} \sim 10\,\mathrm{km/s}$, 
+$\delta v \sim 1$--$3\,\mathrm{km/s}$) nicht erfüllt ist. Die direkte gewichtete Likelihood 
+nach~(\ref{eq:loglikelihood_weighted}) ist daher die physikalisch korrektere Formulierung 
+und wurde bevorzugt.
+
+\medskip
+
+Ein viertes konzeptuelles Problem betrifft die Interpretation der Populationsgrenzen in 
+Galaxien ohne vorherige Metallizitätsmessungen oder mit eingeschränkter Stichprobengröße. 
+Das GMM-Modell kann bei geringer Sternenzahl ($N_{[\mathrm{Fe/H}]} \lesssim 50$) instabile 
+oder physikalisch nicht sinnvolle Populationsgrenzen liefern, insbesondere wenn die 
+$[\mathrm{Fe}/\mathrm{H}]$-Verteilung keine klare bimodale Struktur zeigt. In solchen 
+Fällen wird das Histogramm-Tal-Verfahren als Fallback verwendet, und bei vollständigem 
+Versagen beider Methoden werden Quantilgrenzen eingesetzt, die die verfügbaren Sterne 
+gleichmäßig auf die Populationen aufteilen. Diese Hierarchie der Grenzbestimmungsmethoden 
+stellt sicher, dass die Analyse auch in datenärmeren Situationen robust bleibt, obwohl 
+physikalisch motivierte Grenzen in jedem Fall gegenüber rein statistischen Quantilgrenzen 
+zu bevorzugen sind.
+
+\bigskip
+
+Die Validierung der Methoden erfolgt anhand synthetischer Datensätze (\textit{Mock-Kataloge}), 
+die mit bekannten Dunkle-Materie-Parametern aus N-Körper-Modellen erzeugt werden. 
+Für jede Methode wird die Güte der Parameterrekonstruktion durch den Vergleich von 
+gefitteten und wahren Werten beurteilt. Ein ungewichteter Jeans-Fit an einen Datensatz, 
+der aus zwei kinetisch und metallizitätsmäßig distinken Populationen zusammengesetzt ist, 
+liefert systematisch verzerrte Schätzungen: insbesondere der innere Steigungsindex $\gamma$ 
+wird in der Tendenz überschätzt, wenn die metallreiche, kinematisch kältere Population 
+das innere Profil dominiert. Die gewichtete Methode reduziert diese Verzerrung, indem sie 
+die kinematisch heiße, metallarme Population bevorzugt, die sensitiver auf das 
+Gesamtpotential reagiert. Die Shared-Halo-Methode kann im Idealfall -- wenn tatsächlich 
+zwei kinematisch distinkte Populationen mit unterschiedlichen räumlichen Verteilungen 
+vorhanden sind -- eine nahezu entartungsfreie Bestimmung von $\gamma$ liefern, da die 
+räumliche Segregation der Populationen unabhängige Informationen über die Potentialform 
+kodiert.
+
+Die Sensitivität der J-Faktor-Bestimmung auf die Wahl der Analyse-Methode ist ein direktes 
+Maß für die systematische Unsicherheit, die durch die Behandlung der Populationsstruktur 
+entsteht. Da der J-Faktor quadratisch von $\rho_\mathrm{DM}$ abhängt und bei steilem 
+$\gamma$ durch das Zentrum dominiert wird, schlägt eine Überschätzung von $\gamma$ direkt 
+auf eine Überschätzung von $\log_{10}J$ durch. Eine sorgfältige methodische Behandlung 
+der Metallizitätsstruktur ist daher nicht nur für die Bestimmung der Haloparameter selbst, 
+sondern auch für die astrophysikalischen Faktoren in Dunkle-Materie-Suchergebnissen 
+von entscheidender Bedeutung.

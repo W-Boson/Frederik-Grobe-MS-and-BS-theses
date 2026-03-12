@@ -1,72 +1,71 @@
-## 3. Fehler-Erklärung
+ 3. Fehler-Erklärung
 
-### Fehler auf σ_los
+ Fehler auf σlos
 
 **Standard Error der Standardabweichung:**
 ```
 Δσ = σ / √(2(N-1))
 ```
 
-Das ist die **statistische Unsicherheit** auf den Schätzer σ_obs.
+Das ist die **statistische Unsicherheit** auf den Schätzer σobs.
 
 **Beispiele:**
 - 10 Sterne: Δσ = σ/√18 ≈ 0.236·σ (23%)
 - 100 Sterne: Δσ = σ/√198 ≈ 0.071·σ (7%)
 - 1000 Sterne: Δσ = σ/√1998 ≈ 0.022·σ (2%)
 
-### Messfehlerkorrektion
+ Messfehlerkorrektion
 
 Wenn Messfehler δv vorhanden (z.B. 2 km/s Radialgeschwindigkeit):
 
 **Beobachtete Dispersion:**
 ```
-σ_obs² = σ_intr² + <δv²>
+σ obs² = σ intr² + <δv²>
 ```
 
 **Korrigierte (intrinsic) Dispersion:**
 ```
-σ_intr² = σ_obs² - <δv²>
+σ intr² = σ obs² - <δv²>
 ```
 
-Nur sinnvoll, wenn σ_obs² >> <δv²>!
+Nur sinnvoll, wenn σ obs² >> <δv²>!
 
 ---
 
-## 4. Verwendung in deinem Code
-
-### Option A: Minimal (nur σ_los)
+ 4. Verwendung in deinem Code
+ Option A: Minimal (nur σ los)
 ```python
-r_obs, sigma_obs, sigma_err, count = calculate_sigma_los_radial(
+r obs, sigma obs, sigma err, count = calculate sigma los radial(
 rproj, vlos, nbins=15
 )
 ```
 
-### Option B: Mit Fehlerkorrektur (empfohlen)
+ Option B: Mit Fehlerkorrektur (empfohlen)
 ```python
-r_obs, sigma_obs, sigma_intr, sigma_err, count = calculate_sigma_los_radial_with_errors(
-rproj, vlos, vlos_err=2.0, nbins=15
+r obs, sigma obs, sigma intr, sigma err, count = calculate sigma los radial with errors(
+rproj, vlos, vlos err=2.0, nbins=15
 )
 ```
 
-### Option C: Flexible Bin-Anzahl
+ Option C: Flexible Bin-Anzahl
 ```python
-# Auto: 1 Bin pro ~10 Sterne
+ Auto: 1 Bin pro ~10 Sterne
 nbins = max(int(np.sqrt(len(rproj))), 5)
 
-r_obs, sigma_obs, sigma_intr, sigma_err, count = calculate_sigma_los_radial_with_errors(
-rproj, vlos, vlos_err=2.0, nbins=nbins
+r obs, sigma obs, sigma intr, sigma err, count = calculate sigma los radial with errors(
+rproj, vlos, vlos err=2.0, nbins=nbins
 )
 
-# Debugging: Bin-Größen ansehen
-for j, (rc, c) in enumerate(zip(r_obs, count)):
-logger.info(f"Bin {j}: r={rc:.3f}, N={c:.0f}, σ={sigma_obs[j]:.1f}±{sigma_err[j]:.1f}")
+ Debugging: Bin-Größen ansehen
+for j, (rc, c) in enumerate(zip(r obs, count)):
+logger.info(f"Bin {j}: r={rc:.3f}, N={c:.0f}, σ={sigma obs[j]:.1f}±{sigma err[j]:.1f}")
 ```
 
 ---
 
-## 5. Tipps & Tricks
+ 5. Tipps \& Tricks
 
-### Bin-Anzahl wählen
+ Bin-Anzahl wählen
 
 **Zu wenige Bins:**
 - ✗ Zu breite radiale Bins
@@ -78,51 +77,51 @@ logger.info(f"Bin {j}: r={rc:.3f}, N={c:.0f}, σ={sigma_obs[j]:.1f}±{sigma_err[
 
 **Faustregel:**
 ```python
-nbins = int(np.sqrt(len(rproj)) / 2)  # ~5-15 Sterne pro Bin
-nbins = np.clip(nbins, 5, 30)  # Min 5, Max 30
+nbins = int(np.sqrt(len(rproj)) / 2)   ~5-15 Sterne pro Bin
+nbins = np.clip(nbins, 5, 30)   Min 5, Max 30
 ```
 
-### Mit True-Parametern vergleichen
+ Mit True-Parametern vergleichen
 
 ```python
-sigma_true_fit = sigma_los_vectorized(r_obs, rho0true, rstrue, gammatrue, rpl, a=32)
+sigma true fit = sigma los vectorized(r obs, rho0true, rstrue, gammatrue, rpl, a=32)
 
-# Wie gut passt der Fit?
-residuals = (sigma_obs - sigma_true_fit) / sigma_err
+ Wie gut passt der Fit?
+residuals = (sigma obs - sigma true fit) / sigma err
 rms = np.sqrt(np.mean(residuals**2))
 logger.info(f"RMS residual (in σ): {rms:.2f}")
 ```
 
-### Speichere Bin-Daten für später
+ Speichere Bin-Daten für später
 
 ```python
-# Speichern für spätere Analyse
-bin_data = {
-	'r_centers': r_obs,
-	'sigma_obs': sigma_obs,
-	'sigma_intr': sigma_intr,
-	'sigma_err': sigma_err,
+ Speichern für spätere Analyse
+bin data = {
+	'r centers': r obs,
+	'sigma obs': sigma obs,
+	'sigma intr': sigma intr,
+	'sigma err': sigma err,
 	'count': count,
-	'nbins': len(r_obs),
+	'nbins': len(r obs),
 	'samplesize': len(rproj)
 }
 
 import pickle
-pickle.dump(bin_data, open(f'bin_data_{samplesize}.pkl', 'wb'))
+pickle.dump(bin data, open(f'bin data {samplesize}.pkl', 'wb'))
 ```
 
 ---
 
-## 6. Zusammenfassung
+ 6. Zusammenfassung
 
 **Schritt 1:** Kopiere die beiden Funktionen in deinen Code (oben)
 
 **Schritt 2:** Ersetze die Plotting-Schleife (siehe Punkt 2)
 
-**Schritt 3:** Teste mit `calculate_sigma_los_radial_with_errors(rproj, vlos, vlos_err=2.0)`
+**Schritt 3:** Teste mit `calculate sigma los radial with errors(rproj, vlos, vlos err=2.0)`
 
 **Ergebnis:** 
- Beobachtete σ_los(r) mit Fehlerbalken  
+ Beobachtete σ los(r) mit Fehlerbalken  
  Vergleich mit Modell (fit + true)  
  Messfehlerkorrektion automatisch  
  Bin-Statistik (N pro Bin) automatisch
