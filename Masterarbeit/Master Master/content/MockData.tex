@@ -18,3 +18,324 @@ Für jede Mock-Realisation werden Vergleichsplots von true/fit/bias-corrected Pr
 
 % Statistische Auswertung
 Über viele Realisationen werden Bias (Medianfehler) und Scatter (Standardabweichung) für \(\rho_0, r_s, \gamma\) bestimmt. Typisches Ziel ist Bias <10% und Scatter <20% ab ca. \(N>100\) Sterne.
+
+
+\section{Erzeugung synthetischer Galaxiedaten}
+\label{sec:mock_generator}
+
+Für die Validierung von Jeans-Analysen und die Quantifizierung systematischer
+Unsicherheiten ist die Erzeugung synthetischer Sternkataloge (\textit{Mock-Daten})
+ein zentrales Werkzeug.
+Mock-Daten erlauben es, die Analysekette unter kontrollierten Bedingungen zu testen:
+Da die wahren Eingabeparameter bekannt sind, kann geprüft werden, ob die
+Jeans-Methode diese Parameter korrekt reproduziert, und es können Biases sowie
+Fehlerschätzungen systematisch untersucht werden.
+
+Im Rahmen dieser Arbeit wurden zwei komplementäre Ansätze zur Mock-Erzeugung
+implementiert, die im Folgenden beschrieben werden: ein \textit{empirischer}
+Ansatz, der direkt auf physikalischen Profilen basiert und die
+beobachtbaren Eigenschaften realer Zwerggalaxien reproduziert, sowie
+ein \textit{analytischer} Ansatz, der theoretisch fundierte
+Verteilungsfunktionen (DFs) verwendet und damit eine engere Verbindung
+zur statistischen Mechanik kollisionsloser Systeme herstellt.
+
+% --------------------------------------------------------
+\subsection{Empirischer Mock-Generator}
+\label{subsec:empirical_mock}
+
+Der empirische Mock-Generator ist in der Klasse \texttt{EmpiricalDFMockGenerator}
+implementiert. Er erzeugt synthetische Sternkataloge für eine Galaxie mit
+vorgegebenen physikalischen Eigenschaften, die in der Konfigurationsklasse
+\texttt{GalaxyProperties} gespeichert werden.
+Tabelle~\ref{tab:galaxy_props} listet die wesentlichen freien Parameter.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Freie Parameter der Klasse \texttt{GalaxyProperties}}
+	\label{tab:galaxy_props}
+	\begin{tabular}{lll}
+		\hline
+		Parameter & Symbol & Beschreibung \\
+		\hline
+		\texttt{r\_p}               & $r_\mathrm{pl}$    & Plummer-Skalierungsradius [kpc] \\
+		\texttt{sigma\_r}           & $\sigma_r$         & Radiale Geschwindigkeitsdispersion [km\,s$^{-1}$] \\
+		\texttt{q}                  & $q = b/a$          & Elliptizitäts-Achsenverhältnis \\
+		\texttt{pa\_deg}            & $\vartheta_\mathrm{PA}$ & Positionswinkel [Grad] \\
+		\texttt{beta}               & $\beta$            & Geschwindigkeitsanisotropieparameter \\
+		\texttt{v\_rot}             & $v_\mathrm{rot}$   & Konstante Rotationsgeschwindigkeit [km\,s$^{-1}$] \\
+		\texttt{metallicity\_mean}  & $\langle[\mathrm{Fe/H}]\rangle$ & Mittlere Metallizität [dex] \\
+		\texttt{metallicity\_sigma} & $\sigma_\mathrm{[Fe/H]}$ & Streuung der Metallizitätsverteilung [dex] \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Räumliche Verteilung: Plummer-Profil}
+\label{subsubsec:plummer_sampling}
+
+Die räumliche Verteilung der synthetischen Sterne folgt einem Plummer-Profil,
+das die dreidimensionale Sterndichte beschreibt:
+
+\begin{equation}
+	\nu(r) \propto \left(1 + \frac{r^2}{r_\mathrm{pl}^2}\right)^{-5/2} \,.
+	\label{eq:plummer_density}
+\end{equation}
+
+Der sphärische Plummer-Skalierungsradius $r_\mathrm{pl}$ hängt mit dem beobachtbaren
+projizierten Halblichtradius $R_{1/2}$ durch
+\begin{equation}
+	r_\mathrm{pl} = R_{1/2} \left(\frac{1}{0{,}5^{2/3}} - 1\right)^{-1/2}
+	\approx 1{,}305\, R_{1/2}
+	\label{eq:plummer_halflight}
+\end{equation}
+zusammen. Das Sampling der sphärischen Radien erfolgt mittels der
+\textit{Inversen Transformations-Methode} (\textit{Inverse Transform Sampling},
+ITS): Aus der kumulativen Massenfunktion des Plummer-Profils,
+\begin{equation}
+	M(<r) = \frac{(r/r_\mathrm{pl})^3}{3\left(1 + (r/r_\mathrm{pl})^2\right)^{3/2}} \,,
+	\label{eq:plummer_cdf}
+\end{equation}
+wird eine normierte kumulative Verteilungsfunktion (CDF) auf einem
+logarithmisch äquidistanten Radiusgitter berechnet und anschließend als
+invertierte lineare Interpolation $F^{-1}(u)$ gespeichert.
+Gleichförmig auf $[0,1]$ verteilte Zufallszahlen $u$ liefern dann Radien
+$r = F^{-1}(u)$, die der Plummer-Verteilung folgen.
+
+Winkelkoordinaten werden gleichförmig auf der Einheitssphäre gesampelt:
+\begin{equation}
+	\theta = \arccos\!\left(\mathcal{U}(-1,1)\right), \quad
+	\phi = \mathcal{U}(0, 2\pi) \,,
+	\label{eq:angles}
+\end{equation}
+wobei $\mathcal{U}(a,b)$ eine gleichförmige Zufallszahl im Intervall $[a,b]$
+bezeichnet.
+Kartesische Koordinaten folgen durch Standard-Kugelkoordinaten-Transformation;
+eine anschließende Stauchung in der $y$-Richtung mit dem Achsenverhältnis $q$
+erzeugt die gewünschte Elliptizität, gefolgt von einer Rotation um den
+Positionswinkel $\vartheta_\mathrm{PA}$.
+
+\subsubsection{Kinematisches Modell mit Anisotropie}
+\label{subsubsec:kinematics_sampling}
+
+Die Geschwindigkeiten werden in einem sphärisch-lokalen Koordinatensystem
+aus separaten radialen und tangentialen Dispersionen gesampelt.
+Der Anisotropieparameter nach Binney (1980) ist definiert als:
+\begin{equation}
+	\beta = 1 - \frac{\sigma_\theta^2 + \sigma_\phi^2}{2\sigma_r^2}
+	= 1 - \frac{\sigma_t^2}{\sigma_r^2} \,,
+	\label{eq:beta_def}
+\end{equation}
+wobei $\sigma_t$ die tangentiale Dispersion bezeichnet.
+Im Code wird daraus die tangentiale Dispersion berechnet:
+\begin{equation}
+	\sigma_t = \sigma_r\,\sqrt{2(1 - \beta)} \,.
+	\label{eq:sigma_t}
+\end{equation}
+Für isotrope Orbits gilt $\beta = 0$ und damit $\sigma_t = \sqrt{2}\,\sigma_r$;
+radial elongierte Orbits ($\beta > 0$) führen zu $\sigma_t < \sqrt{2}\,\sigma_r$,
+tangential dominierte ($\beta < 0$) entsprechend zu $\sigma_t > \sqrt{2}\,\sigma_r$.
+
+Die Geschwindigkeitskomponenten werden in der sphärischen Basis
+$(\hat{e}_r, \hat{t}_1, \hat{t}_2)$ gezogen:
+\begin{align}
+	v_r    &\sim \mathcal{N}(0,\, \sigma_r), \\
+	v_{t1} &\sim \mathcal{N}(0,\, \sigma_t), \\
+	v_{t2} &\sim \mathcal{N}(0,\, \sigma_t),
+	\label{eq:velocity_sampling}
+\end{align}
+wobei $\hat{t}_1$ und $\hat{t}_2$ als rechtwinklige Tangentialvektoren
+(senkrecht zu $\hat{e}_r$) konstruiert werden.
+Die kartesischen Geschwindigkeiten ergeben sich durch Linearkombination
+der Basisvektoren; optional wird eine konstante Rotation $v_\mathrm{rot}$
+in der $x$-$y$-Ebene hinzuaddiert.
+Die beobachtbare Linien-der-Sicht-Geschwindigkeit ist definiert als
+$v_\mathrm{los} = v_z$ (Projektion entlang der Blickrichtung).
+
+\subsubsection{Metallizitäts- und Fehlermodell}
+\label{subsubsec:metallicity_errors}
+
+Die Metallizität jedes synthetischen Sterns wird als unabhängige
+Gaußsche Zufallsgröße gesampelt:
+\begin{equation}
+	[\mathrm{Fe/H}]_i \sim \mathcal{N}\!\left(\langle[\mathrm{Fe/H}]\rangle,\,
+	\sigma_\mathrm{[Fe/H]}\right) \,.
+	\label{eq:metallicity_sampling}
+\end{equation}
+Den gemessenen Observablen werden anschließend realistische Messfehler
+hinzugefügt: $\delta v_\mathrm{los} \sim \mathcal{N}(0,\, 3\,\mathrm{km\,s}^{-1})$
+und $\delta[\mathrm{Fe/H}] \sim \mathcal{N}(0,\, 0{,}1\,\mathrm{dex})$,
+was typischen Messungenauigkeiten moderner Spektrografen wie
+Keck/DEIMOS entspricht.
+
+\subsubsection{Ausgabeformat und Zwei-Populationen-Erweiterung}
+\label{subsubsec:output_format}
+
+Der fertige Mock-Katalog wird als \texttt{pandas DataFrame} mit den Spalten
+$r$, $R_\mathrm{proj}$, $(x,y,z)$, $v_\mathrm{los}$, $\delta v_\mathrm{los}$,
+$[\mathrm{Fe/H}]$ und $\delta[\mathrm{Fe/H}]$ gespeichert und kann über die
+Methode \texttt{export\_mock\_to\_keck\_format()} direkt in das Dateiformat
+realer Keck/DEIMOS-Beobachtungen konvertiert werden -- inklusive korrekter
+RA/Dec-Koordinaten aus der kartesischen Position unter Berücksichtigung
+der Galaxienentfernung.
+
+Für Zwerggalaxien mit zwei chemodynamisch getrennten Stellarpopulationen
+(z.\,B. Sculptor oder Fornax) steht die Klasse
+\texttt{EmpiricalDFMockGeneratorWithPopulations} zur Verfügung.
+Sie kapselt zwei unabhängige \texttt{PopulationProperties}-Objekte, jedes
+mit eigenem Plummer-Radius $r_\mathrm{pl}$, Dispersion $\sigma_r$, Anisotropie
+$\beta$, Achsenverhältnis $q$ und Metallizitätsverteilung.
+Der resultierende Gesamtkatalog ist eine gewichtete Superposition beider
+Populationen mit frei wählbaren Fraktionsparametern $f_\mathrm{pop1}$ und
+$f_\mathrm{pop2} = 1 - f_\mathrm{pop1}$.
+
+% --------------------------------------------------------
+\subsection{Analytische Verteilungsfunktions-Modelle}
+\label{subsec:analytical_df}
+
+Als ergänzender Ansatz wurden analytische Verteilungsfunktionen implementiert,
+die auf dem Jeans-Theorem basieren: In einem stationären, kollisionsfreien System
+hängt die DF $f$ nur von den Bewegungsintegralen ab.
+Das Modul \texttt{analytical\_df\_models.py} stellt hierfür vier Klassen bereit.
+
+\subsubsection{Generalisiertes NFW-Potential}
+\label{subsubsec:gnfw}
+
+Die Klasse \texttt{GrNFWPotential} implementiert das verallgemeinerte
+Navarro-Frenk-White-Profil (gNFW) für den Dunkle-Materie-Halo:
+
+\begin{equation}
+	\rho_\mathrm{DM}(r) = \frac{\rho_s}{\left(\dfrac{r}{r_s}\right)^\alpha
+		\left(1 + \dfrac{r}{r_s}\right)^{3-\alpha}} \,,
+	\label{eq:gnfw}
+\end{equation}
+
+mit den freien Parametern Dichte-Normalisierung $\rho_s$, Skalierungsradius $r_s$
+und innerer Steigung $\alpha$.
+Für $\alpha = 0$ ergibt sich ein isothermer Kern (\textit{Core}),
+für $\alpha = 1$ das klassische NFW-Profil und für $\alpha = 2$ das Moore-Profil.
+Die eingeschlossene Masse $M(<r)$ wird für $\alpha = 0$ mittels
+hypergeometrischer Funktionen analytisch berechnet:
+\begin{equation}
+	M_{\alpha=0}(<r) = 12\pi\rho_s r_s^3\,\xi^3\,{}_2F_1(3,3;4;-\xi),
+	\quad \xi = \frac{r}{r_s}\,,
+	\label{eq:gnfw_mass_core}
+\end{equation}
+für $\alpha = 1$ analytisch als
+\begin{equation}
+	M_\mathrm{NFW}(<r) = 4\pi\rho_s r_s^3
+	\left[\ln(1+\xi) - \frac{\xi}{1+\xi}\right], \quad \xi = \frac{r}{r_s}\,,
+	\label{eq:nfw_mass}
+\end{equation}
+und für beliebige $\alpha$ numerisch.
+Das Gravitationspotential $\Phi(r) = -G\int_r^\infty M(<r')/r'^2\,\mathrm{d}r'$
+wird ebenfalls numerisch berechnet und liefert die Fluchtgeschwindigkeit
+$v_\mathrm{esc}(r) = \sqrt{-2\Phi(r)}$.
+
+\subsubsection{Isotrope Power-Law-Verteilungsfunktion}
+\label{subsubsec:isotropic_df}
+
+Die einfachste analytisch lösbare DF ist eine isotrope Funktion der Energie:
+\begin{equation}
+	f(E) =
+	\begin{cases}
+		A \cdot (-E)^\alpha & \text{für } E < 0 \text{ (gebundene Orbits)}, \\
+		0 & \text{für } E \geq 0 \text{ (ungebundene Orbits)},
+	\end{cases}
+	\label{eq:isotropic_df}
+\end{equation}
+wobei $E = v^2/2 + \Phi(r)$ die spezifische Gesamtenergie und $A$ eine
+Normalisierungskonstante ist.
+Der Exponent $\alpha$ liegt typischerweise im Bereich $1{,}5 \lesssim \alpha \lesssim 3{,}0$.
+Das Sampling erfolgt via Acceptance-Rejection: Radien und Geschwindigkeiten werden
+gleichförmig vorgeschlagen und mit der Gewichtsfunktion $f(E) \cdot \rho_\mathrm{DM}(r)$
+bewertet.
+
+Diese DF hat den Vorteil vollständiger Analytizität, setzt aber Isotropie
+($\beta = 0$) voraus und erlaubt weder Rotation noch variable Anisotropie.
+
+\subsubsection{Aktionsintegral-Verteilungsfunktion}
+\label{subsubsec:action_df}
+
+Für eine realitätsnähere Beschreibung mit beliebiger Anisotropie und Rotation
+wird eine DF in Aktionsvariablen $(J_R, J_z, L_z)$ implementiert:
+\begin{equation}
+	f(J_R, J_z, L_z) = A \cdot (J_R + J_z)^{-p} \cdot L_z^{q} \,,
+	\label{eq:action_df}
+\end{equation}
+wobei $J_R$ und $J_z$ die radialen bzw. vertikalen Aktionen,
+$L_z$ den Drehimpuls in $z$-Richtung und $p, q$ freie Steigungsparameter
+bezeichnen. Diese Parametrisierung folgt dem Ansatz von Zhu et al.\ (2016)
+für diskrete chemo-dynamische Modelle von Sculptor.
+Der Anisotropieparameter ergibt sich näherungsweise aus $p$ über das
+Verhältnis der radialen zu tangentialen Orbitanteile;
+positive $q$ fördern prograde Rotation ($L_z > 0$), negative $q$
+retrograde oder rotationsarme Populationen.
+
+Das Sampling der Aktionen erfolgt via \textit{Rejection-Sampling}:
+Das Maximum der DF wird auf einem regulären 3D-Gitter im Aktionsraum
+bestimmt; anschließend werden gleichförmig vorgeschlagene Tripelwerte
+$(J_R, J_z, L_z)$ mit der normierten DF bewertet und mit Wahrscheinlichkeit
+$f(\mathbf{J}) / f_\mathrm{max}$ akzeptiert.
+
+\subsubsection{Zwei-Komponenten-DF}
+\label{subsubsec:two_component_df}
+
+Die Klasse \texttt{TwoComponentAnalyticDF} verallgemeinert den Ansatz auf
+zwei Stellarpopulationen (\textit{red}/metallreich und \textit{blue}/metallarm),
+die sich dasselbe gNFW-Potential teilen, aber eigene räumliche Profile
+und DF-Parameter besitzen.
+Die Gesamtverteilung ist eine Linearkombination:
+\begin{equation}
+	f_\mathrm{total}(\mathbf{J},[\mathrm{Fe/H}])
+	= f_1(\mathbf{J},[\mathrm{Fe/H}]_1) + f_2(\mathbf{J},[\mathrm{Fe/H}]_2) \,,
+	\label{eq:two_comp_df}
+\end{equation}
+wobei jede Komponente ihre eigene Aktions-DF \eqref{eq:action_df}
+und ein eigenes Plummer-Profil als Sternendichte erhält.
+Dieses Modell ermöglicht es, Sculptor-artige Systeme zu simulieren, bei denen
+die metallreiche Population kompakter
+($r_{h,\mathrm{red}} \approx 0{,}15\,\mathrm{kpc}$,
+$\sigma_{r,\mathrm{red}} < \sigma_{r,\mathrm{blue}}$) und rotationsdominierter ist,
+während die metallarme Population ausgedehnter
+($r_{h,\mathrm{blue}} \approx 0{,}35\,\mathrm{kpc}$)
+und mit schwächerer Rotation auftritt.
+
+% --------------------------------------------------------
+\subsection{Vergleich der Ansätze}
+\label{subsec:df_comparison}
+
+Beide Mock-Generatoren verfolgen unterschiedliche Ziele und haben komplementäre
+Stärken und Schwächen, die in Tabelle~\ref{tab:df_comparison} gegenübergestellt sind.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Vergleich: Empirischer vs.\ Analytischer Mock-Generator}
+	\label{tab:df_comparison}
+	\begin{tabular}{lcc}
+		\hline
+		Eigenschaft & Empirisch & Analytisch \\
+		\hline
+		Theoretische Fundierung        & gering       & hoch \\
+		Anisotropie $\beta(r)$         & konstant     & variabel \\
+		Rotation                       & konstant     & variabel \\
+		Zwei Populationen               & \checkmark   & \checkmark \\
+		Kompatibilität mit Jeans-Gl.   & direkt       & konsistent \\
+		Rechengeschwindigkeit           & sehr hoch    & moderat \\
+		Biases durch Vereinfachungen    & möglich      & gering \\
+		Keck/DEIMOS Export              & \checkmark   & -- \\
+		Vergleich mit N-Body-Sims       & schwierig    & einfach \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Der empirische Generator eignet sich besonders für schnelle Tests der
+Analysekette und für Bootstrap-Analysen zur Fehlerquantifizierung,
+da er die beobachtbaren Eigenschaften realer Zwerggalaxien direkt reproduziert
+und ohne aufwendige Integrale auskommt.
+Der analytische Generator bietet demgegenüber eine engere Anbindung an
+Standardmodelle aus der Literatur (gNFW-Profil, Aktions-DF nach Zhu et al.\ 2016)
+und erlaubt es, den Einfluss spezifischer physikalischer Eigenschaften
+-- wie der inneren DM-Profilsteigung $\alpha$ oder des DF-Exponenten $p$ --
+systematisch zu variieren.
+In der Praxis wurden beide Methoden kombiniert: Der empirische Generator
+lieferte die Hauptmenge der Testkataloge, während der analytische
+Ansatz zur Validierung bei bekanntem Potenzial eingesetzt wurde.

@@ -39,52 +39,80 @@
 \contentsline {subsection}{\numberline {14.2}Theoretische Entwicklungen}{9}{subsection.14.2}%
 \contentsline {subsection}{\numberline {14.3}Kritische Stichprobengrößen}{9}{subsection.14.3}%
 \contentsline {section}{\numberline {15}Fazit}{9}{section.15}%
-\contentsline {section}{\numberline {16}Einführung: Das Core-Cusp Problem als fundamentale Herausforderung}{10}{section.16}%
-\contentsline {subsection}{\numberline {16.1}Theoretische Vorhersagen vs. Beobachtungen}{10}{subsection.16.1}%
-\contentsline {subsection}{\numberline {16.2}Physikalische Lösungsansätze}{10}{subsection.16.2}%
-\contentsline {section}{\numberline {17}Jeans-Modellierung: Mathematische Grundlagen}{10}{section.17}%
-\contentsline {subsection}{\numberline {17.1}Kollisionslose Boltzmann-Gleichung}{10}{subsection.17.1}%
-\contentsline {subsection}{\numberline {17.2}Abel-Transformation für projizierte Observablen}{11}{subsection.17.2}%
-\contentsline {subsection}{\numberline {17.3}Mass-Anisotropy Degeneracy}{11}{subsection.17.3}%
-\contentsline {section}{\numberline {18}Methodologie: Systematische Mock-Daten-Analyse}{11}{section.18}%
-\contentsline {subsection}{\numberline {18.1}Simulationsrahmen}{11}{subsection.18.1}%
-\contentsline {subsection}{\numberline {18.2}Plummer-Sternverteilung}{11}{subsection.18.2}%
-\contentsline {subsection}{\numberline {18.3}Likelihood-Konstruktion}{12}{subsection.18.3}%
-\contentsline {section}{\numberline {19}Systematische Ergebnisse}{12}{section.19}%
-\contentsline {subsection}{\numberline {19.1}Stichprobengrößen-Abhängigkeit}{12}{subsection.19.1}%
-\contentsline {subsection}{\numberline {19.2}Geschwindigkeitsmessfehler-Einfluss}{12}{subsection.19.2}%
-\contentsline {subsection}{\numberline {19.3}Räumliche Selektion und Informationsgehalt}{12}{subsection.19.3}%
-\contentsline {section}{\numberline {20}Implikationen für Indirekte Dunkle-Materie-Detektion}{13}{section.20}%
-\contentsline {subsection}{\numberline {20.1}Astrophysikalischer J-Faktor}{13}{subsection.20.1}%
-\contentsline {subsection}{\numberline {20.2}Konsequenzen für Fermi-LAT Limits}{13}{subsection.20.2}%
-\contentsline {section}{\numberline {21}Systematische Limitationen und Parameterentartungen}{13}{section.21}%
-\contentsline {subsection}{\numberline {21.1}Fundamentale Entartungen}{13}{subsection.21.1}%
-\contentsline {subsection}{\numberline {21.2}Prior-Sensitivität als methodologische Schwäche}{13}{subsection.21.2}%
-\contentsline {section}{\numberline {22}Vergleich mit alternativen Ansätzen}{14}{section.22}%
-\contentsline {subsection}{\numberline {22.1}Higher-Order Moments}{14}{subsection.22.1}%
-\contentsline {subsection}{\numberline {22.2}Proper Motion Integration}{14}{subsection.22.2}%
-\contentsline {section}{\numberline {23}Experimentelle Strategien und Zukunftsperspektiven}{14}{section.23}%
-\contentsline {subsection}{\numberline {23.1}Optimierte Beobachtungsstrategien}{14}{subsection.23.1}%
-\contentsline {subsection}{\numberline {23.2}Multi-Wavelength Synergien}{14}{subsection.23.2}%
-\contentsline {subsection}{\numberline {23.3}Technologische Entwicklungen}{14}{subsection.23.3}%
-\contentsline {section}{\numberline {24}Theoretische Implikationen}{14}{section.24}%
-\contentsline {subsection}{\numberline {24.1}Galaxy Formation Constraints}{14}{subsection.24.1}%
-\contentsline {subsection}{\numberline {24.2}Dark Matter Physics}{15}{subsection.24.2}%
-\contentsline {section}{\numberline {25}Kritische Bewertung der Methodik}{15}{section.25}%
-\contentsline {subsection}{\numberline {25.1}Fundamentale Annahmen}{15}{subsection.25.1}%
-\contentsline {subsection}{\numberline {25.2}Systematische Unsicherheiten}{15}{subsection.25.2}%
-\contentsline {section}{\numberline {26}Computational Aspects}{15}{section.26}%
-\contentsline {subsection}{\numberline {26.1}Numerical Challenges}{15}{subsection.26.1}%
-\contentsline {subsection}{\numberline {26.2}Algorithmic Developments}{15}{subsection.26.2}%
-\contentsline {section}{\numberline {27}Fazit und Ausblick}{16}{section.27}%
-\contentsline {section}{\numberline {28}Likelihood}{16}{section.28}%
-\contentsline {section}{\numberline {29}StarSampler}{17}{section.29}%
-\contentsline {section}{\numberline {30}Optimierungsmethoden}{17}{section.30}%
-\contentsline {section}{\numberline {31}Performance-Optimierung}{17}{section.31}%
-\contentsline {section}{\numberline {32}Modellierungsalternativen: Plummer und SFW}{19}{section.32}%
-\contentsline {section}{\numberline {33}Eddington-Inversion als Alternativverfahren}{19}{section.33}%
-\contentsline {section}{\numberline {34}Ursa-Minor-Spezifische Analyse}{22}{section.34}%
-\contentsline {section}{\numberline {35}Experimentelle Bandzusammen-Varianten}{22}{section.35}%
-\contentsline {section}{\numberline {36}Mock-Daten}{23}{section.36}%
-\contentsline {section}{\numberline {37}Diskussion}{32}{section.37}%
+\contentsline {section}{\numberline {16}Entwicklung Galaxie-Untersuchungen}{10}{section.16}%
+\contentsline {section}{\numberline {17}Zwerggalaxien als Tracer dunkler Materie}{14}{section.17}%
+\contentsline {subsection}{\numberline {17.1}Klassifikation und Entdeckungsgeschichte}{14}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Strukturelle Eigenschaften}{15}{subsection.17.2}%
+\contentsline {subsection}{\numberline {17.3}Stellare Kinematik und Geschwindigkeitsdispersionen}{15}{subsection.17.3}%
+\contentsline {subsubsection}{\numberline {17.3.1}Voraussetzungen und systematische Unsicherheiten}{15}{subsubsection.17.3.1}%
+\contentsline {paragraph}{\nonumberline Dynamisches Gleichgewicht.}{15}{paragraph*.3}%
+\contentsline {paragraph}{\nonumberline Binärsterne.}{16}{paragraph*.5}%
+\contentsline {paragraph}{\nonumberline Vordergrundkontamination.}{16}{paragraph*.7}%
+\contentsline {subsection}{\numberline {17.4}Massenmodellierung und Dunkle-Materie-Gehalt}{16}{subsection.17.4}%
+\contentsline {subsubsection}{\numberline {17.4.1}Der Wolf-Schätzer}{16}{subsubsection.17.4.1}%
+\contentsline {subsubsection}{\numberline {17.4.2}Masse-zu-Leuchtkraft-Verhältnisse}{17}{subsubsection.17.4.2}%
+\contentsline {subsection}{\numberline {17.5}Sternentstehungsgeschichten und chemische Eigenschaften}{17}{subsection.17.5}%
+\contentsline {subsection}{\numberline {17.6}Gezeitenentwicklung und Gültigkeit der Gleichgewichtsannahme}{17}{subsection.17.6}%
+\contentsline {subsection}{\numberline {17.7}Zwerggalaxien als Dunkle-Materie-Labore}{18}{subsection.17.7}%
+\contentsline {section}{\numberline {18}Einführung: Das Core-Cusp Problem als fundamentale Herausforderung}{19}{section.18}%
+\contentsline {subsection}{\numberline {18.1}Theoretische Vorhersagen vs. Beobachtungen}{19}{subsection.18.1}%
+\contentsline {subsection}{\numberline {18.2}Physikalische Lösungsansätze}{19}{subsection.18.2}%
+\contentsline {section}{\numberline {19}Jeans-Modellierung: Mathematische Grundlagen}{19}{section.19}%
+\contentsline {subsection}{\numberline {19.1}Kollisionslose Boltzmann-Gleichung}{19}{subsection.19.1}%
+\contentsline {subsection}{\numberline {19.2}Abel-Transformation für projizierte Observablen}{20}{subsection.19.2}%
+\contentsline {subsection}{\numberline {19.3}Mass-Anisotropy Degeneracy}{20}{subsection.19.3}%
+\contentsline {section}{\numberline {20}Methodologie: Systematische Mock-Daten-Analyse}{20}{section.20}%
+\contentsline {subsection}{\numberline {20.1}Simulationsrahmen}{20}{subsection.20.1}%
+\contentsline {subsection}{\numberline {20.2}Plummer-Sternverteilung}{20}{subsection.20.2}%
+\contentsline {subsection}{\numberline {20.3}Likelihood-Konstruktion}{21}{subsection.20.3}%
+\contentsline {section}{\numberline {21}Systematische Ergebnisse}{21}{section.21}%
+\contentsline {subsection}{\numberline {21.1}Stichprobengrößen-Abhängigkeit}{21}{subsection.21.1}%
+\contentsline {subsection}{\numberline {21.2}Geschwindigkeitsmessfehler-Einfluss}{21}{subsection.21.2}%
+\contentsline {subsection}{\numberline {21.3}Räumliche Selektion und Informationsgehalt}{21}{subsection.21.3}%
+\contentsline {section}{\numberline {22}Implikationen für Indirekte Dunkle-Materie-Detektion}{22}{section.22}%
+\contentsline {subsection}{\numberline {22.1}Astrophysikalischer J-Faktor}{22}{subsection.22.1}%
+\contentsline {subsection}{\numberline {22.2}Konsequenzen für Fermi-LAT Limits}{22}{subsection.22.2}%
+\contentsline {section}{\numberline {23}Systematische Limitationen und Parameterentartungen}{22}{section.23}%
+\contentsline {subsection}{\numberline {23.1}Fundamentale Entartungen}{22}{subsection.23.1}%
+\contentsline {subsection}{\numberline {23.2}Prior-Sensitivität als methodologische Schwäche}{23}{subsection.23.2}%
+\contentsline {section}{\numberline {24}Vergleich mit alternativen Ansätzen}{23}{section.24}%
+\contentsline {subsection}{\numberline {24.1}Higher-Order Moments}{23}{subsection.24.1}%
+\contentsline {subsection}{\numberline {24.2}Proper Motion Integration}{23}{subsection.24.2}%
+\contentsline {section}{\numberline {25}Experimentelle Strategien und Zukunftsperspektiven}{23}{section.25}%
+\contentsline {subsection}{\numberline {25.1}Optimierte Beobachtungsstrategien}{23}{subsection.25.1}%
+\contentsline {subsection}{\numberline {25.2}Multi-Wavelength Synergien}{23}{subsection.25.2}%
+\contentsline {subsection}{\numberline {25.3}Technologische Entwicklungen}{23}{subsection.25.3}%
+\contentsline {section}{\numberline {26}Theoretische Implikationen}{24}{section.26}%
+\contentsline {subsection}{\numberline {26.1}Galaxy Formation Constraints}{24}{subsection.26.1}%
+\contentsline {subsection}{\numberline {26.2}Dark Matter Physics}{24}{subsection.26.2}%
+\contentsline {section}{\numberline {27}Kritische Bewertung der Methodik}{24}{section.27}%
+\contentsline {subsection}{\numberline {27.1}Fundamentale Annahmen}{24}{subsection.27.1}%
+\contentsline {subsection}{\numberline {27.2}Systematische Unsicherheiten}{24}{subsection.27.2}%
+\contentsline {section}{\numberline {28}Computational Aspects}{24}{section.28}%
+\contentsline {subsection}{\numberline {28.1}Numerical Challenges}{24}{subsection.28.1}%
+\contentsline {subsection}{\numberline {28.2}Algorithmic Developments}{25}{subsection.28.2}%
+\contentsline {section}{\numberline {29}Fazit und Ausblick}{25}{section.29}%
+\contentsline {section}{\numberline {30}Likelihood}{25}{section.30}%
+\contentsline {section}{\numberline {31}StarSampler}{26}{section.31}%
+\contentsline {section}{\numberline {32}Optimierungsmethoden}{26}{section.32}%
+\contentsline {section}{\numberline {33}Performance-Optimierung}{26}{section.33}%
+\contentsline {section}{\numberline {34}Modellierungsalternativen: Plummer und SFW}{28}{section.34}%
+\contentsline {section}{\numberline {35}Eddington-Inversion als Alternativverfahren}{29}{section.35}%
+\contentsline {section}{\numberline {36}Ursa-Minor-Spezifische Analyse}{31}{section.36}%
+\contentsline {section}{\numberline {37}Experimentelle Bandzusammen-Varianten}{32}{section.37}%
+\contentsline {section}{\numberline {38}Betrachtete Galaxien}{32}{section.38}%
+\contentsline {section}{\numberline {39}Mock-Daten}{45}{section.39}%
+\contentsline {section}{\numberline {40}Erzeugung synthetischer Galaxiedaten}{45}{section.40}%
+\contentsline {subsection}{\numberline {40.1}Empirischer Mock-Generator}{46}{subsection.40.1}%
+\contentsline {subsubsection}{\numberline {40.1.1}Räumliche Verteilung: Plummer-Profil}{46}{subsubsection.40.1.1}%
+\contentsline {subsubsection}{\numberline {40.1.2}Kinematisches Modell mit Anisotropie}{47}{subsubsection.40.1.2}%
+\contentsline {subsubsection}{\numberline {40.1.3}Metallizitäts- und Fehlermodell}{47}{subsubsection.40.1.3}%
+\contentsline {subsubsection}{\numberline {40.1.4}Ausgabeformat und Zwei-Populationen-Erweiterung}{48}{subsubsection.40.1.4}%
+\contentsline {subsection}{\numberline {40.2}Analytische Verteilungsfunktions-Modelle}{48}{subsection.40.2}%
+\contentsline {subsubsection}{\numberline {40.2.1}Generalisiertes NFW-Potential}{48}{subsubsection.40.2.1}%
+\contentsline {subsubsection}{\numberline {40.2.2}Isotrope Power-Law-Verteilungsfunktion}{49}{subsubsection.40.2.2}%
+\contentsline {subsubsection}{\numberline {40.2.3}Aktionsintegral-Verteilungsfunktion}{49}{subsubsection.40.2.3}%
+\contentsline {subsubsection}{\numberline {40.2.4}Zwei-Komponenten-DF}{49}{subsubsection.40.2.4}%
+\contentsline {subsection}{\numberline {40.3}Vergleich der Ansätze}{50}{subsection.40.3}%
+\contentsline {section}{\numberline {41}Diskussion}{59}{section.41}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
