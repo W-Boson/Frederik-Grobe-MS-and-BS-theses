@@ -1,4 +1,829 @@
 \section{Jeans-Gleichung}
+
+Grundlage der dynamischen Beschreibung von baryonischer und dunkler Materie in dSphs ist die kollisionslose Boltzmann-Gleichung
+\begin{equation}
+	\frac{\partial f}{\partial t} + \vec{v} \cdot \frac{\partial f}{\partial \vec{x}} - \frac{\partial \Phi}{\partial \vec{x}} \cdot \frac{\partial f}{\partial \vec{v}} = 0\,.
+\end{equation}
+Basierend darauf wird der Zusammenhang von Kinematik und Dichte eines sphärischen stationären mit der Geschwindigkeitsdispersion des Systems durch die Jeans-Gleichung gegeben:
+\begin{equation}
+	\frac{\mathrm{d}(\nu\,\sigma_r^2)}{\mathrm{d}r}
+	+ \frac{2\beta(r)}{r}\,\nu\,\sigma_r^2
+	= -\nu\,\frac{\mathrm{d}\Phi}{\mathrm{d}r}
+	= -\nu\,\frac{G\,M(<r)}{r^2} \,,
+	\label{eq:jeans}
+\end{equation}
+mit $\nu(r)$ der Sterndichte, $\sigma_r(r)$ der radiale Geschwindigkeitsdispersion,
+$\beta(r) = 1 - \sigma_t^2/\sigma_r^2$ dem Anisotropieparameter und
+$M(<r)$ der eingeschlossenen Gesamtmasse des Systems.\\
+
+Die einzige beobachtbare Größe ist die Line-of-Sight(LoS) Geschwindigkeit der beobachteten Sterne. Diese wird verglichen mit der modellierten LoS-Geschwindigkeitsdispersion
+$\sigma_\mathrm{p}(R)$, welche durch Integration von Gleichung~\eqref{eq:jeans} aus dem modellierten Helligkeitsprofil $I$, und Sterndichte-Profil $\nu$, und radialen Geschwindigkeitsdispersion $\sigma_r$ berechnet werden kann
+$$\sigma_p^2(R)\, I(R) = 2\int_R^\infty \left(1 - \beta\frac{R^2}{r^2}\right) \frac{\nu(r)\,\sigma_r^2(r)\, r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r$$
+
+Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in Abhängigkeit der räumlichen Position und sphärischer Symmetrie der DM-Halo ergibt sich eine Likelihood, dass ein Set kinematischer Sternendaten zu einem DM-Profil passt
+\begin{equation}
+	\mathcal{L} = \prod_{i=1}^{N_\mathrm{stars}} \frac{1}{\sqrt{2\pi\left(\sigma_p^2(R_i) + \sigma_{v_i}^2\right)}} \exp\left(-\frac{1}{2} \frac{(v_i - \bar{v})^2}{\sigma_p^2(R_i) + \sigma_{v_i}^2}\right)
+\end{equation}
+mit $v_i$ der gemessenen LoS-Geschwindigkeit des jeweiligen Sterns, $\bar{v}$ der durchschnittlichen LoS-Geschwindigkeit und $\Delta v_i^2$ dem erwarteten Geschwindigkeits-Messfehler.
+Die verbliebenen Freiheitsgrade in der sphärischen Jeans-Analyse sind die drei Dichte-Parameter $\rho_0,\,\gamma,$ und $\r_s$, sowie die Anisotropie $\beta$.\\
+
+
+In den folgenden Analysen werden zwei weitere Likelihoods verwendet. Für eine verallgemeinerte ellipsoide Halo und Sternverteilung ergibt sich\\
+
+[...]
+
+und für die kombinierte Likelihood zweier unabhängiger Stern-Populationen in der selben DM-Halo ergibt sich\\
+
+[...]
+
+Eine ausführlichere Schilderung der Berechnung dieser Likelihoods findet sich in [...Quellen].\\
+
+
+
+\subsection{Entartungen der Jeansgleichung}
+
+Das größte Problem der Jeans-Analyse ist eine Mehrzahl starker Entartungen. 
+
+\subsubsection*{Masse-Anisotropie Entartung}
+Höhere Anisotropie führt zu einer höheren radialen Geschwindigkeitsdispersion im Vergleich zur tangentialen Dispersion. Da nur die Geschwindigkeitsdispersion in LoS-Richtung gemessen werden kann, äußert sich dies durch höhere gemessene Geschwindigkeiten in der Nähe des Zentrums, wo die Sichtlinie eher der Radialachse entspricht. Der selbe Effekt tritt als Folge höherer DM-Dichte im Zentrum auf.
+
+\subsubsection*{DM-Profil-Parameter Entartung}
+Die drei DM-Halo Parameter $\rho_0,\,r_s$ und $\gamma$ laufen alle über die eingeschlossene Masse in die Modellwerte ein, welche sich analytisch aus den postulierten Dichteprofilen ergibt:
+\begin{equation}
+	M_\mathrm{DM}^\mathrm{gNFW}(r) = \frac{4\pi\rho_0 r_s^3}{3-\gamma} \left(\frac{r}{r_s}\right)^{3-\gamma} {}_2F_1\!\left(3-\gamma,\, 3-\gamma;\, 4-\gamma;\, -\frac{r}{r_s}\right)
+\end{equation}
+\begin{equation}
+	M_\mathrm{DM}^\mathrm{NFW}(r) = 4\pi\rho_0 r_s^3 \left[\ln\!\left(1 + \frac{r}{r_s}\right) - \frac{r/r_s}{1 + r/r_s}\right]
+\end{equation}
+\begin{equation}
+	M_\mathrm{DM}^\mathrm{NFWc}(r) = 4\pi\rho_0 r_s^3 \left[\ln\!\left(1 + \frac{r}{r_s}\right)- \frac{r(2r_s^2 + 2r_s r + r^2)}{2r_s(r_s + r)^2}\right]
+\end{equation}
+
+
+\paragraph{$\rho_0$-$\gamma$-Entartung (Normierung vs.\ innere Steigung).}
+Für $r \ll r_s$ vereinfacht sich das gNFW-Profil zu
+\begin{equation}
+	\rho(r) \approx \rho_0\left(\frac{r}{r_s}\right)^{-\gamma},
+\end{equation}
+und die eingeschlossene Masse im inneren Bereich zu
+\begin{equation}
+	M(r) \approx \frac{4\pi\,\rho_0\,r_s^\gamma}{3-\gamma}\,r^{3-\gamma}
+	\quad (r \ll r_s).
+	\label{eq:M_inner}
+\end{equation}
+Gleichung~\eqref{eq:Minner} zeigt, dass für festes~$r$ eine Erhöhung
+von~$\rho_0$ durch eine gleichzeitige Erhöhung von~$\gamma$ kompensiert
+werden kann, da der Faktor $(3-\gamma)^{-1}$ im Nenner wächst und die
+Potenz~$r^{3-\gamma}$ für~$r < 1\,\mathrm{kpc}$ kleiner wird.
+Formal wird~$M(r)$ bei festgehaltenem Beobachtungsradius~$r_0$ invariant,
+wenn
+\begin{equation}
+	\frac{\mathrm{d}}{\mathrm{d}\gamma}\ln M(r_0)
+	= \frac{\partial\ln\rho_0}{\partial\gamma}
+	- \frac{1}{3-\gamma}
+	+ \ln\!\left(\frac{r_0}{r_s}\right)
+	= 0,
+	\label{eq:degen_rho0_gamma}
+\end{equation}
+d.\,h.\ entlang der durch Gl.~\eqref{eq:} definierten Kurve
+im $(\rho_0,\gamma)$-Parameterraum bleibt das Massenprofil im
+beobachtbaren Radienbereich näherungsweise konstant.
+Da das Profilinnere direkt von~$\rho_0$ und~$\gamma$ abhängt, ist diese
+Entartung die wirksamste unter den drei Paaren: Chang \&
+Necib~(\citeyear{ChangNecib2021supp}) zeigen numerisch, dass das Fixieren
+von~$\rho_0$ auf seinen wahren Wert die Einschränkung von~$\gamma$
+stärker verbessert als das Fixieren von~$r_s$.
+
+\paragraph{$\rho_0$-$r_s$-Entartung (Normierung vs.\ Skalenradius).}
+Im Grenzfall $r \gg r_s$ dominiert in Gl.~\eqref{eq:M_gnfw} der
+logarithmische Term, und die NFW-Einschlussmasse (Gl.~B2 in
+\cite{ChangNecib2021supp}) vereinfacht sich zu
+\begin{equation}
+	M_\mathrm{DM}^\mathrm{NFW}(r)
+	= 4\pi\,\rho_0\,r_s^3
+	\left[\ln\!\left(1 + \frac{r}{r_s}\right)
+	- \frac{r/r_s}{1 + r/r_s}\right].
+	\label{eq:M_nfw}
+\end{equation}
+Für $r \gg r_s$ nähert sich dieser Ausdruck
+$M(r) \approx 4\pi\,\rho_0\,r_s^3\,\ln(r/r_s)$, also hängt das
+Massenprofil nur von der Kombination~$\rho_0 r_s^3$ ab.
+Folglich kann eine Verdopplung von~$r_s$ durch eine Reduktion von~$\rho_0$
+um den Faktor~8 kompensiert werden, ohne die Gesamtmasse im äußeren
+Bereich wesentlich zu verändern. Diese Entartung führt zu einem breiten,
+diagonalen Band in der $(\rho_0, r_s)$-Posteriorebene, wie
+Triangle-Plots der Posteriorverteilungen belegen \cite{ChangNecib2021supp}.
+
+\paragraph{$\gamma$-$r_s$-Entartung (innere Steigung vs.\ Skalenradius).}
+Das gNFW-Profil wechselt sein Skalierungsverhalten von~$\rho \propto r^{-\gamma}$
+(für $r \ll r_s$) zu~$\rho \propto r^{-3}$ (für $r \gg r_s$) am
+Übergangspunkt~$r \sim r_s$.
+Eine Verschiebung des Skalenradius~$r_s \to \lambda r_s$ bewirkt eine
+Streckung des Übergangsbereichs und verändert dadurch das integrale
+Massenprofil über einen weiten Radienbereich.
+Im beobachtbaren Bereich~$[R_\mathrm{min}, R_\mathrm{max}]$ kann eine
+solche Verschiebung näherungsweise durch eine Anpassung von~$\gamma$
+kompensiert werden, solange
+\begin{equation}
+	\frac{r_s^\gamma}{3 - \gamma}
+	\approx
+	\frac{(\lambda\,r_s)^{\gamma'}}{3 - \gamma'}.
+	\label{eq:degen_gamma_rs}
+\end{equation}
+Da~$r_s$ vorwiegend die \emph{mittleren} Radien beeinflusst, während
+$\gamma$ den \emph{innersten} Bereich kontrolliert, ist die
+$\gamma$-$r_s$-Entartung typischerweise schwächer als die
+$\rho_0$-$\gamma$-Entartung, bleibt jedoch für Stichprobengrößen
+$N_\mathrm{Sterne} \lesssim 10^4$ signifikant
+\cite{ChangNecib2021, ChangNecib2021supp}.
+
+
+
+
+
+
+
+
+
+\subsubsection*{Physikalische Motivation}
+
+Wie in \cite{eq:mass} gesehen werden kann, können für kleine $r \ll r_s$: $M(r) \propto \rho_0 \cdot r_s^{3-\gamma} \cdot r^{3-\gamma}$ eine Erhöhung von $\rho_0$ durch gleichzeitige Verkleinerung von $r_s$ oder Erhöhung von $\gamma$ kompensiert werden.
+Für große $r \gg r_s$: $M(r) \propto \rho_0 r_s^3 \ln(r/r_s)$ ist das Profil weitgehend unabhängig von $\gamma$, sodass $\rho_0$ und $r_s$ stark entartet sind.
+
+
+
+Die Likelihood der Jeans-Analyse
+\begin{equation}
+	\mathcal{L} = \prod_{i=1}^{N_\mathrm{Sterne}}
+	\frac{1}{\sqrt{2\pi\bigl(\sigma_p^2(R_i) + \sigma_{v,i}^2\bigr)}}
+	\exp\!\left(-\frac{(v_i - \bar{v})^2}
+	{2\bigl(\sigma_p^2(R_i) + \sigma_{v,i}^2\bigr)}\right)
+	\label{eq:likelihood}
+\end{equation}
+hängt ausschließlich von dem \emph{projizierten} Dispersionsprofil
+$\sigma_p^2(R)$ ab, nicht direkt von~$\rho(r)$ oder~$M(r)$.
+Dieses ergibt sich durch Abel-Integration aus der
+dreidimensionalen Dispersions\-lösung~\cite{BinneyMamon1982,MamonBoue2010}:
+\begin{equation}
+	\sigma_p^2(R)\,I(R) = 2\int_R^\infty
+	\left(1 - \beta\,\frac{R^2}{r^2}\right)
+	\frac{\nu(r)\,\sigma_r^2(r)\;r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r\,,
+	\label{eq:sigma_p}
+\end{equation}
+wobei $I(R)$ das projizierte Lichtprofil, $\nu(r)$ die räumliche
+Sterndichte, $\beta$ der Geschwindigkeits\-anisotropie-Parameter und
+$\sigma_r^2(r)$ das radiale Dispersionsquadrat sind.
+Letzteres folgt aus der allgemeinen Lösung der sphärischen Jeans-Gleichung
+\begin{equation}
+	\nu(r)\,\sigma_r^2(r) = \frac{1}{g(r)}\int_r^\infty
+	\nu(r')\,\frac{G\,M(r')}{r'^2}\,g(r')\,\mathrm{d}r'\,,
+	\quad
+	g(r) = \exp\!\left(2\int\!\frac{\beta(r')}{r'}\,\mathrm{d}r'\right).
+	\label{eq:jeans_solution}
+\end{equation}
+Da die Daten nur~$\sigma_p^2(R)$ sensitiv auflösen können, und dieses
+Größe eine \emph{doppelte Integraltransformation} von~$M(r)$ darstellt,
+können verschiedene Tripel~$(\rho_0,\,r_s,\,\gamma)$ äquivalente
+Massenkurven~$M(r)$ erzeugen -- sie sind im Sinne der Likelihood
+ununterscheidbar.
+
+\subsubsection*{Mathematische Begründung der Paarweise-Entartungen}
+
+Das gNFW-Profil lautet
+\begin{equation}
+	\rho_\mathrm{DM}^\mathrm{gNFW}(r)
+	= \rho_0
+	\left(\frac{r}{r_s}\right)^{-\gamma}
+	\left(1 + \frac{r}{r_s}\right)^{-(3-\gamma)},
+	\label{eq:gnfw}
+\end{equation}
+mit der zugehörigen eingeschlossenen Masse (vgl.\ Gl.~B1 in
+\cite{ChangNecib2021supp}):
+\begin{equation}
+	M_\mathrm{DM}^\mathrm{gNFW}(r)
+	= \frac{4\pi\,\rho_0\,r_s^3}{3-\gamma}
+	\left(\frac{r}{r_s}\right)^{3-\gamma}
+	{}_2F_1\!\left(3-\gamma,\;3-\gamma;\;4-\gamma;\;-\frac{r}{r_s}\right).
+	\label{eq:M_gnfw}
+\end{equation}
+
+
+\subsubsection*{Konsequenz für den inneren Steigungsparameter}
+
+Zusammengefasst wirken alle drei Entartungen gemeinsam darauf hin, den
+inneren Steigungsparameter~$\gamma$ praktisch uneinschränkbar zu machen,
+solange die Stichprobengröße zu gering ist.
+Chang \& Necib~(\citeyear{ChangNecib2021supp}) demonstrieren dies explizit,
+indem sie sukzessiv~$\rho_0$ und~$r_s$ auf ihre wahren Werte fixieren: Nur
+wenn \emph{beide} Parameter festgehalten werden, konvergiert die
+Posteriorverteilung von~$\gamma$ eng um den wahren Wert.
+Dies unterstreicht, dass eine robuste Einschränkung des Core-Cusp-Parameters
+ohne Vorabkenntnis der übrigen Haloparameter -- etwa über eine
+Masse-Konzentrations-Relation~\cite{Strigari2007} -- erst für
+$N_\mathrm{Sterne} \gtrsim 10^4$ erreichbar ist.
+
+
+% ============================================================
+%  ABSCHNITT: Lichtprofil-Entartung
+% ============================================================
+
+\subsection{Lichtprofil-Entartung}
+\label{sec:degeneracy_lightprofile}
+
+Neben den Entartungen der Dunkelmaterieprofilparameter unterliegt die
+Jeans-Analyse einer weiteren Entartung, die aus der unvollständigen
+Kenntnis des stellaren Lichtprofils entsteht.
+Die Parameter des Lichtprofils -- die Gesamtleucht\-kraft~$L$ und der
+stellare Skalenradius~$r_*$ -- sind mit den DM-Haloparametern verknüpft,
+weil das projizierte Dispersionsprofil~$\sigma_p^2(R)$
+(Gl.~\ref{eq:sigma_p}) sowohl von der stellaren Raumdichte~$\nu(r)$ als
+auch von~$I(R)$ abhängt.
+
+\subsubsection*{Physikalische Motivation}
+
+Die projizierte Dispersionsgleichung~\eqref{eq:sigma_p} enthält~$I(R)$
+im Nenner und~$\nu(r)$ unter dem Integral.
+Ein Fehler in der Bestimmung des stellaren Skalenradius~$r_*$ verändert
+daher die \emph{räumliche Gewichtung} der Sterne im Integranden und
+beeinflusst direkt die inferred DM-Massenverteilung.
+Physikalisch bedeutet ein größeres~$r_*$ eine ausgedehntere
+Sternverteilung, was -- bei gleichem~$\sigma_p^2(R)$ -- durch ein tieferes
+Gravitationspotential, d.\,h.\ eine höhere Normierung~$\rho_0$ des
+DM-Profils, kompensiert wird.
+
+\subsubsection*{Mathematische Begründung}
+
+Im Plummer-Modell sind Sterndichte und Oberflächenhelligkeit durch
+\begin{align}
+	\nu(r) &= \frac{3L}{4\pi r_*^3}
+	\left(1 + \frac{r^2}{r_*^2}\right)^{-5/2},
+	\label{eq:plummer3d}
+	\\[4pt]
+	I(R) &= \frac{L\,r_*^2}{\pi\,\left(R^2 + r_*^2\right)^2}
+	\label{eq:plummer2d}
+\end{align}
+gegeben~\cite{Plummer1911, ChangNecib2021}.
+Setzt man Gl.~\eqref{eq:plummer3d} und~\eqref{eq:plummer2d} in
+Gl.~\eqref{eq:sigma_p} ein, ergibt sich der Integrand proportional zu
+\begin{equation}
+	\frac{\nu(r)\,\sigma_r^2(r)}{I(R)}
+	\propto
+	\frac{r_*^{-3}\,\bigl(1 + r^2/r_*^2\bigr)^{-5/2}}
+	{r_*^{2}\,\bigl(R^2 + r_*^2\bigr)^{-2}}
+	\cdot \sigma_r^2(r).
+	\label{eq:integrand_ratio}
+\end{equation}
+Eine Skalierung $r_* \to \lambda r_*$ verändert das Verhältnis
+in Gl.~\eqref{eq:integrand_ratio} und damit das projizierte
+Dispersionsprofil~$\sigma_p^2(R)$.
+Da~$\sigma_r^2(r)$ über Gl.~\eqref{eq:jeans_solution} von~$M(r)$
+-- und damit von~$(\rho_0,\,r_s,\,\gamma)$ -- abhängt, entsteht eine
+direkte Kopplungsentartung zwischen den Lichtprofilparametern~$(L, r_*)$
+und den DM-Haloparametern.
+
+Konkret gilt bei kleinen Projektionsradien~$R \ll r_*$:
+Das Integral in Gl.~\eqref{eq:sigma_p} wird dominiert durch Sterne bei
+$r \sim r_*$; eine Unterschätzung von~$r_*$ verschiebt das effektive
+Integrationsgewicht nach innen und verleitet den Fit dazu,~$\rho_0$ zu
+überschätzen, um das beobachtete~$\sigma_p^2(R)$ zu reproduzieren.
+
+\subsubsection*{Zweistufiger Fit als praktische Lösung}
+
+Um diese Entartung zu mildern, wird die Jeans-Analyse in zwei Stufen
+durchgeführt \cite{ChangNecib2021, ReadSteger2017}:
+\begin{enumerate}
+	\item \textbf{Lichtprofil-Voranpassung:}
+	In einem ersten Schritt werden ausschließlich die stellaren
+	Projektionsradien~$R_i$ gefittet, ohne kinematische Information.
+	Die Likelihoodfunktion für den Lichtprofilfit lautet dabei
+	\begin{equation}
+		\ln \mathcal{L}_\mathrm{LP}
+		= -\frac{1}{2}\sum_i
+		\frac{\bigl(n_i - \hat{n}_i\bigr)^2}{V_i
+			+ V_i'\,(n_i - \hat{n}_i)},
+		\label{eq:lp_likelihood}
+	\end{equation}
+	wobei~$n_i$ und~$\hat{n}_i$ die beobachtete bzw.\
+	vorhergesagte Sternzahl im $i$-ten radialen Bin,
+	und~$V_i,\,V_i'$ aus den asymmetrischen Poisson-Fehlern abgeleitet
+	sind~\cite{Barlow2004}.
+	
+	\item \textbf{Jeans-Fit mit informierten Priors:}
+	Die mittleren 95-Prozent-Containment-Bereiche der Posterior\-verteilungen
+	aus Schritt~1 werden als Prior-Grenzen für~$\log_{10}(r_*/\mathrm{kpc})$
+	und~$\log_{10}(L/L_\odot)$ im vollständigen Jeans-Fit verwendet.
+	Dadurch werden die Freiheitsgrade des Lichtprofils \emph{vorab}
+	eingeschränkt, ohne sie vollständig zu fixieren.
+\end{enumerate}
+
+Dieser zweistufige Ansatz reduziert die Kovarianz zwischen~$(L, r_*)$ und den
+DM-Haloparametern erheblich: Da das Lichtprofil räumlich wesentlich besser
+bestimmt ist als die kinematischen Größen -- insbesondere für größere
+Stichproben mit~$N_\mathrm{Sterne} \gtrsim 100$ -- liefert Schritt~1 typischerweise
+gut konvergierte Posteriorverteilungen für~$r_*$ und~$L$, welche dann den
+Jeans-Fit in Schritt~2 regulieren \cite{ChangNecib2021supp}.
+
+
+%--------------------
+\section{Remains}
+
+
+
+
+
+
+
+Das zentrale Problem liegt in der \textit{Masse-Anisotropie-Entartung}: 
+Dieselbe beobachtete $\sigma_\mathrm{los}(R)$ lässt sich in der Jeans-Gleichung 
+durch verschiedene Kombinationen von $M(<r)$ und $\beta(r)$ reproduzieren -- ein 
+radial konzentriertes Massenprofil (NFW-Cusp) mit tangentialer Anisotropie 
+($\beta < 0$) ist oft ebenso konsistent mit den Daten wie ein flaches Kernprofil 
+(Core) mit isotropen oder radial elongierten Orbits ($\beta \geq 0$).
+
+Konkret bedeutet dies:
+\begin{itemize}
+	\item Ein \textbf{NFW-Cusp-Profil} ($\rho \propto r^{-1}$ im Zentrum) hat
+	eine hohe zentrale Dichte; um die beobachtete, relativ moderate
+	$\sigma_\mathrm{los}$ zu reproduzieren, benötigt das Modell eine stärkere
+	tangentiale Anisotropie, die die radiale Dispersion nach innen abstrahlt.
+	\item Ein \textbf{Core-Profil} ($\rho \approx \mathrm{const.}$ im Zentrum)
+	hat eine geringere zentrale Dichte; die beobachtete
+	$\sigma_\mathrm{los}$ ist dann schon mit isotropen Orbits verträglich.
+\end{itemize}
+Beide Modelle passen gleichermaßen gut zur beobachteten Dispersions\-kurve,
+liefern aber für die zentrale eingeschlossene Masse bei kleinen Radien
+$r \lesssim 300\,\mathrm{pc}$ systematisch unterschiedliche Werte:
+NFW-Anpassungen überschätzen $M(<r)$ im Vergleich zu Core-Anpassungen
+typischerweise um Faktoren von 2--5 \cite{Walker2011, Breddels2013}.
+
+Die Trennbarkeit beider Profile hängt entscheidend von zwei Faktoren ab.
+Erstens von der \textbf{Qualität von $\beta(r)$}: Nur wenn die Anisotropie
+nicht frei skalieren kann -- z.\,B. durch die Verwendung mehrerer kinematischer
+Momente (Kurtosis, vierter Moment von $v_\mathrm{los}$) oder durch
+Mehr-Populationen-Modelle -- kann die Entartung aufgebrochen werden.
+Zweitens von der \textbf{Sternzahl $N$}: Simulationsstudien zeigen, dass
+unterhalb von $N \lesssim 10^4$ Sterngeschwindigkeiten die statistische
+Unsicherheit in $\sigma_\mathrm{los}(R)$ so groß ist, dass Core- und
+Cusp-Modelle im Rahmen der Fehler ununterscheidbar bleiben \cite{Read2021}.
+Für Draco ($N \sim 500$--1000) ist die Situation daher schwieriger als
+für Fornax ($N \sim 3000$), und für Sculptor ($N \sim 1500$) liegt sie
+dazwischen -- was erklärt, warum die Literatur für Draco eher einen
+robusten Cusp, für Fornax und Sculptor aber uneinheitliche Befunde liefert
+\cite{Simon2019, Walker2011}.
+
+
+\section{Jeans-Modellierung: Theoretische Grundlagen}
+
+\subsection{Kollisionslose Boltzmann-Gleichung}
+Ausgangspunkt der dynamischen Modellierung:
+\begin{equation}
+	\frac{\partial f}{\partial t} + \vec{v} \cdot \frac{\partial f}{\partial \vec{x}} - \frac{\partial \Phi}{\partial \vec{x}} \cdot \frac{\partial f}{\partial \vec{v}} = 0
+\end{equation}
+
+\subsection{Jeans-Gleichungen}
+Momentenentwicklung führt zu den Jeans-Gleichungen:
+\begin{equation}
+	\frac{1}{\nu}\frac{d(\nu\sigma_r^2)}{dr} + \frac{2\beta(r)}{r}\sigma_r^2 = -\frac{GM(<r)}{r^2}
+\end{equation}
+
+Mit Anisotropieparameter:
+\begin{equation}
+	\beta(r) = 1 - \frac{\sigma_\theta^2 + \sigma_\phi^2}{2\sigma_r^2}
+\end{equation}
+
+\subsection{Projizierte Geschwindigkeitsdispersion}
+Abel-Transformation für Beobachtungen:
+\begin{equation}
+	\sigma_p^2(R)I(R) = 2\int_R^\infty \left(1 - \beta(r)\frac{R^2}{r^2}\right)\nu(r)\sigma_r^2(r)\frac{r dr}{\sqrt{r^2-R^2}}
+\end{equation}
+
+\section{Beobachtungstechniken und Herausforderungen}
+
+\subsection{Kinematische Daten}
+\begin{itemize}
+	\item \textbf{Radialgeschwindigkeiten}: Spektroskopische Präzision $\Delta v \sim 1-5$ km/s
+	\item \textbf{Eigenbewegungen}: Gaia-Ära ermöglicht 3D-Kinematik
+	\item \textbf{Stellarverteilung}: Photometrische Profile als Tracerdichte
+\end{itemize}
+
+\subsection{Systematische Unsicherheiten}
+\begin{enumerate}
+	\item \textbf{Mass-Anisotropy Degeneracy}: $M(r)$ und $\beta(r)$ sind entartet
+	\item \textbf{Foreground Contamination}: Milchstraßen-Sterne verfälschen Kinematik
+	\item \textbf{Binary Stars}: Unaufgelöste Doppelsternsysteme erhöhen scheinbare Dispersion
+	\item \textbf{Non-Equilibrium}: Gezeitenwechselwirkungen stören dynamisches Gleichgewicht
+\end{enumerate}
+
+\section{Likelihood-Analyse und Parameterschätzung}
+
+\subsection{Unbinned Likelihood}
+Für individuelle Sterne:
+\begin{equation}
+	\mathcal{L} = \prod_{i=1}^{N_*} \frac{1}{\sqrt{2\pi(\sigma_p^2(R_i) + \Delta v_i^2)}} \exp\left(-\frac{(v_i - \bar{v})^2}{2(\sigma_p^2(R_i) + \Delta v_i^2)}\right)
+\end{equation}
+
+\subsection{Bayessche Inferenz}
+Prior-Abhängigkeit kritisch für kleine Stichproben:
+\begin{equation}
+	P(\theta|D) \propto \mathcal{L}(D|\theta) \cdot \pi(\theta)
+\end{equation}
+
+\subsection{Model Comparison}
+Bayes-Faktoren für Cusp vs. Core:
+\begin{equation}
+	BF_{1,0} = \frac{P(D|\gamma=1)}{P(D|\gamma=0)}
+\end{equation}
+
+Jeffreys-Skala: $BF > 10$ für starke Evidenz
+
+\section{Indirekte Dunkle Materie Detektion}
+
+\subsection{Astrophysikalischer J-Faktor}
+Entscheidende Größe für Annihilationssignale:
+\begin{equation}
+	J(\Delta\Omega) = \int_{\Delta\Omega} d\Omega \int_{\text{los}} ds \, \rho^2(s,\Omega)
+\end{equation}
+
+\subsection{Gamma-Ray Constraints}
+Fermi-LAT Limits auf Annihilationsquerschnitt:
+\begin{equation}
+	\langle\sigma v\rangle < 10^{-26} - 10^{-24} \text{ cm}^3/\text{s}
+\end{equation}
+
+\subsection{Systematische Unsicherheiten}
+J-Faktor-Unsicherheiten propagieren direkt in Limits:
+\begin{itemize}
+	\item Prior-Abhängigkeit: $\Delta\log_{10} J \sim 1-2$ für kleine Samples
+	\item Profil-Unsicherheit: Core vs. Cusp unterscheidet sich um Faktor $\sim 10$
+	\item Räumliche Verteilung: Innere vs. äußere Tracer
+\end{itemize}
+
+\section{Aktuelle Resultate und Interpretationen}
+
+\subsection{Klassische Zwerge}
+\begin{itemize}
+	\item \textbf{Sculptor}: Widersprüchliche Cusp/Core-Interpretationen
+	\item \textbf{Fornax}: Evidenz für Core durch zentrale Sternhaufen
+	\item \textbf{Draco/Ursa Minor}: Starke Constraints auf DM-Annihilation
+\end{itemize}
+
+\subsection{Ultra-Faint Dwarfs}
+Extremes Masse-zu-Licht-Verhältnis: $M/L \sim 10^3 - 10^4$
+\begin{itemize}
+	\item Minimale stellare Kontamination
+	\item Schwache Kinematik: $\sigma_v \sim 1-5$ km/s  
+	\item Hohe statistische Unsicherheiten bei $N_* \sim 20-100$
+\end{itemize}
+
+\section{Zukunftsperspektiven}
+
+\subsection{Beobachtungstechnologien}
+\begin{itemize}
+	\item \textbf{ELT/TMT}: Spektroskopie lichtschwacher Mitglieder
+	\item \textbf{Roman Space Telescope}: Weitfeld-Astrometrie
+	\item \textbf{Vera Rubin Observatory}: Systematische Durchmusterungen
+\end{itemize}
+
+\subsection{Theoretische Entwicklungen}
+\begin{enumerate}
+	\item \textbf{Higher-Order Moments}: Nutzung von Geschwindigkeits-Kurtosis
+	\item \textbf{Machine Learning}: Automatisierte Parameterschätzung
+	\item \textbf{Joint Analysis}: Kombinierte Fits multipler Systeme
+	\item \textbf{Proper Motion Integration}: Vollständige 6D-Phasenrauminformation
+\end{enumerate}
+
+\subsection{Kritische Stichprobengrößen}
+Für robuste $\gamma$-Bestimmung erforderlich:
+\begin{itemize}
+	\item $N_* \sim 10^4$ für einzelne Galaxie
+	\item $N_* \sim 10^3$ für Joint-Fits
+	\item Räumliche Abdeckung: $r < R_{1/2}$ bis $r > 3R_{1/2}$
+\end{itemize}
+
+\section{Fazit}
+
+Die Bestimmung von DM-Dichteprofilen in Zwerggalaxien bleibt eine der größten Herausforderungen der modernen Astrophysik. Während das Core-Cusp-Problem fundamentale Fragen zur Natur der Dunklen Materie aufwirft, zeigen aktuelle Analysen, dass sowohl baryonische Feedback-Mechanismen als auch alternative DM-Physik plausible Lösungsansätze bieten.
+
+Die Jeans-Modellierung stößt bei aktuellen Stichprobengrößen an ihre Grenzen, insbesondere bezüglich der Unterscheidung zwischen Cusp- und Core-Profilen. Zukünftige Beobachtungsprogramme mit $N_* \gtrsim 10^3-10^4$ Sternen pro System werden entscheidend sein, um definitive Aussagen über die innere Struktur von DM-Halos zu treffen.
+
+Die Implikationen für die indirekte DM-Detektion sind erheblich: Prior-abhängige J-Faktor-Unsicherheiten können aktuelle Gamma-Ray-Limits um bis zu eine Größenordnung schwächen. Dies unterstreicht die Notwendigkeit robuster, datengetriebener Ansätze zur Charakterisierung von DM-Dichteprofilen.
+
+
+
+
+
+\section{Entwicklung Galaxie-Untersuchungen}
+
+Seit Mitte der 2000er Jahre haben sich die kinematischen Daten und die 
+dynamischen Modellierungsverfahren für Zwergsphäroidgalaxien (dSphs) deutlich 
+weiterentwickelt. Am Beispiel der drei klassischen Systeme Draco, Fornax und 
+Sculptor lässt sich diese Entwicklung besonders gut nachzeichnen: von frühen 
+sphärischen Jeans‑Analysen mit einfachen Massenprofilen und konstanter 
+Anisotropie hin zu nicht‑parametrischen und axisymmetrischen Verfahren, die 
+sowohl mehrere stellare Populationen als auch komplexe Anisotropieverläufe 
+berücksichtigen. In diesem Abschnitt werden für jede der drei Galaxien die 
+wichtigsten Meilensteine der Literatur seit etwa 2005 zusammengefasst und die 
+physikalischen wie methodischen Gründe diskutiert, die für teils deutlich 
+abweichende Schätzungen des inneren Dichteprofils und der Anisotropie 
+verantwortlich sind.
+
+\bigskip
+
+\textbf{1. Frühphase: Sphärische Jeans‑Modelle mit konstanter Anisotropie}
+
+Die erste Generation moderner Massenmodelle für Draco, Fornax und Sculptor 
+basiert auf sphärischen Jeans‑Analysen mit vergleichsweise einfachen 
+Annahmen über das Dunkle‑Materie‑Profil und die kinematische 
+Anisotropie. Typischerweise wird die projektionsfreie Form der 
+Jeans‑Gleichung für ein sphärisch symmetrisches, stationäres, 
+rotationsfreies System mit konstanter Anisotropie verwendet,
+
+\begin{equation}
+	\frac{\mathrm{d}(\nu\sigma_r^2)}{\mathrm{d}r} 
+	+ \frac{2\beta}{r}\,\nu\sigma_r^2 
+	= -\nu\,\frac{\mathrm{d}\Phi}{\mathrm{d}r},
+	\label{eq:jeans_master}
+\end{equation}
+
+wobei \(\nu(r)\) die dreidimensionale Sterndichte, \(\sigma_r(r)\) die radiale 
+Geschwindigkeitsdispersion, \(\beta = 1 - \sigma_\theta^2/\sigma_r^2\) die 
+konstante Anisotropie und \(\Phi(r)\) das Gravitationspotential bezeichnen. 
+Die im Beobachterraum zugängliche sichtlinienintegrierte Dispersion 
+\(\sigma_\mathrm{los}(R)\) ergibt sich durch Projektion von 
+\(\nu(r)\sigma_r^2(r)\) entlang der Sichtlinie.
+
+Die frühen Arbeiten modellierten das Dunkle‑Materie‑Profil häufig mit einem 
+einfachen cored oder cuspy Profil (z.B. pseudo‑isotherm oder NFW) und 
+nahmen \(\beta = \mathrm{const}\) an. Dies führt zu der bekannten 
+Massen‑Anisotropie‑Entartung: unterschiedliche Kombinationen aus 
+Gesamtmasse und Anisotropie können dasselbe beobachtete 
+Dispersionsprofil reproduzieren. Für Draco, Fornax und Sculptor ergab 
+sich so ein relativ breiter erlaubter Bereich für die zentrale Dichte 
+und den inneren Steigungsindex, ohne dass ein klarer Unterschied 
+zwischen Cusp- und Core‑Profilen gezogen werden konnte.
+
+\bigskip
+
+\textbf{2. Draco: Vom entarteten Modellraum zum favorisierten Cusp}
+
+\textit{2.1 Frühe Ergebnisse (bis ca. 2010)}
+
+Draco war eines der ersten Systeme, für die eine relativ große Anzahl 
+präziser Radialgeschwindigkeiten zur Verfügung stand. Sphärische 
+Jeans‑Modelle mit konstanter Anisotropie und NFW‑ oder 
+pseudo‑isothermen Halos konnten das nahezu flache 
+Dispersionsprofil \(\sigma_\mathrm{los}(R)\) gut reproduzieren, 
+ließen aber sowohl ausgedehnte Cores als auch steile Cusps zu. 
+Typischerweise ergaben sich hohe Masse‑zu‑Licht‑Verhältnisse und 
+eine leichte Tendenz zu tangentialen Orbits (\(\beta < 0\)), aber 
+es war nicht möglich, einen gNFW‑Steigungsindex \(\gamma\) 
+präzise zu bestimmen. Das Ergebnis war ein ausgesprochen breiter 
+Parameterraum, in dem z.B. \(\gamma \in [0,2]\) mit den Daten 
+verträglich erschien.
+
+\textit{2.2 Zweite Generation: erweiterte Moment‑Analysen und 
+	Schwarzschild‑Modelle}
+
+Eine wesentliche Verbesserung ergab sich durch die gleichzeitige 
+Modellierung höherer Geschwindigkeitsmomente (insbesondere der 
+Kurtosis) sowie durch orbit‑basierte Schwarzschild‑Modelle. 
+Letztere approximieren die Verteilungsfunktion als Überlagerung 
+von Orbits in einem vorgegebenen Potential und passen die 
+Orbitgewichte an, um sowohl die beobachtete Sternverteilung als 
+auch die kinematischen Momente zu reproduzieren. Für Draco 
+zeigten diese Methoden, dass zwar weiterhin eine große Bandbreite 
+von Profilformen erlaubt ist, realistische ΛCDM‑Konzentrationen 
+aber eher zu hohen zentralen Dichten und damit zu cusp‑artigen 
+Profilen (\(\gamma \approx 1\)) führen. 
+
+\textit{2.3 GravSphere und moderne Jeans‑Analysen}
+
+Mit der Einführung der GravSphere‑Methode und ähnlicher 
+mehrmomentiger Jeans‑Ansätze (ab etwa 2018) wurde die Behandlung 
+der Anisotropie deutlich flexibler. GravSphere parametrisiert 
+\(\beta(r)\) als frei variierende Funktion und nutzt neben 
+\(\sigma_\mathrm{los}(R)\) auch Informationen aus der 
+virtuellen Projektionsdichte und höheren Momenten, um den 
+Massen‑Anisotropie‑Degenerationsraum einzuschränken. Für Draco 
+ergeben diese Analysen eine sehr hohe zentrale Dunkel‑Materie‑Dichte 
+und eine innere Steigung, die mit einem ΛCDM‑Cusp (\(\gamma \approx 1\)) 
+kompatibel ist und flache Cores ausschließt. Die resultierende 
+Interpretation lautet: Draco ist eines der besten Beispiele für 
+einen fast ungestörten CDM‑Cusp im Lokalen Universum.
+
+Die Entwicklung der Draco‑Ergebnisse lässt sich damit grob 
+zusammenfassen als Weg von einer stark entarteten Situation 
+(„Cusp oder Core?“) hin zu einem klar bevorzugten cuspy Profil, 
+wobei der Fortschritt im Wesentlichen aus einer verbesserten 
+Anisotropiebehandlung und größeren, homogen kalibrierten Datensätzen 
+resultiert.
+
+\bigskip
+
+\textbf{3. Fornax: Vom „mass‑follows‑light“‑Szenario zu 
+	moderat flachen Profilen}
+
+\textit{3.1 Sphärische Jeans‑Modelle und Kurtosis‑Analysen}
+
+Fornax ist das klassische Beispiel für ein kinematisch besonders gut 
+abgesichertes System, da moderne Datensätze mehrere tausend 
+Mitgliedssterne umfassen. Frühe Arbeiten nutzten diese hohe Statistik, 
+um neben der Dispersion auch die Kurtosis der 
+Geschwindigkeitsverteilung zu modellieren. Unter der Annahme, dass 
+die Masseverteilung der Lichtverteilung folgt 
+(\(M(r) \propto L(r)\), „mass follows light“), fanden diese Studien, 
+dass sich sowohl Dispersion als auch Kurtosis mit einem nahezu 
+konstanten \(M/L\)‑Profil beschreiben lassen. Physikalisch entsprach 
+dies einem relativ flachen, core‑artigen Profil, bei dem die 
+Dunkle‑Materie‑Dichte in den inneren Kiloparsec kaum ansteigt.
+
+In diesem Rahmen wurde \(\gamma\) implizit nicht als freier 
+Parameter gefittet, die Annahme „mass follows light“ entspricht 
+aber effektiv einem Profil mit \(\gamma \approx 0\) im inneren 
+Bereich, da das Sternprofil in Fornax ein weiches Zentrum aufweist.
+
+\textit{3.2 Zwei‑Populationen‑Analyse nach Walker \& Peñarrubia}
+
+Ein entscheidender methodischer Schritt war die Ausnutzung der 
+chemodynamischen Zweiteilung von Fornax in eine metallarme, 
+ausgedehnte und eine metallreiche, zentralkonzentrierte Population. 
+Statt \(\gamma\) direkt zu fitten, bestimmten Walker \& Peñarrubia 
+die Massen \(M_1\) und \(M_2\) innerhalb der Halblichtradien 
+beider Populationen und leiteten daraus den logarithmischen 
+Massengradienten
+
+\begin{equation}
+	\Gamma = \frac{\ln(M_2/M_1)}{\ln(r_{1/2,2}/r_{1/2,1})}
+\end{equation}
+
+ab. Ein NFW‑Cusp impliziert \(\Gamma \approx 2\), ein Core 
+\(\Gamma \approx 3\). Für Fornax ergab sich \(\Gamma \approx 2{,}5\), 
+also ein Wert, der näher an einem Core liegt und klassische NFW‑Profile 
+auf dem 2σ‑Niveau ausschließt. Überträgt man diese Steigung auf eine 
+gNFW‑Parametrisierung, so entspricht sie einem inneren Index 
+\(\gamma \lesssim 0{,}5\).
+
+\textit{3.3 Orbit‑basierte Modellierung und Model‑Comparison}
+
+Orbit‑basierte Schwarzschild‑Modelle erlauben eine weitaus flexiblere 
+Abbildung der Verteilungsfunktion, indem sie keine a‑priori‑Form für 
+\(\beta(r)\) oder \(\rho(r)\) erzwingen. Für Fornax zeigen diese Modelle, 
+dass sowohl NFW‑, Einasto‑ als auch Core‑Profile die beobachteten 
+Kinematiken gleich gut reproduzieren können, sofern ihre Parameter 
+hinreichend frei gewählt werden. Statt einer klaren Entscheidung 
+zwischen Cusp und Core ergibt sich daher ein Spektrum zulässiger 
+Modelle, in dem allerdings flache Steigungen (\(\gamma \lesssim 0{,}5\)) 
+bevorzugt werden, wenn man zusätzlich Beschränkungen aus ΛCDM‑Konzentrations‑ 
+Priors und der Existenz der fünf Kugelsternhaufen von Fornax 
+berücksichtigt.
+
+\textit{3.4 Heutiger Stand}
+
+Aktuelle Jeans‑ und GravSphere‑Analysen führen typischerweise auf 
+Steigungen \(\gamma \sim 0\)–0{,}3 für Fornax, geben aber ausdrücklich an, 
+dass das Ergebnis empfindlich auf die Wahl der Sternmassen‑Normalisierung, 
+der Halo‑Konzentration und der Anisotropiepriors ist. Insgesamt hat sich 
+das Bild von einem strengen „mass‑follows‑light“‑Szenario hin zu einem 
+moderat flachen, aber nicht zwingend strikt cored Profil gewandelt, 
+bei dem Cores und flache Cusps im Rahmen der Unsicherheiten 
+gleichzeitig zulässig sind.
+
+\bigskip
+
+\textbf{4. Sculptor: Von starken Core‑Claims zu einem 
+	nuancierteren Bild}
+
+\textit{4.1 Frühe sphärische Modelle}
+
+Für Sculptor zeigten frühe sphärische Jeans‑Analysen ein ähnliches 
+Verhalten wie in Fornax: Unter Annahme relativ einfacher Halos mit 
+konstanter Anisotropie ließen sich die Dispersionsprofile sowohl durch 
+cuspy als auch durch cored Profile beschreiben, ohne dass \(\gamma\) 
+eindeutig bestimmt werden konnte. Die Massen im Bereich des 
+Halblichtradiusses waren robust, aber der innere Verlauf blieb 
+weitgehend entartet.
+
+\textit{4.2 Zwei‑Populationen‑Methode und starke Core‑Schlüsse}
+
+Battaglia et al.\ zeigten mit FLAMES‑/GIRAFFE‑Daten eine klare 
+chemodynamische Zweiteilung: eine metallarme, ausgedehntere, dynamisch 
+heißere Population und eine metallreichere, zentralkonzentrierte, 
+dynamisch kühlere Komponente. Walker \& Peñarrubia bedienten sich wie 
+bei Fornax des Massen‑Steigungs‑Schätzers \(\Gamma\) und fanden für 
+Sculptor einen Wert, der noch stärker auf einen Core hinweist 
+(\(\Gamma \approx 3\)), sodass NFW‑Cusps formell auf einem 
+>99\%-Konfidenzniveau ausgeschlossen wurden. Dies führte zu der oft 
+zitierten Aussage, dass Sculptor „robuste Belege für ein Core‑Profil“ 
+liefere.
+
+\textit{4.3 Orbit‑basierte Analysen und systematische Effekte}
+
+Spätere orbit‑basierte und nicht‑parametrische Studien relativierten 
+diese starke Schlussfolgerung. Schwarzschild‑Modelle zeigten, dass 
+ein ganzes Spektrum an Profilen -- von moderaten Cusps bis hin zu 
+Cores -- Sculptor reproduzieren kann, wenn man die Verteilungsfunktion 
+hinreichend flexibel wählt. Zudem wurde in methodischen Arbeiten 
+gezeigt, dass der von Walker \& Peñarrubia verwendete 
+Massen‑Schätzer \(\Gamma\) systematische Bias aufweist, insbesondere 
+wenn die innere, konzentriertere Population nicht exakt im selben 
+Potential wie die äußere Population sitzt oder wenn das System 
+triaxial ist. In solchen Fällen kann die Masse der inneren Population 
+überschätzt werden, was \(\Gamma\) künstlich erhöht und dadurch 
+zu einer Überschätzung der „Core‑Signifikanz“ führt.
+
+\textit{4.4 Aktueller Konsens}
+
+Moderne Analysen kommen daher zu einem nuancierteren Bild: Sculptor 
+zeigt deutliche Hinweise auf ein flaches inneres Profil, das mit 
+einem Core konsistent ist, aber NFW‑ähnliche Cusps nicht mehr 
+so klar ausschließt wie ursprünglich behauptet. Die bevorzugte 
+Steigung liegt typischerweise im Bereich \(\gamma \sim 0\)–0{,}7, 
+wobei die Unsicherheiten so groß sind, dass eine strenge 
+Core/Cusp‑Entscheidung nicht getroffen werden kann. Die Nutzung 
+mehrerer Populationen bleibt ein sehr mächtiges Werkzeug, muss 
+aber mit realistischen Annahmen über die Geometrie und die 
+Dynamik jeder Population kombiniert werden.
+
+\bigskip
+
+\textbf{5. Vergleich und Einfluss der Modellannahmen}
+
+Ein zentraler Befund der letzten zwei Jahrzehnte ist, dass die 
+Schätzungen von \(\gamma\), \(\beta(r)\) und der zentralen 
+Dichte in sensibler Weise von folgenden Modellannahmen abhängen:
+
+\begin{itemize}
+	\item \textit{Halo‑Parametrisierung}: 
+	Frühe Arbeiten verwendeten einfache Profile (NFW, 
+	pseudo‑isotherm, mass‑follows‑light), während neuere 
+	Studien gNFW‑Profile mit freiem \(\gamma\) oder sogar 
+	nicht‑parametrische Profile nutzen. Je flexibler das 
+	Profil, desto größer wird der nominelle 
+	Parameterraum, aber desto besser lassen sich Auswirkungen 
+	von Priors und systematischen Effekten abschätzen.
+	\item \textit{Anisotropie‑Behandlung}: 
+	Die Annahme einer konstanten Anisotropie verstärkt die 
+	Massen‑Anisotropie‑Entartung und führt zu breiten 
+	\(\gamma\)‑Intervallen. Methoden mit radial variabler 
+	\(\beta(r)\) und multi‑momentiger Nutzung der Daten 
+	(z.B. GravSphere) können diese Entartung deutlich reduzieren.
+	\item \textit{Mehrere Populations‑Tracer}: 
+	Die Ausnutzung mehrerer chemodynamisch getrennter 
+	Populationen kann die Massensteigung direkt messbar machen 
+	und scheinbar sehr starke Schlüsse (Core vs. Cusp) liefern. 
+	Gleichzeitig sind diese Methoden anfällig für Bias, wenn 
+	Geometrie, Nicht‑Gleichgewicht oder unterschiedliche 
+	Orbitverteilungen der Populationen nicht korrekt modelliert 
+	werden.
+	\item \textit{Geometrie}: 
+	Die Annahme reiner Kugelsymmetrie in elliptischen Systemen 
+	wie Fornax und Sculptor kann zu systematischen 
+	Verschiebungen in \(\gamma\) führen. Axisymmetrische 
+	Modelle (JAM) zeigen, dass bereits moderate Abplattung 
+	die abgeleiteten inneren Steigungen um \(\Delta\gamma 
+	\sim 0{,}3\) verschieben kann.
+	\item \textit{Datenqualität und Mitgliederselektion}: 
+	Größere Stichproben, homogenere Instrumentenkalibrierung 
+	und probabilistische Vordergrund‑Modelle verbessern die 
+	Robustheit der Parameterschätzung. Simulationsarbeiten 
+	zeigen jedoch, dass auch mit heutigen Sternzahlen eine 
+	feine Unterscheidung zwischen sehr flachen Cores und 
+	moderaten Cusps für individuelle Galaxien schwierig bleibt.
+\end{itemize}
+
+\bigskip
+
+\textbf{6. Zusammenfassung}
+
+Für Draco, Fornax und Sculptor hat sich das Verständnis der 
+Jeans‑Parameter seit 2005 erheblich verfeinert. Draco entwickelte 
+sich von einem System mit stark entarteten Massenmodellen zu einem 
+der besten Kandidaten für einen intakten CDM‑Cusp, bei dem moderne 
+Methoden eine hohe zentrale Dichte und eine steile innere Steigung 
+favorisieren. Fornax und Sculptor galten nach der Einführung der 
+Zwei‑Populationen‑Methode zunächst als nahezu eindeutige Core‑Systeme; 
+spätere orbit‑basierte und nicht‑parametrische Analysen haben 
+diese Schlussfolgerung jedoch relativiert und zeigen, dass 
+moderate Cusps und Cores gleichermaßen mit den Daten verträglich 
+sein können, sobald realistischere Annahmen zu Geometrie und 
+Anisotropie getroffen werden.
+
+Insgesamt zeigt die Entwicklung der Literatur eindrücklich, dass 
+die Interpretation von Jeans‑Parametern immer im Kontext der 
+zugrundeliegenden Modellannahmen und Datenbeschränkungen erfolgen 
+muss. Anstatt „Core vs. Cusp“ für einzelne Objekte absolut zu 
+entscheiden, rückt zunehmend die gemeinsame statistische Auswertung 
+vieler Systeme und der Vergleich mit kosmologischen Simulationen 
+in den Vordergrund, um Rückschlüsse auf die Natur der Dunklen 
+Materie zu ziehen.
+
+
+
+
+
+
+
+\section{Jeans-Gleichung}
 \label{sec:Jeans}
 
 % Die sphärische Jeans-Gleichung

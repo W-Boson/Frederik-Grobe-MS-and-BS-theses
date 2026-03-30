@@ -1,3 +1,309 @@
+
+
+
+
+
+
+\section{Zwerggalaxien als Tracer dunkler Materie}
+\label{sec:zwerggalaxien}
+
+Die sphäroidalen Zwerggalaxien (\textit{dwarf spheroidals}, dSphs) der Lokalen Gruppe gehören zu
+den am stärksten von dunkler Materie dominierten Objekten, die bekannt sind.
+Sie bieten daher einzigartige Möglichkeiten, die Eigenschaften dunkler Materie auf kleinen Skalen
+zu untersuchen \cite{Simon2019}.
+Im Folgenden werden ihre grundlegenden Eigenschaften, die Methoden zur Massenbestimmung sowie
+die damit verbundenen systematischen Unsicherheiten beschrieben, die für Jeans-Analysen
+von zentraler Bedeutung sind.
+
+% --------------------------------------------------------
+\subsection{Klassifikation und Entdeckungsgeschichte}
+\label{subsec:klassifikation}
+
+Die bekannte Population der Milchstraßen-Satelliten lässt sich grob in zwei Klassen einteilen:
+die \textit{klassischen} dSphs (z.\,B. Fornax, Sculptor, Draco, Ursa Minor) mit absoluten
+Helligkeiten $M_V \lesssim -8{,}7$ und Halblichtradien $R_{1/2} \gtrsim 200\,\mathrm{pc}$,
+sowie die sogenannten \textit{ultra-faint dwarfs} (UFDs) mit $M_V > -7{,}7$
+($L < 10^5\,L_\odot$) \cite{Simon2019}.
+UFDs wurden erst 2005 durch automatisierte Suchen im \textit{Sloan Digital Sky Survey} (SDSS)
+entdeckt \cite{Simon2019}.
+Bis heute hat sich die Zahl bekannter Milchstraßen-Satelliten durch SDSS (2005--2010)
+und den \textit{Dark Energy Survey} bzw.\ Pan-STARRS (2015) jeweils annähernd verdoppelt.
+
+Obwohl UFDs in manchen Eigenschaften Kugelsternhaufen ähneln, gelten sie als Galaxien und nicht
+als Sternhaufen, da sie (1) signifikante Mengen dunkler Materie enthalten,
+(2) in der Regel größere physikalische Ausdehnungen besitzen,
+(3) interne Metallizitätsstreuungen aufweisen, die auf ausgedehnte Sternentstehung
+und chemische Selbstanreicherung hinweisen, und
+(4) einer Leuchtkraft--Metallizitäts-Relation folgen \cite{Simon2019}.
+Das von Willman \& Strader (2012) vorgeschlagene formale Kriterium lautet:
+Ein Objekt gilt als Galaxie, wenn seine Eigenschaften nicht allein durch baryonische Materie
+und das Newtonsche Gravitationsgesetz erklärt werden können.
+
+% --------------------------------------------------------
+\subsection{Strukturelle Eigenschaften}
+\label{subsec:struktur}
+
+Für Jeans-Analysen sind die strukturellen Parameter der dSphs -- insbesondere der
+projizierte Halblichtradius $R_{1/2}$ und die Oberflächenhelligkeitsprofile -- grundlegende
+Eingangsgrößen.
+Umfangreiche photometrische Surveys zeigen, dass die Radialprofile von Zwerggalaxien
+am besten durch Sérsic-Profile beschrieben werden, auch wenn Plummer- und
+Exponentialprofile häufig als Näherungen verwendet werden \cite{Simon2019}.
+Die bestätigten UFDs weisen Halblichtradien zwischen $\sim 24\,\mathrm{pc}$ (Segue\,1)
+und $\sim 295\,\mathrm{pc}$ (Ursa Major\,I) auf, während klassische dSphs
+Halblichtradien zwischen $\sim 170\,\mathrm{pc}$ (Leo\,II) und
+$\sim 2660\,\mathrm{pc}$ (Sagittarius) besitzen \cite{Simon2019}.
+
+Die mittlere Elliptizität der UFDs beträgt $\bar{e} \approx 0{,}50 \pm 0{,}01$
+und liegt damit leicht über derjenigen der klassischen dSphs mit $\bar{e} \approx 0{,}35$;
+ein statistisch signifikanter Unterschied zwischen beiden Populationen lässt sich allerdings
+nicht nachweisen \cite{Simon2019}.
+Für sphärische Jeans-Modelle ist diese Elliptizität eine wichtige potenzielle Fehlerquelle,
+da die Annahme sphärischer Symmetrie für oblate oder triaxiale Systeme systematische
+Abweichungen in den abgeleiteten Massenprofilen verursachen kann.
+
+% --------------------------------------------------------
+\subsection{Stellare Kinematik und Geschwindigkeitsdispersionen}
+\label{subsec:kinematik}
+
+Die Grundlage jeder Jeans-Analyse ist die Messung der Linien-der-Sicht-Geschwindigkeiten
+(\textit{line-of-sight velocities}, $v_\mathrm{los}$) einzelner Mitgliedssterne.
+Für klassische dSphs stehen heute typischerweise mehrere hundert bis über tausend
+Mitgliedsgeschwindigkeiten zur Verfügung; für UFDs liegen die Stichprobengrößen häufig
+zwischen $\sim$20 und einigen hundert Sternen \cite{Simon2019}.
+Die daraus bestimmten Geschwindigkeitsdispersionen liegen für alle bekannten
+(ultra-)schwachen dSphs deutlich über dem Wert, der allein durch die stellare Masse
+erwartet würde ($\lesssim 0{,}1\,\mathrm{km\,s}^{-1}$), was einen erheblichen
+Dunkle-Materie-Anteil direkt belegt \cite{Simon2019}.
+
+Die beobachteten Linien-der-Sicht-Geschwindigkeitsdispersionen $\sigma_\mathrm{los}$
+der klassischen dSphs liegen im Bereich $6\text{--}12\,\mathrm{km\,s}^{-1}$; für UFDs
+ist die Streuung deutlich größer und ein klarer Trend mit der Leuchtkraft schwächer
+ausgeprägt \cite{Simon2019}.
+
+% --------------------------------------------------------
+\subsubsection{Voraussetzungen und systematische Unsicherheiten}
+\label{subsubsec:systematik}
+
+Die Ableitung dynamischer Massen aus Geschwindigkeitsdispersionen erfordert drei
+zentrale Annahmen, deren Gültigkeit sorgfältig geprüft werden muss \cite{Simon2019}:
+
+\paragraph{Dynamisches Gleichgewicht.}
+Jeans-Modelle setzen voraus, dass sich das stellare System in einem stationären,
+dynamischen Gleichgewichtszustand befindet.
+Gezeitenstörungen durch die Milchstraße könnten die beobachtete Geschwindigkeitsdispersion
+verfälschen und damit die abgeleitete Masse verzerren.
+\textit{Gaia}-Eigenbewegungsmessungen zeigen, dass sich die meisten UFDs derzeit nahe
+ihren Orbitperizentern befinden, wobei die typischen Perizentrumabstände $\sim 40\,\mathrm{kpc}$
+betragen -- groß genug, um signifikante Gezeitenstörungen der stellaren Komponente
+für die meisten Objekte auszuschließen \cite{Simon2019}.
+Frühere Simulationsstudien legen zudem nahe, dass die instantane Geschwindigkeitsdispersion
+eines Zwergs selbst nach Gezeitenstörungen ein guter Indikator für die gebundene Masse
+bleibt \cite{Simon2019}.
+Eine bekannte Ausnahme bildet Tucana\,III, das mit einem Perizentrumabstand von nur
+$\sim 3\,\mathrm{kpc}$ deutliche Gezeitenschweife aufweist und dessen Kinematik
+daher mit Vorsicht zu interpretieren ist \cite{Simon2019}.
+
+\paragraph{Binärsterne.}
+Falls ein signifikanter Anteil der beobachteten Sterne Mitglieder von Doppelsternsystemen
+sind, kann die gemessene Geschwindigkeitsdispersion gegenüber dem intrinsischen Wert erhöht
+sein -- besonders problematisch bei kleinen Stichproben.
+Für klassische dSphs wurden Binärsternen keine signifikante Auswirkung auf die gemessene
+Dispersion nachgewiesen \cite{Simon2019}.
+Für UFDs gibt es Einzelfälle (Boötes\,II, Triangulum\,II), in denen ein einzelner
+Binärstern die zuvor berichtete Geschwindigkeitsdispersion erheblich beeinflusst hat
+\cite{Simon2019}.
+Mehrfachbeobachtungen über verschiedene Epochen sowie Bayes'sche Modellierung der
+Binärpopulation erlauben eine Korrektur; nach dieser Korrektur stimmen die
+Dispersionen im Rahmen der Unsicherheiten mit den unkorrigierten Werten überein \cite{Simon2019}.
+
+\paragraph{Vordergrundkontamination.}
+Fehlidentifizierte Milchstraßen-Vordergrundsterne können ebenfalls die Dispersionsmessung
+verfälschen.
+Da potenzielle Kontaminanten ähnliche Geschwindigkeiten wie die dSph-Mitglieder aufweisen
+müssen, ist ihre Wirkung auf die abgeleitete Metallizitätsverteilung in der Regel stärker
+als auf die Geschwindigkeitsdispersion \cite{Simon2019}.
+\textit{Gaia}-Astrometrie ermöglicht es heute, Mitgliedssterne anhand ihrer Eigenbewegung
+von Vordergrundsternen zu trennen und verbessert damit die Mitgliedsselektion erheblich
+\cite{Simon2019}.
+
+% --------------------------------------------------------
+\subsection{Massenmodellierung und Dunkle-Materie-Gehalt}
+\label{subsec:massenmodellierung}
+
+\subsubsection{Der Wolf-Schätzer}
+\label{subsubsec:wolf}
+
+Für die direkte Massenbestimmung aus der projizierten Geschwindigkeitsdispersion
+hat sich der Schätzer von Wolf et al.\ (2010) als Standardmethode etabliert.
+Er nutzt die Tatsache, dass für sphärische, dispersionsgetragene Systeme mit unbekannter
+Geschwindigkeitsanisotropie $\beta(r)$ die am besten bestimmte Größe die eingeschlossene
+Masse innerhalb des dreidimensionalen Halblichtradius ist \cite{Simon2019}:
+
+\begin{equation}
+	M_{1/2} = M(<r_{1/2,\,\mathrm{3D}})
+	= 930 \left(\frac{\sigma_\mathrm{los}}{\mathrm{km\,s}^{-1}}\right)^2
+	\left(\frac{R_{1/2}}{\mathrm{pc}}\right) M_\odot \,,
+	\label{eq:wolf}
+\end{equation}
+
+wobei $\sigma_\mathrm{los}$ die eindimensionale Linien-der-Sicht-Geschwindigkeitsdispersion
+und $R_{1/2}$ der projizierte, zweidimensionale Halblichtradius ist.
+Für viele Helligkeitsprofile gilt die Näherung $r_{1/2,\,\mathrm{3D}} \approx \frac{4}{3} R_{1/2}$
+\cite{Simon2019}.
+Der entscheidende Vorteil dieses Ansatzes liegt darin, dass er keine Annahmen über die
+Form des Geschwindigkeitsanisotropieprofils oder das Massenprofil erfordert -- er setzt
+lediglich voraus, dass das Dispersionsprofil im gemessenen Bereich annähernd flach ist,
+was für dSphs im Allgemeinen erfüllt ist \cite{Simon2019}.
+
+Frühere Arbeiten verwendeten häufig den Illingworth-Schätzer (1976), der ursprünglich
+für Kugelsternhaufen entwickelt wurde und implizit annimmt, dass (1) die Dispersion
+radial konstant ist, (2) die Orbits isotrop sind und (3) die Masseverteilung der
+Lichtverteilung folgt. Diese Annahmen sind für Zwerggalaxien mit ausgedehnten
+Dunkle-Materie-Halos nicht allgemein gültig und können zu systematisch verzerrten
+Massenschätzungen führen \cite{Simon2019}.
+
+\subsubsection{Masse-zu-Leuchtkraft-Verhältnisse}
+\label{subsubsec:massenleuchtkraft}
+
+Die mit Gleichung~\eqref{eq:wolf} bestimmten dynamischen Massen belegen, dass alle
+Zwerggalaxien, für die Geschwindigkeitsdispersionen gemessen wurden, innerhalb ihres
+Halblichtradius Massen von mindestens $10^5\,M_\odot$ aufweisen \cite{Simon2019}.
+Da die stellaren Masse-zu-Leuchtkraft-Verhältnisse alter Stellarpopulationen nur etwa
+$2\,M_\odot/L_\odot$ betragen, sind die Leuchtkräfte um Faktoren von bis zu
+$\sim 100$ und mehr kleiner als die dynamischen Massen innerhalb von $R_{1/2}$ --
+ein eindeutiger Nachweis, dass nahezu alle Zwerggalaxien von dunkler Materie dominiert werden
+\cite{Simon2019}.
+Die extrapolierten Virialmassen der UFD-Halos betragen $\sim 10^9\,M_\odot$, wobei
+die Halomassen zum Zeitpunkt der Sternentstehung möglicherweise nur $\sim 10^8\,M_\odot$
+betragen haben \cite{Simon2019}.
+
+% --------------------------------------------------------
+\subsection{Sternentstehungsgeschichten und chemische Eigenschaften}
+\label{subsec:chemie}
+
+Obwohl chemische Häufigkeiten nicht direkt in Jeans-Modelle einfließen, sind sie
+für die Interpretation der Ergebnisse und für Mehr-Populationen-Ansätze von Bedeutung.
+Tiefe Farb-Helligkeitsdiagramme (CMDs) zeigen, dass UFDs mehr als 75\% ihrer Sterne
+vor $z \approx 10$ -- d.\,h. vor dem Ende der Reionisierungsepoche -- gebildet haben
+\cite{Simon2019}.
+Sie sind damit eingefrorene Relikte aus der frühen Universumsgeschichte mit einfachen
+Anreicherungshistorien.
+
+Chemisch-dynamisch getrennte Stellarpopulationen, wie sie für die klassischen dSphs
+Fornax und Sculptor nachgewiesen wurden, sind für Jeans-Analysen besonders wertvoll:
+Sie erlauben es, denselben Dunkle-Materie-Halo mit zwei unabhängigen kinematischen
+Tracern zu sondieren, was die Masse-Anisotropie-Entartung partiell bricht
+\cite{Simon2019}.
+Die enge Leuchtkraft-Metallizitäts-Relation, die über mehr als fünf Größenordnungen
+in der Leuchtkraft gilt \cite{Simon2019},
+\begin{equation}
+	\langle[\mathrm{Fe/H}]\rangle = (-1{,}68 \pm 0{,}03)
+	+ (0{,}29 \pm 0{,}02)\,\log\!\left(\frac{L_V}{10^6\,L_\odot}\right) \,,
+	\label{eq:massmet}
+\end{equation}
+kann außerdem dazu genutzt werden, das Ausmaß eines möglichen Gezeitenstrippings
+der stellaren Komponente zu begrenzen, da Stripping die Leuchtkraft ohne wesentliche
+Änderung der Metallizität reduziert.
+
+% --------------------------------------------------------
+\subsection{Gezeitenentwicklung und Gültigkeit der Gleichgewichtsannahme}
+\label{subsec:gezeiten}
+
+Die Jeans-Gleichung gilt streng genommen nur für stationäre, kollisionsfreie Systeme
+im dynamischen Gleichgewicht.
+Ob einzelne Zwerggalaxien diese Bedingung erfüllen, ist daher für jede Jeans-Analyse
+individuell zu prüfen.
+
+Eine konservative Abschätzung des Gezeitenradius liefert der Jacobi-Radius \cite{Simon2019}:
+\begin{equation}
+	r_t \approx \left(\frac{m_\mathrm{dSph}}{3\,M_\mathrm{MW}}\right)^{1/3} d \,,
+	\label{eq:jacobi}
+\end{equation}
+wobei $m_\mathrm{dSph}$ die Masse des Zwergs, $M_\mathrm{MW}$ die eingeschlossene
+Milchstraßenmasse am Ort des Zwergs und $d$ der galaktische Abstand sind.
+Unter konservativen Annahmen liegt der Gezeitenradius für nahezu alle UFDs bei
+$r_t > 3\,R_{1/2}$, sodass nur der äußerste Anteil der stellaren Population möglicherweise
+ungebunden ist \cite{Simon2019}.
+Tucana\,III ist die einzige UFD, die mit einem Perizentrumabstand von $\sim 3\,\mathrm{kpc}$
+klare Gezeitenschweife aufweist und deren Masse daher nicht zuverlässig aus der Jeans-Gleichung
+bestimmt werden kann \cite{Simon2019}.
+
+Simulationsstudien zeigen, dass die Geschwindigkeitsdispersion auch gestörter Systeme
+nur schwach auf Gezeitenereignisse reagiert und die instantane Dispersion ein gutes Maß
+für die gebundene Masse bleibt \cite{Simon2019}.
+Dennoch ist bei Galaxien mit kleinen Perizentrumabständen oder elongierten Morphologien
+erhöhte Vorsicht geboten, und alternative Erklärungen für diese Eigenschaften
+sollten in Betracht gezogen werden, bevor Gezeiten als Ursache angenommen werden
+\cite{Simon2019}.
+
+% --------------------------------------------------------
+\subsection{Zwerggalaxien als Dunkle-Materie-Labore}
+\label{subsec:dm_labore}
+
+Aufgrund ihrer extremen Dunkle-Materie-Dominanz bei vernachlässigbarem baryonischen
+Feedback sind Zwerggalaxien besonders geeignete Laboratorien zur Untersuchung der
+Natur dunkler Materie \cite{Simon2019}.
+Simon (2019) identifiziert mehrere Anwendungsgebiete:
+
+\begin{itemize}
+	\item \textbf{Dichteprofil und Core-Cusp-Problem:}
+	Jeans-Analysen der stellaren Kinematik erlauben es, die innere Dichtsteigung
+	des Dunkle-Materie-Halos zu bestimmen und zwischen cuspartigen Profilen
+	($\rho \propto r^{-1}$, NFW) und coreartigen Profilen zu unterscheiden.
+	Die geringe Sternentstehungseffizienz in UFDs bedeutet, dass baryonisches
+	Feedback nicht in der Lage sein sollte, das Profil signifikant umzuformen,
+	weshalb UFDs -- im Gegensatz zu massereicheren Zwergen -- direkte Tests von
+	Vorhersagen des $\Lambda$CDM-Modells ermöglichen \cite{Simon2019}.
+	
+	\item \textbf{Zählung der Satelliten und fehlendes-Satelliten-Problem:}
+	Die beobachtete Leuchtkraftfunktion der Milchstraßen-Satelliten setzt
+	untere Grenzen auf die Masse des Dunkle-Materie-Teilchens; Warm-DM-Modelle
+	mit Teilchenmassen $\lesssim 3\,\mathrm{keV}$ sind mit der beobachteten
+	Satellitenpopulation nicht vereinbar \cite{Simon2019}.
+	
+	\item \textbf{Indirekte Suche nach Annihilationsstrahlung:}
+	Die hohen Dunkle-Materie-Dichten und geringen astrophysikalischen Hintergründe
+	machen Zwerggalaxien zu bevorzugten Zielen für Gammastrahl- und Radiobeobachtungen
+	im Rahmen der indirekten Dunkle-Materie-Suche.
+	Der für diesen Zweck wichtige $J$-Faktor -- das Linien-der-Sicht-Integral über
+	$\rho_\mathrm{DM}^2$ -- ist direkt mit den aus Jeans-Analysen abgeleiteten
+	Dichteprofilen verknüpft \cite{Simon2019}.
+	
+	\item \textbf{Selbst-wechselwirkende dunkle Materie (SIDM):}
+	Die zentralen Dichten der kompaktesten UFDs können genutzt werden, um
+	Wirkungsquerschnitte für selbst-wechselwirkende DM einzuschränken, sobald
+	die Dichtprofile mit ausreichender Genauigkeit bestimmt sind \cite{Simon2019}.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \section{Dunkle Materie in Zwerggalaxien}
 \label{sec:ZwGal}
 
