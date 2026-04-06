@@ -1,194 +1,131 @@
+\section{Indirekte Dunkle Materie Detektion}
+\label{sec:gamma_flux}
 
+Für WIMP-artige Dunkle Materie würden gelegentliche Annihilationen zwischen DM-Teilchen erwartet, bei denen Teilchen des Stadardmodells entstehen würden. Die beste Chance auf Beobachtung haben dabei Gammaquanten, welche entweder direkt oder über Zerfallsprodukte entstehen könnten (etwa via $\pi^0 \to \gamma\gamma$
+\cite{Goodenough2009, Daylan2016}).
 
+\subsubsection*{Differentieller Gamma-Fluss}
 
-
-
-
-\section{Zwerggalaxien als Tracer dunkler Materie}
-\label{sec:zwerggalaxien}
-
-Die sphäroidalen Zwerggalaxien (\textit{dwarf spheroidals}, dSphs) der Lokalen Gruppe gehören zu
-den am stärksten von dunkler Materie dominierten Objekten, die bekannt sind.
-Sie bieten daher einzigartige Möglichkeiten, die Eigenschaften dunkler Materie auf kleinen Skalen
-zu untersuchen \cite{Simon2019}.
-Im Folgenden werden ihre grundlegenden Eigenschaften, die Methoden zur Massenbestimmung sowie
-die damit verbundenen systematischen Unsicherheiten beschrieben, die für Jeans-Analysen
-von zentraler Bedeutung sind.
-
-% --------------------------------------------------------
-\subsection{Klassifikation und Entdeckungsgeschichte}
-\label{subsec:klassifikation}
-
-Die bekannte Population der Milchstraßen-Satelliten lässt sich grob in zwei Klassen einteilen:
-die \textit{klassischen} dSphs (z.\,B. Fornax, Sculptor, Draco, Ursa Minor) mit absoluten
-Helligkeiten $M_V \lesssim -8{,}7$ und Halblichtradien $R_{1/2} \gtrsim 200\,\mathrm{pc}$,
-sowie die sogenannten \textit{ultra-faint dwarfs} (UFDs) mit $M_V > -7{,}7$
-($L < 10^5\,L_\odot$) \cite{Simon2019}.
-UFDs wurden erst 2005 durch automatisierte Suchen im \textit{Sloan Digital Sky Survey} (SDSS)
-entdeckt \cite{Simon2019}.
-Bis heute hat sich die Zahl bekannter Milchstraßen-Satelliten durch SDSS (2005--2010)
-und den \textit{Dark Energy Survey} bzw.\ Pan-STARRS (2015) jeweils annähernd verdoppelt.
-
-Obwohl UFDs in manchen Eigenschaften Kugelsternhaufen ähneln, gelten sie als Galaxien und nicht
-als Sternhaufen, da sie (1) signifikante Mengen dunkler Materie enthalten,
-(2) in der Regel größere physikalische Ausdehnungen besitzen,
-(3) interne Metallizitätsstreuungen aufweisen, die auf ausgedehnte Sternentstehung
-und chemische Selbstanreicherung hinweisen, und
-(4) einer Leuchtkraft--Metallizitäts-Relation folgen \cite{Simon2019}.
-Das von Willman \& Strader (2012) vorgeschlagene formale Kriterium lautet:
-Ein Objekt gilt als Galaxie, wenn seine Eigenschaften nicht allein durch baryonische Materie
-und das Newtonsche Gravitationsgesetz erklärt werden können.
-
-% --------------------------------------------------------
-\subsection{Strukturelle Eigenschaften}
-\label{subsec:struktur}
-
-Für Jeans-Analysen sind die strukturellen Parameter der dSphs -- insbesondere der
-projizierte Halblichtradius $R_{1/2}$ und die Oberflächenhelligkeitsprofile -- grundlegende
-Eingangsgrößen.
-Umfangreiche photometrische Surveys zeigen, dass die Radialprofile von Zwerggalaxien
-am besten durch Sérsic-Profile beschrieben werden, auch wenn Plummer- und
-Exponentialprofile häufig als Näherungen verwendet werden \cite{Simon2019}.
-Die bestätigten UFDs weisen Halblichtradien zwischen $\sim 24\,\mathrm{pc}$ (Segue\,1)
-und $\sim 295\,\mathrm{pc}$ (Ursa Major\,I) auf, während klassische dSphs
-Halblichtradien zwischen $\sim 170\,\mathrm{pc}$ (Leo\,II) und
-$\sim 2660\,\mathrm{pc}$ (Sagittarius) besitzen \cite{Simon2019}.
-
-Die mittlere Elliptizität der UFDs beträgt $\bar{e} \approx 0{,}50 \pm 0{,}01$
-und liegt damit leicht über derjenigen der klassischen dSphs mit $\bar{e} \approx 0{,}35$;
-ein statistisch signifikanter Unterschied zwischen beiden Populationen lässt sich allerdings
-nicht nachweisen \cite{Simon2019}.
-Für sphärische Jeans-Modelle ist diese Elliptizität eine wichtige potenzielle Fehlerquelle,
-da die Annahme sphärischer Symmetrie für oblate oder triaxiale Systeme systematische
-Abweichungen in den abgeleiteten Massenprofilen verursachen kann.
-
-% --------------------------------------------------------
-\subsection{Stellare Kinematik und Geschwindigkeitsdispersionen}
-\label{subsec:kinematik}
-
-Die Grundlage jeder Jeans-Analyse ist die Messung der Linien-der-Sicht-Geschwindigkeiten
-(\textit{line-of-sight velocities}, $v_\mathrm{los}$) einzelner Mitgliedssterne.
-Für klassische dSphs stehen heute typischerweise mehrere hundert bis über tausend
-Mitgliedsgeschwindigkeiten zur Verfügung; für UFDs liegen die Stichprobengrößen häufig
-zwischen $\sim$20 und einigen hundert Sternen \cite{Simon2019}.
-Die daraus bestimmten Geschwindigkeitsdispersionen liegen für alle bekannten
-(ultra-)schwachen dSphs deutlich über dem Wert, der allein durch die stellare Masse
-erwartet würde ($\lesssim 0{,}1\,\mathrm{km\,s}^{-1}$), was einen erheblichen
-Dunkle-Materie-Anteil direkt belegt \cite{Simon2019}.
-
-Die beobachteten Linien-der-Sicht-Geschwindigkeitsdispersionen $\sigma_\mathrm{los}$
-der klassischen dSphs liegen im Bereich $6\text{--}12\,\mathrm{km\,s}^{-1}$; für UFDs
-ist die Streuung deutlich größer und ein klarer Trend mit der Leuchtkraft schwächer
-ausgeprägt \cite{Simon2019}.
-
-% --------------------------------------------------------
-\subsubsection{Voraussetzungen und systematische Unsicherheiten}
-\label{subsubsec:systematik}
-
-Die Ableitung dynamischer Massen aus Geschwindigkeitsdispersionen erfordert drei
-zentrale Annahmen, deren Gültigkeit sorgfältig geprüft werden muss \cite{Simon2019}:
-
-\paragraph{Dynamisches Gleichgewicht.}
-Jeans-Modelle setzen voraus, dass sich das stellare System in einem stationären,
-dynamischen Gleichgewichtszustand befindet.
-Gezeitenstörungen durch die Milchstraße könnten die beobachtete Geschwindigkeitsdispersion
-verfälschen und damit die abgeleitete Masse verzerren.
-\textit{Gaia}-Eigenbewegungsmessungen zeigen, dass sich die meisten UFDs derzeit nahe
-ihren Orbitperizentern befinden, wobei die typischen Perizentrumabstände $\sim 40\,\mathrm{kpc}$
-betragen -- groß genug, um signifikante Gezeitenstörungen der stellaren Komponente
-für die meisten Objekte auszuschließen \cite{Simon2019}.
-Frühere Simulationsstudien legen zudem nahe, dass die instantane Geschwindigkeitsdispersion
-eines Zwergs selbst nach Gezeitenstörungen ein guter Indikator für die gebundene Masse
-bleibt \cite{Simon2019}.
-Eine bekannte Ausnahme bildet Tucana\,III, das mit einem Perizentrumabstand von nur
-$\sim 3\,\mathrm{kpc}$ deutliche Gezeitenschweife aufweist und dessen Kinematik
-daher mit Vorsicht zu interpretieren ist \cite{Simon2019}.
-
-\paragraph{Binärsterne.}
-Falls ein signifikanter Anteil der beobachteten Sterne Mitglieder von Doppelsternsystemen
-sind, kann die gemessene Geschwindigkeitsdispersion gegenüber dem intrinsischen Wert erhöht
-sein -- besonders problematisch bei kleinen Stichproben.
-Für klassische dSphs wurden Binärsternen keine signifikante Auswirkung auf die gemessene
-Dispersion nachgewiesen \cite{Simon2019}.
-Für UFDs gibt es Einzelfälle (Boötes\,II, Triangulum\,II), in denen ein einzelner
-Binärstern die zuvor berichtete Geschwindigkeitsdispersion erheblich beeinflusst hat
-\cite{Simon2019}.
-Mehrfachbeobachtungen über verschiedene Epochen sowie Bayes'sche Modellierung der
-Binärpopulation erlauben eine Korrektur; nach dieser Korrektur stimmen die
-Dispersionen im Rahmen der Unsicherheiten mit den unkorrigierten Werten überein \cite{Simon2019}.
-
-\paragraph{Vordergrundkontamination.}
-Fehlidentifizierte Milchstraßen-Vordergrundsterne können ebenfalls die Dispersionsmessung
-verfälschen.
-Da potenzielle Kontaminanten ähnliche Geschwindigkeiten wie die dSph-Mitglieder aufweisen
-müssen, ist ihre Wirkung auf die abgeleitete Metallizitätsverteilung in der Regel stärker
-als auf die Geschwindigkeitsdispersion \cite{Simon2019}.
-\textit{Gaia}-Astrometrie ermöglicht es heute, Mitgliedssterne anhand ihrer Eigenbewegung
-von Vordergrundsternen zu trennen und verbessert damit die Mitgliedsselektion erheblich
-\cite{Simon2019}.
-
-% --------------------------------------------------------
-\subsection{Massenmodellierung und Dunkle-Materie-Gehalt}
-\label{subsec:massenmodellierung}
-
-\subsubsection{Der Wolf-Schätzer}
-\label{subsubsec:wolf}
-
-Für die direkte Massenbestimmung aus der projizierten Geschwindigkeitsdispersion
-hat sich der Schätzer von Wolf et al.\ (2010) als Standardmethode etabliert.
-Er nutzt die Tatsache, dass für sphärische, dispersionsgetragene Systeme mit unbekannter
-Geschwindigkeitsanisotropie $\beta(r)$ die am besten bestimmte Größe die eingeschlossene
-Masse innerhalb des dreidimensionalen Halblichtradius ist \cite{Simon2019}:
+Nach Theorie setzt sich der differentielle Gamma-Fluss aus einem beobachteten Raumwinkel~$\Delta\Omega$ aus einem Faktor der DM-Teilcheneigenschaften und einem Faktor bedingt durch die DM-Dichte im Raumwinkel zusammen\cite{Bergstrom1998, Cirelli2011}:
 
 \begin{equation}
-	M_{1/2} = M(<r_{1/2,\,\mathrm{3D}})
-	= 930 \left(\frac{\sigma_\mathrm{los}}{\mathrm{km\,s}^{-1}}\right)^2
-	\left(\frac{R_{1/2}}{\mathrm{pc}}\right) M_\odot \,,
-	\label{eq:wolf}
+	\frac{d\Phi_\gamma}{dE} =
+	\underbrace{%
+		\frac{\langle\sigma v\rangle}{8\pi\, m_\mathrm{DM}^2}
+		\sum_f B_f\,\frac{dN_\gamma^f}{dE}
+	}_{\displaystyle \mathcal{P}(E)\;\text{(Teilchenphysik)}}
+	\times
+	\underbrace{%
+		\int_{\Delta\Omega} d\Omega\int_\mathrm{LOS}
+		\rho^2\!\left(r(l,\Omega)\right) dl
+	}_{\displaystyle J(\Delta\Omega)\;\text{(Astrophysik)}}
+	\label{eq:diff_flux}
 \end{equation}
 
-wobei $\sigma_\mathrm{los}$ die eindimensionale Linien-der-Sicht-Geschwindigkeitsdispersion
-und $R_{1/2}$ der projizierte, zweidimensionale Halblichtradius ist.
-Für viele Helligkeitsprofile gilt die Näherung $r_{1/2,\,\mathrm{3D}} \approx \frac{4}{3} R_{1/2}$
-\cite{Simon2019}.
-Der entscheidende Vorteil dieses Ansatzes liegt darin, dass er keine Annahmen über die
-Form des Geschwindigkeitsanisotropieprofils oder das Massenprofil erfordert -- er setzt
-lediglich voraus, dass das Dispersionsprofil im gemessenen Bereich annähernd flach ist,
-was für dSphs im Allgemeinen erfüllt ist \cite{Simon2019}.
+Aus der Unabhängigkeit der beiden Faktoren folgt insbesondere auch die mögliche Trennung der jeweils bedingten Unsicherheiten.
 
-Frühere Arbeiten verwendeten häufig den Illingworth-Schätzer (1976), der ursprünglich
-für Kugelsternhaufen entwickelt wurde und implizit annimmt, dass (1) die Dispersion
-radial konstant ist, (2) die Orbits isotrop sind und (3) die Masseverteilung der
-Lichtverteilung folgt. Diese Annahmen sind für Zwerggalaxien mit ausgedehnten
-Dunkle-Materie-Halos nicht allgemein gültig und können zu systematisch verzerrten
-Massenschätzungen führen \cite{Simon2019}.
+\paragraph{Teilchenphysik-Term $\mathcal{P}(E)$.}
+In diesem Faktor sind die folgenden Teilcheneigenschaften der potentiellen DM-Kandidaten verbaut:
+\begin{itemize}
+	\item $\langle\sigma v\rangle$ -- der thermisch gemittelte
+	Annihilationsquerschnitt multipliziert mit der relativen
+	Geschwindigkeit der annihilierenden Teilchen. Für einen thermischen WIMP-Kandidaten liegen Vorhersagen im Bereich von $\langle\sigma v\rangle \approx 3\times10^{-26}\, \mathrm{cm}^3\,\mathrm{s}^{-1}$ \cite{Steigman2012}.
+	\item $m_\mathrm{DM}$ -- die DM-Teilchenmasse.
+	Der Faktor $m_\mathrm{DM}^{-2}$ folgt aus dem Zusammenhang von Dichte und Teilchendichte $n = \rho / m_\mathrm{DM}\,.$ Da zur Annihilation zwei Teilchen benötigt werden, geht diese zweimal in die Formel ein.
+	\item $B_f$ -- das Verzweigungsverhältnis entsprechend der Eintrittswahrscheinlichkeit verschiedener Annihilationskanäle~$f$ (z.B.\ $b\bar{b}$, $\tau^+\tau^-$, $W^+W^-$).
+	\item $dN_\gamma^f / dE$ -- das differentielle Photonen-Spektrum
+	pro Annihilationsereignis im Kanal~$f$ in Abhängigkeit der Energie der emittierten $\gamma$-Photonen. Besondere Aufmerksamkeit gilt dabei der einfachen Spektrallinie eines potentiellen $\Xi\Xi\to\gamma\gamma$ Zerfalls, welcher nicht aus anderen astrophysikalischen Prozessen bekannt wäre.
+\end{itemize}
 
-\subsubsection{Masse-zu-Leuchtkraft-Verhältnisse}
-\label{subsubsec:massenleuchtkraft}
+\paragraph{Der astrophysikalische J-Faktor.}
+Der J-Faktor folgt gänzlich aus der DM-Dichteverteilung des beobachteten Raumwinkels:
+\begin{equation}
+	J(\Delta\Omega)
+	= \int_{\Delta\Omega} d\Omega
+	\int_{\mathrm{LOS}} \rho^2\!\left(r(l, \Omega)\right) dl\,.
+	\label{eq:jfactor}
+\end{equation}
+Wie in der Erläuterung zu $m_\mathrm{DM}^{-2}$ erklärt, geht die Massendichte $\rho$ quadratisch in Gl.~\eqref{eq:jfactor} ein. Dies hat unmittelbare Konsequenzen für die Detektionsstrategie:
+Eine Verdopplung der Zentraldichte erhöht den J-Faktor um das Vierfache. Der J-Faktor ist daher extrem sensitiv auf den inneren Steigungsparameter~$\gamma$ des DM-Dichteprofils --
+ein Cusp ($\gamma = 1$, NFW) kann den J-Faktor im Vergleich zu einem Core ($\gamma = 0$) um mehrere Größenordnungen erhöhen \cite{ChangNecib2021}.
 
-Die mit Gleichung~\eqref{eq:wolf} bestimmten dynamischen Massen belegen, dass alle
-Zwerggalaxien, für die Geschwindigkeitsdispersionen gemessen wurden, innerhalb ihres
-Halblichtradius Massen von mindestens $10^5\,M_\odot$ aufweisen \cite{Simon2019}.
-Da die stellaren Masse-zu-Leuchtkraft-Verhältnisse alter Stellarpopulationen nur etwa
-$2\,M_\odot/L_\odot$ betragen, sind die Leuchtkräfte um Faktoren von bis zu
-$\sim 100$ und mehr kleiner als die dynamischen Massen innerhalb von $R_{1/2}$ --
-ein eindeutiger Nachweis, dass nahezu alle Zwerggalaxien von dunkler Materie dominiert werden
-\cite{Simon2019}.
-Die extrapolierten Virialmassen der UFD-Halos betragen $\sim 10^9\,M_\odot$, wobei
-die Halomassen zum Zeitpunkt der Sternentstehung möglicherweise nur $\sim 10^8\,M_\odot$
-betragen haben \cite{Simon2019}.
+\paragraph{Bedeutung der Faktorisierung für den Ausschluss.}
+Wird kein Annihilationssignal beobachtet, liefert ein Gammateleskop (z.B.\ \textit{Fermi}-LAT, H.E.S.S.,CTA) eine obere Flussgrenze $d\Phi/dE < \Phi_\mathrm{lim}$.
+Da der J-Faktor unabhängig aus der Jeans-Modellierung bekannt ist, folgt daraus direkt eine Obergrenze auf den Annihilationsquerschnitt als Funktion von $m_\mathrm{DM}$:
+\begin{equation}
+	\langle\sigma v\rangle
+	< \frac{8\pi\, m_\mathrm{DM}^2 \cdot \Phi_\mathrm{lim}}
+	{J(\Delta\Omega)\cdot \int \sum_f B_f\,
+		\frac{dN_\gamma^f}{dE}\,dE}\,.
+	\label{eq:sigmav_limit}
+\end{equation}
+Wie aus der Gleichung ersichtlich wird, ist die Stärke einer solchen Ausschlussgrenze direkt proportional zur Sicherheit von $J^{-1}$: Ein unterschätzter J-Faktor führt zu \emph{schwächeren} Obergrenzen auf $\langle\sigma v\rangle$ und damit zu konservativeren Einschränkungen der DM-Teilcheneigenschaften.
 
-% --------------------------------------------------------
+\subsection{Fehlerquellen bei der Berechnung des J-Faktors}
+
+Die größten Unsicherheiten in der Bestimmung von $J$ entstehen
+auf mehreren Ebenen, die im Folgenden diskutiert werden.\\
+
+Da der J-Faktor das Integral von $\rho^2$ entlang der Sichtlinie darstellt, dominiert die Zentraldichte den Gesamtwert.\\
+
+Die in Abschn.~\ref{sec:degeneracy_halo} beschriebenen Parameterentartungen propagieren direkt in den J-Faktor.
+Eine simultane Über\-schätzung von $\rho_0$ bei gleichzeitiger Unterschätzung von $r_s$ kann ein nahezu unverändertes $\sigma_p^2(R)$ erzeugen, aber den J-Faktor erheblich verschieben, da letzterer $\propto \rho_0^2$ skaliert. Kombinationen aus $(\rho_0^+,\, r_s^-,\, \gamma^-)$
+können daher zu systematisch über- oder unterschätzten J-Faktoren führen, ohne dass dies anhand des kinematischen Fits erkennbar wäre.
+
+\paragraph{3. Annahme der Sphärizität.}
+Die Jeans-Gleichung in der hier verwendeten Form setzt
+sphärische Symmetrie des DM-Halos voraus. Reale Zwerggalaxien
+zeigen jedoch triaxiale Geometrien, deren Abweichungen von der
+Kugelgestalt zu Fehlern in der Projektion der Sichtlinie
+und damit in der J-Faktor-Berechnung führen können.
+Hayashi et al.~(\citeyear{Hayashi2020}) zeigten, dass
+nicht-sphärische Massenmodelle die Parameterentartungen
+partiell auflösen und den systematischen Fehler auf $J$
+reduzieren.
+
+\paragraph{4. Velocity Anisotropy ($\beta$).}
+Die Entartung zwischen dem Geschwindigkeitsanisotroieparameter
+$\beta(r)$ und dem Massenprofil~$M(r)$ (vgl.\
+Abschn.~\ref{sec:degeneracy_halo}) überträgt sich indirekt
+auf den J-Faktor, da eine falsch angenommene Anisotropie zu
+einem verzerrten Dichteprofil führt.
+Da für die meisten Zwerggalaxien nur Sichtliniengeschwindigkeiten
+-- keine Eigenbewegungen -- verfügbar sind, wird~$\beta$
+typischerweise auf $\beta = 0$ (Isotropie) fixiert, was eine
+Modellsystematik einführt \cite{ChangNecib2021}.
+
+\paragraph{5. Unsicherheiten im Lichtprofil.}
+Wie in Abschn.~\ref{sec:degeneracy_lightprofile} gezeigt,
+koppeln Fehler in den Lichtprofilparametern $(L, r_*)$ an die
+inferred DM-Dichte. Insbesondere ein schlecht bestimmter
+stellarer Skalenradius~$r_*$ beeinflusst die räumliche
+Gewichtung des Jeans-Integranden und verändert damit das
+rekonstruierte Dichteprofil sowie den resultierenden J-Faktor.
+
+\paragraph{6. Prior-Abhängigkeit bei kleinen Stichproben.}
+Für Stichprobengrößen $N_\mathrm{Sterne} \lesssim 100$
+sind die Posterior\-verteilungen der DM-Haloparameter
+nahezu flach und werden von den gewählten Prior-Bereichen
+dominiert \cite{ChangNecib2021supp}. Da der J-Faktor
+nichtlinear von den Haloparametern abhängt, übersetzen sich
+breite Priors auf~$\gamma$ und~$r_s$ in asymmetrische,
+schwer zu kontrollierende Unsicherheiten auf $J$. Dies
+erklärt, warum Chang \& Necib~(\citeyear{ChangNecib2021})
+für die Bestimmung robuster J-Faktoren Stichprobengrößen
+von $N_\mathrm{Sterne} \gtrsim 10^4$ als notwendig
+identifizieren.
+
+
 \subsection{Sternentstehungsgeschichten und chemische Eigenschaften}
 \label{subsec:chemie}
 
 Obwohl chemische Häufigkeiten nicht direkt in Jeans-Modelle einfließen, sind sie
 für die Interpretation der Ergebnisse und für Mehr-Populationen-Ansätze von Bedeutung.
-Tiefe Farb-Helligkeitsdiagramme (CMDs) zeigen, dass UFDs mehr als 75\% ihrer Sterne
+Tiefe Farb-Helligkeitsdiagramme (CMDs) zeigen, dass dSphs mehr als 75\% ihrer Sterne
 vor $z \approx 10$ -- d.\,h. vor dem Ende der Reionisierungsepoche -- gebildet haben
 \cite{Simon2019}.
 Sie sind damit eingefrorene Relikte aus der frühen Universumsgeschichte mit einfachen
-Anreicherungshistorien.
+Anreicherungshistorien.\\
 
 Chemisch-dynamisch getrennte Stellarpopulationen, wie sie für die klassischen dSphs
 Fornax und Sculptor nachgewiesen wurden, sind für Jeans-Analysen besonders wertvoll:
@@ -206,7 +143,6 @@ kann außerdem dazu genutzt werden, das Ausmaß eines möglichen Gezeitenstrippi
 der stellaren Komponente zu begrenzen, da Stripping die Leuchtkraft ohne wesentliche
 Änderung der Metallizität reduziert.
 
-% --------------------------------------------------------
 \subsection{Gezeitenentwicklung und Gültigkeit der Gleichgewichtsannahme}
 \label{subsec:gezeiten}
 
@@ -237,116 +173,7 @@ erhöhte Vorsicht geboten, und alternative Erklärungen für diese Eigenschaften
 sollten in Betracht gezogen werden, bevor Gezeiten als Ursache angenommen werden
 \cite{Simon2019}.
 
-% --------------------------------------------------------
-\subsection{Zwerggalaxien als Dunkle-Materie-Labore}
-\label{subsec:dm_labore}
 
-Aufgrund ihrer extremen Dunkle-Materie-Dominanz bei vernachlässigbarem baryonischen
-Feedback sind Zwerggalaxien besonders geeignete Laboratorien zur Untersuchung der
-Natur dunkler Materie \cite{Simon2019}.
-Simon (2019) identifiziert mehrere Anwendungsgebiete:
+\subsection{J-Faktor Berechnung}
 
-\begin{itemize}
-	\item \textbf{Dichteprofil und Core-Cusp-Problem:}
-	Jeans-Analysen der stellaren Kinematik erlauben es, die innere Dichtsteigung
-	des Dunkle-Materie-Halos zu bestimmen und zwischen cuspartigen Profilen
-	($\rho \propto r^{-1}$, NFW) und coreartigen Profilen zu unterscheiden.
-	Die geringe Sternentstehungseffizienz in UFDs bedeutet, dass baryonisches
-	Feedback nicht in der Lage sein sollte, das Profil signifikant umzuformen,
-	weshalb UFDs -- im Gegensatz zu massereicheren Zwergen -- direkte Tests von
-	Vorhersagen des $\Lambda$CDM-Modells ermöglichen \cite{Simon2019}.
-	
-	\item \textbf{Zählung der Satelliten und fehlendes-Satelliten-Problem:}
-	Die beobachtete Leuchtkraftfunktion der Milchstraßen-Satelliten setzt
-	untere Grenzen auf die Masse des Dunkle-Materie-Teilchens; Warm-DM-Modelle
-	mit Teilchenmassen $\lesssim 3\,\mathrm{keV}$ sind mit der beobachteten
-	Satellitenpopulation nicht vereinbar \cite{Simon2019}.
-	
-	\item \textbf{Indirekte Suche nach Annihilationsstrahlung:}
-	Die hohen Dunkle-Materie-Dichten und geringen astrophysikalischen Hintergründe
-	machen Zwerggalaxien zu bevorzugten Zielen für Gammastrahl- und Radiobeobachtungen
-	im Rahmen der indirekten Dunkle-Materie-Suche.
-	Der für diesen Zweck wichtige $J$-Faktor -- das Linien-der-Sicht-Integral über
-	$\rho_\mathrm{DM}^2$ -- ist direkt mit den aus Jeans-Analysen abgeleiteten
-	Dichteprofilen verknüpft \cite{Simon2019}.
-	
-	\item \textbf{Selbst-wechselwirkende dunkle Materie (SIDM):}
-	Die zentralen Dichten der kompaktesten UFDs können genutzt werden, um
-	Wirkungsquerschnitte für selbst-wechselwirkende DM einzuschränken, sobald
-	die Dichtprofile mit ausreichender Genauigkeit bestimmt sind \cite{Simon2019}.
-\end{itemize}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-\section{Dunkle Materie in Zwerggalaxien}
-\label{sec:ZwGal}
-
-Der J-Faktor trennt die astrophysikalische von der teilchenphysikalische Komponente bei der indirekten Detektion dunkler Materie:
-$$\Phi_\gamma \propto \langle \sigma v \rangle \cdot \frac{dN}{dE} \times J(\alpha_{\text{max}})$$
-
-Der J-Faktor innerhalb eines Raumwinkels \(\Omega\) ist definiert als:
-
-$$J(\Omega) = \int_\Omega d\Omega \int_{\text{l.o.s.}} \rho^2(l, \Omega) \, dl$$
-
-
-% Drei-Schritt-Berechnung
-% Schritt 1: Line-of-Sight Integration
-\begin{verbatim}
-@njit(parallel=True)
-def compute_j_factor_profile(R_array, rho_0, r_s, gamma, s_max, N_s):
-    J_profile = np.empty(len(R_array))
-    for i in prange(len(R_array)):
-        R = R_array[i]
-        s_points = np.linspace(-s_max, s_max, N_s)
-        integrand = np.empty(N_s)
-        for j in range(N_s):
-            r_3d = np.sqrt(s_points[j]**2 + R**2)
-            rho = gnfw_density(r_3d, rho_0, r_s, gamma)
-            integrand[j] = rho**2
-        J_profile[i] = np.trapezoid(integrand, s_points)
-    return J_profile
-\end{verbatim}
-
-% Schritt 2: Winkel-Integration
-Integration über die projizierte Fläche mit Jacobian \(R\):
-\[
-J_{\text{total}} = 2\pi \int_0^{R_{\text{max}}} J(R') \cdot R' \, dR'
-\]
-
-% Schritt 3: Einheitenkonversion
-Von \([M_\odot^2/\text{kpc}^5]\) nach \([\text{GeV}^2/\text{cm}^5]\):
-\[
-J_{[\text{GeV}^2/\text{cm}^5]} = J_{[M_\odot^2/\text{kpc}^5]} \times \frac{(1.115 \times 10^{57})^2}{(3.086 \times 10^{21})^5}
-\]
-
-% Adaptive s_max Strategie und Effizienzoptimierungen
-Adaptive Integration und Parallelisierung reduzieren den Rechenaufwand signifikant. Hotspots der Integration sollten nach Profiling identifiziert und optimiert werden.
-
-% Erwartete Werte und Unsicherheiten
-Literaturwerte, Systematiken und Unsicherheiten werden diskutiert, wobei der innere Slope \(\gamma\) einen dominanten Einfluss hat. Beispiel: \(\log_{10}(J_{0.5°}) = 18.95^{+0.20}_{-0.29}\) entsprechend Evans et al. (2016).
+ [...Parameterannahmen im Code mit entsprechender Literaturgrundlage]

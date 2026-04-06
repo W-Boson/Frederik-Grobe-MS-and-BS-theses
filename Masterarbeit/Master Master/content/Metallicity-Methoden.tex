@@ -551,3 +551,261 @@ auf eine Überschätzung von $\log_{10}J$ durch. Eine sorgfältige methodische B
 der Metallizitätsstruktur ist daher nicht nur für die Bestimmung der Haloparameter selbst, 
 sondern auch für die astrophysikalischen Faktoren in Dunkle-Materie-Suchergebnissen 
 von entscheidender Bedeutung.
+
+
+
+\section{Ergebnisse der Jeans-Analyse: Ursa Minor}
+\label{sec:results_ursa_minor}
+
+Im Folgenden werden die Ergebnisse der Jeans-Modellierung für die
+Zwerggalaxie Ursa Minor diskutiert. Die Analyse wurde für drei
+verschiedene Datensätze -- den experimentellen Datensatz mit
+$N_\mathrm{Sterne} = 959$ sowie zwei Mock-Datensätzen mit jeweils
+$N_\mathrm{Sterne} = 5000$ -- und unter Verwendung von sechs
+verschiedenen Analysemethoden aus zwei Code-Versionen durchgeführt.
+Die freien Parameter des gNFW-Profils (Gl.~\ref{eq:gnfw}),
+$\rho_0$, $r_s$, $\gamma$ und $\beta$, sowie der daraus berechnete
+J-Faktor $\log_{10}(J)$ werden für jede Methode und jeden Datensatz
+verglichen. Tabelle~\ref{tab:ursa_minor_results} fasst die
+zentralen Ergebnisse zusammen.
+
+% ============================================================
+\subsection{Konsistenz der Baseline-Methoden}
+\label{sec:baseline_consistency}
+
+Die Baseline-Methoden beider Code-Versionen -- Baseline\,1 (v1) und
+Baseline\,2 (v2) -- stimmen für alle drei Datensätze auf mindestens
+vier signifikante Stellen überein: Die relativen Abweichungen
+betragen $\Delta\rho_0/\rho_0 < 0.1\,\%$, $\Delta r_s/r_s < 0.1\,\%$
+sowie $|\Delta\gamma| < 10^{-4}$ und $|\Delta\log_{10}J| < 0.002\,\mathrm{dex}$.
+Diese nahezu perfekte Reproduzierbarkeit bestätigt die numerische
+Stabilität beider Implementierungen und validiert die
+Standard-Jeans-Analyse als konsistente Ausgangsbasis für den
+Methodenvergleich.
+
+% ============================================================
+\subsection{Experimentelle Daten (N = 959 Sterne)}
+\label{sec:results_exp}
+
+\subsubsection*{Baseline}
+Die Baseline-Analyse der experimentellen Daten liefert eine innere
+Steigung von $\gamma = 1.22$ und einen ungewöhnlich großen
+Skalenradius von $r_s = 8.46\,\mathrm{kpc}$, bei einer Normierung
+von $\rho_0 \approx 1.2 \times 10^6\,M_\odot\,\mathrm{kpc}^{-3}$.
+Der Wert $\gamma = 1.22 > 1$ übersteigt den klassischen
+NFW-Cusp-Wert ($\gamma = 1$) und ist physikalisch grenzwertig,
+da er auf eine Dichtedivergenz stärker als $\rho \propto r^{-1}$
+im Zentrum hindeutet. Das Zusammenspiel aus sehr kleinem $\rho_0$
+und sehr großem $r_s$ ist ein direktes Symptom der
+$\rho_0$-$r_s$-Entartung (vgl.~Abschn.~\ref{sec:degeneracy_halo}):
+Das Massenintegral $M(r) \approx 4\pi\rho_0 r_s^3 \ln(r/r_s)$
+ist bei festem beobachtbaren $\sigma_p^2(R)$ für viele
+$(\rho_0, r_s)$-Kombinationen nahezu invariant. Der
+resultierrende J-Faktor $\log_{10}(J) = 18.47$ ist konsistent
+mit Literaturwerten für Ursa Minor \cite{GeringerSameth2015}.
+
+\subsubsection*{Weighted-dv-Methode (v1)}
+Die Weighted-dv-Methode liefert für den experimentellen Datensatz
+nahezu identische Parameter wie die Baseline: $\gamma = 1.221$,
+$r_s = 8.477\,\mathrm{kpc}$, $\log_{10}(J) = 18.47$.
+Die Methode verändert den Fit kaum, da die durch Metallizitäts-
+gewichtung modifizierte Geschwindigkeitsdispersion bei der
+vorliegenden Sternanzahl und Metallizitätsverteilung keinen
+signifikanten Einfluss auf die Posteriorverteilung der
+DM-Parameter ausübt.
+
+\subsubsection*{Weighted-logL-Methode (v2)}
+Die Weighted-logL-Methode führt bei den experimentellen Daten zu
+einer deutlichen Parameterverschiebung: $\gamma$ steigt auf
+$1.576$, während der Skalenradius auf $r_s = 3.762\,\mathrm{kpc}$
+abfällt -- eine Reduktion um $\sim 56\,\%$ gegenüber der Baseline.
+Gleichzeitig invertiert $\beta$ von $+0.161$ auf $-0.477$,
+was einen Wechsel von leicht radialer zu stark tangentialer
+Anisotropie bedeutet. Der J-Faktor steigt auf
+$\log_{10}(J) = 18.84$ (+0.38\,dex gegenüber Baseline).
+Diese qualitative Parameteränderung deutet darauf hin, dass die
+Metallizitätsgewichtung in der Likelihood die relative
+Sensitivität des Fits auf verschiedene Radienbereiche verändert
+und damit in eine andere Region des entarteten Parameterraums
+konvergiert. Da beide Lösungen -- Baseline und Weighted-logL --
+ein ähnliches $\sigma_p^2(R)$ reproduzieren können, ist die
+physikalische Interpretation der resultierenden Parameter
+mit Vorsicht zu behandeln.
+
+\subsubsection*{Combined-Likelihood-Methode (v2)}
+Die Combined-Methode liefert $\gamma = 0.591$ und
+$r_s = 0.183\,\mathrm{kpc}$ bei $\rho_0 \approx 8.2 \times
+10^8\,M_\odot\,\mathrm{kpc}^{-3}$. Dieser Parametervektor
+liegt in einem qualitativ anderen Bereich des Parameterraums als
+die Baseline: hohe Normierung, kleiner Skalenradius, mittlerer
+Core-Cusp-Parameter. Das Profil ist damit als intermediate-Profil
+zwischen Core und Cusp zu interpretieren. Der J-Faktor
+$\log_{10}(J) = 18.59$ (+0.12\,dex gegenüber Baseline) bleibt
+im moderaten Bereich, obwohl $\rho_0$ um fast drei Größenordnungen
+größer ist als in der Baseline -- was erneut die kompensatorische
+Wirkung der Parameterentartungen illustriert.
+
+\subsubsection*{Populations-Methode (v1) -- Ausreißer}
+Die Populations-Methode liefert für die experimentellen Daten
+einen J-Faktor von $\log_{10}(J) = 21.07$, also einen Ausreißer
+von $+2.61\,\mathrm{dex}$ gegenüber der Baseline. Dies entspricht
+einer Überschätzung des J-Faktors um den Faktor $\sim 400$.
+Ursache ist die Parameterinstabilität der Einzelpopulationsfits:
+\begin{itemize}
+	\item Population~0 ($[\text{Fe/H}] < -2.33$, $N = 225$
+	Sterne): $\gamma = 6.84$, $r_s = 0.128\,\mathrm{kpc}$
+	\item Population~1 ($[\text{Fe/H}] > -2.33$, $N = 544$
+	Sterne): $\gamma = 8.25$, $r_s = 2.344\,\mathrm{kpc}$
+\end{itemize}
+Die $\gamma$-Werte von $\sim 7$--$8$ sind physikalisch vollständig
+unphysikalisch (für $\gamma \geq 3$ divergiert die eingeschlossene
+Masse bei endlichem Radius, Gl.~\ref{eq:M_gnfw}). Sie
+entstehen durch das Zusammenwirken zweier Effekte: Erstens sind
+die Teilpopulationen mit $N = 225$ und $N = 544$ Sternen zu
+klein für stabile Einzelfits -- nach Chang \&
+Necib~(\citeyear{ChangNecib2021}) sind erst ab
+$N \gtrsim 10^4$ Sternen robuste $\gamma$-Schätzungen möglich.
+Zweitens ist die Prior-Untergrenze für $\gamma$ in dieser
+Implementierung nicht bei $-0.1$, sondern effektiv unbegrenzt
+nach oben, so dass der Fit in unphysikalische Regionen des
+Parameterraums abgleitet. Da der J-Faktor $\propto \rho_0^2$
+skaliert und $\rho_0$ durch die abnormen $\gamma$-Werte
+ebenfalls massiv überschätzt wird, resultiert ein artefaktisch
+erhöhter J-Faktor. Dieses Ergebnis ist als \emph{numerisches
+	Artefakt} und nicht als physikalisch bedeutsames Signal
+zu werten.
+
+% ============================================================
+\subsection{Mock-Datensätze (N = 5000 Sterne)}
+\label{sec:results_mock}
+
+\subsubsection*{Mock 1: Core-Profil ($\gamma_\mathrm{true} \approx 0$)}
+Für den ersten Mock-Datensatz -- einem Core-Profil -- erreichen
+alle Baseline-Methoden $\gamma = -0.1$, was der eingestellten
+Prior-Untergrenze entspricht. Dies belegt, dass auch mit
+$N = 5000$ Sternen der innere Steigungsparameter für ein
+Core-Profil nicht einschränkbar ist: Der Posterior ist flach bis
+zur Grenze und liefert kein statistisch bevorzugtes $\gamma$.
+Dies ist konsistent mit dem Core-Cusp-Problem in der Jeans-
+Modellierung~\cite{ChangNecib2021}. Die Weighted-logL-Methode
+bricht aus diesem Muster aus und liefert $\gamma = 1.14$,
+also fälschlicherweise einen starken Cusp. Dieser systematische
+Bias der Methode auf Core-Datensätzen ist ein Warnsignal:
+Die Metallizitätsgewichtung in der Likelihood scheint das Profil
+systematisch in Richtung cuspidigerer Lösungen zu drängen, was
+bei der Interpretation der Ergebnisse auf echten Daten
+berücksichtigt werden muss.
+
+\subsubsection*{Mock 2: Intermediate-Profil ($\gamma_\mathrm{true} \approx 0$)}
+Der zweite Mock-Datensatz entspricht einem intermediären Profil
+nahe einem Core ($\gamma_\mathrm{true} \approx 0.008$).
+Baseline, Combined und Populations liefern hier konsistent
+$\gamma \approx 0.0$--$0.16$, was qualitativ korrekt ist.
+Die Weighted-dv- und Weighted-logL-Methoden liefern jedoch
+$\gamma \approx 0.63$--$0.63$, also eine systematische
+Überschätzung des Cusps. Bemerkenswert ist die gute Übereinstimmung
+der J-Faktoren aller Methoden für Mock\,2: Sie liegen eng
+beieinander im Bereich $\log_{10}(J) = 18.88$--$18.99$
+($\Delta < 0.12\,\mathrm{dex}$), was darauf hindeutet, dass
+die Entartungen des Parameterraums den J-Faktor für diesen
+Datensatz weniger stark beeinflussen als $\gamma$ selbst.
+
+% ============================================================
+\subsection{Methodenvergleich und Implikationen}
+\label{sec:method_comparison}
+
+Tabelle~\ref{tab:ursa_minor_results} fasst die Fit-Parameter und
+J-Faktoren für alle Methoden und Datensätze zusammen.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Zusammenfassung der gNFW-Fit-Parameter und
+		J-Faktoren für Ursa Minor. Angegeben sind die MAP-Schätzwerte
+		für $\rho_0$, $r_s$, $\gamma$, $\beta$ und
+		$\log_{10}(J/\mathrm{GeV}^2\,\mathrm{cm}^{-5})$.}
+	\label{tab:ursa_minor_results}
+	\setlength{\tabcolsep}{5pt}
+	\begin{tabular}{llccccc}
+		\hline\hline
+		Datensatz & Methode &
+		$\log_{10}(\rho_0)$ & $r_s$ & $\gamma$ & $\beta$ &
+		$\log_{10}(J)$ \\
+		& & $[M_\odot\,\mathrm{kpc}^{-3}]$ & [kpc] & & &
+		$[\mathrm{GeV}^2\,\mathrm{cm}^{-5}]$ \\
+		\hline
+		Exp.\ ($N{=}959$) & Baseline        & 6.08 & 8.46 & 1.22  & $+0.16$ & 18.47 \\
+		& Weighted dv     & 6.08 & 8.48 & 1.22  & $+0.16$ & 18.47 \\
+		& Populations     & 8.76 & 1.70 & 0.78  & $-0.13$ & \textbf{21.07} \\
+		& Weighted logL   & 6.12 & 3.76 & 1.58  & $-0.48$ & 18.84 \\
+		& Combined        & 8.91 & 0.18 & 0.59  & $-0.11$ & 18.59 \\
+		\hline
+		Mock 1 ($N{=}5000$) & Baseline      & 8.22 & 0.82 & $-0.10^*$ & $+0.39$ & 18.15 \\
+		& Weighted dv   & 8.22 & 0.82 & $-0.10^*$ & $+0.39$ & 18.15 \\
+		& Populations   & 8.41 & 0.62 & $-0.07$   & $+0.14$ & 18.32 \\
+		& Weighted logL & 7.03 & 1.72 & 1.14      & $-0.46$ & 18.35 \\
+		& Combined      & 8.36 & 0.55 & 0.02      & $+0.04$ & 18.20 \\
+		\hline
+		Mock 2 ($N{=}5000$) & Baseline      & 8.77 & 0.49 & 0.01 & $-0.49$ & 18.89 \\
+		& Weighted dv   & 8.08 & 1.06 & 0.63 & $-0.49$ & 18.99 \\
+		& Populations   & 8.51 & 0.71 & 0.16 & $-0.14$ & 18.88 \\
+		& Weighted logL & 8.07 & 1.04 & 0.63 & $-0.49$ & 18.94 \\
+		& Combined      & 8.75 & 0.49 & 0.06 & $-0.49$ & 18.90 \\
+		\hline\hline
+	\end{tabular}
+	\\[2pt]
+	\footnotesize{$^*$Prior-Untergrenze erreicht ($\gamma_\mathrm{min} = -0.1$).
+		\textbf{Fett}: Ausreißer (numerisches Artefakt).}
+\end{table}
+
+Aus dem Methodenvergleich lassen sich folgende Schlussfolgerungen
+ziehen:
+
+\begin{enumerate}
+	
+	\item \textbf{Robustheit der Baseline.}
+	Die Standard-Jeans-Analyse ohne Metallizitätsgewichtung ist
+	über beide Code-Versionen hinweg vollständig reproduzierbar und
+	liefert konsistente J-Faktoren. Sie dient als verlässliche
+	Referenzmethode.
+	
+	\item \textbf{Weighted-dv $\approx$ Baseline.}
+	Die Gewichtung der Geschwindigkeitsdispersion mit dem
+	metallizitätsbasierten $dv$-Term verändert die Fit-Parameter
+	für die vorliegenden Datensätze nur marginal. Die Methode
+	fügt in ihrer aktuellen Form keinen wesentlichen Informationsgewinn
+	gegenüber der Baseline hinzu.
+	
+	\item \textbf{Systematischer Bias der Weighted-logL-Methode.}
+	Die Weighted-logL-Methode produziert auf dem Core-Mock-Datensatz
+	fälschlicherweise $\gamma = 1.14$, also eine starke
+	Cusp-Lösung, obwohl das wahre Profil ein Core ist. Dieser
+	systematische Bias muss bei der Interpretation der
+	Ergebnisse auf echten Daten berücksichtigt werden, da die
+	Methode möglicherweise eine intrinsische Präferenz für
+	cuspy Profile besitzt.
+	
+	\item \textbf{Instabilität der Populations-Methode.}
+	Die metallizitätsbasierte Populationstrennung ist auf den
+	experimentellen Daten mit $N = 959$ Sternen instabil: Die
+	resultierenden Teilpopulationen ($N = 225$ und $N = 544$)
+	sind zu klein für stabile Einzelfits, was zu unphysikalischen
+	$\gamma$-Werten und einem artefaktischen J-Faktor-Ausreißer
+	von $+2.61\,\mathrm{dex}$ führt. Auf den Mock-Datensätzen
+	mit $N = 5000$ Sternen verhält sich die Methode deutlich
+	stabiler, was die Mindestanforderung an die Stichprobengröße
+	für die Populations-Methode unterstreicht.
+	
+	\item \textbf{J-Faktor-Unsicherheit.}
+	Die Streuung der J-Faktoren über alle stabilen Methoden
+	(d.h.\ ohne den Populations-Ausreißer) beträgt für die
+	experimentellen Daten $\Delta\log_{10}(J) \leq 0.38\,\mathrm{dex}$
+	und für die Mock-Datensätze $\leq 0.12\,\mathrm{dex}$.
+	Dies entspricht einer Unsicherheit im Signalfluss von bis zu
+	einem Faktor $\sim 2.4$, was innerhalb der typischen
+	systematischen Unsicherheiten von J-Faktor-Bestimmungen in der
+	Literatur liegt~\cite{GeringerSameth2015, ChangNecib2021}.
+	
+\end{enumerate}
+
+
+

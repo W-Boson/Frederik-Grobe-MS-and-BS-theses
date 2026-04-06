@@ -1,68 +1,285 @@
-\section{Einführung: Das Core-Cusp Problem als fundamentale Herausforderung}
+\section{Analyse idealisierter Mockdaten}
 
-\subsection{Theoretische Vorhersagen vs. Beobachtungen}
+\subsection{Methoden und Ergebnisse nach Chang \& Necib (2021)}
+\label{sec:chang_necib}
 
-Das $\Lambda$CDM-Paradigma sagt universell steile Dichtecusps ($\rho \propto r^{-1}$) in den Zentren von Dunkle-Materie-Halos voraus. Diese Navarro-Frenk-White (NFW) Profile entstehen in kollisionslosen N-Körper-Simulationen als Konsequenz hierarchischer Strukturbildung. Jedoch deuten stellardynamische Messungen in Zwerggalaxien auf konstante Dichtekerne hin, was das fundamentale **Core-Cusp Problem** konstituiert.
+Die Analysen dieser Arbeit basieren auf der Studie von \cite{ChangNecib2021}, welche die Einflüsse von durch die Beobachtungsdaten gegebenen Faktoren auf die Genauigkeit und das Verhalten von Ergebnissen einer sphärischen Jeans-Analyse untersucht.\\
+Dafür werden ausschließlich idealisierte kinematische Mock-Daten sphärischer und isotroper Zwerggalaxien verwendet, welche den bereits vorgestellten Struktur-Modellannahmen für DM- und Lichtprofil folgen.
 
-Die Diskrepanz manifestiert sich in der asymptotischen inneren Steigung $\gamma$ des generalisierten NFW-Profils:
+Als Schätzmethode verwenden Chang \& Necib eine unbinnierte
+Gauß-Likelihood~\cite{Strigari2008}:
 \begin{equation}
-\rho_{\text{gNFW}}(r) = \frac{\rho_0}{\left(\frac{r}{r_s}\right)^\gamma \left(1 + \frac{r}{r_s}\right)^{3-\gamma}}
+	\mathcal{L}
+	= \prod_{i=1}^{N_\mathrm{Sterne}}
+	\frac{1}{\sqrt{2\pi}\,\sqrt{\sigma_p^2(R_i)+\Delta_{v_i}^2}}
+	\exp\!\left[
+	-\frac{1}{2}
+	\frac{(v_i - \bar{v})^2}{\sigma_p^2(R_i)+\Delta_{v_i}^2}
+	\right] \,,
+	\label{eq:likelihood}
 \end{equation}
+[...Solange $\Delta_v \ll \sigma_p$, ist eine Verbesserung der
+Messgenauigkeit nicht entscheidend für die Qualität des Fits.]\\
 
-wobei $\gamma = 1$ (NFW-Cusp) versus $\gamma = 0$ (konstanter Core) die zentrale Frage der modernen Galaxienphysik darstellt.
+Die Analyse wird mit dem \textsc{PyMultiNest}-Modul
+(\cite{Buchner2014}), das auf dem Nested-Sampling-Algorithmus
+\textsc{MultiNest} (\cite{Feroz2009}) basiert, durchgeführt.
+Tabelle~\ref{tab:priors_cn} fasst die verwendeten Priorbereiche
+zusammen. Besonders bedeutsam ist der weite Prior auf den inneren
+Steigungsparameter $\gamma \in [-1, 5]$: Die untere Grenze
+bei $-1$ ermöglicht dem Fit das freie Konvergieren bei $\gamma = 0$,
+während Werte $\gamma \geq 3$ physikalisch ausgeschlossen sind,
+da sie zu divergierender eingeschlossener Masse führen
+(vgl.~Gl.~\ref{eq:M_gnfw}). Chang \& Necib verifizieren explizit,
+dass eine Einschränkung des Priors auf $\gamma \in [-1, 3]$ die
+Ergebnisse qualitativ nicht verändert~\cite{ChangNecib2021supp}.
 
-\subsection{Physikalische Lösungsansätze}
+\begin{table}[htbp]
+\centering
+\caption{Priorbereiche der Modellparameter in der
+	Analyse von \cite{ChangNecib2021}. Für alle Parameter
+	werden uniforme Priors innerhalb der angegebenen Grenzen
+	verwendet.}
+\label{tab:priors_cn}
+\begin{tabular}{lc}
+	\hline\hline
+	Parameter & Priorbereich \\
+	\hline
+	$\log_{10}(r_*/\mathrm{kpc})$    & $[-3,\, 3]$ \\
+	$\log_{10}(L/L_\odot)$            & $[-2,\, 5]$ \\
+	$\ln(\rho_0/M_\odot\,\mathrm{kpc}^{-3})$ & $[5,\, 30]$ \\
+	$\ln(r_s/\mathrm{kpc})$           & $[-10,\, 10]$ \\
+	$\bar{v}\;[\mathrm{km\,s^{-1}}]$ & $[-100,\, 100]$ \\
+	$\gamma$                           & $[-1,\, 5]$ \\
+	\hline\hline
+\end{tabular}
+\end{table}
 
-**Baryonische Feedback-Mechanismen:**
-- **Stellar Feedback**: Supernovae-getriebene Gasausflüsse reduzieren gravitatives Potential
-- **Dynamical Friction**: Baryonische Klumpen transferieren Energie an DM
-- **Adiabatic Expansion**: Massenumverteilung führt zu Core-Bildung
+% ============================================================
+\subsection{Mock-Datensätze}
+\label{sec:cn_mock}
 
-**Alternative DM-Physik:**
-- **Self-Interacting Dark Matter (SIDM)**: $\sigma/m \sim 0.1-10$ cm²/g ermöglicht Wärmetransport
-- **Quantendruckeffekte**: Ultraleichte DM ($m \sim 10^{-22}$ eV) erzeugt de Broglie-Kerne
-- **Dissipative DM**: Komplexe Sektoren mit Energieverlustmechanismen
+Chang \& Necib erzeugen synthetische Datensätze mit dem
+Programm \textsc{StarSampler} (\cite{Liu2019}) für vier
+verschiedene Parametersätze des DM-Halos, die in
+Tabelle~\ref{tab:parametersaetze_cn} zusammengefasst sind.
+Die vier Sätze kombinieren zwei Skalenfaktoren
+mit jeweils einem Cusp-Profil ($\gamma = 1$) und einem
+Core-Profil ($\gamma = 0$)~\cite{ChangNecib2021}.
+Für jeden Parametersatz werden jeweils 10 unabhängige
+Realisierungen mit Stichprobengrößen von 20, 100, 1000 und
+10\,000 Sternen erzeugt, was 40 Datensätze pro Parametersatz
+ergibt. Als Standardmessfehler für die Sichtliniengeschwindigkeiten
+wird $\Delta_v = 2\,\mathrm{km\,s^{-1}}$ angenommen, was den
+typischen Messfehlern heutiger Beobachtungen entspricht.
 
-\section{Jeans-Modellierung: Mathematische Grundlagen}
+\begin{table}[htbp]
+\centering
+\caption{Wahre DM-Haloparameter der vier simulierten
+	Datensätze nach \cite{ChangNecib2021}. $M_{200}$ ist die
+	eingeschlossene Masse innerhalb des Virial\-radius $r_{200}$
+	(mittlere Dichte $= 200\,\rho_\mathrm{krit}$);
+	$c_{200} \equiv r_{200}/r_s$; $\sigma_p$ ist die mittlere
+	projizierte Geschwindigkeitsdispersion.}
+\label{tab:parametersaetze_cn}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{clccccc}
+	\hline\hline
+	Satz & Typ &
+	$\rho_0\;[M_\odot\,\mathrm{kpc}^{-3}]$ &
+	$r_s\;[\mathrm{kpc}]$ & $\gamma$ &
+	$M_{200}\;[M_\odot]$ & $\sigma_p\;[\mathrm{km\,s^{-1}}]$ \\
+	\hline
+	I   & Cusp & $6.4\times10^7$ & 1.0 & 1 & $1.9\times10^9$ & 14.6 \\
+	II  & Cusp & $6.4\times10^7$ & 0.2 & 1 & $1.5\times10^7$ & 2.9  \\
+	III & Core & $6.4\times10^7$ & 1.0 & 0 & $1.4\times10^9$ & 9.5  \\
+	IV  & Core & $6.4\times10^7$ & 0.2 & 0 & $1.1\times10^7$ & 1.9  \\
+	\hline\hline
+\end{tabular}
+\end{table}
 
-\subsection{Kollisionslose Boltzmann-Gleichung}
+[...Berechnung Strukturparameter aus Sets]
 
-Ausgangspunkt ist die phasenraumdichte $f(\vec{x}, \vec{v}, t)$ stellarer Tracer:
-\begin{equation}
-\frac{\partial f}{\partial t} + \vec{v} \cdot \frac{\partial f}{\partial \vec{x}} - \frac{\partial \Phi}{\partial \vec{x}} \cdot \frac{\partial f}{\partial \vec{v}} = 0
-\end{equation}
+Der Skalenradius der Sternverteilung wird in allen Fällen auf
+$r_* = r_s$ gesetzt, um die Vergleichbarkeit der Ergebnisse
+zwischen den Parametersätzen zu gewährleisten~\cite{ChangNecib2021}.
+Dieses \emph{Einbettungsverhältnis} -- das Verhältnis von stellarem
+zu DM-Skalenradius -- wird in einem separaten Abschnitt der Studie
+als weiterer Freiheitsgrad untersucht: Eine vollständig in das
+DM-Halo eingebettete Sternverteilung ($r_* \ll r_s$) reduziert
+die Sensitivität des Fits auf die äußeren Regionen des DM-Profils,
+während eine weit ausgedehnte Sternverteilung ($r_* > r_s$) die
+innere Dichte schlechter einschränkt.
 
-Unter Annahme sphärischer Symmetrie und stationärer Verhältnisse folgt durch Momentenentwicklung die fundamentale **Jeans-Gleichung**:
-\begin{equation}
-\frac{1}{\nu}\frac{d(\nu\sigma_r^2)}{dr} + \frac{2\beta(r)}{r}\sigma_r^2 = -\frac{GM(<r)}{r^2}
-\end{equation}
+% ============================================================
+\subsection{Ergebnisse}
+\label{sec:cn_ergebnisse}
 
-mit:
-- $\nu(r)$: stellare Anzahldichte
-- $\sigma_r^2(r)$: radiale Geschwindigkeitsdispersion  
-- $\beta(r) = 1 - \frac{\sigma_\theta^2 + \sigma_\phi^2}{2\sigma_r^2}$: Anisotropieparameter
-- $M(<r)$: eingeschlossene Masse
+\subsubsection{Einfluss der Stichprobengröße}
+\label{sec:cn_nstars}
 
-\subsection{Abel-Transformation für projizierte Observablen}
+Das zentrale Ergebnis der Studie betrifft den Einfluss der
+Stichprobengröße auf die Rekonstruktion des inneren
+Steigungsparameters $\gamma$. Für Parametersatz~I ($\gamma = 1$,
+Cusp) sind die inferierten Dichteprofile für alle Stichprobengrößen
+konsistent mit dem wahren Profil innerhalb der Unsicherheiten
+-- die Virial\-masse $M_{200}$ wird zuverlässig
+rekonstruiert~\cite{ChangNecib2021}.
 
-Da nur projizierte Radien $R$ und Sichtliniengeschwindigkeiten $v_{\text{los}}$ messbar sind, erfordert die Methodik eine Abel-Transformation:
-\begin{equation}
-\sigma_p^2(R)I(R) = 2\int_R^\infty \left(1 - \beta(r)\frac{R^2}{r^2}\right)\nu(r)\sigma_r^2(r)\frac{r dr}{\sqrt{r^2-R^2}}
-\end{equation}
+Für Parametersatz~III ($\gamma = 0$, Core) hingegen ist das
+inferierte Dichteprofil für $N \leq 100$ systematisch zu steil im
+zentralen Bereich ($r \lesssim R_{1/2}$), was einer Bias in
+Richtung Cusp entspricht. Für $N = 1000$ und $N = 10\,000$ ist
+das wahre Profil innerhalb der Unsicherheiten wiederhergestellt
+\cite{ChangNecib2021}. Entscheidend ist jedoch, dass $M_{200}$
+in allen Fällen und Parametersätzen robust rekonstruiert wird:
+Wird das Profil im Inneren überschätzt, so wird es außen kompensiert
+unterschätzt, sodass die eingeschlossene Masse erhalten bleibt.
 
-wobei $I(R)$ das projizierte Helligkeitsprofil und $\sigma_p^2(R)$ die projizierte Geschwindigkeitsdispersion darstellt.
+Abbildung~3 von \cite{ChangNecib2021} zeigt die Posterior-Verteilungen für $\gamma$
+über alle Stichprobengrößen. Das zentrale Ergebnis lautet:
 
-\subsection{Mass-Anisotropy Degeneracy}
+\begin{quote}
+\emph{Für Datensätze mit weniger als $\sim 10\,000$ gemessenen
+	Sternen -- auch für $N = 5000$, wie explizit getestet -- ist
+	der innere Steigungsparameter $\gamma$ im Rahmen der
+	sphärischen Jeans-Modellierung nicht einschränkbar. Die
+	Posterior-Verteilung ist in diesem Regime typischerweise flach
+	über den gesamten Priorbereich.}
+	\end{quote}
+	
+	Zur Überprüfung, ob ein Cusp gegenüber einem Core statistisch
+	bevorzugt wird, berechnen Chang \& Necib den Bayes-Faktor
+	$\mathrm{BF}_{1,0} \equiv P(d\,|\,\gamma=1)/P(d\,|\,\gamma=0)$.
+	Für Parametersatz~I (wahrer Cusp) ergibt sich:
+	\begin{itemize}
+\item Für $N \leq 1000$ Sterne: medianer $\mathrm{BF}_{1,0}
+\approx 1.2$--$1.8$ -- kein statistisch signifikanter
+Nachweis
+\item Für $N = 10\,000$ Sterne: medianer $\mathrm{BF}_{1,0}
+\approx 2.0$ (bis max. 226 in einzelnen Realisierungen) --
+vereinzelt starke bis entscheidende Evidenz
+\end{itemize}
 
-Ein fundamentales Problem der Jeans-Modellierung ist die Entartung zwischen eingeschlossener Masse $M(<r)$ und Geschwindigkeitsanisotropie $\beta(r)$. Diese Entartung entsteht, da beide Parameter die Observable $\sigma_p^2(R)$ in ähnlicher Weise beeinflussen. Chang \& Necib umgehen diese durch Beschränkung auf isotrope Systeme ($\beta = 0$).
+Für Parametersatz~III (wahrer Core) liefert $N = 10\,000$ einen
+medianen Bayes-Faktor $\mathrm{BF}_{0,1} \approx 257$ -- in 7 von
+10 Realisierungen decisiv in Richtung Core~\cite{ChangNecib2021}.
+Wichtig ist, dass über alle Stichprobengrößen und beide
+Parametersätze gilt: Der Bayes-Faktor \emph{zugunsten des
+falschen Modells} überschreitet nie den Schwellenwert von 10,
+was bedeutet, dass die Methode keine falschen Schlussfolgerungen
+über den Core-Cusp-Status zieht.
 
-\section{Methodologie: Systematische Mock-Daten-Analyse}
+\subsubsection{Einfluss von Messfehlern und Sternpositionen}
+
+Der Einfluss der Messgenauigkeit $\Delta_v$ auf die DM-Inferenz
+ist für massereiche Halos ($\sigma_p \gg \Delta_v$) vernachlässigbar,
+da die intrinsische Dispersion den Messfehler dominiert.
+Für kleinmassige Halos (Parametersatz~II/IV,
+$\sigma_p \approx 2$--$3\,\mathrm{km\,s^{-1}}$) kann ein
+erhöhter Messfehler $\Delta_v = 5\,\mathrm{km\,s^{-1}}$ die
+DM-Inferenz jedoch signifikant verschlechtern, insbesondere
+für kleine Stichproben~\cite{ChangNecib2021}.
+
+Die räumliche Auswahl der Sterne hat systematische Auswirkungen:
+Werden nur Sterne aus dem Inneren der Galaxie ($R < R_{1/2}$)
+beobachtet, ist das inferierte Profil im Außenbereich
+schlecht eingeschränkt und kann zu einer Überschätzung der
+Zentraldichte führen. Werden hingegen nur Sterne aus dem
+äußeren Bereich ($R > R_{1/2}$) betrachtet, ist das Profil
+im Zentrum schlecht bestimmt~\cite{ChangNecib2021}. In beiden
+Fällen zeigt die Benchmark-Auswahl (voller Radialbereich)
+stets kleinere Unsicherheiten auf den J-Faktor.
+
+\subsubsection{J-Faktor-Unsicherheiten und Priorabhängigkeit}
+\label{sec:cn_jfaktor}
+
+Die rekonstruierten J-Faktoren weisen für kleine Stichproben
+($N \lesssim 100$) eine Streuung von mehreren Dex auf und
+sind stark priorabhängig. Chang \& Necib demonstrieren explizit,
+dass für kleine Stichprobengrößen ($N \sim 20$) die schmalen
+$\gamma$-Priors der Referenzanalyse von
+\cite{GeringerSameth2015} -- $\gamma \in [0.1, 0.8]$ --
+die Posterior-Unsicherheit des J-Faktors künstlich reduzieren,
+da $\gamma$ in diesem Regime intrinsisch uneinschränkbar ist
+\cite{ChangNecib2021}. Die scheinbar kleinen Fehlerbalken
+der J-Faktoren ultralichtschwacher Zwerggalaxien in der
+Literatur sind daher möglicherweise ein Artefakt der engen
+Priorwahl.
+
+Für die für indirekte Detektion relevanten Systeme leiten
+Chang \& Necib aus den Mock-Analysen (Parametersatz~I--IV)
+folgende J-Faktor-Referenzwerte ab (für einen Integrationswinkel
+von $0.5^\circ$):
+\begin{itemize}
+\item Parametersatz~I ($M_{200} \sim 10^9\,M_\odot$, Cusp):
+$\log_{10}J \approx 19.3\,\mathrm{GeV}^2\,\mathrm{cm}^{-5}$
+\item Parametersatz~III ($M_{200} \sim 10^9\,M_\odot$, Core):
+$\log_{10}J \approx 17.9\,\mathrm{GeV}^2\,\mathrm{cm}^{-5}$
+\end{itemize}
+Die Differenz von $\sim 1.4\,\mathrm{dex}$ zwischen Cusp und
+Core für ansonsten identische Parameter zeigt, wie stark das
+innere Profil die Annihilationssignalstärke beeinflusst
+\cite{ChangNecib2021supp}.
+
+\subsubsection{Parameterentartungen}
+\label{sec:cn_entartung}
+
+Eine wesentliche Erkenntnis betrifft die Parameterentartungen
+im gNFW-Modell: Unterschiedliche Kombinationen von $(\rho_0, r_s,
+\gamma)$ können nahezu identische eingeschlossene Massenprofile
+$M(<r)$ und damit identische Likelihood-Werte liefern -- ein
+direktes Symptom der \emph{Masse-Anisotropie-Entartung} in der
+Jeans-Gleichung. Im Triangle-Plot des Supplementary Materials
+ist zu sehen, dass für $N = 10\,000$ die Parameter nahe an
+den wahren Werten konvergieren, aber dennoch deutliche
+Korrelationen zwischen $(\rho_0, r_s)$ und zwischen $(r_s,
+\gamma)$ bestehen~\cite{ChangNecib2021supp}. Für $N = 100$
+ist die $\gamma$-Posterior quasi-uniform über den gesamten
+Priorbereich. Chang \& Necib zeigen, dass das Fixieren von
+$\rho_0$ auf den wahren Wert eine stärkere Einschränkung
+auf $\gamma$ liefert als das Fixieren von $r_s$, da $\rho_0$
+und $\gamma$ gemeinsam die \emph{innere} Dichte direkt
+kontrollieren, während $r_s$ primär die Verteilung bei
+intermediären Radien beeinflusst.
+
+% ============================================================
+\subsection{Schlussfolgerungen als Ausgangspunkt dieser Arbeit}
+\label{sec:cn_schluss}
+
+Die zentralen Schlussfolgerungen von \cite{ChangNecib2021},
+die als unmittelbarer Ausgangspunkt der vorliegenden Arbeit
+dienen, lassen sich wie folgt zusammenfassen:
+\begin{enumerate}
+\item Die Virialmassse $M_{200}$ ist mit der sphärischen
+Jeans-Methode selbst bei kleinen Stichproben ($N \sim 20$)
+robust einschränkbar.
+\item Der innere Steigungsparameter $\gamma$ ist erst für
+$N \gtrsim 10\,000$ Sterne zuverlässig einschränkbar;
+bei $N \lesssim 1000$ Sternen -- dem aktuellen Stand der
+Beobachtung für klassische Zwerggalaxien -- ist die
+Posterior-Verteilung typischerweise flach.
+\item J-Faktoren aus Jeans-Analysen mit kleinen Stichproben
+sind stark priorabhängig und können die wahren Werte um
+mehrere Dex über- oder unterschätzen.
+\item Ursa Minor, Ursa Major~II und Draco profitieren am
+stärksten von zusätzlichen Sternbeobachtungen.
+\end{enumerate}
+
+Die vorliegende Arbeit setzt an diesem Punkt an: Im ersten
+Schritt werden die Ergebnisse von \cite{ChangNecib2021}
+für Ursa Minor repliziert, dabei werden methodische Lücken
+in der Beschreibung des Vorgehens identifiziert und geschlossen.
+Aufbauend darauf werden neue Analysemethoden entwickelt und
+getestet, die metallizitätsbasierte Populationsanteile der
+Sterne einbeziehen, um den Informationsgehalt der vorhandenen
+Datensätze über die DM-Dichteverteilung zu erhöhen.
+
 
 \subsection{Simulationsrahmen}
 
-Die Studie verwendet **STARSAMPLER** zur Generierung konsistenter Mock-Kataloge mit definierten DM-Parametern:
+Entsprechend der Untersuchungen von Chang\&Necib wird **STARSAMPLER** zur Generierung konsistenter Mock-Kataloge mit definierten DM-Parametern verwendet:\\
 
-**Parameter Sets:**
 \begin{center}
 \begin{tabular}{cccccc}
 \toprule
@@ -75,35 +292,6 @@ IV & $6.4 \times 10^7$ & 0.2 & 0 & $1.1 \times 10^7$ & 1.9 \\
 \bottomrule
 \end{tabular}
 \end{center}
-
-\subsection{Plummer-Sternverteilung}
-
-Stellare Tracer folgen einem 3D-Plummer-Profil:
-\begin{equation}
-\nu(r) = \frac{3L}{4\pi r_*^3}\left(1 + \frac{r^2}{r_*^2}\right)^{-5/2}
-\end{equation}
-
-mit projektiertem Helligkeitsprofil:
-\begin{equation}
-I(R) = \frac{L}{\pi r_*^2}\left(1 + \frac{R^2}{r_*^2}\right)^{-2}
-\end{equation}
-
-\subsection{Likelihood-Konstruktion}
-
-**Unbinned Gaussian Likelihood:**
-\begin{equation}
-\mathcal{L} = \prod_{i=1}^{N_*} \frac{1}{\sqrt{2\pi(\sigma_p^2(R_i) + \Delta v_i^2)}} \exp\left(-\frac{(v_i - \bar{v})^2}{2(\sigma_p^2(R_i) + \Delta v_i^2)}\right)
-\end{equation}
-
-Diese Form berücksichtigt sowohl intrinsische Geschwindigkeitsdispersion als auch Messfehler $\Delta v_i$.
-
-**Binned Likelihood für größere Stichproben:**
-Kombination aus Gauss'scher Likelihood für Dispersionen und Poisson-Likelihood für stellare Counts:
-\begin{equation}
-\mathcal{L}_{\text{binned}} = \mathcal{L}_{\text{Gauss}}(\sigma_{\text{obs}}, \sigma_{\text{model}}, \sigma_{\text{err}}) \times \mathcal{L}_{\text{Poisson}}(\text{counts}, \lambda)
-\end{equation}
-
-\section{Systematische Ergebnisse}
 
 \subsection{Stichprobengrößen-Abhängigkeit}
 
@@ -136,14 +324,8 @@ Bei $\Delta v = \sigma_{\text{int}}$ wird das Signal-zu-Rausch-Verhältnis auf $
 **Physikalische Interpretation:**
 Die degenerierte Performanz innerer Selektion resultiert aus der intrinsischen Korrelation zwischen DM-Parametern. Innere Regionen sind sensitiv auf $\rho_0$ und $\gamma$, aber weniger auf $r_s$, was zu Parameterentartungen führt.
 
-\section{Implikationen für Indirekte Dunkle-Materie-Detektion}
+\subsection{Implikationen für Indirekte Dunkle-Materie-Detektion}
 
-\subsection{Astrophysikalischer J-Faktor}
-
-Der J-Faktor quantifiziert das erwartete Annihilationssignal:
-\begin{equation}
-J(\Delta\Omega) = \int_{\Delta\Omega} d\Omega \int_{\text{los}} ds \, \rho_{\text{DM}}^2(s,\Omega)
-\end{equation}
 
 **Prior-Abhängigkeit der J-Faktor-Unsicherheiten:**
 Chang \& Necib demonstrieren, dass eng gewählte Priors (z.B. Geringer-Sameth et al. 2015: $\gamma \in [0, 1.2]$) zu unrealistisch kleinen Unsicherheiten führen:
@@ -151,7 +333,7 @@ Chang \& Necib demonstrieren, dass eng gewählte Priors (z.B. Geringer-Sameth et
 - **Narrow Priors**: $\Delta\log_{10} J \sim \pm 0.5$ für $N_* = 20$
 - **Wide Priors**: $\Delta\log_{10} J \sim \pm 1-2$ für $N_* = 20$
 
-\subsection{Konsequenzen für Fermi-LAT Limits}
+\paragraph{Konsequenzen für Fermi-LAT Limits}
 
 **Schwächung der Detektionslimits:**
 Erhöhung der J-Faktor-Unsicherheit von 0.4 auf 1.0 für Ursa Major II schwächt DM-Annihilationslimits um Faktoren 5-8 im 10-100 GeV Massenbereich. Dies eliminiert die Spannung mit der Galactic Center Excess Interpretation.
@@ -161,20 +343,19 @@ Erhöhung der J-Faktor-Unsicherheit von 0.4 auf 1.0 für Ursa Major II schwächt
 2. **Draco** ($N_* \sim 300$): Moderater Gewinn durch Stichprobenerweiterung
 3. **Ursa Minor** ($N_* \sim 300$): Ähnlich zu Draco
 
-\section{Systematische Limitationen und Parameterentartungen}
+\subsection{Galaxy Formation Constraints}
 
-\subsection{Fundamentale Entartungen}
+Robuste DM-Profil-Bestimmungen würden fundamentale Erkenntnisse über Baryonic Feedback liefern:
+- **Feedback Efficiency**: Korrelation zwischen $\gamma$ und Sternbildungshistorie
+- **Environmental Effects**: Satellite vs. Field Dwarf Unterschiede
+- **Mass Threshold**: Kritische Halo-Masse für Core-Formation
 
-Die Jeans-Modellierung leidet unter mehrschichtigen Parameterentartungen:
+\subsection{Dark Matter Physics}
 
-**Primäre Entartung**: $(\rho_0, r_s, \gamma)$-Triplett
-Die eingeschlossene Masse $M(<r)$ kann durch verschiedene Kombinationen dieser Parameter reproduziert werden:
-\begin{equation}
-M(<r) = 4\pi G \int_0^r \rho_{\text{gNFW}}(r') r'^2 dr'
-\end{equation}
-
-**Sekundäre Entartung**: Light Profile vs. DM Profile
-Plummer-Parameter $(L, r_*)$ korrelieren mit DM-Parametern durch gemeinsamen Einfluss auf $\sigma_p^2(R)$.
+**Particle Physics Constraints:**
+- **SIDM Cross Sections**: $\gamma$-Messungen → $\sigma/m$-Limits
+- **Sterile Neutrino Masses**: Phase-Space Density Constraints
+- **Axion Masses**: Coherence Length vs. Core Size Relations
 
 \subsection{Prior-Sensitivität als methodologische Schwäche}
 
@@ -191,8 +372,6 @@ Alternative Methoden nutzen höhere Momente der Geschwindigkeitsverteilung zur A
 \subsection{Proper Motion Integration}
 
 Zukünftige Gaia-basierte 3D-Kinematik verspricht direkte $\beta(r)$-Bestimmung und Aufhebung fundamentaler Entartungen. Jedoch erfordern präzise Proper Motions für Ultra-Faint Dwarfs Generationen verbesserter Astrometrie.
-
-\section{Experimentelle Strategien und Zukunftsperspektiven}
 
 \subsection{Optimierte Beobachtungsstrategien}
 
@@ -221,24 +400,6 @@ Optimale Allokation beschränkter Beobachtungszeit erfordert Balance zwischen:
 - **Multi-Object Spectroscopy**: Parallelisierung für effiziente Durchmusterungen
 - **Adaptive Optics**: Improved spatial resolution für zentrale Regionen
 
-\section{Theoretische Implikationen}
-
-\subsection{Galaxy Formation Constraints}
-
-Robuste DM-Profil-Bestimmungen würden fundamentale Erkenntnisse über Baryonic Feedback liefern:
-- **Feedback Efficiency**: Korrelation zwischen $\gamma$ und Sternbildungshistorie
-- **Environmental Effects**: Satellite vs. Field Dwarf Unterschiede
-- **Mass Threshold**: Kritische Halo-Masse für Core-Formation
-
-\subsection{Dark Matter Physics}
-
-**Particle Physics Constraints:**
-- **SIDM Cross Sections**: $\gamma$-Messungen → $\sigma/m$-Limits
-- **Sterile Neutrino Masses**: Phase-Space Density Constraints
-- **Axion Masses**: Coherence Length vs. Core Size Relations
-
-\section{Kritische Bewertung der Methodik}
-
 \subsection{Fundamentale Annahmen}
 
 **Spherical Symmetry**: Reale Zwerggalaxien zeigen signifikante Elliptizitäten ($\epsilon \sim 0.2-0.5$), die systematische Verzerrungen in der Jeans-Modellierung verursachen können.
@@ -255,9 +416,7 @@ Robuste DM-Profil-Bestimmungen würden fundamentale Erkenntnisse über Baryonic 
 
 **Selection Effects**: Magnitude-limited Surveys bevorzugen helle, potentiell untypische stellare Populationen.
 
-\section{Computational Aspects}
-
-\subsection{Numerical Challenges}
+\subsection{Herausforderungen der numerischen Modellierung}
 
 **High-Dimensional Parameter Spaces**: 6-Parameter gNFW Modelle erfordern sophisticated sampling strategies zur effizienten Posterior-Exploration.
 
@@ -265,15 +424,13 @@ Robuste DM-Profil-Bestimmungen würden fundamentale Erkenntnisse über Baryonic 
 
 **Convergence Diagnostics**: Robust convergence assessment kritisch für reliable uncertainty quantification.
 
-\subsection{Algorithmic Developments}
+\subsection{Alternativen in der Modellierung und Algorithmik}
 
 **Nested Sampling**: Chang \& Necib verwenden MultiNest für robuste evidence computation und model comparison.
 
 **Hamiltonian Monte Carlo**: Gradient-based sampling könnte sampling efficiency in high-dimensional spaces verbessern.
 
 **Machine Learning Integration**: Neural network emulators für $\sigma_p^2(R)$ computation könnten computational costs drastisch reduzieren.
-
-\section{Fazit und Ausblick}
 
 Chang \& Necib (2021) demonstrieren fundamentale Limitationen der sphärischen Jeans-Modellierung bei der Rekonstruktion von DM-Dichteprofilen in Zwerggalaxien. Die Studie offenbart eine **Hierarchie von Constraints**:
 

@@ -1,23 +1,12 @@
-\section{Mathematische Grundlagen der Implementierung}
-
-\subsection{Generalisiertes NFW-Dichteprofil}
-
-Die Code-Implementierung basiert auf dem generalisierten NFW-Profil als fundamentaler Parametrisierung der Dunkle-Materie-Verteilung:
-\begin{equation}
-\rho_{\text{gNFW}}(r) = \frac{\rho_0}{\left(\frac{r}{r_s}\right)^\gamma \left(1 + \frac{r}{r_s}\right)^{3-\gamma}}
-\end{equation}
-
-Die numerische Berechnung erfolgt durch die \texttt{gnfw\_density} Funktion mit Numba-Optimierung zur Vermeidung von Python-Overhead bei vektorisierten Operationen. Die Implementierung behandelt kritische Fälle durch numerische Stabilisierung bei $r \to 0$ und $r \to \infty$.
-
 \subsection{Analytische Massenberechnung}
 
 Für die eingeschlossene Masse $M(<r)$ implementiert der Code drei Berechnungsmethoden:
 
 Spezialfälle mit analytischen Lösungen:
-\begin{align}
-M(<r)|_{\gamma=0} &= 4\pi G \rho_0 r_s^3 \left[\ln(1+x) - \frac{r(3r+r_s)}{2(r+r_s)^2}\right] \\
-M(<r)|_{\gamma=1} &= 4\pi G \rho_0 r_s^3 \left[\ln(1+x) - \frac{r}{r+r_s}\right]
-\end{align}
+\begin{equation}
+M(<r)|_{\gamma=0} = 4\pi G \rho_0 r_s^3 \left[\ln(1+x) - \frac{r(3r+r_s)}{2(r+r_s)^2}\right] \\
+M(<r)|_{\gamma=1} = 4\pi G \rho_0 r_s^3 \left[\ln(1+x) - \frac{r}{r+r_s}\right]
+\end{equation}
 
 Allgemeine Lösung via hypergeometrische Funktion:
 \begin{equation}
@@ -82,11 +71,11 @@ Systemische Geschwindigkeit: Der Code setzt die mittlere Geschwindigkeit $\bar{v
 \subsection{Binned Hybrid-Likelihood}
 
 Für größere Datensätze ($N_* > 50$) kombiniert der Code Gauss'sche und Poisson-Likelihoods:
-\begin{align}
-\mathcal{L}_{\text{total}} &= \mathcal{L}_{\text{Gauss}} \times \mathcal{L}_{\text{Poisson}} \\
-\ln\mathcal{L}_{\text{Gauss}} &= -\frac{1}{2}\sum_j \left[\frac{(\sigma_{\text{obs},j} - \sigma_{\text{model},j})^2}{\sigma_{\text{err},j}^2} + \ln(2\pi\sigma_{\text{err},j}^2)\right] \\
-\ln\mathcal{L}_{\text{Poisson}} &= \sum_j \left[n_j \ln\lambda_j - \lambda_j - \ln\Gamma(n_j + 1)\right]
-\end{align}
+\begin{equation}
+\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{Gauss}} \times \mathcal{L}_{\text{Poisson}} \\
+\ln\mathcal{L}_{\text{Gauss}} = -\frac{1}{2}\sum_j \left[\frac{(\sigma_{\text{obs},j} - \sigma_{\text{model},j})^2}{\sigma_{\text{err},j}^2} + \ln(2\pi\sigma_{\text{err},j}^2)\right] \\
+\ln\mathcal{L}_{\text{Poisson}} = \sum_j \left[n_j \ln\lambda_j - \lambda_j - \ln\Gamma(n_j + 1)\right]
+\end{equation}
 
 Die erwarteten Counts pro Bin berechnen sich aus der normierten Plummer-Verteilung:
 \begin{equation}
@@ -97,10 +86,10 @@ wobei $A_j = 2\pi r_j \Delta r_j$ die Ringfläche des j-ten Bins darstellt.
 \subsection{Parameter-Transformation und Bounds}
 
 Der Optimierungsalgorithmus arbeitet im Log-Parameterraum zur Gewährleistung physikalischer Positivität:
-\begin{align}
-\theta_{\text{log}} &= (\log_{10}\rho_0, \log_{10}r_s) \\
-\theta_{\text{phys}} &= (10^{\log_{10}\rho_0}, 10^{\log_{10}r_s})
-\end{align}
+\begin{equation}
+\theta_{\text{log}} = (\log_{10}\rho_0, \log_{10}r_s) \\
+\theta_{\text{phys}} = (10^{\log_{10}\rho_0}, 10^{\log_{10}r_s})
+\end{equation}
 
 Die Funktionen \texttt{to\_physical\_space} und \texttt{get\_log\_bounds} handhaben die bidirektionale Transformation zwischen physikalischen und Log-Parametern.
 
@@ -127,10 +116,10 @@ Diese Strategie kombiniert die Robustheit globaler Suche mit der Präzision grad
 
 Likelihood-Regularisierung:
 Die Implementierung stabilisiert numerische Instabilitäten durch:
-\begin{align}
-\sigma_{\text{err}} &\leftarrow \max(\sigma_{\text{err}}, 10^{-3}) \\
-\lambda_j &\leftarrow \max(\lambda_j, 10^{-10})
-\end{align}
+\begin{equation}
+\sigma_{\text{err}} \leftarrow \max(\sigma_{\text{err}}, 10^{-3}) \\
+\lambda_j \leftarrow \max(\lambda_j, 10^{-10})
+\end{equation}
 
 Validitätsprüfung:
 Bins werden nur berücksichtigt wenn:
@@ -165,10 +154,10 @@ Coarse Phase: $10 \times 10$ Gitter für globale Minimumlokalisation
 Fine Phase: $20 \times 20$ Gitter um identifiziertes Minimum
 
 Die Refinement-Region wird dynamisch bestimmt:
-\begin{align}
-\rho_{0,\text{fine}} &\in [\rho_{0,\text{best}} - \Delta\rho_0, \rho_{0,\text{best}} + \Delta\rho_0] \\
-r_{s,\text{fine}} &\in [r_{s,\text{best}} - \Delta r_s, r_{s,\text{best}} + \Delta r_s]
-\end{align}
+\begin{equation}
+\rho_{0,\text{fine}} \in [\rho_{0,\text{best}} - \Delta\rho_0, \rho_{0,\text{best}} + \Delta\rho_0] \\
+r_{s,\text{fine}} \in [r_{s,\text{best}} - \Delta r_s, r_{s,\text{best}} + \Delta r_s]
+\end{equation}
 
 wobei $\Delta\rho_0 = (\rho_{0,\text{max}} - \rho_{0,\text{min}})/n_{\text{fine}}$.
 
@@ -197,16 +186,16 @@ Präcomputation: Die Geschwindigkeitsdispersionen $\sigma_r^2(r)$ und $\sigma_t^
 Die \texttt{fit\_mock\_sample} Funktion implementiert umfassende Validierung durch Vergleich von True- und Fit-Parametern:
 
 Faktor-Analyse:
-\begin{align}
-f_{\text{ratio}} &= \frac{\sigma_{\text{fit}}}{\sigma_{\text{true}}} \\
-\Delta\sigma &= \sigma_{\text{fit}} - \sigma_{\text{true}}
-\end{align}
+\begin{equation}
+f_{\text{ratio}} = \frac{\sigma_{\text{fit}}}{\sigma_{\text{true}}} \\
+\Delta\sigma = \sigma_{\text{fit}} - \sigma_{\text{true}}
+\end{equation}
 
 Likelihood-Komparison:
-\begin{align}
-\mathcal{L}_{\text{true}} &= \mathcal{L}(\rho_{0,\text{true}}, r_{s,\text{true}}) \\
-\mathcal{L}_{\text{fit}} &= \mathcal{L}(\rho_{0,\text{fit}}, r_{s,\text{fit}})
-\end{align}
+\begin{equation}
+\mathcal{L}_{\text{true}} = \mathcal{L}(\rho_{0,\text{true}}, r_{s,\text{true}}) \\
+\mathcal{L}_{\text{fit}} = \mathcal{L}(\rho_{0,\text{fit}}, r_{s,\text{fit}})
+\end{equation}
 
 Die Implementierung generiert automatisch diagnostische Plots zur visuellen Validierung der Konvergenz und Parameterrekonstruktion.
 
@@ -238,16 +227,16 @@ Die Implementierung minimiert Speicherallokation durch:
 \subsection{Numerische Stabilität}
 
 Singularitätsvermeidung:
-\begin{align}
-x &= \max(r/r_s, 10^{-9}) \quad \text{(Division by zero)} \\
-\sqrt{r^2 - R^2} &\rightarrow \sqrt{\max(r^2 - R^2, \epsilon^2)} \quad \text{(Abel transform)}
-\end{align}
+\begin{equation}
+x = \max(r/r_s, 10^{-9}) \quad \text{(Division by zero)} \\
+\sqrt{r^2 - R^2} \rightarrow \sqrt{\max(r^2 - R^2, \epsilon^2)} \quad \text{(Abel transform)}
+\end{equation}
 
 Overflow-Protection:
 Der Code implementiert Checks für finite Werte nach jeder kritischen Berechnung:
 
 if res.success and np.all(np.isfinite(res.x)):
-    # Proceed with analysis
+     Proceed with analysis
 else:
     print(f" Fit {i+1} fehlgeschlagen")
 
@@ -265,11 +254,6 @@ Diese Strategie balanciert statistische Genauigkeit gegen Robustheit bei kleinen
 \subsection{CutoffNormalize Colormap}
 
 Die benutzerdefinierte Normalisierungsklasse implementiert gesättigte Darstellung für Heatmaps:
-
-class CutoffNormalize(colors.Normalize):
-    def __call__(self, value, clip=None):
-        normalized = super().__call__(value, clip)
-        return np.where(normalized >= self.cutoff, 1.0, normalized)
 
 Cutoff-Bestimmung: Dynamischer Schwellwert bei $5/6$ des Maximalwertes zur optimalen Kontrastdarstellung.
 
