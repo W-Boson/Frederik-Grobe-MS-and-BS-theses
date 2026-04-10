@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (MiKTeX 25.4) (format=lualatex 2025.12.3)  6 APR 2026 16:02
+This is LuaHBTeX, Version 1.22.0 (MiKTeX 25.4) (format=lualatex 2025.12.3)  10 APR 2026 09:35
  system commands enabled.
 **thesis.tex
 (./thesis.tex
@@ -1351,21 +1351,6 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'polyglossia' package.
  (./thesis.aux
 
-LaTeX Warning: Label `eq:jfactor' multiply defined.
-
-
-LaTeX Warning: Label `eq:jeans' multiply defined.
-
-
-LaTeX Warning: Label `eq:plummer3d' multiply defined.
-
-
-LaTeX Warning: Label `eq:plummer2d' multiply defined.
-
-
-LaTeX Warning: Label `eq:gnfw' multiply defined.
-
-
 LaTeX Warning: Label `eq:jeans' multiply defined.
 
 
@@ -1686,9 +1671,7 @@ Package tocbasic Info: character protrusion at toc deactivated on input line 20
 \openout4 = thesis.toc
 
 
-[3]
-
-[4] (./content/motivation.tex
+[3] (./content/motivation.tex
 Underfull \hbox (badness 10000) in paragraph at lines 4--7
 
  []
@@ -1927,6 +1910,9 @@ Underfull \hbox (badness 10000) in paragraph at lines 39--40
 
 [9]
 
+LaTeX Warning: Reference `eq:M_gnfw' on page 10 undefined on input line 94.
+
+
 LaTeX Warning: Citation 'ChangNecib2021' on page 10 undefined on input line 132
 .
 
@@ -2135,214 +2121,178 @@ LaTeX Warning: Citation 'Simon2019' on page 16 undefined on input line 174.
 
 ) (./content/jeans-modelling-analysis.tex
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 16 undefined on input line 11.
+LaTeX Warning: Citation 'ChangNecib2021' on page 16 undefined on input line 6.
 
+
+Underfull \hbox (badness 10000) in paragraph at lines 6--7
+
+ []
+
+
+Overfull \hbox (10.0625pt too wide) in paragraph at lines 8--10
+\TU/lmr/m/n/10.95 scher und iso-tro-per Zwerg-ga-la-xie, wel-che den be-reits vo
+r-ge-stell-ten Struktur-Modellannahmen
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 8--10
+
+ []
 
 
 
 [16]
 
-LaTeX Warning: Citation 'Navarro1997' on page 17 undefined on input line 29.
+LaTeX Warning: Citation 'Liu2019' on page 17 undefined on input line 11.
 
 
-LaTeX Warning: Citation 'Flores1994' on page 17 undefined on input line 34.
+LaTeX Warning: Citation 'Liu2019' on page 17 undefined on input line 35.
 
 
-LaTeX Warning: Citation 'Moore1994' on page 17 undefined on input line 34.
+LaTeX Warning: Citation 'King1966' on page 17 undefined on input line 38.
+
+! Undefined control sequence.
+l.42 \citealt
+             {Osipkov1979, Merritt1985}) erlaubt einen parametrisierten
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 49.
+LaTeX Warning: Citation 'Hernquist1990' on page 17 undefined on input line 46.
+
+
+LaTeX Warning: Citation 'Zhao1996' on page 17 undefined on input line 46.
+
+
+LaTeX Warning: Citation 'StrigariFrenkWhite2017' on page 17 undefined on input 
+line 48.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 55.
 
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 53.
+LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 64.
 
 
 
-Overfull \hbox (23.76839pt too wide) in paragraph at lines 63--67
-\TU/lmr/m/n/10.95 Die sphä-ri-sche Jeans-Modellierung ba-siert auf dem kol-li-s
-i-ons-lo-sen Boltzmann-Gleichungssystem.
+LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 64.
+
+
+
+Underfull \hbox (badness 5711) in paragraph at lines 64--64
+[][]|\TU/lmr/m/n/10 Wah-re DM-Haloparameter der vier si-mu-lier-ten Da-ten-sät-
+ze nach
  []
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 76.
+LaTeX Warning: Citation 'Buchner2014' on page 17 undefined on input line 90.
+
+
+LaTeX Warning: Citation 'Feroz2009' on page 17 undefined on input line 90.
+
+
+LaTeX Warning: Reference `eq:M_gnfw' on page 17 undefined on input line 92.
+
+
+LaTeX Warning: Citation 'ChangNecib2021supp' on page 17 undefined on input line
+ 92.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 98.
 
 
 
-LaTeX Warning: Citation 'BinneyMamon1982' on page 17 undefined on input line 89
-.
+LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 98.
 
-
-Overfull \hbox (35.66748pt too wide) in paragraph at lines 85--90
-\TU/lmr/m/n/10.95 wird Gl. ([]8.3[]) mit-tels der Abel-Transformation auf die Si
-cht-li-nie pro-ji-ziert [[]]: 
- []
 
 
 
 [17]
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 18 undefined on input line 102
+LaTeX Warning: Citation 'ChangNecib2021' on page 18 undefined on input line 116
 .
 
 
-LaTeX Warning: Citation 'Navarro1997' on page 18 undefined on input line 107.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 18 undefined on input line 117
+LaTeX Warning: Citation 'ChangNecib2021' on page 18 undefined on input line 134
 .
-
-
-LaTeX Warning: Citation 'Plummer1911' on page 18 undefined on input line 134.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 18 undefined on input line 152
-.
-
-
-LaTeX Warning: Citation 'Strigari2008' on page 18 undefined on input line 157.
-
-
-Overfull \hbox (27.81613pt too wide) in paragraph at lines 156--158
-\TU/lmr/m/n/10.95 Als Schätz-me-tho-de ver-wen-den Chang & Ne-cib ei-ne un-bin-
-nier-te Gauß-Likelihood [[]]: 
- []
 
 
 
 [18]
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 172
+LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 141
 .
 
 
-LaTeX Warning: Citation 'Buchner2014' on page 19 undefined on input line 180.
+LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 146
+.
 
 
-LaTeX Warning: Citation 'Feroz2009' on page 19 undefined on input line 181.
+LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 173
+.
 
 
-LaTeX Warning: Citation 'ChangNecib2021supp' on page 19 undefined on input line
- 190.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 197
+LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 189
 .
 
 
 LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 197
-.
-
-
-LaTeX Warning: Citation 'Liu2019' on page 19 undefined on input line 218.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 225
 .
 
 
 
 [19]
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 240
+LaTeX Warning: Citation 'GeringerSameth2015' on page 20 undefined on input line
+ 209.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 212
 .
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 240
-.
+LaTeX Warning: Citation 'ChangNecib2021supp' on page 20 undefined on input line
+ 230.
 
 
-Underfull \hbox (badness 5711) in paragraph at lines 240--240
-[][]|\TU/lmr/m/n/10 Wah-re DM-Haloparameter der vier si-mu-lier-ten Da-ten-sät-
-ze nach
- []
+LaTeX Warning: Citation 'ChangNecib2021supp' on page 20 undefined on input line
+ 244.
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 260
-.
-
-
-Overfull \hbox (33.4682pt too wide) in paragraph at lines 258--268
-\TU/lmr/m/n/10.95 gleich-bar-keit der Er-geb-nis-se zwi-schen den Pa-ra-me-ter-s
-ät-zen zu ge-währ-leis-ten [[]].
- []
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 282
-.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 289
-.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 294
+LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 257
 .
 
 
 
 [20]
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 21 undefined on input line 321
+LaTeX Warning: Citation 'ChangNecib2021' on page 21 undefined on input line 277
 .
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 21 undefined on input line 337
-.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 21 undefined on input line 345
-.
-
-
-LaTeX Warning: Citation 'GeringerSameth2015' on page 21 undefined on input line
- 357.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 21 undefined on input line 360
-.
-
-
-
-[21]
-
-LaTeX Warning: Citation 'ChangNecib2021supp' on page 22 undefined on input line
- 378.
-
-
-LaTeX Warning: Citation 'ChangNecib2021supp' on page 22 undefined on input line
- 392.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 22 undefined on input line 405
-.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 22 undefined on input line 425
-.
-
-
-
-[22]
-Underfull \hbox (badness 10000) in paragraph at lines 436--437
+Underfull \hbox (badness 10000) in paragraph at lines 296--297
 
  []
 
 
 
-[23]
-Overfull \hbox (8.2057pt too wide) in paragraph at lines 493--495
+[21]
+Overfull \hbox (8.2057pt too wide) in paragraph at lines 359--361
 \TU/lmr/m/n/10.95 der J-Faktor-Unsicherheit von 0.4 auf 1.0 für Ur-sa Ma-jor II
  schwächt DM-Annihilationslimits
  []
 
 
 
-[24]
+[22]
 
-[25]) (./content/Likelihood.tex
+[23]
 
-[26]) (./content/code-analysis-jeans.tex
+[24]) (./content/Likelihood.tex) (./content/code-analysis-jeans.tex
 Overfull \hbox (26.18079pt too wide) detected at line 9
 [][][]\TU/latinmodern-math.otf(1)/m/n/10.95 𝑀(< 𝑟)|[] = 4𝜋𝐺𝜌[]
 𝑟[] [] [] 𝑀(< 𝑟)|[] = 4𝜋𝐺𝜌[]𝑟[] []
@@ -2354,15 +2304,15 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 
 
-[27]
+[25]
+
+[26]
 Overfull \hbox (180.5668pt too wide) detected at line 78
 [][][]\TU/latinmodern-math.otf(1)/m/n/10.95 ℒ[] = ℒ[] × ℒ[][]  [] ℒ[] 
 = −[] [] [] []  [] ℒ[] = [] []
  []
 
 
-
-[28]
 Overfull \hbox (149.43317pt too wide) detected at line 106
 \TU/latinmodern-math.otf(1)/m/n/10.95 𝑟𝑒𝑠 = 𝑑𝑖𝑓𝑓𝑒𝑟
 𝑒𝑛𝑡𝑖𝑎𝑙[]𝑣𝑜𝑙𝑢𝑡𝑖𝑜𝑛(𝑛𝑒𝑔𝐿[]
@@ -2373,7 +2323,7 @@ Overfull \hbox (149.43317pt too wide) detected at line 106
 
 
 
-[29]
+[27]
 Overfull \hbox (552.48926pt too wide) detected at line 141
 \TU/latinmodern-math.otf(1)/m/n/10.95 𝑠𝑖𝑔𝑚𝑎[]𝑟𝑖𝑑 = 
 𝑛𝑝.𝑒𝑚𝑝𝑡𝑦((𝑙𝑒𝑛(𝑟ℎ𝑜0[]𝑟𝑖𝑑), 𝑙
@@ -2388,7 +2338,9 @@ Overfull \hbox (552.48926pt too wide) detected at line 141
 
 
 
-[30]
+[28]
+
+[29]
 Overfull \hbox (82.72961pt too wide) in paragraph at lines 220--224
 \TU/lmr/m/n/10.95 Die Im-ple-men-tie-rung mi-ni-miert Spei-cher-al-lo-ka-ti-on 
 durch: - Pre-allocated Ar-rays: \TU/lmtt/m/n/10.95 np.empty(r_proj.shape)
@@ -2402,15 +2354,12 @@ Overfull \hbox (22.04382pt too wide) detected at line 233
 
 
 
-[31]
+[30]) (./content/starsampler.tex) (./content/Optimierung.tex)
+(./content/Performance.tex
 
-[32]) (./content/starsampler.tex) (./content/Optimierung.tex)
-(./content/Performance.tex) (./content/sigmalosfehler.tex
+[31]) (./content/sigmalosfehler.tex
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
-
-
-[33]
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
@@ -2487,11 +2436,9 @@ Missing character: There is no ✗ (U+2717) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✗ (U+2717) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✗ (U+2717) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✗ (U+2717) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 
 
-[34
+[32
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
@@ -2524,42 +2471,49 @@ Missing character: There is no ✗ (U+2717) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✗ (U+2717) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✗ (U+2717) in font [lmroman10-regular]:+tlig;!
-Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
-]) (./content/Modellalternativen.tex
-Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+]
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
-) (./content/Eddington-Versuch.tex
+) (./content/Modellalternativen.tex
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
 
-[35
-Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
-]) (./content/Anisotropie.tex
 
-[36]
+[33
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+]) (./content/Eddington-Versuch.tex) (./content/Anisotropie.tex
+
+[34]
 Overfull \hbox (12.9006pt too wide) in paragraph at lines 70--70
 []\TU/lmtt/m/n/10.95 def compute_sigma_r_with_anisotropy(r_array, rho_0, r_s, ga
 mma, r_pl, r_a):[] 
  []
 
 
+
+[35]
 Overfull \hbox (1.68112pt too wide) in paragraph at lines 73--77
 []\TU/lmr/m/n/10.95 Die Be-stim-mung von $\TU/latinmodern-math.otf(1)/m/n/10.95
  𝛽(𝑟)$ \TU/lmr/m/n/10.95 aus Be-ob-ach-tun-gen ist no-to-risch schwie-rig:
  1. Mass-Anisotropy
  []
 
+) (./content/Ursa-Minor-Analyse.tex
 
+[36]) (./content/Bandzusammen.tex
 
-[37]) (./content/Ursa-Minor-Analyse.tex) (./content/Bandzusammen.tex
-
-[38]
-
-[39]
+[37]
 Overfull \hbox (5.42596pt too wide) in paragraph at lines 52--70
  [][] 
  []
 
 
+
+[38]
+
+[39]
 
 [40]
 
@@ -2568,10 +2522,6 @@ Overfull \hbox (5.42596pt too wide) in paragraph at lines 52--70
 [42]
 
 [43]
-
-[44]
-
-[45]
 Overfull \hbox (17.72966pt too wide) in paragraph at lines 430--446
 \TU/lmr/m/n/10.95 Daten (mit di-rekt be-stimm-ten $\TU/latinmodern-math.otf(1)/
 m/n/10.95 [[]]$\TU/lmr/m/n/10.95 -Werten) und MMFS-Daten (mit $\TU/latinmodern-
@@ -2580,9 +2530,11 @@ math.otf(1)/m/n/10.95 𝛴[]$\TU/lmr/m/n/10.95 -Äquivalentbreiten,
 
 
 
-[46]
+[44]
 
-[47]
+[45]
+
+[46]
 Overfull \hbox (12.09457pt too wide) in paragraph at lines 593--601
 []\TU/lmr/m/n/10.95 Bred-dels & Hel-mi (2013, A&A 558, A35) fin-den mit-tels nic
 ht-parametrischer Schwarzschild-
@@ -2590,25 +2542,25 @@ ht-parametrischer Schwarzschild-
 
 
 
+[47]
+
 [48]
-
-[49]
-
-[50]
 Overfull \hbox (62.85686pt too wide) in paragraph at lines 764--827
  [][] 
  []
 
+) (./content/MockData.tex
 
-
-[51]) (./content/MockData.tex
+[49]
 Overfull \hbox (74.79936pt too wide) in paragraph at lines 5--8
 \TU/lmr/m/n/10.95 Die Ge-ne-rie-rung syn-the-ti-scher Stern-da-ten er-folgt mit Sam-pling aus der 6D-Phasenraumverteilungsfunktion
  []
 
 
 
-[52]
+[50]
+
+[51]
 Overfull \hbox (18.40425pt too wide) in paragraph at lines 89--93
 \TU/lmr/m/n/10.95 zu-sam-men. Das Sam-pling der sphä-ri-schen Ra-di-en er-folgt
  mit-tels der \TU/lmr/m/it/10.95 In-ver-sen Transformations-
@@ -2616,7 +2568,7 @@ Overfull \hbox (18.40425pt too wide) in paragraph at lines 89--93
 
 
 
-[53]
+[52]
 Overfull \hbox (66.08125pt too wide) in paragraph at lines 172--179
 \TU/latinmodern-math.otf(1)/m/n/10.95 𝑣[]$\TU/lmr/m/n/10.95 , $\TU/latinmode
 rn-math.otf(1)/m/n/10.95 𝛿𝑣[]$\TU/lmr/m/n/10.95 , $\TU/latinmodern-math.o
@@ -2627,35 +2579,33 @@ lmtt/m/n/10.95 export_mock_to_keck_format()
 
 
 
+[53]
+
 [54]
-
-[55]
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
+) (./content/Metallicity-Methoden.tex
 
-
-[56]) (./content/Metallicity-Methoden.tex
-
-[57
+[55
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 ]
 
+[56]
+
+[57]
+
 [58]
 
 [59]
-
-[60]
 
 LaTeX Warning: Command \r invalid in math mode on input line 267.
 
 
 
-[61]
-
-[62]
+[60]
 Overfull \hbox (44.90805pt too wide) detected at line 372
 [][][][] \TU/latinmodern-math.otf(1)/b/n/10.95 ℒ[](𝜌[], 𝑟[], 𝛾, 
 𝛽[], 𝛽[]) = [] [] ℒ[](𝜎[](𝑅[]; 𝜌[], 𝑟[], 𝛾, 𝑟[], 
@@ -2664,9 +2614,9 @@ Overfull \hbox (44.90805pt too wide) detected at line 372
 
 
 
-[63]
+[61]
 
-[64]
+[62]
 Overfull \hbox (187.6221pt too wide) in paragraph at lines 466--476
 \TU/lmtt/m/n/10.95 = shared_result\TU/lmr/m/n/10.95 ), wäh-rend der nach-fol-ge
 n-de Code ei-ne ver-schach-tel-te Struk-tur \TU/lmtt/m/n/10.95 full_results['com
@@ -2675,31 +2625,34 @@ bined_results']['rho0']
 
 
 
-[65]
+[63]
 
-[66]
+[64]
 
-LaTeX Warning: Reference `sec:degeneracy_halo' on page 67 undefined on input li
+LaTeX Warning: Reference `sec:degeneracy_halo' on page 65 undefined on input li
 ne 600.
 
 
-LaTeX Warning: Citation 'GeringerSameth2015' on page 67 undefined on input line
+LaTeX Warning: Citation 'GeringerSameth2015' on page 65 undefined on input line
  605.
 
 
 
-[67]
+[65]
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 68 undefined on input line 666
+LaTeX Warning: Reference `eq:M_gnfw' on page 66 undefined on input line 662.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 66 undefined on input line 666
 .
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 68 undefined on input line 690
+LaTeX Warning: Citation 'ChangNecib2021' on page 66 undefined on input line 690
 .
 
 
 
-[68]
+[66]
 Overfull \hbox (3.41508pt too wide) in paragraph at lines 728--755
  [][] 
  []
@@ -2712,19 +2665,19 @@ r/m/n/10.95 Die Weighted-logL-Methode
 
 
 
-[69]
+[67]
 
-LaTeX Warning: Citation 'GeringerSameth2015' on page 70 undefined on input line
+LaTeX Warning: Citation 'GeringerSameth2015' on page 68 undefined on input line
  806.
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 70 undefined on input line 806
+LaTeX Warning: Citation 'ChangNecib2021' on page 68 undefined on input line 806
 .
 
 ) (./content/diskussion.tex)
 
-[70] (./content/eid_versicherung.tex
-<unterschrift.png, id=793, 146.04562pt x 43.66313pt>
+[68] (./content/eid_versicherung.tex
+<unterschrift.png, id=745, 146.04562pt x 43.66313pt>
 File: unterschrift.png Graphic file (type png)
 <use unterschrift.png>
 Package luatex.def Info: unterschrift.png  used on input line 19.
@@ -2745,7 +2698,7 @@ Package luatex.def Info: unterschrift.png  used on input line 38.
 (luatex.def)             Requested size: 113.81102pt x 34.0271pt.
 )
 
-[71
+[69
 
 
 <./unterschrift.png>] (./thesis.aux)
@@ -2753,17 +2706,25 @@ Package luatex.def Info: unterschrift.png  used on input line 38.
 LaTeX2e <2025-06-01>
 L3 programming layer <2020/03/25>
  ***********
-Package rerunfilecheck Info: File `thesis.aux' has not changed.
-(rerunfilecheck)             Checksum: 5CBB21CC0723E54A0AD93B929E86195B;92319.
 
+
+Package rerunfilecheck Warning: File `thesis.aux' has changed. Rerun.
+
+Package rerunfilecheck Info: Checksums for `thesis.aux':
+(rerunfilecheck)             Before: C51622A75CD0B3DC44849EFAD1911E16;84416
+(rerunfilecheck)             After:  0AFB192F82B54329C59ABE8D055C6CC1;84737.
 
 LaTeX Warning: There were undefined references.
 
 
 LaTeX Warning: There were multiply-defined labels.
 
-Package rerunfilecheck Info: File `thesis.toc' has not changed.
-(rerunfilecheck)             Checksum: 9C5EBBC442E7DA49FD8E4A64A62571A7;11863.
+
+Package rerunfilecheck Warning: File `thesis.toc' has changed. Rerun.
+
+Package rerunfilecheck Info: Checksums for `thesis.toc':
+(rerunfilecheck)             Before: 47422D0AB6B8102D50E329B3B1369AA7;10873
+(rerunfilecheck)             After:  8D6BED7790788E053A96555E3C6397D9;10873.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                thesis
@@ -2775,15 +2736,15 @@ Package logreq Info: Writing requests to 'thesis.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 38932 strings out of 470209
- 100000,2373549 words of node,token memory allocated
- 1696 words of node memory still in use:
+ 38893 strings out of 470209
+ 125007,1977958 words of node,token memory allocated
+ 1624 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 2 margin_ke
-rn, 5 glyph, 256 attribute, 78 glue_spec, 256 attribute_list, 1 write nodes
-   avail lists: 1:3,2:903,3:519,4:251,5:619,6:120,7:9091,8:168,9:801,10:29,11:10
-02,12:2
- 66162 multiletter control sequences out of 65536+600000
- 107 fonts using 33686639 bytes
+rn, 5 glyph, 238 attribute, 78 glue_spec, 238 attribute_list, 1 write nodes
+   avail lists: 1:5,2:967,3:530,4:245,5:637,6:126,7:10201,8:168,9:753,10:29,11:1
+137,12:2
+ 66145 multiletter control sequences out of 65536+600000
+ 107 fonts using 33686367 bytes
  113i,13n,104p,10919b,2892s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman9-
 bold.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/
@@ -2805,9 +2766,9 @@ th/latinmodern-math.otf><c:/users/micro/appdata/local/programs/miktex/fonts/open
 type/public/lm/lmroman12-regular.otf><c:/users/micro/appdata/local/programs/mikt
 ex/fonts/opentype/public/lm/lmsans10-bold.otf><c:/users/micro/appdata/local/prog
 rams/miktex/fonts/opentype/public/lm/lmroman12-bold.otf>
-Output written on thesis.pdf (76 pages, 598798 bytes).
+Output written on thesis.pdf (73 pages, 582391 bytes).
 
-PDF statistics: 1238 PDF objects out of 1440 (max. 8388607)
- 361 named destinations out of 1000 (max. 131072)
- 849 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1159 PDF objects out of 1200 (max. 8388607)
+ 339 named destinations out of 1000 (max. 131072)
+ 769 words of extra memory for PDF output out of 10000 (max. 100000000)
 

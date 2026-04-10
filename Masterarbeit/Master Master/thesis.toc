@@ -26,97 +26,87 @@
 \contentsline {subsection}{\numberline {6.2}Sternentstehungsgeschichten und chemische Eigenschaften}{15}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Gezeitenentwicklung und Gültigkeit der Gleichgewichtsannahme}{16}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}J-Faktor Berechnung}{16}{subsection.6.4}%
-\contentsline {section}{\numberline {7}Methodologie: Systematische Mock-Daten-Analyse}{16}{section.7}%
+\contentsline {section}{\numberline {7}Analyse idealisierter Mockdaten}{16}{section.7}%
 \contentsline {subsection}{\numberline {7.1}Methoden und Ergebnisse nach Chang \& Necib (2021)}{16}{subsection.7.1}%
-\contentsline {section}{\numberline {8}Grundlage: Methoden und Ergebnisse nach Chang \& Necib (2021)}{16}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Wissenschaftliche Motivation}{17}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Methodik der Jeans-Modellierung}{17}{subsection.8.2}%
-\contentsline {subsubsection}{\numberline {8.2.1}Das Jeans-Gleichungssystem}{17}{subsubsection.8.2.1}%
-\contentsline {subsubsection}{\numberline {8.2.2}DM-Dichteprofil: gNFW}{18}{subsubsection.8.2.2}%
-\contentsline {subsubsection}{\numberline {8.2.3}Lichtkurven-Modell: Plummer-Profil}{18}{subsubsection.8.2.3}%
-\contentsline {subsubsection}{\numberline {8.2.4}Likelihood-Funktion}{19}{subsubsection.8.2.4}%
-\contentsline {subsubsection}{\numberline {8.2.5}Prioren}{19}{subsubsection.8.2.5}%
-\contentsline {subsection}{\numberline {8.3}Mock-Datensätze}{19}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}Ergebnisse}{20}{subsection.8.4}%
-\contentsline {subsubsection}{\numberline {8.4.1}Einfluss der Stichprobengröße}{20}{subsubsection.8.4.1}%
-\contentsline {subsubsection}{\numberline {8.4.2}Einfluss von Messfehlern und Sternpositionen}{21}{subsubsection.8.4.2}%
-\contentsline {subsubsection}{\numberline {8.4.3}J-Faktor-Unsicherheiten und Priorabhängigkeit}{21}{subsubsection.8.4.3}%
-\contentsline {subsubsection}{\numberline {8.4.4}Parameterentartungen}{22}{subsubsection.8.4.4}%
-\contentsline {subsection}{\numberline {8.5}Schlussfolgerungen als Ausgangspunkt dieser Arbeit}{22}{subsection.8.5}%
-\contentsline {subsection}{\numberline {8.6}Simulationsrahmen}{23}{subsection.8.6}%
-\contentsline {subsection}{\numberline {8.7}Stichprobengrößen-Abhängigkeit}{23}{subsection.8.7}%
-\contentsline {subsection}{\numberline {8.8}Geschwindigkeitsmessfehler-Einfluss}{23}{subsection.8.8}%
-\contentsline {subsection}{\numberline {8.9}Räumliche Selektion und Informationsgehalt}{23}{subsection.8.9}%
-\contentsline {subsection}{\numberline {8.10}Implikationen für Indirekte Dunkle-Materie-Detektion}{24}{subsection.8.10}%
-\contentsline {paragraph}{\nonumberline Konsequenzen für Fermi-LAT Limits}{24}{paragraph*.39}%
-\contentsline {subsection}{\numberline {8.11}Galaxy Formation Constraints}{24}{subsection.8.11}%
-\contentsline {subsection}{\numberline {8.12}Dark Matter Physics}{24}{subsection.8.12}%
-\contentsline {subsection}{\numberline {8.13}Prior-Sensitivität als methodologische Schwäche}{24}{subsection.8.13}%
-\contentsline {section}{\numberline {9}Vergleich mit alternativen Ansätzen}{24}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Higher-Order Moments}{24}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Proper Motion Integration}{25}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}Optimierte Beobachtungsstrategien}{25}{subsection.9.3}%
-\contentsline {subsection}{\numberline {9.4}Multi-Wavelength Synergien}{25}{subsection.9.4}%
-\contentsline {subsection}{\numberline {9.5}Technologische Entwicklungen}{25}{subsection.9.5}%
-\contentsline {subsection}{\numberline {9.6}Fundamentale Annahmen}{25}{subsection.9.6}%
-\contentsline {subsection}{\numberline {9.7}Systematische Unsicherheiten}{25}{subsection.9.7}%
-\contentsline {subsection}{\numberline {9.8}Herausforderungen der numerischen Modellierung}{26}{subsection.9.8}%
-\contentsline {subsection}{\numberline {9.9}Alternativen in der Modellierung und Algorithmik}{26}{subsection.9.9}%
-\contentsline {section}{\numberline {10}Likelihood}{27}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Analytische Massenberechnung}{27}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Plummer-Stellarverteilung}{27}{subsection.10.2}%
-\contentsline {section}{\numberline {11}Jeans-Gleichung und Abel-Transformation}{28}{section.11}%
-\contentsline {subsection}{\numberline {11.1}Sichtlinien-Geschwindigkeitsdispersion}{28}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Vektorisierung und Caching}{28}{subsection.11.2}%
-\contentsline {section}{\numberline {12}Likelihood-Konstruktion und Optimierung}{28}{section.12}%
-\contentsline {subsection}{\numberline {12.1}Unbinned Maximum-Likelihood}{28}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}Binned Hybrid-Likelihood}{29}{subsection.12.2}%
-\contentsline {subsection}{\numberline {12.3}Parameter-Transformation und Bounds}{29}{subsection.12.3}%
-\contentsline {section}{\numberline {13}Optimierungsstrategien}{29}{section.13}%
-\contentsline {subsection}{\numberline {13.1}Differential Evolution mit Local Refinement}{29}{subsection.13.1}%
-\contentsline {subsection}{\numberline {13.2}Numerische Stabilisierung}{30}{subsection.13.2}%
-\contentsline {section}{\numberline {14}Heatmap-Generierung und Parameter-Exploration}{30}{section.14}%
-\contentsline {subsection}{\numberline {14.1}Interpolationsbasierte Beschleunigung}{30}{subsection.14.1}%
-\contentsline {subsection}{\numberline {14.2}Adaptive Refinement}{30}{subsection.14.2}%
-\contentsline {section}{\numberline {15}Mock-Daten-Generierung und Validierung}{30}{section.15}%
-\contentsline {subsection}{\numberline {15.1}STARSAMPLER Integration}{30}{subsection.15.1}%
-\contentsline {subsection}{\numberline {15.2}Diagnostische Analyse}{31}{subsection.15.2}%
-\contentsline {section}{\numberline {16}Numerische Effizienz und Optimierungen}{31}{section.16}%
-\contentsline {subsection}{\numberline {16.1}Cache-Strategien}{31}{subsection.16.1}%
-\contentsline {subsection}{\numberline {16.2}Numba-Optimierung}{31}{subsection.16.2}%
-\contentsline {subsection}{\numberline {16.3}Memory-Management}{31}{subsection.16.3}%
-\contentsline {section}{\numberline {17}Robustheitsmechanismen}{32}{section.17}%
-\contentsline {subsection}{\numberline {17.1}Numerische Stabilität}{32}{subsection.17.1}%
-\contentsline {subsection}{\numberline {17.2}Adaptive Binning}{32}{subsection.17.2}%
-\contentsline {section}{\numberline {18}Erweiterte Analysefunktionen}{32}{section.18}%
-\contentsline {subsection}{\numberline {18.1}CutoffNormalize Colormap}{32}{subsection.18.1}%
-\contentsline {subsection}{\numberline {18.2}Multiprocessing Integration}{32}{subsection.18.2}%
-\contentsline {section}{\numberline {19}Fazit und Erweiterungsmöglichkeiten}{32}{section.19}%
-\contentsline {section}{\numberline {20}StarSampler}{33}{section.20}%
-\contentsline {section}{\numberline {21}Optimierungsmethoden}{33}{section.21}%
-\contentsline {section}{\numberline {22}Performance-Optimierung}{33}{section.22}%
-\contentsline {section}{\numberline {23}Modellierungsalternativen: Plummer und SFW}{35}{section.23}%
-\contentsline {section}{\numberline {24}Eddington-Inversion als Alternativverfahren}{35}{section.24}%
-\contentsline {section}{\numberline {25}Analyse der Sternendaten der dSph Ursa Minor}{38}{section.25}%
-\contentsline {section}{\numberline {26}Varianten der Analyse experimenteller Daten}{39}{section.26}%
-\contentsline {section}{\numberline {27}Betrachtete Galaxien}{39}{section.27}%
-\contentsline {section}{\numberline {28}Mock-Daten}{52}{section.28}%
-\contentsline {section}{\numberline {29}Erzeugung synthetischer Galaxiedaten}{52}{section.29}%
-\contentsline {subsection}{\numberline {29.1}Empirischer Mock-Generator}{53}{subsection.29.1}%
-\contentsline {subsubsection}{\numberline {29.1.1}Räumliche Verteilung: Plummer-Profil}{53}{subsubsection.29.1.1}%
-\contentsline {subsubsection}{\numberline {29.1.2}Kinematisches Modell mit Anisotropie}{54}{subsubsection.29.1.2}%
-\contentsline {subsubsection}{\numberline {29.1.3}Metallizitäts- und Fehlermodell}{54}{subsubsection.29.1.3}%
-\contentsline {subsubsection}{\numberline {29.1.4}Ausgabeformat und Zwei-Populationen-Erweiterung}{55}{subsubsection.29.1.4}%
-\contentsline {subsection}{\numberline {29.2}Analytische Verteilungsfunktions-Modelle}{55}{subsection.29.2}%
-\contentsline {subsubsection}{\numberline {29.2.1}Generalisiertes NFW-Potential}{55}{subsubsection.29.2.1}%
-\contentsline {subsubsection}{\numberline {29.2.2}Isotrope Power-Law-Verteilungsfunktion}{56}{subsubsection.29.2.2}%
-\contentsline {subsubsection}{\numberline {29.2.3}Aktionsintegral-Verteilungsfunktion}{56}{subsubsection.29.2.3}%
-\contentsline {subsubsection}{\numberline {29.2.4}Zwei-Komponenten-DF}{56}{subsubsection.29.2.4}%
-\contentsline {subsection}{\numberline {29.3}Vergleich der Ansätze}{57}{subsection.29.3}%
-\contentsline {section}{\numberline {30}Ergebnisse der Jeans-Analyse: Ursa Minor}{66}{section.30}%
-\contentsline {subsection}{\numberline {30.1}Konsistenz der Baseline-Methoden}{66}{subsection.30.1}%
-\contentsline {subsection}{\numberline {30.2}Experimentelle Daten (N = 959 Sterne)}{67}{subsection.30.2}%
-\contentsline {subsection}{\numberline {30.3}Mock-Datensätze (N = 5000 Sterne)}{68}{subsection.30.3}%
-\contentsline {subsection}{\numberline {30.4}Methodenvergleich und Implikationen}{69}{subsection.30.4}%
-\contentsline {section}{\numberline {31}Diskussion}{70}{section.31}%
+\contentsline {subsubsection}{\numberline {7.1.1}Einfluss der Stichprobengröße}{18}{subsubsection.7.1.1}%
+\contentsline {subsubsection}{\numberline {7.1.2}Einfluss von Messfehlern und Sternpositionen}{19}{subsubsection.7.1.2}%
+\contentsline {subsubsection}{\numberline {7.1.3}J-Faktor-Unsicherheiten und Priorabhängigkeit}{20}{subsubsection.7.1.3}%
+\contentsline {subsubsection}{\numberline {7.1.4}Parameterentartungen}{20}{subsubsection.7.1.4}%
+\contentsline {subsection}{\numberline {7.2}Schlussfolgerungen als Ausgangspunkt dieser Arbeit}{20}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Simulationsrahmen}{21}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Stichprobengrößen-Abhängigkeit}{21}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Geschwindigkeitsmessfehler-Einfluss}{21}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Räumliche Selektion und Informationsgehalt}{22}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Implikationen für Indirekte Dunkle-Materie-Detektion}{22}{subsection.7.7}%
+\contentsline {paragraph}{\nonumberline Konsequenzen für Fermi-LAT Limits}{22}{paragraph*.39}%
+\contentsline {subsection}{\numberline {7.8}Galaxy Formation Constraints}{22}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Dark Matter Physics}{22}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}Prior-Sensitivität als methodologische Schwäche}{23}{subsection.7.10}%
+\contentsline {section}{\numberline {8}Vergleich mit alternativen Ansätzen}{23}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Higher-Order Moments}{23}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Proper Motion Integration}{23}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Optimierte Beobachtungsstrategien}{23}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Multi-Wavelength Synergien}{23}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Technologische Entwicklungen}{23}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Fundamentale Annahmen}{24}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Systematische Unsicherheiten}{24}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Herausforderungen der numerischen Modellierung}{24}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Alternativen in der Modellierung und Algorithmik}{24}{subsection.8.9}%
+\contentsline {section}{\numberline {9}Likelihood}{25}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Analytische Massenberechnung}{25}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Plummer-Stellarverteilung}{26}{subsection.9.2}%
+\contentsline {section}{\numberline {10}Jeans-Gleichung und Abel-Transformation}{26}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Sichtlinien-Geschwindigkeitsdispersion}{26}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Vektorisierung und Caching}{26}{subsection.10.2}%
+\contentsline {section}{\numberline {11}Likelihood-Konstruktion und Optimierung}{27}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Unbinned Maximum-Likelihood}{27}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Binned Hybrid-Likelihood}{27}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Parameter-Transformation und Bounds}{27}{subsection.11.3}%
+\contentsline {section}{\numberline {12}Optimierungsstrategien}{28}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Differential Evolution mit Local Refinement}{28}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Numerische Stabilisierung}{28}{subsection.12.2}%
+\contentsline {section}{\numberline {13}Heatmap-Generierung und Parameter-Exploration}{28}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Interpolationsbasierte Beschleunigung}{28}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Adaptive Refinement}{29}{subsection.13.2}%
+\contentsline {section}{\numberline {14}Mock-Daten-Generierung und Validierung}{29}{section.14}%
+\contentsline {subsection}{\numberline {14.1}STARSAMPLER Integration}{29}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Diagnostische Analyse}{29}{subsection.14.2}%
+\contentsline {section}{\numberline {15}Numerische Effizienz und Optimierungen}{29}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Cache-Strategien}{29}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Numba-Optimierung}{30}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Memory-Management}{30}{subsection.15.3}%
+\contentsline {section}{\numberline {16}Robustheitsmechanismen}{30}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Numerische Stabilität}{30}{subsection.16.1}%
+\contentsline {subsection}{\numberline {16.2}Adaptive Binning}{30}{subsection.16.2}%
+\contentsline {section}{\numberline {17}Erweiterte Analysefunktionen}{30}{section.17}%
+\contentsline {subsection}{\numberline {17.1}CutoffNormalize Colormap}{30}{subsection.17.1}%
+\contentsline {subsection}{\numberline {17.2}Multiprocessing Integration}{31}{subsection.17.2}%
+\contentsline {section}{\numberline {18}Fazit und Erweiterungsmöglichkeiten}{31}{section.18}%
+\contentsline {section}{\numberline {19}StarSampler}{31}{section.19}%
+\contentsline {section}{\numberline {20}Optimierungsmethoden}{31}{section.20}%
+\contentsline {section}{\numberline {21}Performance-Optimierung}{32}{section.21}%
+\contentsline {section}{\numberline {22}Modellierungsalternativen: Plummer und SFW}{33}{section.22}%
+\contentsline {section}{\numberline {23}Eddington-Inversion als Alternativverfahren}{34}{section.23}%
+\contentsline {section}{\numberline {24}Analyse der Sternendaten der dSph Ursa Minor}{36}{section.24}%
+\contentsline {section}{\numberline {25}Varianten der Analyse experimenteller Daten}{37}{section.25}%
+\contentsline {section}{\numberline {26}Betrachtete Galaxien}{38}{section.26}%
+\contentsline {section}{\numberline {27}Mock-Daten}{50}{section.27}%
+\contentsline {section}{\numberline {28}Erzeugung synthetischer Galaxiedaten}{51}{section.28}%
+\contentsline {subsection}{\numberline {28.1}Empirischer Mock-Generator}{51}{subsection.28.1}%
+\contentsline {subsubsection}{\numberline {28.1.1}Räumliche Verteilung: Plummer-Profil}{51}{subsubsection.28.1.1}%
+\contentsline {subsubsection}{\numberline {28.1.2}Kinematisches Modell mit Anisotropie}{52}{subsubsection.28.1.2}%
+\contentsline {subsubsection}{\numberline {28.1.3}Metallizitäts- und Fehlermodell}{53}{subsubsection.28.1.3}%
+\contentsline {subsubsection}{\numberline {28.1.4}Ausgabeformat und Zwei-Populationen-Erweiterung}{53}{subsubsection.28.1.4}%
+\contentsline {subsection}{\numberline {28.2}Analytische Verteilungsfunktions-Modelle}{53}{subsection.28.2}%
+\contentsline {subsubsection}{\numberline {28.2.1}Generalisiertes NFW-Potential}{53}{subsubsection.28.2.1}%
+\contentsline {subsubsection}{\numberline {28.2.2}Isotrope Power-Law-Verteilungsfunktion}{54}{subsubsection.28.2.2}%
+\contentsline {subsubsection}{\numberline {28.2.3}Aktionsintegral-Verteilungsfunktion}{54}{subsubsection.28.2.3}%
+\contentsline {subsubsection}{\numberline {28.2.4}Zwei-Komponenten-DF}{55}{subsubsection.28.2.4}%
+\contentsline {subsection}{\numberline {28.3}Vergleich der Ansätze}{55}{subsection.28.3}%
+\contentsline {section}{\numberline {29}Ergebnisse der Jeans-Analyse: Ursa Minor}{65}{section.29}%
+\contentsline {subsection}{\numberline {29.1}Konsistenz der Baseline-Methoden}{65}{subsection.29.1}%
+\contentsline {subsection}{\numberline {29.2}Experimentelle Daten (N = 959 Sterne)}{65}{subsection.29.2}%
+\contentsline {subsection}{\numberline {29.3}Mock-Datensätze (N = 5000 Sterne)}{66}{subsection.29.3}%
+\contentsline {subsection}{\numberline {29.4}Methodenvergleich und Implikationen}{67}{subsection.29.4}%
+\contentsline {section}{\numberline {30}Diskussion}{68}{section.30}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

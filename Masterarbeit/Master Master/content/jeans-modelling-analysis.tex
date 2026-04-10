@@ -3,37 +3,93 @@
 \subsection{Methoden und Ergebnisse nach Chang \& Necib (2021)}
 \label{sec:chang_necib}
 
-Die Analysen dieser Arbeit basieren auf der Studie von \cite{ChangNecib2021}, welche die Einflüsse von durch die Beobachtungsdaten gegebenen Faktoren auf die Genauigkeit und das Verhalten von Ergebnissen einer sphärischen Jeans-Analyse untersucht.\\
-Dafür werden ausschließlich idealisierte kinematische Mock-Daten sphärischer und isotroper Zwerggalaxien verwendet, welche den bereits vorgestellten Struktur-Modellannahmen für DM- und Lichtprofil folgen.
+Die Analysen dieser Arbeit gehen von der Studie von \cite{ChangNecib2021} aus, welche die Einflüsse von durch die Beobachtungsdaten gegebenen Faktoren auf die Genauigkeit und das Verhalten von Ergebnissen einer sphärischen Jeans-Analyse untersucht.\\
 
-Als Schätzmethode verwenden Chang \& Necib eine unbinnierte
-Gauß-Likelihood~\cite{Strigari2008}:
-\begin{equation}
-	\mathcal{L}
-	= \prod_{i=1}^{N_\mathrm{Sterne}}
-	\frac{1}{\sqrt{2\pi}\,\sqrt{\sigma_p^2(R_i)+\Delta_{v_i}^2}}
-	\exp\!\left[
-	-\frac{1}{2}
-	\frac{(v_i - \bar{v})^2}{\sigma_p^2(R_i)+\Delta_{v_i}^2}
-	\right] \,,
-	\label{eq:likelihood}
-\end{equation}
-[...Solange $\Delta_v \ll \sigma_p$, ist eine Verbesserung der
-Messgenauigkeit nicht entscheidend für die Qualität des Fits.]\\
+Die Studie verwendet dafür ausschließlich idealisierte kinematische Mock-Daten sphärischer und isotroper Zwerggalaxie, welche den bereits vorgestellten Struktur-Modellannahmen für DM- und Lichtprofil folgen.\\
+Chang \& Necib verwenden die in \ref{eq:likelihood_single} erläuterte ungebinnte Likelihood mit einem konstanten Messfehler von $\Delta_v = 2\,\mathrm{km\,s^{-1}}\,.$\\
 
-Die Analyse wird mit dem \textsc{PyMultiNest}-Modul
-(\cite{Buchner2014}), das auf dem Nested-Sampling-Algorithmus
-\textsc{MultiNest} (\cite{Feroz2009}) basiert, durchgeführt.
-Tabelle~\ref{tab:priors_cn} fasst die verwendeten Priorbereiche
-zusammen. Besonders bedeutsam ist der weite Prior auf den inneren
-Steigungsparameter $\gamma \in [-1, 5]$: Die untere Grenze
-bei $-1$ ermöglicht dem Fit das freie Konvergieren bei $\gamma = 0$,
-während Werte $\gamma \geq 3$ physikalisch ausgeschlossen sind,
-da sie zu divergierender eingeschlossener Masse führen
-(vgl.~Gl.~\ref{eq:M_gnfw}). Chang \& Necib verifizieren explizit,
-dass eine Einschränkung des Priors auf $\gamma \in [-1, 3]$ die
-Ergebnisse qualitativ nicht verändert~\cite{ChangNecib2021supp}.
+Die Mock-Datensätze wurden mit dem Programm \textsc{StarSampler} (\cite{Liu2019}) erstellt, welches verschiedene vor erstellte sowie selbst konstruierte Verteilungsmodelle unterstützt.
+Das Programm generiert zufällige Stichproben aus einer beliebigen,
+nutzerdefinierten stationären Verteilungsfunktion, die die
+Wahrscheinlichkeitsdichte stellarer Koordinaten im
+sechsdimensionalen Phasenraum beschreibt. Für kugelsymmetrische
+Systeme -- wie die hier betrachteten Zwerggalaxien -- hängt die
+DF von Radius~$r$, Radialgeschwindigkeit~$v_r$ und
+Tangentialgeschwindigkeit~$v_t$ ab; die Sterne werden dabei als
+dynamisch vernachlässigbare Tracerpopulation im
+DM-dominierten Potential behandelt. \textsc{StarSampler} bietet
+zwei Sampling-Verfahren: Beim \emph{Rejection Sampling} werden Kandidaten
+aus einer Vorschlagsverteilung -- standardmäßig eine Uniformverteilung
+gleich dem globalen Maximum der DF -- gezogen und nach dem
+Akzeptanz-Rejektions-Kriterium angenommen oder verworfen. Das
+Verfahren liefert exakte Stichproben, kann jedoch bei scharf
+gepeakten DFs sehr ineffizient werden. Beim \emph{Importance
+	Sampling} wird zunächst eine Stufenfunktion $q_3(\mathbf{x})$ als
+Näherung der DF auf einem $N_\mathrm{step}$-stufigen Gitter
+konstruiert; aus $M = r_f \cdot N$ Vorschlagspunkten werden
+anschließend $N$ Punkte proportional zu den Gewichten
+$w_i = p(\mathbf{x}_i)/q_3(\mathbf{x}_i)$ mit Zurücklegen
+resampelt. Das Verfahren ist deutlich schneller, führt aber zu
+zusätzlichem Stichprobenrauschen, das mit wachsendem $N$ und
+$N_\mathrm{step}$ abnimmt und für $N \gtrsim 10^4$
+vernachlässigbar ist \cite{Liu2019}.
 
+Das Paket enthält drei vordefinierte Modelle. Das
+\emph{King-Modell} \cite{King1966} beschreibt ein isotropes,
+selbstgravitierendes System mit exponentiellem Abschneiden der
+isothermen Kugel und ist vor allem für Kugelsternhaufen geeignet.
+Das \emph{Osipkov-Merritt-Zhao-Modell} (OM-Zhao,
+\citealt{Osipkov1979, Merritt1985}) erlaubt einen parametrisierten
+Übergang von isotroper Geschwindigkeitsdispersion im Zentrum zu
+radial anisotroper Dispersion bei großen Radien; Sterne und
+DM-Halo folgen dabei je einem verallgemeinerten Hernquist/Zhao-Profil
+\cite{Hernquist1990, Zhao1996}, wobei das Gravitationspotential
+vom DM-Halo dominiert wird. Das \emph{Strigari-Frenk-White-Modell}
+(SFW, \cite{StrigariFrenkWhite2017}) bietet die größte
+Flexibilität durch eine separierbare DF der Form
+$f(E,J) = h(E)\,g(J)$, die eine breite Palette von
+Energieverteilungen und Anisotropieprofilen abdeckt und
+ursprünglich zur Modellierung von Zwerggalaxien im Kontext der
+$\Lambda$CDM-Kosmologie entwickelt wurde.
+
+Betrachtet wurde die Kombination zweier Skalenfaktoren mit jeweils einem Cusp- ($\gamma = 1$) und einem Core-Profil ($\gamma = 0$)~\cite{ChangNecib2021} (s. Tabelle~\ref{tab:parametersaetze_cn}), für die jeweils 10 Realisierungen mit 20, 100, 1000 und 10\,000 Sternen erzeugt wurden, womit sich insgesamt 40 Datensätze pro Parameterset ergeben.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Wahre DM-Haloparameter der vier simulierten
+		Datensätze nach \cite{ChangNecib2021}. $M_{200}$ ist die
+		eingeschlossene Masse innerhalb des Virial\-radius $r_{200}$
+		(mittlere Dichte $= 200\,\rho_\mathrm{krit}$);
+		$c_{200} \equiv r_{200}/r_s$; $\sigma_p$ ist die mittlere
+		projizierte Geschwindigkeitsdispersion.}
+	\label{tab:parametersaetze_cn}
+	\setlength{\tabcolsep}{6pt}
+	\begin{tabular}{clccccc}
+		\hline\hline
+		Satz & Typ &
+		$\rho_0\;[M_\odot\,\mathrm{kpc}^{-3}]$ &
+		$r_s\;[\mathrm{kpc}]$ & $\gamma$ &
+		$M_{200}\;[M_\odot]$ & $\sigma_p\;[\mathrm{km\,s^{-1}}]$ \\
+		\hline
+		I   & Cusp & $6.4\times10^7$ & 1.0 & 1 & $1.9\times10^9$ & 14.6 \\
+		II  & Cusp & $6.4\times10^7$ & 0.2 & 1 & $1.5\times10^7$ & 2.9  \\
+		III & Core & $6.4\times10^7$ & 1.0 & 0 & $1.4\times10^9$ & 9.5  \\
+		IV  & Core & $6.4\times10^7$ & 0.2 & 0 & $1.1\times10^7$ & 1.9  \\
+		\hline\hline
+	\end{tabular}
+\end{table}
+
+[...Berechnung Strukturparameter aus Sets]
+
+
+
+
+
+
+
+Ihre Analyse wurde mit einem \textsc{PyMultiNest}-Modul (\cite{Buchner2014}) unter Verwendung eines Nested-Sampling-Algorithmus \textsc{MultiNest} (\cite{Feroz2009}) durchgeführt.
+Tabelle~\ref{tab:priors_cn} fasst die verwendeten Priorbereiche zusammen. Besonders bedeutsam ist der weite Prior auf den inneren Steigungsparameter $\gamma \in [-1, 5]$: Die untere Grenze
+bei $-1$ ermöglicht dem Fit das freie Konvergieren bei $\gamma = 0$, während Werte $\gamma \geq 3$ und $\gamma \le 0$ physikalisch ausgeschlossen sind, da sie zu divergierender eingeschlossener Masse führen (vgl.~Gl.~\ref{eq:M_gnfw}). Chang \& Necib begründen dies mit Untersuchungen zur Einschränkung des Priors auf $\gamma \in [-1, 3]\,,$ welche zu keinen qualitativen Änderungen der Ergebnisse geführt haben sollen~\cite{ChangNecib2021supp}.
 \begin{table}[htbp]
 \centering
 \caption{Priorbereiche der Modellparameter in der
@@ -55,54 +111,9 @@ Ergebnisse qualitativ nicht verändert~\cite{ChangNecib2021supp}.
 \end{tabular}
 \end{table}
 
-% ============================================================
-\subsection{Mock-Datensätze}
-\label{sec:cn_mock}
 
-Chang \& Necib erzeugen synthetische Datensätze mit dem
-Programm \textsc{StarSampler} (\cite{Liu2019}) für vier
-verschiedene Parametersätze des DM-Halos, die in
-Tabelle~\ref{tab:parametersaetze_cn} zusammengefasst sind.
-Die vier Sätze kombinieren zwei Skalenfaktoren
-mit jeweils einem Cusp-Profil ($\gamma = 1$) und einem
-Core-Profil ($\gamma = 0$)~\cite{ChangNecib2021}.
-Für jeden Parametersatz werden jeweils 10 unabhängige
-Realisierungen mit Stichprobengrößen von 20, 100, 1000 und
-10\,000 Sternen erzeugt, was 40 Datensätze pro Parametersatz
-ergibt. Als Standardmessfehler für die Sichtliniengeschwindigkeiten
-wird $\Delta_v = 2\,\mathrm{km\,s^{-1}}$ angenommen, was den
-typischen Messfehlern heutiger Beobachtungen entspricht.
 
-\begin{table}[htbp]
-\centering
-\caption{Wahre DM-Haloparameter der vier simulierten
-	Datensätze nach \cite{ChangNecib2021}. $M_{200}$ ist die
-	eingeschlossene Masse innerhalb des Virial\-radius $r_{200}$
-	(mittlere Dichte $= 200\,\rho_\mathrm{krit}$);
-	$c_{200} \equiv r_{200}/r_s$; $\sigma_p$ ist die mittlere
-	projizierte Geschwindigkeitsdispersion.}
-\label{tab:parametersaetze_cn}
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{clccccc}
-	\hline\hline
-	Satz & Typ &
-	$\rho_0\;[M_\odot\,\mathrm{kpc}^{-3}]$ &
-	$r_s\;[\mathrm{kpc}]$ & $\gamma$ &
-	$M_{200}\;[M_\odot]$ & $\sigma_p\;[\mathrm{km\,s^{-1}}]$ \\
-	\hline
-	I   & Cusp & $6.4\times10^7$ & 1.0 & 1 & $1.9\times10^9$ & 14.6 \\
-	II  & Cusp & $6.4\times10^7$ & 0.2 & 1 & $1.5\times10^7$ & 2.9  \\
-	III & Core & $6.4\times10^7$ & 1.0 & 0 & $1.4\times10^9$ & 9.5  \\
-	IV  & Core & $6.4\times10^7$ & 0.2 & 0 & $1.1\times10^7$ & 1.9  \\
-	\hline\hline
-\end{tabular}
-\end{table}
-
-[...Berechnung Strukturparameter aus Sets]
-
-Der Skalenradius der Sternverteilung wird in allen Fällen auf
-$r_* = r_s$ gesetzt, um die Vergleichbarkeit der Ergebnisse
-zwischen den Parametersätzen zu gewährleisten~\cite{ChangNecib2021}.
+Der Skalenradius der Sternverteilung wird in allen Fällen auf den Skalenfaktor der DM-Verteilung gesetzt  $r_* = r_s$ gesetzt, wodurch die Ergebnisse der vier Parametersets direkt vergleichbar bleiben ~\cite{ChangNecib2021}.
 Dieses \emph{Einbettungsverhältnis} -- das Verhältnis von stellarem
 zu DM-Skalenradius -- wird in einem separaten Abschnitt der Studie
 als weiterer Freiheitsgrad untersucht: Eine vollständig in das
@@ -110,10 +121,6 @@ DM-Halo eingebettete Sternverteilung ($r_* \ll r_s$) reduziert
 die Sensitivität des Fits auf die äußeren Regionen des DM-Profils,
 während eine weit ausgedehnte Sternverteilung ($r_* > r_s$) die
 innere Dichte schlechter einschränkt.
-
-% ============================================================
-\subsection{Ergebnisse}
-\label{sec:cn_ergebnisse}
 
 \subsubsection{Einfluss der Stichprobengröße}
 \label{sec:cn_nstars}
@@ -278,7 +285,15 @@ Datensätze über die DM-Dichteverteilung zu erhöhen.
 
 \subsection{Simulationsrahmen}
 
-Entsprechend der Untersuchungen von Chang\&Necib wird **STARSAMPLER** zur Generierung konsistenter Mock-Kataloge mit definierten DM-Parametern verwendet:\\
+Für die Untersuchung der Ergebnisse von Chang\&Necib wurde zunächst ein auf der 
+
+
+
+
+
+
+
+Entsprechend der Untersuchungen von Chang\&Necib wird Starsampler zur Generierung konsistenter Mock-Kataloge mit definierten DM-Parametern verwendet:\\
 
 \begin{center}
 \begin{tabular}{cccccc}
@@ -292,6 +307,12 @@ IV & $6.4 \times 10^7$ & 0.2 & 0 & $1.1 \times 10^7$ & 1.9 \\
 \bottomrule
 \end{tabular}
 \end{center}
+
+
+
+
+
+
 
 \subsection{Stichprobengrößen-Abhängigkeit}
 
