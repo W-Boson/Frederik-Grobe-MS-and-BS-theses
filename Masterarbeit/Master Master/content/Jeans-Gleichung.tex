@@ -12,13 +12,13 @@ Basierend darauf wird der Zusammenhang von Kinematik und Dichte eines sphärisch
 	= -\nu\,\frac{G\,M(<r)}{r^2} \,,
 	\label{eq:jeans}
 \end{equation}
-mit $\nu(r)$ der Sterndichte, $\sigma_r(r)$ der radiale Geschwindigkeitsdispersion,
+mit $\nu(r)$ der Sterndichte, $\sigma_r(r)$ der radialen Geschwindigkeitsdispersion,
 $\beta(r) = 1 - \sigma_t^2/\sigma_r^2$ dem Anisotropieparameter und
 $M(<r)$ der eingeschlossenen Gesamtmasse des Systems.\\
 
 Die einzige beobachtbare Größe ist die Line-of-Sight(LoS) Geschwindigkeit der beobachteten Sterne. Diese wird verglichen mit der modellierten LoS-Geschwindigkeitsdispersion
-$\sigma_\mathrm{p}(R)$, welche durch Integration von Gleichung~\eqref{eq:jeans} aus dem modellierten Helligkeitsprofil $I$, und Sterndichte-Profil $\nu$, und radialen Geschwindigkeitsdispersion $\sigma_r$ berechnet werden kann
-$$\sigma_p^2(R)\, I(R) = 2\int_R^\infty \left(1 - \beta\frac{R^2}{r^2}\right) \frac{\nu(r)\,\sigma_r^2(r)\, r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r$$
+$\sigma_\mathrm{p}(R)$, welche durch Integration von Gleichung~\eqref{eq:jeans} aus dem modellierten Helligkeitsprofil $I$, und Sterndichte-Profil $\nu$, und der radialen Geschwindigkeitsdispersion $\sigma_r$ berechnet werden kann
+$$\sigma_p^2(R)\, I(R) = 2\int_R^\infty \left(1 - \beta\frac{R^2}{r^2}\right) \frac{\nu(r)\,\sigma_r^2(r)\, r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r\,.$$
 
 Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in Abhängigkeit der räumlichen Position und sphärischer Symmetrie der DM-Halo ergibt sich eine Likelihood, dass ein Set kinematischer Sternendaten zu einem DM-Profil passt
 \begin{equation}
@@ -27,22 +27,74 @@ Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in 
 mit $v_i$ der gemessenen LoS-Geschwindigkeit des jeweiligen Sterns, $\bar{v}$ der durchschnittlichen LoS-Geschwindigkeit und $\Delta v_i^2$ dem erwarteten Geschwindigkeits-Messfehler.
 Die verbliebenen Freiheitsgrade in der sphärischen Jeans-Analyse sind die drei Dichte-Parameter $\rho_0,\,\gamma,$ und $\r_s$, sowie die Anisotropie $\beta$.\\
 
+Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt [...Quellen]. Die Elliptizität $\epsilon$ wirkt sich unter dieser Annahme auf die Berechnung der projizierten Geschwindigkeitsdispersion aus. Die projizierte Sichtliniengeschwindigkeitsdispersion $\sigma_{\mathrm{los}}(x, y)$ wird durch Integration der
+axisymmetrischen Jeans-Gleichungen entlang der Sichtlinie berechnet
+und ist nun eine zweidimensionale Funktion der Himmelskoordinaten
+$(x, y)$ entlang der Haupt- und Nebenachse des Lichtprofils.
+In der unbinned Likelihood tritt daher $\sigma_{\mathrm{los}}(x_i, y_i)$
+an die Stelle des eindimensional projizierten $\sigma_p(R_i)$,
+\begin{equation}
+	\mathcal{L} = \prod_{i=1}^{N}
+	\frac{1}{\sqrt{2\pi\!\left(\sigma_{\mathrm{los}}^2(x_i,y_i)
+			+ \delta v_i^2\right)}}
+	\exp\!\left(-\frac{(v_i - \bar{v})^2}
+	{2\!\left(\sigma_{\mathrm{los}}^2(x_i,y_i)
+		+ \delta v_i^2\right)}\right).
+	\label{eq:likelihood_axisym}
+\end{equation}
+Da die Dispersion nun entlang beider Achsen modelliert wird, enthält
+sie mehr Forminformation als ein rein radialer Dispersionsprofile,
+was die $\gamma$-$\beta_z$-Entartung gegenüber der sphärischen Analyse
+abschwächt \cite{Hayashi2020}.\\
 
-In den folgenden Analysen werden zwei weitere Likelihoods verwendet. Für eine verallgemeinerte ellipsoide Halo und Sternverteilung ergibt sich\\
 
-[...]
+Liegen mehrere unabhängige Datensätze vor, die einen gemeinsamen
+Parametersatz $\boldsymbol{\theta}$ teilen, so lässt sich die
+statistische Aussagekraft der Analyse erheblich steigern, indem
+die Einzellikelihoods zu einer gemeinsamen Likelihood kombiniert
+werden. Die kombinierte Likelihood ergibt sich dann als Produkt
+der Einzellikelihoods
 
-und für die kombinierte Likelihood zweier unabhängiger Stern-Populationen in der selben DM-Halo ergibt sich\\
+\begin{equation}
+	\mathcal{L}_{\mathrm{ges}}\!\left(\boldsymbol{\theta}\right)
+	= \prod_{k} \mathcal{L}_{k}\!\left(\boldsymbol{\theta} \mid d_k\right),
+	\label{eq:combined_likelihood}
+\end{equation}
 
-[...]
+wobei $\mathcal{L}_k$ die in Gleichung~\eqref{eq:unbinned_likelihood}
+definierte unbinned sphärische Gauß-Likelihood für den $k$-ten
+Datensatz bezeichnet. Die Produktstruktur setzt voraus, dass die
+einzelnen Datensätze $d_k$ statistisch unabhängig voneinander sind.
 
-Eine ausführlichere Schilderung der Berechnung dieser Likelihoods findet sich in [...Quellen].\\
+Dieser Ansatz findet in zwei verschiedenen Kontexten Anwendung.
+Zum einen können Beobachtungen \textit{mehrerer Galaxien} kombiniert
+werden, sofern die gesuchten physikalischen Parameter -- etwa
+Eigenschaften eines WIMP-Kandidaten -- für alle Ziele universell sind.
+\cite{Ackermann2011} nutzen dieses Prinzip, um Daten von zehn
+Zwerggalaxien in einer gemeinsamen Analyse zusammenzufassen und
+damit deutlich robustere Obergrenzen auf den
+Annihilationsquerschnitt zu erzielen, als es Einzelanalysen
+erlaubt hätten.
+Zum anderen können innerhalb \textit{einer einzelnen Galaxie}
+mehrere chemodynamisch distinkte Sternpopulationen simultan
+analysiert werden. In diesem Fall sind die DM-Halo-Parameter
+$\boldsymbol{\theta} = (\rho_0,\, r_s,\, \gamma)$ für alle
+Populationen identisch, während populationsspezifische Größen
+-- wie das Lichtprofil $\nu_k(r)$ und die
+Geschwindigkeitsanisotropie $\beta_k$ -- separat modelliert
+werden. Da zwei Populationen mit unterschiedlichen
+Halblichtradien $r_{1/2,k}$ die DM-Dichte bei verschiedenen
+Radien sondieren, liefert die kombinierte Analyse eine stärkere
+Einschränkung der Halo-Parameter als die Analyse einer einzelnen
+Population allein.\\
+
+Eine ausführlichere Schilderung der Berechnung dieser Likelihoods findet sich in [...Hayashi, Ackermann].
 
 
 
 \subsection{Entartungen der Jeansgleichung}
 
-Das größte Problem der Jeans-Analyse ist eine Mehrzahl starker Entartungen. 
+Das größte Problem der Jeans-Analyse ist eine Mehrzahl starker Entartungen, die im Folgenden vorgestellt werden.
 
 \subsubsection*{Masse-Anisotropie Entartung}
 Höhere Anisotropie führt zu einer höheren radialen Geschwindigkeitsdispersion im Vergleich zur tangentialen Dispersion. Da nur die Geschwindigkeitsdispersion in LoS-Richtung gemessen werden kann, äußert sich dies durch höhere gemessene Geschwindigkeiten in der Nähe des Zentrums, wo die Sichtlinie eher der Radialachse entspricht. Der selbe Effekt tritt als Folge höherer DM-Dichte im Zentrum auf.
@@ -146,7 +198,7 @@ Masse-Konzentrations-Relation~\cite{Strigari2007} -- erst für
 $N_\mathrm{Sterne} \gtrsim 10^4$ erreichbar ist.
 
 
-\subsubsection{Lichtprofil-Entartung}
+\subsubsection*{Lichtprofil-Entartung}
 \label{sec:degeneracy_lightprofile}
 
 Neben den Entartungen der Dunkelmaterieprofilparameter unterliegt die
@@ -203,47 +255,11 @@ Integrationsgewicht nach innen und verleitet den Fit dazu,~$\rho_0$ zu
 überschätzen, um das beobachtete~$\sigma_p^2(R)$ zu reproduzieren.\\
 
 
-Um diese Entartung zu mildern, wird die Jeans-Analyse in zwei Stufen
-durchgeführt \cite{ChangNecib2021, ReadSteger2017}:
-\begin{enumerate}
-	\item \textbf{Lichtprofil-Voranpassung:}
-	In einem ersten Schritt werden ausschließlich die stellaren
-	Projektionsradien~$R_i$ gefittet, ohne kinematische Information.
-	Die Likelihoodfunktion für den Lichtprofilfit lautet dabei
-	\begin{equation}
-		\ln \mathcal{L}_\mathrm{LP}
-		= -\frac{1}{2}\sum_i
-		\frac{\bigl(n_i - \hat{n}_i\bigr)^2}{V_i
-			+ V_i'\,(n_i - \hat{n}_i)},
-		\label{eq:lp_likelihood}
-	\end{equation}
-	wobei~$n_i$ und~$\hat{n}_i$ die beobachtete bzw.\
-	vorhergesagte Sternzahl im $i$-ten radialen Bin,
-	und~$V_i,\,V_i'$ aus den asymmetrischen Poisson-Fehlern abgeleitet
-	sind~\cite{Barlow2004}.
-	
-	\item \textbf{Jeans-Fit mit informierten Priors:}
-	Die mittleren 95-Prozent-Containment-Bereiche der Posterior\-verteilungen
-	aus Schritt~1 werden als Prior-Grenzen für~$\log_{10}(r_*/\mathrm{kpc})$
-	und~$\log_{10}(L/L_\odot)$ im vollständigen Jeans-Fit verwendet.
-	Dadurch werden die Freiheitsgrade des Lichtprofils \emph{vorab}
-	eingeschränkt, ohne sie vollständig zu fixieren.
-\end{enumerate}
-
-Dieser zweistufige Ansatz reduziert die Kovarianz zwischen~$(L, r_*)$ und den
-DM-Haloparametern erheblich: Da das Lichtprofil räumlich wesentlich besser
-bestimmt ist als die kinematischen Größen -- insbesondere für größere
-Stichproben mit~$N_\mathrm{Sterne} \gtrsim 100$ -- liefert Schritt~1 typischerweise
-gut konvergierte Posteriorverteilungen für~$r_*$ und~$L$, welche dann den
-Jeans-Fit in Schritt~2 regulieren \cite{ChangNecib2021supp}.
-
-
-
 \subsection{Voraussetzungen und systematische Unsicherheiten}
 \label{subsec:systematik}
 
 Die Ableitung dynamischer Massen aus Geschwindigkeitsdispersionen erfordert drei
-zentrale Annahmen, deren Gültigkeit sorgfältig geprüft werden muss \cite{Simon2019}:
+zentrale Annahmen, deren Gültigkeit nicht offensichtlich ist \cite{Simon2019}:
 
 \paragraph{Dynamisches Gleichgewicht.}
 Jeans-Modelle setzen voraus, dass sich das stellare System in einem stationären,
@@ -283,13 +299,4 @@ als auf die Geschwindigkeitsdispersion \cite{Simon2019}.
 \textit{Gaia}-Astrometrie ermöglicht es heute, Mitgliedssterne anhand ihrer Eigenbewegung
 von Vordergrundsternen zu trennen und verbessert damit die Mitgliedsselektion erheblich
 \cite{Simon2019}.
-
-
-
-
-
-
-
-
-
 

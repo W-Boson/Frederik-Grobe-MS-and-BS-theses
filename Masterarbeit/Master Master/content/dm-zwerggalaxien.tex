@@ -2,8 +2,8 @@
 \label{sec:CDM}
 Wenn auch die Mehrheit der physikalischen Forschung von der Existenz dunkler Materie ausgeht, wird ihre Natur in der Forschung weiterhin stark debattiert. 
 
-Am meisten den Beobachtungen zu entsprechen scheint eine Dunkle Materie aus primär energiearmen (kalten) nur über schwache Wechselwirkung und Gravitation interagierenden Teilchen, WIMPs genannt.
-Die damit verbundene klassische Modellierung ist das $\Lambda$CDM-Modell ($Lambda$ die kosmologische Konstante, CDM = Cold Dark Matter).
+Am meisten den Beobachtungen zu entsprechen scheint eine Dunkle Materie aus primär energiearmen (kalten) nur über schwache Wechselwirkung und Gravitation interagierenden Teilchen, WIMPs (weakly interacting massive particles) genannt.
+Die damit verbundene klassische Modellierung ist das $\Lambda$CDM-Modell ($\Lambda$ die kosmologische Konstante, CDM = Cold Dark Matter).
 Das $\Lambda$CDM-Modell, auch als Standardmodell der Kosmologie bezeichnet, beschreibt sehr erfolgreich kosmologische Phänomene auf großen Skalen. Unterhalb von Objektgrößen von $\sim 1\,\mathrm{Mpc}$ und Massenansammlungen unterhalb von $\sim 10^{11}\,M_\odot$ treten jedoch eine Reihe systematischer Diskrepanzen zwischen theoretischen Vorhersagen und Beobachtungen auf \cite{Bullock2017}.\\
 
 Die zwei am besten dokumentierten Spannungsfelder sind das \textit{Missing-Satellites-Problem} und das \textit{Core-Cusp-Problem}.
@@ -11,12 +11,28 @@ Die zwei am besten dokumentierten Spannungsfelder sind das \textit{Missing-Satel
 \subsubsection*{Das Missing-Satellites-Problem}
 \label{subsec:missing_satellites}
 
-Simulationen basierend auf dem $\Lambda$CDM-Modell sagen einen steilen Anstieg von DM-Halos mit geringer werdender Größe voraus. Voraussagen würden daher mehrere hundert Zwerggalaxie-Satelliten im direkten Umfeld der Milchstraße erwarten\cite{Klypin1999, Moore1999}.
+Die von uns am deutlichsten wahrnehmbaren Auswirkungen von Dunkler Materie sind die Masseneffekte der DM-Ansammlungen, welche Galaxien und Galaxienhaufen durchdringen und umgeben, und somit zu jenen Gravitationseffekten führen, welche zur Beschreibung von Dunkler Materie führten. Diese werden häufig und hier im Folgenden Dunkle-Materie-Halo oder DM-Halo genannt.\\
+
+Simulationen basierend auf dem $\Lambda$CDM-Modell sagen einen steilen Anstieg in der Anzahl von DM-Halos mit geringer werdender Größe voraus. Voraussagen würden daher mehrere hundert Zwerggalaxie-Satelliten im direkten Umfeld der Milchstraße erwarten\cite{Klypin1999, Moore1999}.
 Bisherige Beobachtungen konnten erst 38 derartige Galaxien in der lokalen Gruppe und nur 11 Milchstraßen-Satelliten finden [...Quelle].\\
 
 Untersuchungen auf Basis von Gravitations-Linsen Effekten konnten hingegen eine vergleichsweise hohe Zahl von DM-Halos ohne erkennbare baryonische Materie identifizieren, obwohl ihre Dichte unkritisch ausreichend hoch sein sollte, um Sternerzeugung zu ermöglichen.\\
 
-[Beobachtungsbedingte Fehlerquellen]\\
+%[---]
+Ein Teil der Diskrepanz zwischen simulierten und beobachteten
+Satellitenzahlen ist auf systematische Beobachtungsbiases
+zurückzuführen. Ultraschwache Zwerggalaxien mit Flächenhelligkeiten
+$\mu_V \gtrsim 28\,\mathrm{mag\,arcsec^{-2}}$ liegen unterhalb der
+Detektionsschwelle klassischer Durchmusterungen, und vor modernen
+All-Sky-Surveys war weniger als $20\,\%$ des Himmels systematisch
+auf Satelliten untersucht. Unter Berücksichtigung entsprechender
+Vollständigkeitskorrekturen reduziert sich die Diskrepanz
+erheblich~\cite{SimonGeha2007}. Darüber hinaus können
+Geschwindigkeitsmessfehler $\delta v \gtrsim \sigma_p$ bei
+masseärmsten Systemen den DM-Gehalt in kleinen Stichproben
+vollständig maskieren~\cite{ChangNecib2021}. 
+
+Die Existenz der DM-Halos ohne erwartbarer Menge heller Materie lässt sich hingegen durch diese Beobachtungs-bedingten Effekte erklären.\\
 
 Ein fundamentales Problem mit diesen Ergebnissen ist, dass die Vorhersagen Ergebnisse von Simulationen basierend auf Annahmen des $\Lambda$CDM-Modells sind.
 Simuliert wird dabei ausschließlich eine kollisionsfreie dunkle Materie, während Effekte baryonischer Materie vollkommen vernachlässigt werden.\\
@@ -27,8 +43,6 @@ Vermutete Ursachen der mangelnden Sternen-Entwicklung sind dabei das Entkommen d
 
 \subsubsection*{Das Core-Cusp-Problem}
 \label{subsec:core_cusp}
-
-Die von uns am deutlichsten wahrnehmbaren Auswirkungen von Dunkler Materie sind die Masseneffekte der DM-Ansammlungen, welche Galaxien und Galaxienhaufen durchdringen und umgeben, und somit zu jenen Gravitationseffekten führen, welche zur Beschreibung von Dunkler Materie führten. Diese werden häufig und hier im Folgenden Dunkle-Materie-Halo oder DM-Halo genannt.\\
 
 Unter der Annahme einer kollisionsfreien Dunklen Materie, die dem $\Lambda$CDM-Modell folgt, müssten DM-Halos dem \textit{Cusp}-Dichteprofil von Navarro, Frenk \& White (NFW) folgen [...Quelle]
 \begin{equation}
@@ -41,12 +55,11 @@ Beobachtungen der Kinematik von Gas und Sternen innerhalb geeigneter Galaxien le
 \begin{equation}
 	\rho_{\text{gNFW}}(r) = \frac{\rho_0}{\left(\frac{r}{r_s}\right)^\gamma \left(1 + \frac{r}{r_s}\right)^{3-\gamma}}\,,
 \end{equation}
-wobei Beobachtungen oft fast konstante Dichten im Kern ($\gamma=0$) vorhersagen [...Quelle], in welchem Fall man von einem Core-Profil spricht.\\
+wobei Beobachtungen oft fast konstante Dichten im Kern ($\gamma\approx0$) vorhersagen [...Quelle], in welchem Fall man von einem Core-Profil spricht.\\
 
-Auch hier basiert die Grundannahme auf ähnlichen kollisionsfreien Simulationen, die somit für die selben oben benannten Fehlerquellen offen sind.\\
+Auch hier basiert die Grundannahme auf ähnlichen kollisionsfreien Simulationen, die somit für die selben oben benannten Fehlerquellen offen sind.
 Als weiterer erklärender Mechanismus wird das Konzept der stellaren Rückkopplung gehandelt:\\
 Durch eine hohe Zahl von Supernova-Explusionen in Galaxien mit aktiver Sternenentstehung insbesondere in frühen Phasen der Galaxie-Entwicklung kommt es zu massiven Auswürfen von Gas in den intergalaktischen Raum, die auch Auswirkungen auf die Gravitationspotentiale von Satellitengalaxien haben könnten. Diese Fluktuationen könnte dunkle Materie in zirkuläre Orbits bringen, die damit die zentrale Dichte von einer Cusp- zu einer Core-Form abflachen lassen könnten \cite{Read2005, Pontzen2012}.
-
 Dieser Mechanismus konnte bereits in mehreren Simulationen (FIRE, EAGLE, NIHAO) bestätigen bestätigt werden, solange die Sternmasse der Zwerggalaxie zwischen $10^6\,M_\odot \lesssim M_* \lesssim 10^8\,M_\odot$ lag \cite{Benitez2019, Read2016}.
 Gerade die uns gut bekannten dSph haben jedoch eine sehr geringe Sternbildungsrate, weswegen der direkte Nachweis dieses Einflusses schwer fällt.\\
 
@@ -93,17 +106,19 @@ Beobachtungen von Ly$\alpha$-Wäldern legen jedoch nahe, dass Teilchenmassen nic
 
 \section{Untersuchung sphäroidaler Zwerggalaxien}
 
-Gleichermaßen zur Untersuchung der Gültigkeit des $\Lambda$CDM-Modells und der Einordnung und Parametrisierung möglicher Alternativen ist die Untersuchung von DM-Halos und insbesondere ihres Dichteprofils durch die Beobachtung und Analyse der in ihnen liegenden Zwerggalaxien.\\
+Gleichermaßen zur Untersuchung der Gültigkeit des $\Lambda$CDM-Modells und der Einordnung und Parametrisierung möglicher Alternativen ist die Untersuchung von DM-Halos und insbesondere ihrer Dichteprofile durch die Beobachtung und Analyse der in ihnen liegenden Zwerggalaxien.\\
 
-Sphäroidale Satellitengalaxien der Milchstraße sind dafür die besten Objekte, da sie in Galaxiemaßstäben relativ alt sind, und daher kinematisch beruhigt sind und wenig Sternentwicklung stattfindet, sie nahezu frei von großen Gasansammlungen sind, geringe Eigenrotation besitzen, ihre baryonische Masse einen physikalisch kaum relevanten Anteil der Gesamtmasse ausmacht, und die kleinsten uns bekannten untersuchbaren Ansammlungen dunkler Materie darstellen [...Quelle].\\
+Sphäroidale Satellitengalaxien der Milchstraße sind dafür die besten Objekte, da sie in Galaxiemaßstäben relativ alt, und daher kinematisch beruhigt sind und wenig Sternentwicklung in ihnen stattfindet, sie nahezu frei von großen Gasansammlungen sind, geringe Eigenrotation besitzen, ihre baryonische Masse einen physikalisch kaum relevanten Anteil der Gesamtmasse ausmacht, und die kleinsten uns bekannten untersuchbaren Ansammlungen dunkler Materie darstellen [...Quelle].\\
 Ihre relativ gesehen geringe Größe und Leuchtkraft macht die Untersuchung der Satelliten anderer Galaxien fast unmöglich. Alle bisher gefundenen Zwerggalaxien befinden sich innerhalb unserer lokalen Gruppe und [...] sind Satelliten der Milchstraße [...Quelle].
 Die zur Untersuchung benötigte kinematische und räumliche Auflösung kann durch die geringen Distanzen erreicht werden, zumal die Satelliten der Milchstraße bereits langfristig untersucht werden \cite{Simon2019, Walker2009}.\\
+
+Die ermittelbaren kinematischen Daten einzelner Sterne bestehen aus ihrer projizierten Position innerhalb der Zwerggalaxie und ihrer \textit{line-of-sight velocities} $v_\mathrm{los}\,,$ welche sich über Rotverschiebung berechnen lässt, und durch eine spektroskopische  Untersuchung der Gesamtgalaxie im Ruhesystem der dSph beschreiben lässt. Die ermittelte Geschwindigkeitsdispersion liegt in der Regel im Bereich $6\text{--}20\,\mathrm{km\,s}^{-1}$ und damit deutlich höher als Werte, die bei einem ausschließlich baryonischen Gravitationstopf noch möglich wären ($\lesssim 0{,}1\,\mathrm{km\,s}^{-1}$) \cite{Simon2019}.\\
 
 \subsection{Erläuterung zu Zwerggalaxien}
 
 Die bisher entdeckten Satelliten der Milchstraße lassen sich in zwei Kategorien einteilen: 
 Die klassischen dSphs (Fornax, Leo I, Leo II, Sculptor, Sextans, Carina, Ursa Minor und Draco), welche mit Ausnahme von Sextans seit den 50ern bekannt sind, und die sogenannten 
-\textit{ultra-faint dwarfs} (UFDs), welche erst 2005 durch automatisierte digitale Untersuchungen der \textit{Sloan Digital Sky Survey} (SDSS) entdeckt werden konnten \cite{Simon2019}.
+\textit{ultra-faint dwarfs} (UFDs), welche erst seit 2005 durch automatisierte digitale Untersuchungen der \textit{Sloan Digital Sky Survey} (SDSS) entdeckt werden konnten \cite{Simon2019}.
 Durch die fortgesetzte Entdeckung weiterer UFDs insbesondere durch SDSS, \textit{Dark Energy Survey} und Pan-STARRS hat sich die Zahl bekannter Milchstraßen-Satelliten seitdem von knapp über 10 auf über 60 fast versechsfacht [...Quelle].\\
 Die klassischen dSphs sind dabei mit Helligkeiten von $L > 2\cdot10^5\,L_\odot$ und typischen Halblichtradien zwischen 300 und $700\,\mathrm{pc}$ deutlich heller und größer, als UFDs mit Helligkeiten $L < 10^5\,L_\odot$ und den meisten Halblichtradien zwischen 20 und $150\,\mathrm{pc}$ \cite{Simon2019}.\\
 UFDs gelten weiterhin als Galaxien, da sie signifikante Mengen dunkler Materie aufweisen und Metallizitäts-Beobachtungen darauf hinweisen, dass ihnen durch Eigengravitation ermöglichte Sternentstehung stattfindet.
@@ -126,17 +141,32 @@ In dieser Arbeit wird wie in den meisten Publikationen ein Plummer-Profil als N�
 $$\nu(r) = \frac{3L}{4\pi r_{pl}^3}\left(1 + \frac{r^2}{r_{pl}^2}\right)^{-5/2}$$
 $$I(R) = \frac{L}{\pi r_{pl}^2}\left(1 + \frac{R^2}{r_{pl}^2}\right)^{-2}$$
 
-[...Elliptizität]\\
-
-Die kinematischen Daten einzelner Sterne bestehen aus ihrer projizierten Position innerhalb der Zwerggalaxie und ihrer \textit{line-of-sight velocities} $v_\mathrm{los}\,,$ welche sich über Rotverschiebung berechnen lässt, und durch eine spektroskopische  Untersuchung der Gesamtgalaxie im Ruhesystem der dSph beschreiben lässt. Die ermittelte Geschwindigkeitsdispersion liegt in der Regel im Bereich $6\text{--}20\,\mathrm{km\,s}^{-1}$ und damit deutlich höher als Werte, die bei einem ausschließlich baryonischen Gravitationstopf noch möglich wären ($\lesssim 0{,}1\,\mathrm{km\,s}^{-1}$) \cite{Simon2019}.\\
-
+Reale Zwerggalaxien weisen messbare Elliptizitäten auf, die das sphärische Plummer-Profil
+grundsätzlich nicht beschreibt. Diese elliptische Geometrie lässt sich durch einen elliptischen Äquivalenzradius $r_q$ beschreiben
+\begin{equation}
+	(r_q)^2 = x^2 + \frac{y^2}{q^2}, \qquad q \equiv \frac{b}{a} = 1 - \epsilon,
+	\label{eq:elliptical_radius}
+\end{equation}
+wobei $a$ und $b$ die große und kleine Halbachse des
+projizierten Isophoten-Ellipsoiden bezeichnen und
+$\epsilon \in [0,\,1)$ die Elliptizität ist \cite{Hayashi2020}.
+Das projizierte elliptische Lichtprofil lautet dann
+\begin{equation}
+	I(r_q) = \frac{L}{\pi\, q\, r_{pl}^2}
+	\left(1 + \frac{m^2}{r_{pl}^2}\right)^{-2},
+	\label{eq:plummer_elliptical}
+\end{equation}
+wobei der Faktor $q^{-1}$ die Normierung auf die Gesamtluminosität
+$L$ sicherstellt. Im sphärischen Grenzfall $q = 1$ ($\epsilon = 0$)
+reduziert sich Gl.~\eqref{eq:plummer_elliptical} auf das
+Standard-Plummer-Profil Gl.~\eqref{eq:plummer_surface}.\\
 
 Sowohl die meisten theoretischen Modelle, als auch die Ergebnisse der meisten Analysen kommen zum Schluss, dass die Dichte der DM-Halo einem Herquist/Zhao Profil folgt [...Quellen]
 \begin{equation}
 	\rho(r) = \rho_0\left(\frac{r}{r_s}\right)^{-\gamma} \left(1 + \left(\frac{r}{r_s}\right)^\alpha\right)^{(\gamma-\beta)/\alpha}
 	\label{eq:zhao}
 \end{equation}
-mit $alpha,\,\beta,\,\gamma$ den drei Steigungsparametern, $\rho_0$ dem Normalisierungsfaktor und $r_s$ dem Skalenfaktor. Hieraus ergeben sich 5 freie Parameter, die hochgradig entartet sind. In dieser Arbeit wird wie in der theoretischen Modellierung von \cite{Chang,Necib} und den Echtdaten Analysen von [...Quellen] im Folgenden $\alpha=1$ und $\beta=3$ gesetzt.\\
+mit $\alpha,\,\beta,\,\gamma$ den drei Steigungsparametern, $\rho_0$ dem Normalisierungsfaktor und $r_s$ dem Skalenfaktor. Hieraus ergeben sich 5 freie Parameter, die hochgradig entartet sind. In dieser Arbeit wird wie in der theoretischen Modellierung von \cite{Chang,Necib} und den Echtdaten Analysen von [...Quellen] im Folgenden $\alpha=1$ und $\beta=3$ gesetzt.\\
 Die derartig vereinfachte Form wird als generalisierte Navarro-Frenk-White Verteilung (gNFW) bezeichnet
 \begin{equation}
 	\rho_\mathrm{DM}(r) = \rho_0\left(\frac{r}{r_s}\right)^{-\gamma} \left(1 + \frac{r}{r_s}\right)^{\gamma-3}\,.

@@ -17,7 +17,7 @@ from Jeans_Analyse_anisotrop import (
 )
 
 # Import metallicity functions
-from jeans_metallicity_new import (
+from jeans_metallicity_part_2 import (
     classify_metallicity_population,
     weight_by_metallicity,
     split_by_metallicity_populations,

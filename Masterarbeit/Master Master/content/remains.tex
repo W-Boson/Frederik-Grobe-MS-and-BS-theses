@@ -593,3 +593,278 @@ J-Faktor-Unsicherheiten propagieren direkt in Limits:
 	\item Profil-Unsicherheit: Core vs. Cusp unterscheidet sich um Faktor $\sim 10$
 	\item Räumliche Verteilung: Innere vs. äußere Tracer
 \end{itemize}
+
+
+
+
+
+\subsubsection{Einfluss der Stichprobengröße}
+\label{sec:cn_nstars}
+
+Das zentrale Ergebnis der Studie betrifft den Einfluss der
+Stichprobengröße auf die Rekonstruktion des inneren
+Steigungsparameters $\gamma$. Für Parametersatz~I ($\gamma = 1$,
+Cusp) sind die inferierten Dichteprofile für alle Stichprobengrößen
+konsistent mit dem wahren Profil innerhalb der Unsicherheiten
+-- die Virial\-masse $M_{200}$ wird zuverlässig
+rekonstruiert~\cite{ChangNecib2021}.
+
+Für Parametersatz~III ($\gamma = 0$, Core) hingegen ist das
+inferierte Dichteprofil für $N \leq 100$ systematisch zu steil im
+zentralen Bereich ($r \lesssim R_{1/2}$), was einer Bias in
+Richtung Cusp entspricht. Für $N = 1000$ und $N = 10\,000$ ist
+das wahre Profil innerhalb der Unsicherheiten wiederhergestellt
+\cite{ChangNecib2021}. Entscheidend ist jedoch, dass $M_{200}$
+in allen Fällen und Parametersätzen robust rekonstruiert wird:
+Wird das Profil im Inneren überschätzt, so wird es außen kompensiert
+unterschätzt, sodass die eingeschlossene Masse erhalten bleibt.
+
+Abbildung~3 von \cite{ChangNecib2021} zeigt die Posterior-Verteilungen für $\gamma$
+über alle Stichprobengrößen. Das zentrale Ergebnis lautet:
+
+\begin{quote}
+	\emph{Für Datensätze mit weniger als $\sim 10\,000$ gemessenen
+		Sternen -- auch für $N = 5000$, wie explizit getestet -- ist
+		der innere Steigungsparameter $\gamma$ im Rahmen der
+		sphärischen Jeans-Modellierung nicht einschränkbar. Die
+		Posterior-Verteilung ist in diesem Regime typischerweise flach
+		über den gesamten Priorbereich.}
+\end{quote}
+
+Zur Überprüfung, ob ein Cusp gegenüber einem Core statistisch
+bevorzugt wird, berechnen Chang \& Necib den Bayes-Faktor
+$\mathrm{BF}_{1,0} \equiv P(d\,|\,\gamma=1)/P(d\,|\,\gamma=0)$.
+Für Parametersatz~I (wahrer Cusp) ergibt sich:
+\begin{itemize}
+	\item Für $N \leq 1000$ Sterne: medianer $\mathrm{BF}_{1,0}
+	\approx 1.2$--$1.8$ -- kein statistisch signifikanter
+	Nachweis
+	\item Für $N = 10\,000$ Sterne: medianer $\mathrm{BF}_{1,0}
+	\approx 2.0$ (bis max. 226 in einzelnen Realisierungen) --
+	vereinzelt starke bis entscheidende Evidenz
+\end{itemize}
+
+Für Parametersatz~III (wahrer Core) liefert $N = 10\,000$ einen
+medianen Bayes-Faktor $\mathrm{BF}_{0,1} \approx 257$ -- in 7 von
+10 Realisierungen decisiv in Richtung Core~\cite{ChangNecib2021}.
+Wichtig ist, dass über alle Stichprobengrößen und beide
+Parametersätze gilt: Der Bayes-Faktor \emph{zugunsten des
+	falschen Modells} überschreitet nie den Schwellenwert von 10,
+was bedeutet, dass die Methode keine falschen Schlussfolgerungen
+über den Core-Cusp-Status zieht.
+
+\subsubsection{Einfluss von Messfehlern und Sternpositionen}
+
+Der Einfluss der Messgenauigkeit $\Delta_v$ auf die DM-Inferenz
+ist für massereiche Halos ($\sigma_p \gg \Delta_v$) vernachlässigbar,
+da die intrinsische Dispersion den Messfehler dominiert.
+Für kleinmassige Halos (Parametersatz~II/IV,
+$\sigma_p \approx 2$--$3\,\mathrm{km\,s^{-1}}$) kann ein
+erhöhter Messfehler $\Delta_v = 5\,\mathrm{km\,s^{-1}}$ die
+DM-Inferenz jedoch signifikant verschlechtern, insbesondere
+für kleine Stichproben~\cite{ChangNecib2021}.
+
+Die räumliche Auswahl der Sterne hat systematische Auswirkungen:
+Werden nur Sterne aus dem Inneren der Galaxie ($R < R_{1/2}$)
+beobachtet, ist das inferierte Profil im Außenbereich
+schlecht eingeschränkt und kann zu einer Überschätzung der
+Zentraldichte führen. Werden hingegen nur Sterne aus dem
+äußeren Bereich ($R > R_{1/2}$) betrachtet, ist das Profil
+im Zentrum schlecht bestimmt~\cite{ChangNecib2021}. In beiden
+Fällen zeigt die Benchmark-Auswahl (voller Radialbereich)
+stets kleinere Unsicherheiten auf den J-Faktor.
+
+\subsubsection{J-Faktor-Unsicherheiten und Priorabhängigkeit}
+\label{sec:cn_jfaktor}
+
+Die rekonstruierten J-Faktoren weisen für kleine Stichproben
+($N \lesssim 100$) eine Streuung von mehreren Dex auf und
+sind stark priorabhängig. Chang \& Necib demonstrieren explizit,
+dass für kleine Stichprobengrößen ($N \sim 20$) die schmalen
+$\gamma$-Priors der Referenzanalyse von
+\cite{GeringerSameth2015} -- $\gamma \in [0.1, 0.8]$ --
+die Posterior-Unsicherheit des J-Faktors künstlich reduzieren,
+da $\gamma$ in diesem Regime intrinsisch uneinschränkbar ist
+\cite{ChangNecib2021}. Die scheinbar kleinen Fehlerbalken
+der J-Faktoren ultralichtschwacher Zwerggalaxien in der
+Literatur sind daher möglicherweise ein Artefakt der engen
+Priorwahl.
+
+Für die für indirekte Detektion relevanten Systeme leiten
+Chang \& Necib aus den Mock-Analysen (Parametersatz~I--IV)
+folgende J-Faktor-Referenzwerte ab (für einen Integrationswinkel
+von $0.5^\circ$):
+\begin{itemize}
+	\item Parametersatz~I ($M_{200} \sim 10^9\,M_\odot$, Cusp):
+	$\log_{10}J \approx 19.3\,\mathrm{GeV}^2\,\mathrm{cm}^{-5}$
+	\item Parametersatz~III ($M_{200} \sim 10^9\,M_\odot$, Core):
+	$\log_{10}J \approx 17.9\,\mathrm{GeV}^2\,\mathrm{cm}^{-5}$
+\end{itemize}
+Die Differenz von $\sim 1.4\,\mathrm{dex}$ zwischen Cusp und
+Core für ansonsten identische Parameter zeigt, wie stark das
+innere Profil die Annihilationssignalstärke beeinflusst
+\cite{ChangNecib2021supp}.
+
+\subsubsection{Parameterentartungen}
+\label{sec:cn_entartung}
+
+Eine wesentliche Erkenntnis betrifft die Parameterentartungen
+im gNFW-Modell: Unterschiedliche Kombinationen von $(\rho_0, r_s,
+\gamma)$ können nahezu identische eingeschlossene Massenprofile
+$M(<r)$ und damit identische Likelihood-Werte liefern -- ein
+direktes Symptom der \emph{Masse-Anisotropie-Entartung} in der
+Jeans-Gleichung. Im Triangle-Plot des Supplementary Materials
+ist zu sehen, dass für $N = 10\,000$ die Parameter nahe an
+den wahren Werten konvergieren, aber dennoch deutliche
+Korrelationen zwischen $(\rho_0, r_s)$ und zwischen $(r_s,
+\gamma)$ bestehen~\cite{ChangNecib2021supp}. Für $N = 100$
+ist die $\gamma$-Posterior quasi-uniform über den gesamten
+Priorbereich. Chang \& Necib zeigen, dass das Fixieren von
+$\rho_0$ auf den wahren Wert eine stärkere Einschränkung
+auf $\gamma$ liefert als das Fixieren von $r_s$, da $\rho_0$
+und $\gamma$ gemeinsam die \emph{innere} Dichte direkt
+kontrollieren, während $r_s$ primär die Verteilung bei
+intermediären Radien beeinflusst.
+
+\subsection{Grenzen der sphärischen Jeans-Analyse}
+\label{sec:cn_limits}
+
+\cite{ChangNecib2021} untersuchen systematisch, unter welchen
+Beobachtungsbedingungen die sphärische Jeans-Analyse die
+Dunkle-Materie-Verteilung in Zwerggalaxien zuverlässig
+rekonstruiert. Dabei identifizieren sie eine Hierarchie von
+Anforderungen, die von der Observablen abhängt.
+
+\subsubsection*{Stichprobengrößen-Abhängigkeit}
+
+Die Virialmassse $M_{200}$ ist für alle getesteten
+Stichprobengrößen $N_\star \geq 20$ konsistent mit dem
+wahren Wert rekonstruierbar, solange der Geschwindigkeits-
+messfehler $\delta v$ gegenüber der intrinsischen Dispersion
+$\sigma_p$ subdominant ist \cite{ChangNecib2021}. Dies liegt
+daran, dass die Likelihood (Gl.~\ref{eq:likelihood_unbinned})
+direkt auf das eingeschlossene Massenprofil $M(<r)$ sensitiv
+ist, das durch die Kombination der gNFW-Parameter bestimmt wird
+-- nicht auf $\gamma$ allein.
+
+Die innere Steigung $\gamma$ ist hingegen für
+$N_\star \leq 10^3$ nahezu uneinschränkbar: Die
+Posterior-Verteilungen von $\gamma$ sind flach und stark
+Prior-abhängig. \cite{ChangNecib2021} zeigen, dass erst für
+$N_\star = 10^4$ die Posterior-Verteilung konsistent am wahren
+Wert peaked und der Bayes-Faktor in einzelnen Realisierungen
+starke Evidenz ($\mathrm{BF}_{1,0} > 10$) liefert -- im
+Median bleibt der BF jedoch auch für $N_\star = 10^4$
+statistisch indeterminiert ($\mathrm{BF}_{1,0} =
+2{,}0^{+54}_{-1{,}5}$, Tab.~3 in \cite{ChangNecib2021}).
+Für $N_\star \leq 10^3$ -- was dem Stand aktueller
+Beobachtungen klassischer Zwerggalaxien entspricht -- kann
+weder ein Cusp noch ein Core mit statistischer Signifikanz
+ausgeschlossen werden.
+
+\subsubsection*{Einfluss des Geschwindigkeitsmessfehlers}
+
+Für massive Halos ($M_{200} \sim 10^9\,M_\odot$,
+$\sigma_p \sim 10$--$15$\,km\,s$^{-1}$) ist die DM-Inferenz
+nahezu unabhängig vom Messfehler $\delta v$ im Bereich
+$0$--$5$\,km\,s$^{-1}$ \cite{ChangNecib2021}. Für massearme
+Halos ($M_{200} \sim 10^7\,M_\odot$, $\sigma_p \sim 2$--$3$
+km\,s$^{-1}$) hingegen dominiert bereits der Standardwert
+$\delta v = 2$\,km\,s$^{-1}$ die beobachtete Dispersion,
+da die gemessene quadratische Gesamtdispersion
+$\sigma_\mathrm{obs}^2 = \sigma_p^2 + \delta v^2$ das
+intrinsische Signal um bis zu einen Faktor~2 verfälscht.
+In diesem Regime liefern Fits mit $N_\star \leq 100$ und
+$\delta v \geq 2$\,km\,s$^{-1}$ eine mit null konsistente
+Virialmassse -- das System erscheint DM-frei.
+
+\subsubsection*{Räumliche Selektion}
+
+\cite{ChangNecib2021} untersuchen den Einfluss räumlicher
+Selektionsfunktionen ($R < R_{1/2}$ und $R > R_{1/2}$) auf
+die DM-Inferenz. Selektionen ausschließlich innerer Sterne
+($R < R_{1/2}$) unterschätzen systematisch $M_{200}$, da das
+äußere Massenprofil schlecht verankert ist. Selektionen
+ausschließlich äußerer Sterne ($R > R_{1/2}$) liefern robuste
+Massenrekonstruktionen, verschlechtern jedoch die
+J-Faktor-Unsicherheit, da der innere Dichtebereich
+unzureichend abgetastet wird. Der J-Faktor ist dabei besonders
+sensitiv auf die inneren Regionen, da $J \propto
+\int \rho^2\,dl$ quadratisch in der DM-Dichte ist.
+Als optimale Strategie empfehlen \cite{ChangNecib2021} die
+Messung von Sternen über die gesamte radiale Verteilung der
+Zwerggalaxie, was für kleine Stichproben ($N_\star \lesssim
+50$) die J-Faktor-Unsicherheit gegenüber räumlich selektierten
+Stichproben um bis zu einen Faktor~3 reduziert.
+
+\subsubsection*{Prior-Abhängigkeit der J-Faktor-Bestimmung}
+
+Ein zentrales Ergebnis von \cite{ChangNecib2021} ist die
+starke Abhängigkeit der J-Faktor-Posteriors von den gewählten
+Priors auf $\gamma$. Die in \cite{GeringerSameth2015}
+verwendeten engen Priors $\gamma \in [0,\,1{,}2]$ führen
+gegenüber dem breiten Prior $\gamma \in [-1,\,5]$ zu einer
+Reduktion der J-Faktor-Unsicherheit um bis zu einen
+Faktor~3. Da die zugrundeliegenden Daten für
+$N_\star \leq 10^3$ nicht ausreichend informativ sind, um
+zwischen verschiedenen Priors zu diskriminieren, sind die
+kleinen Unsicherheiten in \cite{GeringerSameth2015} für
+ultrafainte Zwerggalaxien nicht durch die Daten begründet,
+sondern spiegeln primär die Prior-Wahl wider.
+
+\subsubsection*{Implikationen für die indirekte
+	Dunkle-Materie-Detektion}
+
+\cite{ChangNecib2021} quantifizieren die Auswirkung erhöhter
+J-Faktor-Unsicherheiten auf die Fermie-LAT-Detektionslimits
+von \cite{Albert2017}. Für Ursa Major~II ($N_\star = 20$)
+schwächt eine Erhöhung der Unsicherheit auf
+$\log_{10}(J)$ von $0{,}4$ auf $1{,}0\,\mathrm{dex}$ die
+DM-Annihilationslimits im Massenbereich 10--100\,GeV um
+Faktoren 5--8, was die Spannung mit der Galactic-Center-Excess-
+Interpretation \cite{Daylan2016,Calore2015} vollständig
+auflöst. Für Draco und Ursa Minor ($N_\star \approx 300$)
+führt eine Erhöhung von $\sim 0{,}1$--$0{,}2$ auf
+$0{,}5$--$1{,}0\,\mathrm{dex}$ zu einer Abschwächung der
+Limits um Faktoren 2--10. \cite{ChangNecib2021} identifizieren
+daher Ursa Major~II, Ursa Minor und Draco als diejenigen
+Systeme, die von zusätzlichen spektroskopischen Beobachtungen
+am stärksten profitieren würden.
+
+
+
+\subsection{Lichtprofil Entartung}
+
+Um diese Entartung zu mildern, wird die Jeans-Analyse in zwei Stufen
+durchgeführt \cite{ChangNecib2021, ReadSteger2017}:
+\begin{enumerate}
+	\item \textbf{Lichtprofil-Voranpassung:}
+	In einem ersten Schritt werden ausschließlich die stellaren
+	Projektionsradien~$R_i$ gefittet, ohne kinematische Information.
+	Die Likelihoodfunktion für den Lichtprofilfit lautet dabei
+	\begin{equation}
+		\ln \mathcal{L}_\mathrm{LP}
+		= -\frac{1}{2}\sum_i
+		\frac{\bigl(n_i - \hat{n}_i\bigr)^2}{V_i
+			+ V_i'\,(n_i - \hat{n}_i)},
+		\label{eq:lp_likelihood}
+	\end{equation}
+	wobei~$n_i$ und~$\hat{n}_i$ die beobachtete bzw.\
+	vorhergesagte Sternzahl im $i$-ten radialen Bin,
+	und~$V_i,\,V_i'$ aus den asymmetrischen Poisson-Fehlern abgeleitet
+	sind~\cite{Barlow2004}.
+	
+	\item \textbf{Jeans-Fit mit informierten Priors:}
+	Die mittleren 95-Prozent-Containment-Bereiche der Posterior\-verteilungen
+	aus Schritt~1 werden als Prior-Grenzen für~$\log_{10}(r_*/\mathrm{kpc})$
+	und~$\log_{10}(L/L_\odot)$ im vollständigen Jeans-Fit verwendet.
+	Dadurch werden die Freiheitsgrade des Lichtprofils \emph{vorab}
+	eingeschränkt, ohne sie vollständig zu fixieren.
+\end{enumerate}
+
+Dieser zweistufige Ansatz reduziert die Kovarianz zwischen~$(L, r_*)$ und den
+DM-Haloparametern erheblich: Da das Lichtprofil räumlich wesentlich besser
+bestimmt ist als die kinematischen Größen -- insbesondere für größere
+Stichproben mit~$N_\mathrm{Sterne} \gtrsim 100$ -- liefert Schritt~1 typischerweise
+gut konvergierte Posteriorverteilungen für~$r_*$ und~$L$, welche dann den
+Jeans-Fit in Schritt~2 regulieren \cite{ChangNecib2021supp}.

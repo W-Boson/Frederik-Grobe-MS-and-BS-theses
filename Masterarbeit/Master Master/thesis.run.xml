@@ -81,7 +81,7 @@
       <file>thesis.bcf</file>
     </requires>
     <requires type="editable">
-      <file>Referenzen.bib</file>
+      <file>Master.bib</file>
     </requires>
   </external>
 </requests>
