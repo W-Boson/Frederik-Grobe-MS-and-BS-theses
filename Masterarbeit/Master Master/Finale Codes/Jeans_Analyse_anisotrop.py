@@ -13,7 +13,6 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as colors
 from scipy.stats import binned_statistic
 import Plummer
-import Eddington
 from simple_stellar_plot import plot_stellar_positions_2d
 from star_sampler import rejection_sample
 from scipy.special import hyp2f1
@@ -293,7 +292,7 @@ def logL_weighted_numba(v_los, sigmas, delta_v, weights):
     return ll
 
 @njit(fastmath=True, parallel=True)
-def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight=True, weight_scale=2):
+def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight=False, weight_scale=2):
     ll = 0.0
     for i in prange(r_proj.size):
         s2 = sigmas[i]**2
@@ -303,7 +302,7 @@ def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight
         ll_star = -0.5 * (np.log(2 * np.pi * s2dv2) + v2 / s2dv2)
         if use_weight:
             #weight = np.exp(-0.5 * (r_proj[i] / r_pl*weight_scale)**2)
-            weights = 1.0 / (1.0 + (v2 / 9.0* s2dv2))
+            weight = 1.0 / (1.0 + (v2 / (9.0 * s2dv2)))
         else:
             weight = 1.0
         ll += weight * ll_star
@@ -758,8 +757,6 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
     ) #Cusp/Core gamma=1/0 ; I/II r_s=1/0.2
     
     model = Plummer.Model(**parameter)
-
-    #model = Eddington.ModelEddington(rho0=rho_0_glob, rs=r_s_glob, gamma=gamma_glob, rstar=r_p_glob)
 
     profiles = []
     r_vals = np.logspace(-3, 1, 512)

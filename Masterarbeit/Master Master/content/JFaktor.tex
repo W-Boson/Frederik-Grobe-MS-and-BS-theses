@@ -47,7 +47,7 @@ Der J-Faktor folgt gänzlich aus der DM-Dichteverteilung des beobachteten Raumwi
 \end{equation}
 Wie in der Erläuterung zu $m_\mathrm{DM}^{-2}$ erklärt, geht die Massendichte $\rho$ quadratisch in Gl.~\eqref{eq:jfactor} ein. Dies hat unmittelbare Konsequenzen für die Detektionsstrategie:
 Eine Verdopplung der Zentraldichte erhöht den J-Faktor um das Vierfache. Der J-Faktor ist daher extrem sensitiv auf den inneren Steigungsparameter~$\gamma$ des DM-Dichteprofils --
-ein Cusp ($\gamma = 1$, NFW) kann den J-Faktor im Vergleich zu einem Core ($\gamma = 0$) um mehrere Größenordnungen erhöhen \cite{ChangNecib2021}.\\
+ein Cusp ($\gamma = 1$, NFW) kann den J-Faktor im Vergleich zu einem Core ($\gamma = 0$) um mehrere Größenordnungen erhöhen \cite{chang_dark_2021}.\\
 
 
 Wird kein Annihilationssignal beobachtet, liefert ein Gammateleskop (z.B.\ \textit{Fermi}-LAT, H.E.S.S.,CTA) eine obere Flussgrenze $d\Phi/dE < \Phi_\mathrm{lim}$.
@@ -59,12 +59,12 @@ Da der J-Faktor unabhängig aus der Jeans-Modellierung bekannt ist, folgt daraus
 		\frac{dN_\gamma^f}{dE}\,dE}\,.
 	\label{eq:sigmav_limit}
 \end{equation}
-Wie aus der Gleichung ersichtlich wird, ist die Stärke einer solchen Ausschlussgrenze direkt proportional zur Sicherheit von $J^{-1}$: Ein unterschätzter J-Faktor führt zu \emph{schwächeren} Obergrenzen auf $\langle\sigma v\rangle$ und damit zu konservativeren Einschränkungen der DM-Teilcheneigenschaften.
+Wie aus der Gleichung ersichtlich wird, ist die Stärke einer solchen Ausschlussgrenze direkt proportional zur Sicherheit von $J^{-1}$: Ein unterschätzter J-Faktor führt zu schwächeren Obergrenzen auf $\langle\sigma v\rangle$ und damit zu konservativeren Einschränkungen der DM-Teilcheneigenschaften.
 
-\subsection{Fehlerquellen bei der Berechnung des J-Faktors}
+\subsection*{Fehlerquellen bei der Berechnung des J-Faktors}
 
 Da der J-Faktor das Integral von $\rho^2$ entlang der Sichtlinie darstellt, dominiert die Zentraldichte den Gesamtwert.\\
-Die in Abschn.~\ref{sec:degeneracy_halo} beschriebenen Parameterentartungen propagieren direkt in den J-Faktor.
+Die in Abschn.~\ref{sec:Entartung} beschriebenen Parameterentartungen propagieren direkt in den J-Faktor.
 Eine simultane Über\-schätzung von $\rho_0$ bei gleichzeitiger Unterschätzung von $r_s$ kann ein nahezu unverändertes $\sigma_p^2(R)$ erzeugen, aber den J-Faktor erheblich verschieben, da letzterer $\propto \rho_0^2$ skaliert. Kombinationen aus $(\rho_0^+,\, r_s^-,\, \gamma^-)$
 können daher zu systematisch über- oder unterschätzten J-Faktoren führen, ohne dass dies anhand des kinematischen Fits erkennbar wäre.\\
 
@@ -73,7 +73,7 @@ sphärische Symmetrie des DM-Halos voraus. Reale Zwerggalaxien
 zeigen jedoch triaxiale Geometrien, deren Abweichungen von der
 Kugelgestalt zu Fehlern in der Projektion der Sichtlinie
 und damit in der J-Faktor-Berechnung führen können.
-Hayashi et al.~(\citeyear{Hayashi2020}) zeigten, dass
+Hayashi et al.~(\citeyear{hayashi_diversity_2020}) zeigten, dass
 nicht-sphärische Massenmodelle die Parameterentartungen
 partiell auflösen und den systematischen Fehler auf $J$
 reduzieren.\\
@@ -84,40 +84,33 @@ Abschn.~\ref{sec:degeneracy_halo}) überträgt sich indirekt
 auf den J-Faktor, da eine falsch angenommene Anisotropie zu
 einem verzerrten Dichteprofil führt.
 Da für die meisten Zwerggalaxien nur Sichtliniengeschwindigkeiten
--- keine Eigenbewegungen -- verfügbar sind, wird~$\beta$
-typischerweise auf $\beta = 0$ (Isotropie) fixiert, was eine
-Modellsystematik einführt \cite{ChangNecib2021}.\\
+-- keine Eigenbewegungen -- verfügbar sind, wird in vielen Analysen $\beta = 0$ (Isotropes System) festgelegt [...Quellen].\\
 
 Wie in Abschn.~\ref{sec:degeneracy_lightprofile} gezeigt,
-koppeln Fehler in den Lichtprofilparametern $(L, r_*)$ an die
-inferred DM-Dichte. Insbesondere ein schlecht bestimmter
+koppeln Fehler in den Lichtprofilparametern $(L, r_*)$ mit der daraus ermittelten DM-Dichte. Insbesondere ein schlecht bestimmter
 stellarer Skalenradius~$r_*$ beeinflusst die räumliche
 Gewichtung des Jeans-Integranden und verändert damit das
 rekonstruierte Dichteprofil sowie den resultierenden J-Faktor.\\
 
-Für Stichprobengrößen $N_\mathrm{Sterne} \lesssim 100$
+Für geringe Stichprobengrößen
 sind die Posterior\-verteilungen der DM-Haloparameter
 nahezu flach und werden von den gewählten Prior-Bereichen
 dominiert \cite{ChangNecib2021supp}. Da der J-Faktor
 nichtlinear von den Haloparametern abhängt, übersetzen sich
 breite Priors auf~$\gamma$ und~$r_s$ in asymmetrische,
-schwer zu kontrollierende Unsicherheiten auf $J$. Dies
-erklärt, warum Chang \& Necib~(\citeyear{ChangNecib2021})
-für die Bestimmung robuster J-Faktoren Stichprobengrößen
-von $N_\mathrm{Sterne} \gtrsim 10^4$ als notwendig
-identifizieren.
+schwer zu kontrollierende Unsicherheiten auf $J$.
 
 
-\subsection{Sternentstehungsgeschichten und chemische Eigenschaften}
+\subsection*{Sternentstehungsgeschichten und chemische Eigenschaften}
 \label{subsec:chemie}
 
-Obwohl chemische Häufigkeiten nicht direkt in Jeans-Modelle einfließen,
+Obwohl chemische Häufigkeiten nicht direkt in die Jeans-Modellierung einfließen,
 sind sie für die Interpretation der Ergebnisse und für
 Mehr-Populationen-Ansätze von Bedeutung. Tiefe
 Farb-Helligkeitsdiagramme (CMDs) zeigen, dass dSphs mehr als
 75\,\% ihrer Sterne bei Rotverschiebungen $z \gtrsim 6$ --
 d.\,h.\ vor dem Ende der kosmischen Reionisierungsepoche --
-gebildet haben \cite{Simon2019}. Da die UV-Strahlung der ersten
+gebildet haben \cite{simon_faintest_2019}. Da die UV-Strahlung der ersten
 Galaxien zu diesem Zeitpunkt das interstellare Gas ionisierte und
 damit die weitere Sternentstehung in kleinen, schwach gebundenen
 Halos effektiv unterdrückte, sind dSphs eingefrorene Relikte der
@@ -133,10 +126,10 @@ konzentriert entstand. Diese räumlich getrennten Populationen
 sondieren denselben DM-Halo bei verschiedenen Radien und erlauben
 damit zwei unabhängige kinematische Messungen des eingeschlossenen
 Masse-Profils, was die Masse-Anisotropie-Entartung partiell bricht
-\cite{Simon2019}.
+\cite{simon_faintest_2019}.
 
 Die über mehr als fünf Größenordnungen in der Leuchtkraft gültige
-Leuchtkraft-Metallizitäts-Relation \cite{Simon2019},
+Leuchtkraft-Metallizitäts-Relation \cite{simon_faintest_2019},
 \begin{equation}
 	\langle[\mathrm{Fe/H}]\rangle = (-1{,}68 \pm 0{,}03)
 	+ (0{,}29 \pm 0{,}02)\,\log\!\left(\frac{L_V}{10^6\,L_\odot}
@@ -153,7 +146,7 @@ die äußeren Sterne in dSphs tendenziell metallizitätsärmer sind.
 Eine beobachtete Abweichung von der Relation kann daher auf
 signifikantes Stripping hinweisen.
 
-\subsection{Gezeitenentwicklung und Gültigkeit der Gleichgewichtsannahme}
+\subsection*{Gezeitenentwicklung und Gültigkeit der Gleichgewichtsannahme}
 \label{subsec:gezeiten}
 
 Die Jeans-Gleichung gilt streng genommen nur für stationäre, kollisionsfreie Systeme
@@ -161,7 +154,7 @@ im dynamischen Gleichgewicht.
 Ob einzelne Zwerggalaxien diese Bedingung erfüllen, ist daher für jede Jeans-Analyse
 individuell zu prüfen.
 
-Eine konservative Abschätzung des Gezeitenradius liefert der Jacobi-Radius \cite{Simon2019}:
+Eine konservative Abschätzung des Gezeitenradius liefert der Jacobi-Radius \cite{simon_faintest_2019}:
 \begin{equation}
 	r_t \approx \left(\frac{m_\mathrm{dSph}}{3\,M_\mathrm{MW}}\right)^{1/3} d \,,
 	\label{eq:jacobi}
@@ -170,21 +163,17 @@ wobei $m_\mathrm{dSph}$ die Masse des Zwergs, $M_\mathrm{MW}$ die eingeschlossen
 Milchstraßenmasse am Ort des Zwergs und $d$ der galaktische Abstand sind.
 Unter konservativen Annahmen liegt der Gezeitenradius für nahezu alle UFDs bei
 $r_t > 3\,R_{1/2}$, sodass nur der äußerste Anteil der stellaren Population möglicherweise
-ungebunden ist \cite{Simon2019}.
-Tucana\,III ist die einzige UFD, die mit einem Perizentrumabstand von $\sim 3\,\mathrm{kpc}$
-klare Gezeitenschweife aufweist und deren Masse daher nicht zuverlässig aus der Jeans-Gleichung
-bestimmt werden kann \cite{Simon2019}.
-
+ungebunden ist \cite{simon_faintest_2019}.
 Simulationsstudien zeigen, dass die Geschwindigkeitsdispersion auch gestörter Systeme
 nur schwach auf Gezeitenereignisse reagiert und die instantane Dispersion ein gutes Maß
-für die gebundene Masse bleibt \cite{Simon2019}.
-Dennoch ist bei Galaxien mit kleinen Perizentrumabständen oder elongierten Morphologien
+für die gebundene Masse bleibt \cite{simon_faintest_2019}.
+Dennoch ist bei Galaxien mit erhöhte Elliptizität
 erhöhte Vorsicht geboten, und alternative Erklärungen für diese Eigenschaften
 sollten in Betracht gezogen werden, bevor Gezeiten als Ursache angenommen werden
-\cite{Simon2019}.
+\cite{simon_faintest_2019}.
 
 
-\subsection{J-Faktor Berechnung}
+\subsection*{J-Faktor Berechnung}
 
 Der J-Faktor wird numerisch aus den Posterior-Parametern
 $(\rho_0, r_s, \gamma)$ des gNFW-Profils berechnet als
@@ -202,9 +191,8 @@ wobei $D$ die Distanz zur Galaxie, $R$ der projizierte Radius,
 $s$ die Koordinate entlang der Sichtlinie und $\Delta\Omega$ der
 Integrationsraumwinkel ist. In dieser Arbeit wird der J-Faktor
 innerhalb eines festen Öffnungswinkels von $\alpha_{\max} = 0{,}5^\circ$
-berechnet, entsprechend dem in der Literatur etablierten Standardwert
-\cite{Ackermann2011, Geringer-Sameth2015}.
+berechnet, entsprechend dem in der Literatur etablierten Standardwert \cite{ackermann_constraining_2011,geringer-sameth_dwarf_2015}.
 
 Neben der sphärischen Symmetrie der DM-Halo wird angenommen, dass die Sichtlinienintegration
 maximal bis zu einem 3D-Abstand vom Zentrum der dSph von $r_{\max} = 25\,r_\mathrm{pl}$ ausreicht, da insbesondere die theoretische Modellierung der Masse- und Dichteprofile nicht konvergiert. Da der J-Faktor durch Annihilation in den innersten
-Regionen dominiert wird, ist der Einfluss äußerer Gebiete allgemein gering. Zudem wird kein Beitrag von DM-Substruktur innerhalb der Zwerggalaxien berücksichtigt, was konservative Schätzwerte liefert \cite{Hayashi2020}. Die verwendeten Distanzwerte sind in Tabelle~\ref{tab:galaxies} angegeben und aus der Literatur entnommen.
+Regionen dominiert wird, ist der Einfluss äußerer Gebiete allgemein gering. Zudem wird kein Beitrag von DM-Substruktur innerhalb der Zwerggalaxien berücksichtigt, was konservative Schätzwerte liefert \cite{hayashi_diversity_2020}. Die verwendeten Distanzwerte sind in Tabelle~\ref{tab:galaxies} angegeben und aus der Literatur entnommen.

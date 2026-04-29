@@ -1,0 +1,1624 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nty/global//global/global/global}
+    \entry{ackermann_constraining_2011}{article}{}{}
+      \name{author}{153}{}{%
+        {{hash=682d80d4153127d79ca8c4c06bde6d1d}{%
+           family={Ackermann},
+           familyi={A\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b86b174de6de20ba3c08329803c7f0f8}{%
+           family={Ajello},
+           familyi={A\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b725629b62ba1958bb16dc2353d5bb40}{%
+           family={Albert},
+           familyi={A\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a143f9d08ea297ef815d8f058f8053ec}{%
+           family={Atwood},
+           familyi={A\bibinitperiod},
+           given={W.\bibnamedelimi B.},
+           giveni={W\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=fad9d677c50c988325895d1a6bff8a5c}{%
+           family={Baldini},
+           familyi={B\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=5533334f9069b7477fed1b823185e9a7}{%
+           family={Ballet},
+           familyi={B\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d172d29a607306dfe485657cebb66551}{%
+           family={Barbiellini},
+           familyi={B\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=26d88d291624c0b68aa97e639a59348b}{%
+           family={Bastieri},
+           familyi={B\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=1973b8b9947bff3c717c3749094bcc8d}{%
+           family={Bechtol},
+           familyi={B\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=207b0094c4e771c429494a2ad65334f1}{%
+           family={Bellazzini},
+           familyi={B\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a17fc97fbd4237934aa6f083a42dc2d9}{%
+           family={Berenji},
+           familyi={B\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=0dc2697600d02df949124ac1548ce5d0}{%
+           family={Blandford},
+           familyi={B\bibinitperiod},
+           given={R.\bibnamedelimi D.},
+           giveni={R\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=68ab361b93cb280f8c78bcc48d19418a}{%
+           family={Bloom},
+           familyi={B\bibinitperiod},
+           given={E.\bibnamedelimi D.},
+           giveni={E\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=2ae829b02f474c8f081896487f167f32}{%
+           family={Bonamente},
+           familyi={B\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=16b39cc5a78c5f9b132f1ead4f940d6f}{%
+           family={Borgland},
+           familyi={B\bibinitperiod},
+           given={A.\bibnamedelimi W.},
+           giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=b350f3fa49c4522ed1be6c579f34fb1f}{%
+           family={Bregeon},
+           familyi={B\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5cff58ee0b8b62d74144e51b0307eea7}{%
+           family={Brigida},
+           familyi={B\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9832b33d82b41a6a65a560c147b156ce}{%
+           family={Bruel},
+           familyi={B\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=6df13c39db5de32cb8b590dfe5ab09ca}{%
+           family={Buehler},
+           familyi={B\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=bf7c625a002c21f5626301bd42be076d}{%
+           family={Burnett},
+           familyi={B\bibinitperiod},
+           given={T.\bibnamedelimi H.},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=152f7406ccb6e30d0e823f282d5ea987}{%
+           family={Buson},
+           familyi={B\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=f993125b456fcbfb47980f354328c4fc}{%
+           family={Caliandro},
+           familyi={C\bibinitperiod},
+           given={G.\bibnamedelimi A.},
+           giveni={G\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=393c69a4423919a17431c8a7fbe397c3}{%
+           family={Cameron},
+           familyi={C\bibinitperiod},
+           given={R.\bibnamedelimi A.},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=f71d11a89c1e21c394603adf11374c95}{%
+           family={Cañadas},
+           familyi={C\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=ea6199cc225596fe491dc02b776fb804}{%
+           family={Caraveo},
+           familyi={C\bibinitperiod},
+           given={P.\bibnamedelimi A.},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=b0b291657f4d1309b70103269a8b3cd2}{%
+           family={Casandjian},
+           familyi={C\bibinitperiod},
+           given={J.\bibnamedelimi M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=c70058af882641b84ebcff31a4eedf4e}{%
+           family={Cecchi},
+           familyi={C\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=0355bf3422347e4c2b90b9c59ef06928}{%
+           family={Charles},
+           familyi={C\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=44190c76a465f1ba3543d5b6bac230e8}{%
+           family={Chekhtman},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e0c3cca67b88e536844c0eeddeaf6384}{%
+           family={Chiang},
+           familyi={C\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a8f7e5db802b08d37dbe4eab5de4a272}{%
+           family={Ciprini},
+           familyi={C\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3d4df21372187552ff553e4932575d2d}{%
+           family={Claus},
+           familyi={C\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=b899cb49bbb67506d3050ff2eb07137c}{%
+           family={Cohen-Tanugi},
+           familyi={C\bibinithyphendelim T\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=8db3b89611bc95c04a6121c776fd1445}{%
+           family={Conrad},
+           familyi={C\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5d61ab97e37a6763ef9d54a30ef9302b}{%
+           family={Cutini},
+           familyi={C\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=0872a970171187184fb366c3bd5849c7}{%
+           family={De\bibnamedelima Angelis},
+           familyi={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=73f5b2f5515db1312d188ebff61022b0}{%
+           family={De\bibnamedelima Palma},
+           familyi={D\bibinitperiod\bibinitdelim P\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=43cd2f134f316034963751c525dc5252}{%
+           family={Dermer},
+           familyi={D\bibinitperiod},
+           given={C.\bibnamedelimi D.},
+           giveni={C\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=8113e62c1686ec32d738555d424b1ee3}{%
+           family={Digel},
+           familyi={D\bibinitperiod},
+           given={S.\bibnamedelimi W.},
+           giveni={S\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=282af643f95f97e06866a9f128d56f14}{%
+           family={Do\bibnamedelima Couto\bibnamedelimb E\bibnamedelima Silva},
+           familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim E\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=5d7ce95cc8b67980fe65d6fc5e896e54}{%
+           family={Drell},
+           familyi={D\bibinitperiod},
+           given={P.\bibnamedelimi S.},
+           giveni={P\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=5e6f6b31e33852020a70e944261ed60a}{%
+           family={Drlica-Wagner},
+           familyi={D\bibinithyphendelim W\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=fcb1d919ae44ba77853037de86f08003}{%
+           family={Falletti},
+           familyi={F\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=bb96c319546b3a1f542e3f0a8ad522c8}{%
+           family={Favuzzi},
+           familyi={F\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=4a529c3ad4ff0aa9ac872da7f9f3d30f}{%
+           family={Fegan},
+           familyi={F\bibinitperiod},
+           given={S.\bibnamedelimi J.},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=8fe76aace0a69b72b5b0ca429cc1bc4b}{%
+           family={Ferrara},
+           familyi={F\bibinitperiod},
+           given={E.\bibnamedelimi C.},
+           giveni={E\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=c0aad98fcbf9bd17714d878757b89af5}{%
+           family={Fukazawa},
+           familyi={F\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=88942bdbf7f3fd6e607315701a35af90}{%
+           family={Funk},
+           familyi={F\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a31916d9665d22abbdd4ae031d2122a8}{%
+           family={Fusco},
+           familyi={F\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=dc6cd682c5b794153a6e43b9f78e7bd3}{%
+           family={Gargano},
+           familyi={G\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=88f5493beecbf950ff0a7a7526246dcf}{%
+           family={Gasparrini},
+           familyi={G\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=6c674ff80b2d72d665d0af918b3d729b}{%
+           family={Gehrels},
+           familyi={G\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=3a3e96464748bc7caab62d3301abc5f1}{%
+           family={Germani},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=5cb7f70915c2a3fd9674810b837c3d99}{%
+           family={Giglietto},
+           familyi={G\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=028371a6aaad0383e06f2bfc6315d96b}{%
+           family={Giordano},
+           familyi={G\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=446fa78fd9c2692b6afd9ba80af7699d}{%
+           family={Giroletti},
+           familyi={G\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a1209874530539072ae6e11a4644fdf3}{%
+           family={Glanzman},
+           familyi={G\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=38d6488f668b2bf20910702160d6f30c}{%
+           family={Godfrey},
+           familyi={G\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=839663d6aae05cb6b9ec04dbea1f5871}{%
+           family={Grenier},
+           familyi={G\bibinitperiod},
+           given={I.\bibnamedelimi A.},
+           giveni={I\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=aacdd8ae6430de008cdeb7f8690b28de}{%
+           family={Guiriec},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c8f5b8c66307acfad27e2568f3ba689f}{%
+           family={Gustafsson},
+           familyi={G\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=61a7efb9a50ab4a3eff7d961006937ec}{%
+           family={Hadasch},
+           familyi={H\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=452b92b7c34936278de74e1b351f3784}{%
+           family={Hayashida},
+           familyi={H\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=bf04045090ab24395591ba692bf5d346}{%
+           family={Hays},
+           familyi={H\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=18235c9276f7b1f26e35b0579b6f47af}{%
+           family={Hughes},
+           familyi={H\bibinitperiod},
+           given={R.\bibnamedelimi E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=424fa35dd33e9beb5393af82747cf7de}{%
+           family={Jeltema},
+           familyi={J\bibinitperiod},
+           given={T.\bibnamedelimi E.},
+           giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=26cc4daa368d395ea9d0e5812ca7d1f1}{%
+           family={Jóhannesson},
+           familyi={J\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=eccc0e7c4a08e87a0a53c534680a9cee}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={R.\bibnamedelimi P.},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=d4b972a5f6e0fc0c9a8d7168a0102ac3}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={A.\bibnamedelimi S.},
+           giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=5ef9bec9e8ebd1ee4b56767492be40db}{%
+           family={Kamae},
+           familyi={K\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=45c2437965d1b7c77c83aaeb62795e64}{%
+           family={Katagiri},
+           familyi={K\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=5f1b2b0c949ad33a3e2a9944c79189a4}{%
+           family={Kataoka},
+           familyi={K\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=3c525fbf89288277185850aa456ea8e1}{%
+           family={Knödlseder},
+           familyi={K\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=50b34ef9a6a142fb33b8bc3780563118}{%
+           family={Kuss},
+           familyi={K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fe6dbb0cd36e1779552b6cd01e957aba}{%
+           family={Lande},
+           familyi={L\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1778e0352f4fca9d826117302f2ac3ee}{%
+           family={Latronico},
+           familyi={L\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=5e316839caae629bfa31121c94d050a2}{%
+           family={Lionetto},
+           familyi={L\bibinitperiod},
+           given={A.\bibnamedelimi M.},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=8f59546f6fb7e2dab6da96066a3372f4}{%
+           family={Llena\bibnamedelima Garde},
+           familyi={L\bibinitperiod\bibinitdelim G\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=00660ad33003f07c76e90246610b9f72}{%
+           family={Longo},
+           familyi={L\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=18cbd2b583400dcbaceb4cb5714dd0c3}{%
+           family={Loparco},
+           familyi={L\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=8ada42b0c8665df6a16b4ab77069fd0b}{%
+           family={Lott},
+           familyi={L\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=7c232e2a2a3faacc33ba47d1318342b3}{%
+           family={Lovellette},
+           familyi={L\bibinitperiod},
+           given={M.\bibnamedelimi N.},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=3e486ea609aca95020ef0e697bffa339}{%
+           family={Lubrano},
+           familyi={L\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=d54dd7aebf456ab96be7f9f113de3a2c}{%
+           family={Madejski},
+           familyi={M\bibinitperiod},
+           given={G.\bibnamedelimi M.},
+           giveni={G\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=a9e128980bbaf8850178d73eec6de1f4}{%
+           family={Mazziotta},
+           familyi={M\bibinitperiod},
+           given={M.\bibnamedelimi N.},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=f762e140ddae9b174370508093597668}{%
+           family={McEnery},
+           familyi={M\bibinitperiod},
+           given={J.\bibnamedelimi E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=72d6597a0fe70d4a5d77a745e8608d51}{%
+           family={Mehault},
+           familyi={M\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0aa6d3ff2b47502777129c97613fe69f}{%
+           family={Michelson},
+           familyi={M\bibinitperiod},
+           given={P.\bibnamedelimi F.},
+           giveni={P\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=d0f112e4a318ad29e1d83e6193ebffe5}{%
+           family={Mitthumsiri},
+           familyi={M\bibinitperiod},
+           given={W.},
+           giveni={W\bibinitperiod}}}%
+        {{hash=6ce376bd034be5053131189e76e69a26}{%
+           family={Mizuno},
+           familyi={M\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=5da21a581c9b01751f81f0d4061e0fbb}{%
+           family={Monte},
+           familyi={M\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=9672e0abd74d1a4f74e3de40b8e5ce9f}{%
+           family={Monzani},
+           familyi={M\bibinitperiod},
+           given={M.\bibnamedelimi E.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=de760f2d2492d9a9b70b2810e4f7bcfa}{%
+           family={Morselli},
+           familyi={M\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=f02b7e884525141c6f909b996386f7bb}{%
+           family={Moskalenko},
+           familyi={M\bibinitperiod},
+           given={I.\bibnamedelimi V.},
+           giveni={I\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=8d56d8a4511b7f5a96921d68dab3a56b}{%
+           family={Murgia},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=347cf5ef66cfbd95414d046b8fe6c1db}{%
+           family={Naumann-Godo},
+           familyi={N\bibinithyphendelim G\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=be63388dd7153f22848acf3d70e91f0f}{%
+           family={Norris},
+           familyi={N\bibinitperiod},
+           given={J.\bibnamedelimi P.},
+           giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=21f1fead2927480eeaa6e7c2a554758a}{%
+           family={Nuss},
+           familyi={N\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=a2cb9f27b73533661e96c7f2c5789c92}{%
+           family={Ohsugi},
+           familyi={O\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=061a17f4ca497365f00ba0e973d0bba8}{%
+           family={Okumura},
+           familyi={O\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d90f4483132da349dd3991d860de8da4}{%
+           family={Omodei},
+           familyi={O\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=070ba7d682dd26d77c37bcb87b1711b8}{%
+           family={Orlando},
+           familyi={O\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=fc23ad159abaea629dcc31ca965acc26}{%
+           family={Ormes},
+           familyi={O\bibinitperiod},
+           given={J.\bibnamedelimi F.},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=bc2fc187db57ac73dbdcb331238f542a}{%
+           family={Ozaki},
+           familyi={O\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=da338749d0bc6f4dfe15e7158f0feaa8}{%
+           family={Paneque},
+           familyi={P\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=d5e0f2e13fd8e7e7d1dc32f778e651e4}{%
+           family={Parent},
+           familyi={P\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=60636df20883e0f5c11cc53b34f71ac3}{%
+           family={Pesce-Rollins},
+           familyi={P\bibinithyphendelim R\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b9f81829ea21e1843e2781ad8b3983e7}{%
+           family={Pierbattista},
+           familyi={P\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a5fb1bf0163c3fcc245dbb4164528d52}{%
+           family={Piron},
+           familyi={P\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=63ccefec34d00208211385488897d59d}{%
+           family={Pivato},
+           familyi={P\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=5c92e9048a04706334dc133fb95123fa}{%
+           family={Porter},
+           familyi={P\bibinitperiod},
+           given={T.\bibnamedelimi A.},
+           giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=84ba62f8aa310c459d1f1cff2f7f6c76}{%
+           family={Profumo},
+           familyi={P\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1598b501404a50a8d9ee37996332b7bd}{%
+           family={Rainò},
+           familyi={R\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a97ac213353bbfe8f28d37c0f4b4e2d2}{%
+           family={Razzano},
+           familyi={R\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fec204e34669b5adf6179b70ff033d76}{%
+           family={Reimer},
+           familyi={R\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0ae396a3a4fbdfb23a1700e510df9748}{%
+           family={Reimer},
+           familyi={R\bibinitperiod},
+           given={O.},
+           giveni={O\bibinitperiod}}}%
+        {{hash=122d4c7290c84cfed522df04676af15b}{%
+           family={Ritz},
+           familyi={R\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c2c353344f0538430e45cabfc257a5e7}{%
+           family={Roth},
+           familyi={R\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=05641778cc2e412f8d4d32bda0803ad2}{%
+           family={Sadrozinski},
+           familyi={S\bibinitperiod},
+           given={H.\bibnamedelimi F.-W.},
+           giveni={H\bibinitperiod\bibinitdelim F\bibinithyphendelim W\bibinitperiod}}}%
+        {{hash=32b92da9a7c76b6286611d00073df3f4}{%
+           family={Sbarra},
+           familyi={S\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=040b983b469446f0b0c19b1dad84bfdd}{%
+           family={Scargle},
+           familyi={S\bibinitperiod},
+           given={J.\bibnamedelimi D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=7e6ea3e3ce72619f39c81f7a126eae27}{%
+           family={Schalk},
+           familyi={S\bibinitperiod},
+           given={T.\bibnamedelimi L.},
+           giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=d391371c2a235a709060afeee3efd4a0}{%
+           family={Sgrò},
+           familyi={S\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=d501bc1a74a0938760ae4bbe6d063d41}{%
+           family={Siskind},
+           familyi={S\bibinitperiod},
+           given={E.\bibnamedelimi J.},
+           giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=2b75a2cd024110bdabef871104f65786}{%
+           family={Spandre},
+           familyi={S\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=7208c7873b2860300f82826a77007a5c}{%
+           family={Spinelli},
+           familyi={S\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=b53b6b03e49420d988b7199845edb8c0}{%
+           family={Strigari},
+           familyi={S\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=ad950ce234630f9bd4971f318b8c63df}{%
+           family={Suson},
+           familyi={S\bibinitperiod},
+           given={D.\bibnamedelimi J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=04ba5713904101b6f5dfc03e92209f36}{%
+           family={Tajima},
+           familyi={T\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=43558cba708926505c83c780b4f0786a}{%
+           family={Takahashi},
+           familyi={T\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=4e902ea439118ac341fde5b9e0333860}{%
+           family={Tanaka},
+           familyi={T\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=4fd56bb19d14a295c8ef21968d50797c}{%
+           family={Thayer},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi G.},
+           giveni={J\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=c3783b38a9f18dea7cdf73be5d6ad68f}{%
+           family={Thayer},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=7cae2571e3456abc0462868ba5fab133}{%
+           family={Thompson},
+           familyi={T\bibinitperiod},
+           given={D.\bibnamedelimi J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=a15e02658bc054a9a95627d4b6149921}{%
+           family={Tibaldo},
+           familyi={T\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=a4f13376894beb837622a78f7892e0c7}{%
+           family={Tinivella},
+           familyi={T\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fc9c5dcc97653748324673ab7f560987}{%
+           family={Torres},
+           familyi={T\bibinitperiod},
+           given={D.\bibnamedelimi F.},
+           giveni={D\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=b4622b7eaab946bb828f30bbb6e65f05}{%
+           family={Troja},
+           familyi={T\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=450d5914ec5ded5b757423225844dc7a}{%
+           family={Uchiyama},
+           familyi={U\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=2cd6143b03e0180ea66841e7287c82b7}{%
+           family={Vandenbroucke},
+           familyi={V\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1d81c96980f232dcc469ee6cf4a70826}{%
+           family={Vasileiou},
+           familyi={V\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+        {{hash=556a8620867d1ed7e267b03cbd237585}{%
+           family={Vianello},
+           familyi={V\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=d7831935f8152c2c03aa6076d45f7a19}{%
+           family={Vitale},
+           familyi={V\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+        {{hash=03119f09cca4bf5cb3f51b40d8cbab84}{%
+           family={Waite},
+           familyi={W\bibinitperiod},
+           given={A.\bibnamedelimi P.},
+           giveni={A\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=f94399510b1be6d7fab7d889d00b68d8}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=8eca9946632770fe829b28e66f11bb89}{%
+           family={Winer},
+           familyi={W\bibinitperiod},
+           given={B.\bibnamedelimi L.},
+           giveni={B\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=eb9c92a0fcea527394c65b63ef60aa79}{%
+           family={Wood},
+           familyi={W\bibinitperiod},
+           given={K.\bibnamedelimi S.},
+           giveni={K\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=d1424a32d4aee86fcfcc72fdc7aef451}{%
+           family={Wood},
+           familyi={W\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=116c6708c3bcef167f2151bf1ddd8380}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Z.},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=8a11acf5955591db72e4397d4ebaeaa2}{%
+           family={Zimmer},
+           familyi={Z\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=53659fd70b9ad76c275df1b5b3722a5e}{%
+           family={Kaplinghat},
+           familyi={K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b372077940f2991ce1b22ae99b557ef6}{%
+           family={Martinez},
+           familyi={M\bibinitperiod},
+           given={G.\bibnamedelimi D.},
+           giveni={G\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=4ca2001e1931493c33e6a1dc28b232ab}{%
+           family={{The Fermi-LAT Collaboration}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{c9169b6dce3bf436f6536ef3e11b2afa}
+      \strng{fullhash}{6a4ec5e1ac79e63d54b5998a62921c46}
+      \strng{fullhashraw}{6a4ec5e1ac79e63d54b5998a62921c46}
+      \strng{bibnamehash}{c9169b6dce3bf436f6536ef3e11b2afa}
+      \strng{authorbibnamehash}{c9169b6dce3bf436f6536ef3e11b2afa}
+      \strng{authornamehash}{c9169b6dce3bf436f6536ef3e11b2afa}
+      \strng{authorfullhash}{6a4ec5e1ac79e63d54b5998a62921c46}
+      \strng{authorfullhashraw}{6a4ec5e1ac79e63d54b5998a62921c46}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{8}
+      \field{issn}{0031-9007, 1079-7114}
+      \field{journaltitle}{Physical Review Letters}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{number}{24}
+      \field{shortjournal}{Phys. Rev. Lett.}
+      \field{title}{Constraining Dark Matter Models from a Combined Analysis of Milky Way Satellites with the Fermi Large Area Telescope}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{107}
+      \field{year}{2011}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{241302}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevLett.107.241302
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\EZUMYX6A\\Ackermann et al. - 2011 - Constraining Dark Matter Models from a Combined Analysis of Milky Way Satellites with the Fermi Larg.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevLett.107.241302
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevLett.107.241302
+      \endverb
+    \endentry
+    \entry{buchner_statistics_2014}{article}{}{}
+      \name{author}{10}{}{%
+        {{hash=68643682881abd8f98f2eb18468f6953}{%
+           family={Buchner},
+           familyi={B\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ca1c16f0a9ff684f7643de32248bc01b}{%
+           family={Georgakakis},
+           familyi={G\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a62f8f7f2ba41e158a2ba1f9a483e70d}{%
+           family={Nandra},
+           familyi={N\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=57137e0de974a74cfe9f13067144ba5a}{%
+           family={Hsu},
+           familyi={H\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=5860801d5de4f8d1f2c43d79618be291}{%
+           family={Rangel},
+           familyi={R\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=4bbd3a13616b58e55e0f0c27767d3b49}{%
+           family={Brightman},
+           familyi={B\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=99a72fdba2827cb919476d0e1bc9eb91}{%
+           family={Merloni},
+           familyi={M\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=deea47b88914b7e75d269b2f3ecf0ebd}{%
+           family={Salvato},
+           familyi={S\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=c8c945530759d2978704ca1901c1b9ce}{%
+           family={Donley},
+           familyi={D\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=668e40735f3e73833e47419ce0322b90}{%
+           family={Kocevski},
+           familyi={K\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{782e5f0ca2653b5f3f2edac3a8a22a35}
+      \strng{fullhash}{fc2fe770ca8c8c6e66ce87ed8aca2d0e}
+      \strng{fullhashraw}{fc2fe770ca8c8c6e66ce87ed8aca2d0e}
+      \strng{bibnamehash}{782e5f0ca2653b5f3f2edac3a8a22a35}
+      \strng{authorbibnamehash}{782e5f0ca2653b5f3f2edac3a8a22a35}
+      \strng{authornamehash}{782e5f0ca2653b5f3f2edac3a8a22a35}
+      \strng{authorfullhash}{fc2fe770ca8c8c6e66ce87ed8aca2d0e}
+      \strng{authorfullhashraw}{fc2fe770ca8c8c6e66ce87ed8aca2d0e}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0004-6361, 1432-0746}
+      \field{journaltitle}{Astronomy \& Astrophysics}
+      \field{langid}{english}
+      \field{month}{4}
+      \field{shortjournal}{A\&A}
+      \field{title}{X-ray spectral modelling of the {AGN} obscuring region in the {CDFS}: {Bayesian} model selection and catalogue}
+      \field{volume}{564}
+      \field{year}{2014}
+      \field{dateera}{ce}
+      \field{pages}{A125}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1051/0004-6361/201322971
+      \endverb
+      \verb{urlraw}
+      \verb https://www.aanda.org/articles/aa/abs/2014/04/aa22971-13/aa22971-13.html
+      \endverb
+      \verb{url}
+      \verb https://www.aanda.org/articles/aa/abs/2014/04/aa22971-13/aa22971-13.html
+      \endverb
+    \endentry
+    \entry{chang_dark_2021}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=52f2ca5d204c89482d3d7c7f0dcc7021}{%
+           family={Chang},
+           familyi={C\bibinitperiod},
+           given={Laura\bibnamedelima J},
+           giveni={L\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=d8b106302ddefd92fd410d9ecad82bbd}{%
+           family={Necib},
+           familyi={N\bibinitperiod},
+           given={Lina},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{be63178636dbfa30276140f521f415ad}
+      \strng{fullhash}{be63178636dbfa30276140f521f415ad}
+      \strng{fullhashraw}{be63178636dbfa30276140f521f415ad}
+      \strng{bibnamehash}{be63178636dbfa30276140f521f415ad}
+      \strng{authorbibnamehash}{be63178636dbfa30276140f521f415ad}
+      \strng{authornamehash}{be63178636dbfa30276140f521f415ad}
+      \strng{authorfullhash}{be63178636dbfa30276140f521f415ad}
+      \strng{authorfullhashraw}{be63178636dbfa30276140f521f415ad}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{The distribution of dark matter in dwarf galaxies can have important implications on our understanding of galaxy formation as well as the particle physics properties of dark matter. However, accurately characterizing the dark matter content of dwarf galaxies is challenging due to limited data and complex dynamics that are difﬁcult to accurately model. In this paper, we apply spherical Jeans modelling to simulated stellar kinematic data of spherical, isotropic dwarf galaxies with the goal of identifying the future observational directions that can improve the accuracy of the inferred dark matter distributions in the Milky Way dwarf galaxies. We explore how the dark matter inference is affected by the location and number of observed stars as well as the line-of-sight velocity measurement errors. We use mock observation to demonstrate the difﬁculty in constraining the inner core/cusp of the dark matter distribution with data sets of fewer than 10 000 stars. We also demonstrate the need for additional measurements to make robust estimates of the expected dark matter annihilation signal strength. For the purpose of deriving robust indirect detection constraints, we identify Ursa Major {II}, Ursa Minor, and Draco as the systems that would most beneﬁt from additional stars being observed.}
+      \field{day}{15}
+      \field{issn}{0035-8711, 1365-2966}
+      \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
+      \field{langid}{english}
+      \field{month}{9}
+      \field{number}{4}
+      \field{shorttitle}{Dark matter density profiles in dwarf galaxies}
+      \field{title}{Dark matter density profiles in dwarf galaxies: linking Jeans modelling systematics and observation}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{507}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{4715\bibrangedash 4733}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1093/mnras/stab2440
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\TZZJIN86\\Chang und Necib - 2021 - Dark matter density profiles in dwarf galaxies linking Jeans modelling systematics and observation.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/mnras/article/507/4/4715/6358538
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/mnras/article/507/4/4715/6358538
+      \endverb
+    \endentry
+    \entry{geringer-sameth_dwarf_2015}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=1cdc80027ac5d91fc1eab33c13cccf54}{%
+           family={Geringer-Sameth},
+           familyi={G\bibinithyphendelim S\bibinitperiod},
+           given={Alex},
+           giveni={A\bibinitperiod}}}%
+        {{hash=3194a6b56915c84f37511a62035d9351}{%
+           family={Koushiappas},
+           familyi={K\bibinitperiod},
+           given={Savvas\bibnamedelima M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=5727ea5790ea1aba6e2ec155a5d4f65b}{%
+           family={Walker},
+           familyi={W\bibinitperiod},
+           given={Matthew\bibnamedelima G.},
+           giveni={M\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{4896bb8094ccc5613d0668e168942215}
+      \strng{fullhash}{4896bb8094ccc5613d0668e168942215}
+      \strng{fullhashraw}{4896bb8094ccc5613d0668e168942215}
+      \strng{bibnamehash}{4896bb8094ccc5613d0668e168942215}
+      \strng{authorbibnamehash}{4896bb8094ccc5613d0668e168942215}
+      \strng{authornamehash}{4896bb8094ccc5613d0668e168942215}
+      \strng{authorfullhash}{4896bb8094ccc5613d0668e168942215}
+      \strng{authorfullhashraw}{4896bb8094ccc5613d0668e168942215}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0004-637X, 1538-4357}
+      \field{journaltitle}{The Astrophysical Journal}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{number}{2}
+      \field{shortjournal}{ApJ}
+      \field{title}{Dwarf Galaxy Annihilation and Decay Emission Profiles for Dark Matter Experiments}
+      \field{volume}{801}
+      \field{year}{2015}
+      \field{dateera}{ce}
+      \field{pages}{74}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1088/0004-637X/801/2/74
+      \endverb
+      \verb{urlraw}
+      \verb https://iopscience.iop.org/article/10.1088/0004-637X/801/2/74
+      \endverb
+      \verb{url}
+      \verb https://iopscience.iop.org/article/10.1088/0004-637X/801/2/74
+      \endverb
+    \endentry
+    \entry{hayashi_diversity_2020}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=a1038bb860464af42ea8231d5a4fd620}{%
+           family={Hayashi},
+           familyi={H\bibinitperiod},
+           given={Kohei},
+           giveni={K\bibinitperiod}}}%
+        {{hash=9abdee9633e9f8a4e3e70533b7ca98f4}{%
+           family={Chiba},
+           familyi={C\bibinitperiod},
+           given={Masashi},
+           giveni={M\bibinitperiod}}}%
+        {{hash=17b3b7fc30e36d4b7cf67862a68a8e5c}{%
+           family={Ishiyama},
+           familyi={I\bibinitperiod},
+           given={Tomoaki},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{8678f242f79bd1206cab22128e79c14c}
+      \strng{fullhash}{8678f242f79bd1206cab22128e79c14c}
+      \strng{fullhashraw}{8678f242f79bd1206cab22128e79c14c}
+      \strng{bibnamehash}{8678f242f79bd1206cab22128e79c14c}
+      \strng{authorbibnamehash}{8678f242f79bd1206cab22128e79c14c}
+      \strng{authornamehash}{8678f242f79bd1206cab22128e79c14c}
+      \strng{authorfullhash}{8678f242f79bd1206cab22128e79c14c}
+      \strng{authorfullhashraw}{8678f242f79bd1206cab22128e79c14c}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The core-cusp problem is one of the controversial issues in the standard paradigm of Λ cold dark matter (Λ{CDM}) theory. However, under the assumption of conventional spherical symmetry, the strong degeneracy among model parameters makes it unclear whether dwarf spheroidal ({dSph}) galaxies indeed have cored dark matter density proﬁles at the centers. In this work, we revisit this problem using non-spherical mass models, which have the advantage of being able to alleviate the degeneracy. Applying our mass models to the currently available kinematic data of the eight classical {dSphs}, we ﬁnd that within ﬁnite uncertainties, most of these {dSphs} favor cusped central proﬁles rather than cored ones. In particular, Draco has a cusped dark matter halo with high probability even considering a prior bias. We also ﬁnd the diversity of the inner slopes in their dark matter halos. To clarify the origin of this diversity, we investigate the relation between the inner dark matter density slope and stellar-to-halo mass ratio for the sample {dSphs} and ﬁnd this relation is generally in agreement with the predictions from recent Λ{CDM} and hydrodynamical simulations. We also ﬁnd that the simulated subhalos have anti-correlation between the dark matter density at 150 pc and pericenter distance, which is consistent with the observed one. We estimate their astrophysical factors for dark matter indirect searches and circular velocity proﬁles, associated with huge uncertainties. To more precisely estimate their dark matter proﬁles, wide-ﬁeld spectroscopic surveys for the {dSphs} are essential.}
+      \field{day}{1}
+      \field{eprinttype}{arxiv}
+      \field{issn}{0004-637X, 1538-4357}
+      \field{journaltitle}{The Astrophysical Journal}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{number}{1}
+      \field{shortjournal}{{ApJ}}
+      \field{title}{Diversity of dark matter density profiles in the Galactic dwarf spheroidal satellites}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{904}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{45}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3847/1538-4357/abbe0a
+      \endverb
+      \verb{eprint}
+      \verb 2007.13780 [astro-ph]
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\KLXQGGCQ\\Hayashi et al. - 2020 - Diversity of dark matter density profiles in the Galactic dwarf spheroidal satellites.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/2007.13780
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/2007.13780
+      \endverb
+      \keyw{Astrophysics - Astrophysics of Galaxies,Astrophysics - Cosmology and Nongalactic Astrophysics,High Energy Physics - Phenomenology}
+    \endentry
+    \entry{hayashi_dark_2018}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=a1038bb860464af42ea8231d5a4fd620}{%
+           family={Hayashi},
+           familyi={H\bibinitperiod},
+           given={Kohei},
+           giveni={K\bibinitperiod}}}%
+        {{hash=d3adeab8eb268c3bfda7cf23d66058d3}{%
+           family={Fabrizio},
+           familyi={F\bibinitperiod},
+           given={Michele},
+           giveni={M\bibinitperiod}}}%
+        {{hash=4f7312967f799ee6e49858f1a29a7e37}{%
+           family={Łokas},
+           familyi={Ł\bibinitperiod},
+           given={Ewa\bibnamedelima L},
+           giveni={E\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=5f78e4009319b56d016bdb6668080d4b}{%
+           family={Bono},
+           familyi={B\bibinitperiod},
+           given={Giuseppe},
+           giveni={G\bibinitperiod}}}%
+        {{hash=0cc50d3a00af8269c9712266fa55d77e}{%
+           family={Monelli},
+           familyi={M\bibinitperiod},
+           given={Matteo},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9caa4b7f833d008b20caccb4235c137f}{%
+           family={Dall’Ora},
+           familyi={D\bibinitperiod},
+           given={Massimo},
+           giveni={M\bibinitperiod}}}%
+        {{hash=d8a031efd1aa77811ea300852956719c}{%
+           family={Stetson},
+           familyi={S\bibinitperiod},
+           given={Peter\bibnamedelima B},
+           giveni={P\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+      }
+      \strng{namehash}{2bfb11bbd6360253033a4b7d2841f892}
+      \strng{fullhash}{7b985604d9ea3b83756c4c50d584a123}
+      \strng{fullhashraw}{7b985604d9ea3b83756c4c50d584a123}
+      \strng{bibnamehash}{2bfb11bbd6360253033a4b7d2841f892}
+      \strng{authorbibnamehash}{2bfb11bbd6360253033a4b7d2841f892}
+      \strng{authornamehash}{2bfb11bbd6360253033a4b7d2841f892}
+      \strng{authorfullhash}{7b985604d9ea3b83756c4c50d584a123}
+      \strng{authorfullhashraw}{7b985604d9ea3b83756c4c50d584a123}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{abstract}{Photometric and spectroscopic observations of the Carina {dSph} revealed that this galaxy contains two dominant stellar populations of different age and kinematics. The coexistence of multiple populations provides new constraints on the dark halo structure of the galaxy, because different populations should be in equilibrium in the same dark matter potential well. We develop non-spherical dynamical models including such multiple stellar components and attempt to constrain the properties of the non-spherical dark halo of Carina. We ﬁnd that Carina probably has a larger and denser dark halo than found in previous works and a less cuspy inner dark matter density proﬁle, even though the uncertainties of dark halo parameters are still large due to small volume of data sample. Using our ﬁtting results, we evaluate astrophysical factors for dark matter annihilation and decay and ﬁnd that Carina should be one of the most promising detectable targets among classical {dSph} galaxies. We also calculate stellar velocity anisotropy proﬁles for both stellar populations and ﬁnd that they are both radially anisotropic in the inner regions, while in the outer regions the older population becomes more tangentially biased than the intermediate ones. This is consistent with the anisotropy predicted from tidal effects on the dynamical structure of a satellite galaxy and thereby can be considered as kinematic evidence for the tidal evolution of Carina.}
+      \field{day}{21}
+      \field{issn}{0035-8711, 1365-2966}
+      \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{number}{1}
+      \field{shorttitle}{Dark halo structure in the Carina dwarf spheroidal galaxy}
+      \field{title}{Dark halo structure in the Carina dwarf spheroidal galaxy: joint analysis of multiple stellar components}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{481}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{250\bibrangedash 261}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1093/mnras/sty2296
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\P2LYDNR2\\Hayashi et al. - 2018 - Dark halo structure in the Carina dwarf spheroidal galaxy joint analysis of multiple stellar compon.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/mnras/article/481/1/250/5078376
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/mnras/article/481/1/250/5078376
+      \endverb
+    \endentry
+    \entry{king_structure_1966}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=b7ba155adf09a457afae6b38cd7de336}{%
+           family={King},
+           familyi={K\bibinitperiod},
+           given={Ivan\bibnamedelima R.},
+           giveni={I\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{b7ba155adf09a457afae6b38cd7de336}
+      \strng{fullhash}{b7ba155adf09a457afae6b38cd7de336}
+      \strng{fullhashraw}{b7ba155adf09a457afae6b38cd7de336}
+      \strng{bibnamehash}{b7ba155adf09a457afae6b38cd7de336}
+      \strng{authorbibnamehash}{b7ba155adf09a457afae6b38cd7de336}
+      \strng{authornamehash}{b7ba155adf09a457afae6b38cd7de336}
+      \strng{authorfullhash}{b7ba155adf09a457afae6b38cd7de336}
+      \strng{authorfullhashraw}{b7ba155adf09a457afae6b38cd7de336}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0004-6256}
+      \field{journaltitle}{The Astronomical Journal}
+      \field{langid}{english}
+      \field{month}{2}
+      \field{shortjournal}{AJ}
+      \field{title}{The structure of star clusters. {III.} Some simple dynamical models}
+      \field{volume}{71}
+      \field{year}{1966}
+      \field{dateera}{ce}
+      \field{pages}{64\bibrangedash 75}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1086/109857
+      \endverb
+      \verb{urlraw}
+      \verb https://ui.adsabs.harvard.edu/abs/1966AJ.....71...64K
+      \endverb
+      \verb{url}
+      \verb https://ui.adsabs.harvard.edu/abs/1966AJ.....71...64K
+      \endverb
+    \endentry
+    \entry{liu_starsampler_2018}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=9f3f62c936539cde996de154dbea70bc}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Mao-Sheng},
+           giveni={M\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=5727ea5790ea1aba6e2ec155a5d4f65b}{%
+           family={Walker},
+           familyi={W\bibinitperiod},
+           given={Matthew\bibnamedelima G},
+           giveni={M\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=f8062e76df3ae70aab0f5180bfc8856c}{%
+           family={Peñarrubia},
+           familyi={P\bibinitperiod},
+           given={Jorge},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \strng{fullhash}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \strng{fullhashraw}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \strng{bibnamehash}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \strng{authorbibnamehash}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \strng{authornamehash}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \strng{authorfullhash}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \strng{authorfullhashraw}{7a0d5b2df71eb7bfd5ec1b065757c802}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We introduce {StarSampler}, a Python module that generates random samples from any userdeﬁned, stationary distribution function ({DF}) that speciﬁes the probability density of stellar coordinates within six-dimensional phase space. The sampled {DF} can describe stellar systems that are self-gravitating and/or embedded within a potential generated by other sources (e.g., a dark matter halo). The user can choose from two types of sampling technique: an exact, but often ineﬃcient, rejection sampling method or an approximate, but faster, importance sampling technique. We compare the performance of both sampling methods using three diﬀerent {DFs} that are included as examples: those of King (1966), Osipkov (1979) and Merritt (1985), and Strigari, Frenk \& White (2017). Generally, the additional sampling noise incurred from the importance sampling is greatly diminished with a larger sample size ({>}10,000). For smaller sample size the approximated sampling can be improved with proposal functions that better resembles the target {DF}, and with a larger number of proposal sample points.}
+      \field{langid}{english}
+      \field{title}{{StarSampler}: A Code for Sampling Phase Space Coordinates of Stellar Systems}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\SVDV9MKE\\Liu et al. - 2018 - StarSampler A Code for Sampling Phase Space Coordinates of Stellar Systems.pdf:application/pdf
+      \endverb
+    \endentry
+    \entry{merritt_spherical_1985}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=41811beb71bf2a9116384e0ad5637cac}{%
+           family={Merritt},
+           familyi={M\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{41811beb71bf2a9116384e0ad5637cac}
+      \strng{fullhash}{41811beb71bf2a9116384e0ad5637cac}
+      \strng{fullhashraw}{41811beb71bf2a9116384e0ad5637cac}
+      \strng{bibnamehash}{41811beb71bf2a9116384e0ad5637cac}
+      \strng{authorbibnamehash}{41811beb71bf2a9116384e0ad5637cac}
+      \strng{authornamehash}{41811beb71bf2a9116384e0ad5637cac}
+      \strng{authorfullhash}{41811beb71bf2a9116384e0ad5637cac}
+      \strng{authorfullhashraw}{41811beb71bf2a9116384e0ad5637cac}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0004-6256}
+      \field{journaltitle}{The Astronomical Journal}
+      \field{langid}{english}
+      \field{month}{9}
+      \field{shortjournal}{AJ}
+      \field{title}{Spherical stellar systems with spheroidal velocity distributions}
+      \field{volume}{90}
+      \field{year}{1985}
+      \field{dateera}{ce}
+      \field{pages}{1027\bibrangedash 1037}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1086/113810
+      \endverb
+      \verb{urlraw}
+      \verb https://ui.adsabs.harvard.edu/abs/1985AJ.....90.1027M
+      \endverb
+      \verb{url}
+      \verb https://ui.adsabs.harvard.edu/abs/1985AJ.....90.1027M
+      \endverb
+    \endentry
+    \entry{osipkov_spherical_1979}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=94a93607cd8cd9cc0713890f7a871260}{%
+           family={Osipkov},
+           familyi={O\bibinitperiod},
+           given={L.\bibnamedelimi P.},
+           giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{94a93607cd8cd9cc0713890f7a871260}
+      \strng{fullhash}{94a93607cd8cd9cc0713890f7a871260}
+      \strng{fullhashraw}{94a93607cd8cd9cc0713890f7a871260}
+      \strng{bibnamehash}{94a93607cd8cd9cc0713890f7a871260}
+      \strng{authorbibnamehash}{94a93607cd8cd9cc0713890f7a871260}
+      \strng{authornamehash}{94a93607cd8cd9cc0713890f7a871260}
+      \strng{authorfullhash}{94a93607cd8cd9cc0713890f7a871260}
+      \strng{authorfullhashraw}{94a93607cd8cd9cc0713890f7a871260}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Soviet Astronomy Letters}
+      \field{langid}{english}
+      \field{title}{Spherical systems of gravitating bodies with an ellipsoidal velocity distribution}
+      \field{volume}{5}
+      \field{year}{1979}
+      \field{dateera}{ce}
+      \field{pages}{42\bibrangedash 44}
+      \range{pages}{3}
+    \endentry
+    \entry{simon_faintest_2019}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=6fe74141a1f415db3c652bd75eea59ac}{%
+           family={Simon},
+           familyi={S\bibinitperiod},
+           given={Joshua\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \strng{namehash}{6fe74141a1f415db3c652bd75eea59ac}
+      \strng{fullhash}{6fe74141a1f415db3c652bd75eea59ac}
+      \strng{fullhashraw}{6fe74141a1f415db3c652bd75eea59ac}
+      \strng{bibnamehash}{6fe74141a1f415db3c652bd75eea59ac}
+      \strng{authorbibnamehash}{6fe74141a1f415db3c652bd75eea59ac}
+      \strng{authornamehash}{6fe74141a1f415db3c652bd75eea59ac}
+      \strng{authorfullhash}{6fe74141a1f415db3c652bd75eea59ac}
+      \strng{authorfullhashraw}{6fe74141a1f415db3c652bd75eea59ac}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The lowest luminosity (L {<} 105 L ) Milky Way satellite galaxies represent the extreme lower limit of the galaxy luminosity function. These ultra-faint dwarfs are the oldest, most dark matter-dominated, most metal-poor, and least chemically evolved stellar systems known. They therefore provide unique windows into the formation of the ﬁrst galaxies and the behavior of dark matter on small scales. In this review, we summarize the discovery of ultra-faint dwarfs in the Sloan Digital Sky Survey in 2005, and the subsequent observational and theoretical progress in understanding their nature and origin. We describe their stellar kinematics, chemical abundance patterns, structural properties, stellar populations, orbits, and luminosity function, and what can be learned from each type of measurement. We conclude that: (1) In most cases, the stellar velocity dispersions of ultra-faint dwarfs are robust against systematic uncertainties such as binary stars and foreground contamination; (2) The chemical abundance patterns of stars in ultrafaint dwarfs require two sources of r-process elements, one of which can likely be attributed to neutron star mergers; (3) Even under conservative assumptions, only a small fraction of ultra-faint dwarfs may have suﬀered signiﬁcant tidal stripping of their stellar components; (4) Determining the properties of the faintest dwarfs out to the virial radius of the Milky Way will require very large investments of observing time with future telescopes. Finally, we oﬀer a look forward at the observations that will be possible with future facilities as the push toward a complete census of the Local Group dwarf galaxy population continues.}
+      \field{day}{18}
+      \field{eprinttype}{arxiv}
+      \field{issn}{0066-4146, 1545-4282}
+      \field{journaltitle}{Annual Review of Astronomy and Astrophysics}
+      \field{langid}{english}
+      \field{month}{8}
+      \field{number}{1}
+      \field{title}{The Faintest Dwarf Galaxies}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{57}
+      \field{year}{2019}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{375\bibrangedash 415}
+      \range{pages}{41}
+      \verb{doi}
+      \verb 10.1146/annurev-astro-091918-104453
+      \endverb
+      \verb{eprint}
+      \verb 1901.05465 [astro-ph]
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\GBSJ7DJF\\Simon - 2019 - The Faintest Dwarf Galaxies.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/1901.05465
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/1901.05465
+      \endverb
+      \keyw{Astrophysics - Astrophysics of Galaxies}
+    \endentry
+    \entry{strigari_dynamical_2017}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=31b00fb04c8224c28cefed382ec80d96}{%
+           family={Strigari},
+           familyi={S\bibinitperiod},
+           given={Louis\bibnamedelima E.},
+           giveni={L\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=f4776d513b928b621a13d84daa52cd5b}{%
+           family={Frenk},
+           familyi={F\bibinitperiod},
+           given={Carlos\bibnamedelima S.},
+           giveni={C\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=04393094616177a4b8448cc28119da88}{%
+           family={White},
+           familyi={W\bibinitperiod},
+           given={Simon\bibnamedelimb D.\bibnamedelimi M.},
+           giveni={S\bibinitperiod\bibinitdelim D\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \strng{fullhash}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \strng{fullhashraw}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \strng{bibnamehash}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \strng{authorbibnamehash}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \strng{authornamehash}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \strng{authorfullhash}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \strng{authorfullhashraw}{cfca484261079f0e23bb9c5b37a9a1fe}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{The Sculptor dwarf spheroidal galaxy appears to contain two distinct stellar populations of differing metallicity. Several authors have argued that in order for these two populations to reside in the same gravitational potential, the dark matter halo must have a core similar to that observed in the stellar count proﬁle. This would exclude cuspy Navarro–Frenk–White ({NFW}) density proﬁles of the kind predicted for halos and subhalos by dark matter-only simulations of the Λ{CDM} cosmological model. We present a new theoretical framework to analyze observations of stellar count and velocity in a self-consistent manner based on separable models, f (E, J ) = g (J )h (E), for the distribution function of an equilibrium spherical system. We use this machinery to analyze available photometric and kinematic data for the two stellar populations in Sculptor. We ﬁnd, contrary to some previous claims, that the data are consistent with populations in equilibrium within an {NFW} dark matter potential with structural parameters in the range expected in Λ{CDM}; we ﬁnd no statistical preference for a potential with a core. Our models allow a maximum circular velocity for Sculptor between 20 and 35 km s−1. We discuss why some previous authors came to a different conclusion.}
+      \field{day}{1}
+      \field{issn}{0004-637X, 1538-4357}
+      \field{journaltitle}{The Astrophysical Journal}
+      \field{langid}{english}
+      \field{month}{4}
+      \field{number}{2}
+      \field{shortjournal}{{ApJ}}
+      \field{title}{Dynamical Models for the Sculptor Dwarf Spheroidal in a Λ{CDM} Universe}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{838}
+      \field{year}{2017}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{123}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3847/1538-4357/aa5c8e
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\NGFMI2NK\\Strigari et al. - 2017 - Dynamical Models for the Sculptor Dwarf Spheroidal in a ΛCDM Universe.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://iopscience.iop.org/article/10.3847/1538-4357/aa5c8e
+      \endverb
+      \verb{url}
+      \verb https://iopscience.iop.org/article/10.3847/1538-4357/aa5c8e
+      \endverb
+    \endentry
+    \entry{strigari_redefining_2008}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=31b00fb04c8224c28cefed382ec80d96}{%
+           family={Strigari},
+           familyi={S\bibinitperiod},
+           given={Louis\bibnamedelima E.},
+           giveni={L\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=da70a275246c2092ba91b8c55fd76d1c}{%
+           family={Bullock},
+           familyi={B\bibinitperiod},
+           given={James\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=3996c40d276c446d488846169f01643a}{%
+           family={Kaplinghat},
+           familyi={K\bibinitperiod},
+           given={Manoj},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6fe74141a1f415db3c652bd75eea59ac}{%
+           family={Simon},
+           familyi={S\bibinitperiod},
+           given={Joshua\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=70ed03ef533971919ce47e0f4df5c2fb}{%
+           family={Geha},
+           familyi={G\bibinitperiod},
+           given={Marla},
+           giveni={M\bibinitperiod}}}%
+        {{hash=e0360f97621f25c29fe9ada7ffed6fa9}{%
+           family={Willman},
+           familyi={W\bibinitperiod},
+           given={Beth},
+           giveni={B\bibinitperiod}}}%
+        {{hash=5727ea5790ea1aba6e2ec155a5d4f65b}{%
+           family={Walker},
+           familyi={W\bibinitperiod},
+           given={Matthew\bibnamedelima G.},
+           giveni={M\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{c373697b10fb1c490160cce8bbf89f0f}
+      \strng{fullhash}{5e9b5839dbfdb8833453202f8dd85167}
+      \strng{fullhashraw}{5e9b5839dbfdb8833453202f8dd85167}
+      \strng{bibnamehash}{c373697b10fb1c490160cce8bbf89f0f}
+      \strng{authorbibnamehash}{c373697b10fb1c490160cce8bbf89f0f}
+      \strng{authornamehash}{c373697b10fb1c490160cce8bbf89f0f}
+      \strng{authorfullhash}{5e9b5839dbfdb8833453202f8dd85167}
+      \strng{authorfullhashraw}{5e9b5839dbfdb8833453202f8dd85167}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{10}
+      \field{issn}{0004-637X, 1538-4357}
+      \field{journaltitle}{The Astrophysical Journal}
+      \field{langid}{english}
+      \field{month}{5}
+      \field{number}{2}
+      \field{shortjournal}{ApJ}
+      \field{title}{Redefining the Missing Satellites Problem}
+      \field{volume}{678}
+      \field{year}{2008}
+      \field{dateera}{ce}
+      \field{pages}{614\bibrangedash 620}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1086/529488
+      \endverb
+      \verb{urlraw}
+      \verb https://iopscience.iop.org/article/10.1086/529488
+      \endverb
+      \verb{url}
+      \verb https://iopscience.iop.org/article/10.1086/529488
+      \endverb
+    \endentry
+    \entry{walker_stellar_2009}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=5727ea5790ea1aba6e2ec155a5d4f65b}{%
+           family={Walker},
+           familyi={W\bibinitperiod},
+           given={Matthew\bibnamedelima G.},
+           giveni={M\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=41056e862a636e178895f739f17b7588}{%
+           family={Mateo},
+           familyi={M\bibinitperiod},
+           given={Mario},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f9677ec2534784cdd8cf2635fb69a9d1}{%
+           family={Olszewski},
+           familyi={O\bibinitperiod},
+           given={Edward\bibnamedelima W.},
+           giveni={E\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{356d3730e94502ed1155855948feb949}
+      \strng{fullhash}{356d3730e94502ed1155855948feb949}
+      \strng{fullhashraw}{356d3730e94502ed1155855948feb949}
+      \strng{bibnamehash}{356d3730e94502ed1155855948feb949}
+      \strng{authorbibnamehash}{356d3730e94502ed1155855948feb949}
+      \strng{authornamehash}{356d3730e94502ed1155855948feb949}
+      \strng{authorfullhash}{356d3730e94502ed1155855948feb949}
+      \strng{authorfullhashraw}{356d3730e94502ed1155855948feb949}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{1}
+      \field{issn}{0004-6256, 1538-3881}
+      \field{journaltitle}{The Astronomical Journal}
+      \field{langid}{english}
+      \field{month}{2}
+      \field{number}{2}
+      \field{shortjournal}{The Astronomical Journal}
+      \field{shorttitle}{{STELLAR} {VELOCITIES} {IN} {THE} {CARINA}, {FORNAX}, {SCULPTOR}, {AND} {SEXTANS} {dSph} {GALAXIES}}
+      \field{title}{{STELLAR} {VELOCITIES} {IN} {THE} {CARINA}, {FORNAX}, {SCULPTOR}, {AND} {SEXTANS} {dSph} {GALAXIES}: {DATA} {FROM} {THE} {MAGELLAN}/{MMFS} {SURVEY}}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{137}
+      \field{year}{2009}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{3100\bibrangedash 3108}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1088/0004-6256/137/2/3100
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\ZDAV47HQ\\Walker et al. - 2009 - STELLAR VELOCITIES IN THE CARINA, FORNAX, SCULPTOR, AND SEXTANS dSph GALAXIES DATA FROM THE MAGELLA.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://iopscience.iop.org/article/10.1088/0004-6256/137/2/3100
+      \endverb
+      \verb{url}
+      \verb https://iopscience.iop.org/article/10.1088/0004-6256/137/2/3100
+      \endverb
+    \endentry
+  \enddatalist
+  \missing{Battaglia2008}
+  \missing{Benitez2019}
+  \missing{Bergstrom1998}
+  \missing{Bullock2017}
+  \missing{ChangNecib2021}
+  \missing{ChangNecib2021supp}
+  \missing{Cirelli2011}
+  \missing{DESI2025}
+  \missing{Daylan2016}
+  \missing{Feroz2009}
+  \missing{GeringerSameth2015}
+  \missing{Goodenough2009}
+  \missing{Hu2000}
+  \missing{Hui2017}
+  \missing{Kamada2017}
+  \missing{Kleyna2003}
+  \missing{Klypin1999}
+  \missing{Lora2013}
+  \missing{Moore1999}
+  \missing{Munoz2018}
+  \missing{Niemeyer2020}
+  \missing{Pontzen2012}
+  \missing{Read2005}
+  \missing{Read2016}
+  \missing{Read2019}
+  \missing{Simon2019}
+  \missing{Spergel2000}
+  \missing{Steigman2012}
+  \missing{Tulin2018}
+  \missing{Walker2009}
+  \missing{Walker2009a}
+  \missing{WalkerPenarrubia2011}
+  \missing{breddels2013}
+  \missing{dejonghe1992}
+  \missing{fabrizio2016}
+  \missing{geringer2015}
+  \missing{horigome2020}
+  \missing{hurley1998}
+  \missing{kleyna2003}
+  \missing{lokas2009}
+  \missing{read2019}
+  \missing{strigari2008}
+  \missing{walker2007}
+  \missing{walker2011}
+  \missing{wolf2010}
+  \missing{yang2025}
+\endrefsection
+\endinput
+

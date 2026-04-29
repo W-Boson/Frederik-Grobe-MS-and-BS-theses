@@ -868,3 +868,516 @@ bestimmt ist als die kinematischen Größen -- insbesondere für größere
 Stichproben mit~$N_\mathrm{Sterne} \gtrsim 100$ -- liefert Schritt~1 typischerweise
 gut konvergierte Posteriorverteilungen für~$r_*$ und~$L$, welche dann den
 Jeans-Fit in Schritt~2 regulieren \cite{ChangNecib2021supp}.
+
+
+
+
+
+
+
+Die Analyse der Dunklen Materie in sphäroidalen Zwerggalaxien (\textit{dwarf Spheroidals}, dSphs) 
+stellt eine der vielversprechendsten Methoden dar, um die Eigenschaften von Dunkler Materie auf 
+subgalaktischen Skalen zu untersuchen. dSphs sind nahe, sternarme Satellitengalaxien der 
+Milchstraße, die sich durch außergewöhnlich hohe Masse-zu-Licht-Verhältnisse auszeichnen und 
+damit als nahezu reine Dunkle-Materie-Systeme gelten. Ihre stellare Kinematik -- konkret die 
+gemessenen Radialgeschwindigkeiten einzelner Mitgliedssterne -- kodiert die Tiefen des 
+Gravitationspotentials und erlaubt damit eine direkte Rekonstruktion des Dunkle-Materie-Profils. 
+Die zentralen Werkzeuge dieser Rekonstruktion sind die Jeans-Gleichung sowie ein 
+parametrisches Modell für das Dichtepr\-ofil der Dunklen Materie. Im Folgenden werden die 
+physikalischen und mathematischen Grundlagen dieser Methoden vollständig dargelegt, die 
+schrittweise Weiterentwicklung des Analysecodes beschrieben und die konzeptuellen sowie 
+numerischen Probleme diskutiert, die im Laufe der Implementierung aufgetreten sind.
+
+\bigskip
+
+Die Jeans-Gleichung stellt das kinetische Analogon zur hydrostatischen Gleichgewichtsbedingung 
+dar. Für ein kollisionsloses Sternsystem im stationären, kugelsymmetrischen Gleichgewicht ohne 
+Rotation lautet die sphärische Jeans-Gleichung
+
+\begin{equation}
+	\frac{\mathrm{d}(\nu \sigma_r^2)}{\mathrm{d}r} 
+	+ \frac{2\beta(r)}{r} \nu \sigma_r^2 
+	= -\nu \frac{\mathrm{d}\Phi}{\mathrm{d}r},
+	\label{eq:jeans}
+\end{equation}
+
+wobei $\nu(r)$ die dreidimensionale Sternzahldichte, $\sigma_r^2(r)$ das radiale 
+Geschwindigkeitsdispersionsquadrat, $\beta(r) = 1 - \sigma_\theta^2/\sigma_r^2$ der 
+Osipkov-Merritt-Anisotropieparameter und $\Phi(r)$ das Gravitationspotential bezeichnen. 
+Die Anisotropie $\beta = 0$ entspricht isotropen Bahnen, $\beta > 0$ radial elongierten 
+Orbits und $\beta < 0$ tangential dominierten Systemen. Im vorliegenden Code wird $\beta$ 
+als konstant angenommen, d.\,h.\ $\beta(r) = \mathrm{const}$, was eine erhebliche 
+Vereinfachung gegenüber radial veränderlichen Anisotropieprofilen darstellt, jedoch für 
+dSphs mit eingeschränkter Datenlage eine gängige und gut begründete Approximation ist.
+
+Die formale Lösung von Gleichung~(\ref{eq:jeans}) lautet für konstante Anisotropie
+
+\begin{equation}
+	\nu(r)\,\sigma_r^2(r) = \frac{1}{r^{2\beta}} 
+	\int_r^\infty \nu(r')\,\frac{G\,M(<r')}{r'^2}\,r'^{2\beta}\,\mathrm{d}r',
+	\label{eq:jeans_solution}
+\end{equation}
+
+wobei $M(<r)$ die innerhalb des Radius $r$ eingeschlossene Gesamtmasse bezeichnet. 
+Diese Lösung wird durch die Randbedingung $\nu \sigma_r^2 \to 0$ für $r \to \infty$ 
+fixiert. 
+
+\bigskip
+
+Die beobachtbare Größe ist allerdings nicht $\sigma_r$, sondern die projektierte 
+Sichtlinien-Dispersion $\sigma_\mathrm{los}(R)$ als Funktion des projizierten Radius $R$. 
+Der Zusammenhang ergibt sich durch Integration entlang der Sichtlinie unter Berücksichtigung 
+der Anisotropie,
+
+\begin{equation}
+	\Sigma(R)\,\sigma_\mathrm{los}^2(R) 
+	= 2 \int_R^\infty \left(1 - \beta\frac{R^2}{r^2}\right) 
+	\frac{\nu(r)\,\sigma_r^2(r)\,r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r,
+	\label{eq:sigma_los}
+\end{equation}
+
+wobei $\Sigma(R)$ die projizierte Sternflächendichte bezeichnet. Durch Einsetzen von 
+(\ref{eq:jeans_solution}) in (\ref{eq:sigma_los}) erhält man einen Ausdruck, der direkt 
+von den Dunkel\-materie-Parametern $(\rho_0, r_s, \gamma, \beta)$ abhängt. Die Auswertung 
+dieser Doppelintegrale erfolgt numerisch und ist der rechentechnisch teuerste Schritt 
+der gesamten Analyse.
+
+\bigskip
+
+Das Dichte\-profil der Dunklen Materie wird durch das verallgemeinerte NFW-Profil 
+(\textit{generalized Navarro-Frenk-White}, gNFW) parametrisiert,
+
+\begin{equation}
+	\rho_\mathrm{DM}(r) 
+	= \rho_0 \left(\frac{r}{r_s}\right)^{-\gamma} 
+	\left(1 + \frac{r}{r_s}\right)^{\gamma - 3},
+	\label{eq:gnfw}
+\end{equation}
+
+mit der Zentraldichte $\rho_0$, dem Skalierungsradius $r_s$ und dem inneren Steigungsindex 
+$\gamma$. Im klassischen NFW-Profil gilt $\gamma = 1$ (\textit{Cusp}); für $\gamma = 0$ 
+ergibt sich ein flaches Zentralprofil (\textit{Core}). Die Frage, ob dSphs eher Cusps 
+($\gamma \approx 1$) oder Cores ($\gamma \approx 0$) aufweisen, steht im Zentrum des 
+sogenannten \textit{core-cusp problems} und ist physikalisch hochrelevant, da numerische 
+N-Körper-Simulationen mit kollisionsloser Dunkler Materie konsistent Cusps erzeugen, 
+während beobachtete Zwerggalaxien häufig eher auf Cores hindeuten. Der freie Parameter $\gamma$ 
+erlaubt es, beide Extremfälle sowie beliebige Übergänge zu berücksichtigen. Das Parameterfenster 
+wird zu $\gamma \in [-0{,}1,\, 2{,}9]$ gewählt; ein negativer innerer Steigungsindex entspricht 
+einem Super-Core, während $\gamma \to 3$ dem grenzwertigen Punkt entspricht, an dem die 
+eingeschlossene Masse für $r \to 0$ divergiert.
+
+Die eingeschlossene Masse des gNFW-Profils innerhalb von $r$ lautet
+
+\begin{equation}
+	M(<r) = \frac{4\pi G \rho_0 r_s^3}{3 - \gamma} 
+	\left(\frac{r}{r_s}\right)^{3-\gamma} 
+	{}_2F_1\!\left(3-\gamma,\,3-\gamma;\,4-\gamma;\,-\frac{r}{r_s}\right),
+\end{equation}
+
+wobei ${}_2F_1$ die hypergeometrische Funktion bezeichnet. Die direkte Auswertung dieser 
+Funktion ist numerisch aufwendig und instabil für bestimmte Argumentbereiche. Im implementierten 
+Code wird daher eine bilinear interpolierende Lookup-Tabelle aufgebaut, die für ein feines 
+Gitter aus $(r/r_s, \gamma)$-Werten vorberechnete Werte von ${}_2F_1$ enthält. Diese Tabelle 
+wird einmalig beim Programmstart befüllt und ermöglicht anschließend numerisch stabile und 
+schnelle Auswertungen in der Optimierungsschleife. Für die Spezialfälle $\gamma = 0$, 
+$\gamma = 1$ und $\gamma = 2$ werden analytisch bekannte Ausdrücke verwendet, um 
+Singularitäten in der hypergeometrischen Funktion zu vermeiden.
+
+\bigskip
+
+Für das stellare Dichteprofil wird ein Plummer-Profil angenommen,
+
+\begin{equation}
+	\nu(r) = \frac{3}{4\pi r_\mathrm{pl}^3} 
+	\left(1 + \frac{r^2}{r_\mathrm{pl}^2}\right)^{-5/2},
+	\qquad 
+	\Sigma(R) = \frac{1}{\pi r_\mathrm{pl}^2} 
+	\left(1 + \frac{R^2}{r_\mathrm{pl}^2}\right)^{-2},
+	\label{eq:plummer}
+\end{equation}
+
+wobei $r_\mathrm{pl}$ der Plummer-Radius ist, der aus photometrischen Beobachtungen unabhängig 
+bestimmt wird und im Fit nicht als freier Parameter fungiert. Das Plummer-Profil ist analytisch 
+handhabbar, sphärisch symmetrisch und beschreibt die beobachteten Halblichtradienmessungen der 
+klassischen Milchstraßen-dSphs in guter Näherung. Die Abhängigkeit der Ergebnisse von der Wahl 
+des Sternprofils ist eine bekannte systematische Unsicherheit; für die vorliegende Analyse 
+wird diese Quelle als subdominant gegenüber statistischen Unsicherheiten betrachtet.
+
+\bigskip
+
+Das Integral~(\ref{eq:sigma_los}) wird numerisch auf einem logarithmischen Radius-Gitter 
+ausgewertet. Für jeden projektier\-ten Stern $i$ mit Sichtliniengeschwindigkeit 
+$v_{\mathrm{los},i}$ und projiziertem Radius $R_i$ wird zunächst $\sigma_\mathrm{los}(R_i)$ 
+berechnet. Die innere Integration (über $r'$ in Gleichung~\ref{eq:jeans_solution}) und die 
+äußere Projektion (die Integration in Gleichung~\ref{eq:sigma_los}) werden durch verschachtelte 
+Trapezregel-Integrationen approximiert. Die Anzahl der Stützstellen wird durch den Parameter 
+$a$ gesteuert: im inneren Bereich $r < r_s$ werden $4a$ Punkte verwendet, im mittleren Bereich 
+$r_s \leq r < 5r_s$ sind es $2a$, und im äußeren Bereich schließlich $a$ Punkte. Für die 
+Standardauswertung wird $a = 32$ gewählt, was einen guten Kompromiss zwischen numerischer 
+Genauigkeit und Rechenzeit darstellt. Eine der wesentlichen implementierungstechnischen 
+Fehlerquellen war die versehentliche Übergabe von $a = 3/2 = 1{,}5$ (Python-Gleitkommaergebnis 
+der ganzzahligen Division $3/2$) anstelle von $a = 32$ in den neu entwickelten Fit-Funktionen. 
+Mit lediglich $\lfloor 4 \cdot 1{,}5 \rfloor = 6$ Stützstellen im innersten Bereich liefert 
+das numerische Integral hochgradig fehlerhafte Werte, insbesondere bei steilen 
+Zentralprofilen ($\gamma \gg 1$), und führt zu einer vollständig fehlerhaften 
+Likelihood-Landschaft. Der Optimierer konvergiert in diesem Fall zu physikalisch 
+unsinnigen Parametern nahe der oberen Grenze $\gamma \approx 2{,}9$ und 
+$r_s \approx 4\,\mathrm{kpc}$.
+
+Zur Beschleunigung der wiederholten Auswertung von $\sigma_\mathrm{los}$ bei identischen 
+Parametern wird ein Cache-Mechanismus implementiert. Dieser speichert berechnete 
+$\sigma_\mathrm{los}$-Vektoren als Dictionary mit dem Parameter-Tupel als Schlüssel. 
+Da die Optimierungsalgorithmen dieselben Parameterpunkte jedoch kaum zweimal exakt besuchen, 
+ist der praktische Nutzen des Caches für den Differential-Evolution-Algorithmus 
+gering; er entfaltet seinen Vorteil vorrangig bei der Nachbearbeitung und im Plotting.
+
+\bigskip
+
+Die statistische Grundlage des Fits ist eine unbinnte Einzelstern-Likelihoodfunktion. Für 
+einen Stern mit gemessener Radialgeschwindigkeit $v_{\mathrm{los},i}$, 
+Messungenauigkeit $\delta v_i$ und modellierter Dispersion $\sigma_\mathrm{los}(R_i)$ 
+ergibt sich die individuelle Likelihood unter der Annahme einer Gauß-verteilten 
+Geschwindigkeitsverteilung zu
+
+\begin{equation}
+	\mathcal{L}_i = \frac{1}{\sqrt{2\pi(\sigma_\mathrm{los}^2(R_i) + \delta v_i^2)}} 
+	\exp\!\left(-\frac{v_{\mathrm{los},i}^2}{2(\sigma_\mathrm{los}^2(R_i) + \delta v_i^2)}\right),
+	\label{eq:likelihood_single}
+\end{equation}
+
+wobei die Geschwindigkeiten relativ zum Systemschwerpunkt $v_\mathrm{los} = v - \bar{v}$ 
+zentriert sind. Die Gesamtlog-Likelihood lautet
+
+\begin{equation}
+	\ln\mathcal{L}_\mathrm{ges} = \sum_{i=1}^{N} \ln \mathcal{L}_i 
+	= -\frac{N}{2}\ln(2\pi) 
+	- \frac{1}{2}\sum_{i=1}^{N} 
+	\left[\ln(\sigma_\mathrm{los}^2(R_i) + \delta v_i^2) 
+	+ \frac{v_{\mathrm{los},i}^2}{\sigma_\mathrm{los}^2(R_i) + \delta v_i^2}\right].
+	\label{eq:loglikelihood}
+\end{equation}
+
+Diese Form berücksichtigt explizit, dass die beobachtete Geschwindigkeitsbreite sowohl 
+intrinsische Dynamik als auch instrumentellen Messfehler enthält. Der erste Term im 
+Logarithmus ($\ln \sigma_\mathrm{tot}^2$) bewirkt, dass Modelle mit sehr großer Dispersion 
+nicht beliebig bevorzugt werden -- er wirkt als natürliche Regularisierung. Das Optimierungsproblem 
+besteht in der Minimierung der negativen Log-Likelihood,
+
+\begin{equation}
+	\hat{\boldsymbol{\theta}} 
+	= \arg\min_{\boldsymbol{\theta}} \left[-\ln\mathcal{L}_\mathrm{ges}(\boldsymbol{\theta})\right], 
+	\qquad 
+	\boldsymbol{\theta} = (\log_{10}\rho_0,\, \log_{10}r_s,\, \gamma,\, \beta).
+\end{equation}
+
+Die Parameter $\rho_0$ und $r_s$ werden im logarithmischen Raum optimiert, da sie über 
+viele Größenordnungen variieren können. Die Transformationen $\rho_0 = 10^{x_1}$ und 
+$r_s = 10^{x_2}$ stellen sicher, dass der Suchraum in $(x_1, x_2, \gamma, \beta)$ 
+gleichmäßiger skaliert ist und der Differential-Evolution-Algorithmus effizienter 
+arbeitet.
+
+\bigskip
+
+Als globaler Optimierungsalgorithmus wird Differential Evolution (DE) verwendet, ein 
+evolutionärer Algorithmus, der keine Gradienteninformation benötigt und multimodale 
+Likelihood-Landschaften robust erkunden kann. Der Algorithmus arbeitet mit einer Population 
+von $N_\mathrm{pop} = p \times D$ Kandidatenlösungen ($D = 4$ Dimensionen, Populationsfaktor 
+$p = 5$), die iterativ durch Mutation, Rekombination und Selektion weiterentwickelt werden. 
+Die maximale Anzahl der Generationen wird auf $\mathrm{maxiter} = 30$ begrenzt; zusätzlich 
+wird ein Laufzeit-Callback implementiert, der den Algorithmus nach maximal 
+$t_\mathrm{max} = 1600\,\mathrm{s}$ abbricht. Eine Toleranz von $\mathrm{tol} = 0{,}1$ 
+wird verwendet. Nach der DE-Phase wird optional eine lokale Verfeinerung mit L-BFGS-B 
+durchgeführt, die das globale DE-Minimum als Startpunkt nutzt und eine feinere Konvergenz 
+ermöglicht. In der Batch-Analyse-Version wird auf das L-BFGS-B-Polishing aus 
+Zeitgründen verzichtet.
+
+\bigskip
+
+Die Basisvariante der Analyse (\textit{Methode: none}) behandelt alle Mitgliedssterne 
+ungewichtet und löst das Standard-Jeans-Problem mit der unbinnten Likelihood~(\ref{eq:loglikelihood}). 
+Diese Methode stellt den Referenzfall dar und ist für Datensätze ohne 
+Metallizitätsmessungen oder als Kontrollrechnung geeignet. Sie hat sich in Validierungstests 
+mit synthetischen Datensätzen bekannter Dunkle-Materie-Profile als zuverlässig erwiesen, 
+sofern die Sternenzahl ausreichend groß ist ($N \gtrsim 200$) und keine starke 
+Populationsstruktur im Datensatz vorliegt.
+
+
+
+
+
+\subsection*{Ergebnisse der isotropen Jeans-Analyse}
+\label{sec:results_isotrop}
+
+Die vier untersuchten Szenarien unterscheiden sich im inneren Logarithmusindex
+$\gamma \in \{0,\,1\}$ und im Skalenradius $r_s \in \{0{,}2,\,1{,}0\}\,\mathrm{kpc}$
+des gNFW-Profils (Tabelle~\ref{tab:szenarien}).  Pro Szenario wurden
+$N_\mathrm{real} = 10$ Monte-Carlo-Realisierungen für jede Stichprobengröße
+$N \in \{20,\,100,\,1\,000,\,10\,000\}$ ausgewertet.
+
+\begin{table}[ht]
+	\centering
+	\caption{Übersicht der vier isotropen Szenarien mit wahren Profilparametern.
+		$\rho_0 = 6{,}4\times10^7\,M_\odot\,\mathrm{kpc}^{-3}$,
+		$r_\mathrm{pl} = 1{,}0\,\mathrm{kpc}$, Distanz $d = 50\,\mathrm{kpc}$,
+		$\alpha_\mathrm{max} = 0{,}5^\circ$.}
+	\label{tab:szenarien}
+	\begin{tabular}{clccc}
+		\hline
+		Sz. & Bezeichnung & $\gamma_\mathrm{wahr}$ & $r_{s,\mathrm{wahr}}$ [kpc]
+		& $r_s / r_\mathrm{pl}$ \\
+		\hline
+		I   & Cusp, weiträumig & $1$ & $1{,}0$ & $1{,}0$ \\
+		II  & Kern, weiträumig & $0$ & $1{,}0$ & $1{,}0$ \\
+		III & Cusp, kompakt    & $1$ & $0{,}2$ & $0{,}2$ \\
+		IV  & Kern, kompakt    & $0$ & $0{,}2$ & $0{,}2$ \\
+		\hline
+	\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsubsection*{Szenario I: Cusp-Profil, $\gamma = 1$, $r_s = 1{,}0\,\mathrm{kpc}$}
+\label{sec:sz1}
+
+\begin{table}[ht]
+	\centering
+	\caption{Szenario~I ($\gamma=1$, $r_s=1{,}0\,\mathrm{kpc}$):
+		Statistik von $\log_{10}J$ über $N_\mathrm{real}=10$ Realisierungen.}
+	\label{tab:sz1}
+	\begin{tabular}{rcccccc}
+		\hline
+		$N$ & $\langle\log_{10}J\rangle$ & $\sigma(\log_{10}J)$ &
+		$\min$ & $\max$ & PW & $\langle\hat{\gamma}\rangle$ /
+		$\langle\hat{r}_s\rangle$ [kpc] \\
+		\hline
+		20       & $23{,}13$ & $1{,}11$ & $21{,}79$ & $25{,}37$ & $0/10$ & --\quad/\quad-- \\
+		100      & $23{,}07$ & $0{,}54$ & $21{,}79$ & $23{,}78$ & $0/10$ & --\quad/\quad-- \\
+		1\,000   & $23{,}10$ & $0{,}13$ & $22{,}80$ & $23{,}22$ & $0/10$ & $1{,}06$ / $2{,}10$ \\
+		10\,000   & $22{,}99$ & $0{,}11$ & $22{,}82$ & $23{,}12$ & $0/10$ & $0{,}85$ / $1{,}50$ \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Szenario~I ist der klassische NFW-Grenzfall und zeigt zu keiner Stichprobengröße
+Prior-Wand-Treffer.  Bei $N = 1\,000$ wird $\gamma$ mit
+$\langle\hat{\gamma}\rangle = 1{,}06$ treffend reproduziert, während
+$\langle\hat{r}_s\rangle = 2{,}10\,\mathrm{kpc}$ den wahren Wert bereits überschätzt.
+Bei $N = 10\,000$ driftet $\langle\hat{\gamma}\rangle$ auf $0{,}85$ zurück und
+$\langle\hat{r}_s\rangle$ fällt auf $1{,}50\,\mathrm{kpc}$ -- beide Parameter bewegen
+sich entlang der $(\gamma \searrow,\,r_s \nearrow)$-Degeneracy-Richtung des
+gNFW-Profils, die ein nahezu identisches $\sigma_\mathrm{los}(R)$ erzeugt.
+Die Streuung $\sigma(\log_{10}J) = 0{,}11\,\mathrm{dex}$ bei $N = 10\,000$ nimmt
+gegenüber $N = 1\,000$ kaum ab, was das breite, flache Likelihood-Plateau entlang
+dieser Degeneracy-Richtung widerspiegelt.
+
+% ---------------------------------------------------------------------------
+\subsubsection*{Szenario II: Kern-Profil, $\gamma = 0$, $r_s = 1{,}0\,\mathrm{kpc}$}
+\label{sec:sz2}
+
+\begin{table}[ht]
+	\centering
+	\caption{Szenario~II ($\gamma=0$, $r_s=1{,}0\,\mathrm{kpc}$):
+		Statistik von $\log_{10}J$.}
+	\label{tab:sz2}
+	\begin{tabular}{rcccccc}
+		\hline
+		$N$ & $\langle\log_{10}J\rangle$ & $\sigma(\log_{10}J)$ &
+		$\min$ & $\max$ & PW & $\langle\hat{\gamma}\rangle$ /
+		$\langle\hat{r}_s\rangle$ [kpc] \\
+		\hline
+		20       & $22{,}22$ & $0{,}90$ & $20{,}47$ & $23{,}90$ & $0/10$ & --\quad/\quad-- \\
+		100      & $22{,}53$ & $0{,}41$ & $21{,}65$ & $23{,}06$ & $0/10$ & --\quad/\quad-- \\
+		1\,000   & $22{,}10$ & $0{,}14$ & $21{,}94$ & $22{,}32$ & $0/10$ & $-0{,}08$ / $1{,}28$\rlap{$^*$} \\
+		10\,000   & $22{,}26$ & $0{,}26$ & $22{,}08$ & $22{,}76$ & $0/10$ & $0{,}15$ / $1{,}31$\rlap{$^{**}$} \\
+		\hline
+		\multicolumn{7}{l}{\footnotesize $^*$\,3 von 10 Realisierungen treffen
+			Prior-Wand $\gamma = -1$ (in $\hat\gamma$, kein logJ-Kollaps).}\\
+		\multicolumn{7}{l}{\footnotesize $^{**}$\,Bimodale Lösung: 8 Realisierungen bei
+			$\log_{10}J \approx 22{,}1$, 2 bei $\log_{10}J \approx 22{,}8$
+			($\hat\gamma \approx 1{,}27$, $\hat r_s \approx 2{,}7\,\mathrm{kpc}$).}
+	\end{tabular}
+\end{table}
+
+Da hier $r_s = r_\mathrm{pl}$ gilt, befinden sich fast alle beobachteten Sterne
+im Übergangbereich des gNFW-Profils, wo verschiedene $(\gamma, r_s)$-Kombinationen
+nahezu identische $\sigma_\mathrm{los}(R)$-Profile erzeugen.
+Dies äußert sich in drei Phänomenen:
+
+\paragraph{Prior-Wand-Treffer in $\hat\gamma$ bei $N = 1\,000$.}
+In 3 von 10 Realisierungen konvergiert der Optimierer auf $\hat\gamma = -1$
+(untere Prior-Grenze), ohne dass der J-Faktor-Schätzwert kollabiert.
+Das Likelihood-Gebirge ist so flach, dass die Prior-Wand den Suchpfad
+terminiert, bevor ein inneres Minimum identifiziert werden kann.
+
+\paragraph{Multimodalität bei $N = 10\,000$.}
+Zwei Realisierungen konvergieren zu einem alternativen lokalen Minimum bei
+$\hat\gamma \approx 1{,}27$, $\hat r_s \approx 2{,}7\,\mathrm{kpc}$ und
+$\log_{10}J \approx 22{,}76$ -- rund $0{,}65\,\mathrm{dex}$ über den verbleibenden
+acht Realisierungen.  Diese Lösung entspricht einem steileren Cusp-Profil mit
+größerem Skalenradius, das ein ähnliches $\sigma_\mathrm{los}(R)$ erzeugt wie
+das wahre Kern-Profil.
+
+\paragraph{Persistente Reststreuung.}
+Aufgrund der Multimodalität verbleibt $\sigma(\log_{10}J) = 0{,}26\,\mathrm{dex}$
+bei $N = 10\,000$ -- der höchste Wert aller vier Szenarien.
+Szenario~II ist damit das einzige, bei dem auch sehr große Stichprobengrößen
+keine zuverlässige J-Faktor-Abschätzung liefern, solange keine
+restriktivere Priori auf $\gamma$ oder $r_s$ angesetzt wird.
+
+% ---------------------------------------------------------------------------
+\subsubsection*{Szenario III: Cusp-Profil, $\gamma = 1$, $r_s = 0{,}2\,\mathrm{kpc}$}
+\label{sec:sz3}
+
+\begin{table}[ht]
+	\centering
+	\caption{Szenario~III ($\gamma=1$, $r_s=0{,}2\,\mathrm{kpc}$):
+		Statistik von $\log_{10}J$.}
+	\label{tab:sz3}
+	\begin{tabular}{rcccccc}
+		\hline
+		$N$ & $\langle\log_{10}J\rangle$ & $\sigma(\log_{10}J)$ &
+		$\min$ & $\max$ & PW & $\langle\hat{\gamma}\rangle$ /
+		$\langle\hat{r}_s\rangle$ [kpc] \\
+		\hline
+		20       & $21{,}66$ & $0{,}83$ & $20{,}58$ & $23{,}51$ & $0/10$ & --\quad/\quad-- \\
+		100      & $21{,}33$ & $0{,}48$ & $20{,}77$ & $22{,}28$ & $0/10$ & --\quad/\quad-- \\
+		1\,000   & $21{,}53$ & $0{,}23$ & $21{,}18$ & $21{,}93$ & $0/10$ & $0{,}91$ / $0{,}19$ \\
+		10\,000   & $21{,}45$ & $0{,}12$ & $21{,}25$ & $21{,}65$ & $0/10$ & $1{,}01$ / $0{,}21$ \\
+		\hline
+	\end{tabular}
+\end{table}
+
+In Szenario~III liegt der Skalenradius deutlich unterhalb des Plummer-Radius
+($r_s = 0{,}2\,\mathrm{kpc} \ll r_\mathrm{pl} = 1{,}0\,\mathrm{kpc}$).  Der Großteil der
+Sterne befindet sich im äußeren Profil-Regime ($r > r_s$), was die direkte
+Auflösung des inneren Index $\gamma$ einschränkt.  Dennoch erzeugt das
+Cusp-Profil ($\gamma = 1$) einen messbaren Profil-Knick bei $r = r_s$, der
+über die Jeans-Integration einen erkennbaren Beitrag zu $\sigma_\mathrm{los}(R)$
+leistet und Prior-Wand-Treffer vollständig verhindert.
+
+Bei $N = 1\,000$ werden beide Parameter gut reproduziert:
+$\langle\hat\gamma\rangle = 0{,}91$ und $\langle\hat r_s\rangle = 0{,}19\,\mathrm{kpc}$.
+Bei $N = 10\,000$ ist der Mittelwert $\langle\hat\gamma\rangle = 1{,}01$
+praktisch unverzerrt; die Standardabweichung $\sigma_{\hat\gamma} = 0{,}38$ zeigt
+jedoch, dass die Parameterrekonstruktion pro Realisierung stark streut.
+Dies schlägt sich in einer verbleibenden J-Faktor-Streuung von
+$\sigma(\log_{10}J) = 0{,}12\,\mathrm{dex}$ nieder -- kaum kleiner als in
+Szenario~I --, die das durch $r_s < r_\mathrm{pl}$ verursachte fundamentale
+Auflösungslimit widerspiegelt.
+
+% ---------------------------------------------------------------------------
+\subsubsection*{Szenario IV: Kern-Profil, $\gamma = 0$, $r_s = 0{,}2\,\mathrm{kpc}$}
+\label{sec:sz4}
+
+\begin{table}[ht]
+	\centering
+	\caption{Szenario~IV ($\gamma=0$, $r_s=0{,}2\,\mathrm{kpc}$):
+		Statistik von $\log_{10}J$.}
+	\label{tab:sz4}
+	\begin{tabular}{rcccccc}
+		\hline
+		$N$ & $\langle\log_{10}J\rangle$ & $\sigma(\log_{10}J)$ &
+		$\min$ & $\max$ & PW & $\langle\hat{\gamma}\rangle$ /
+		$\langle\hat{r}_s\rangle$ [kpc] \\
+		\hline
+		20       & $18{,}79$ & $3{,}18$ & $12{,}68$ & $22{,}19$ & $2/10$ & --\quad/\quad-- \\
+		100      & $19{,}89$ & $0{,}32$ & $19{,}34$ & $20{,}36$ & $0/10$ & --\quad/\quad-- \\
+		1\,000   & $19{,}90$ & $0{,}11$ & $19{,}78$ & $20{,}14$ & $0/10$ & $0{,}02$ / $0{,}20$\rlap{$^*$} \\
+		10\,000   & $19{,}75$ & $0{,}04$ & $19{,}69$ & $19{,}81$ & $0/10$ & $0{,}37$ / $0{,}30$ \\
+		\hline
+		\multicolumn{7}{l}{\footnotesize $^*$\,1 von 10 Realisierungen trifft
+			Prior-Wand $\gamma=-1$ (in $\hat\gamma$, kein logJ-Kollaps).}
+	\end{tabular}
+\end{table}
+
+Szenario~IV vereint die schwierigsten Bedingungen: $\gamma = 0$ nahe der
+Prior-Grenze \emph{und} $r_s \ll r_\mathrm{pl}$.  Die Auswertung zeigt
+drei klar abgegrenzte Regime:
+
+\paragraph{Kleines $N$: Prior-Wand-Kollaps.}
+Bei $N = 20$ kollabieren 2 von 10 Realisierungen auf die untere Prior-Wand
+($\hat\gamma = -1$, $\hat r_s = 0{,}1\,\mathrm{kpc}$) mit
+$\log_{10}J \approx 12{,}68$ -- rund $7\,\mathrm{dex}$ unter dem wahren Wert.
+Die Gesamtstreuung $\sigma(\log_{10}J) = 3{,}18\,\mathrm{dex}$ macht
+J-Faktor-Schätzungen bei $N = 20$ für dieses Szenario praktisch unbrauchbar.
+
+\paragraph{Mittleres $N$: unverzerrte Konvergenz.}
+Ab $N = 1\,000$ verschwinden Prior-Wand-Kollapse im logJ vollständig.  Die
+Parameter werden gut reproduziert: $\langle\hat\gamma\rangle = 0{,}02 \approx 0$
+und $\langle\hat r_s\rangle = 0{,}20\,\mathrm{kpc}$.
+
+\paragraph{Großes $N$: systematischer $\gamma$-Bias.}
+Bei $N = 10\,000$ driften die Fit-Parameter konsistent weg von den wahren Werten:
+$\langle\hat\gamma\rangle = 0{,}37$ und $\langle\hat r_s\rangle = 0{,}30\,\mathrm{kpc}$,
+obwohl die wahren Werte $\gamma = 0$ und $r_s = 0{,}20\,\mathrm{kpc}$ sind.
+Beide Parameter bewegen sich entlang der $(\gamma \nearrow,\,r_s \nearrow)$-Richtung
+der gNFW-Degeneracy -- mehr Daten führen nicht zu besserer Parameterrekonstruktion,
+sondern zu einer präziseren Konvergenz auf ein degeneriertes Ersatzprofil.
+Der J-Faktor wird dadurch um $\approx 0{,}14\,\mathrm{dex}$ unterschätzt
+($\langle\log_{10}J\rangle = 19{,}75$ statt $\approx 19{,}90$ bei $N = 1\,000$),
+während $\sigma(\log_{10}J) = 0{,}04\,\mathrm{dex}$ -- der kleinste Wert aller
+vier Szenarien -- eine trügerisch hohe Präzision suggeriert.
+
+% ---------------------------------------------------------------------------
+\subsubsection*{Szenariovergleich}
+\label{sec:vergleich}
+
+Tabelle~\ref{tab:vergleich} stellt die vier Szenarien bei $N = 10\,000$ direkt
+gegenüber und identifiziert das jeweils dominierende Fehlerbild.
+
+\begin{table}[ht]
+	\centering
+	\caption{Vergleich der vier Szenarien bei $N = 10\,000$.
+		$\Delta\log_{10}J = \langle\log_{10}J\rangle_{N=10^4}
+		- \langle\log_{10}J\rangle_{N=10^3}$ als operativer Bias-Indikator;
+		negativ bedeutet Unterschätzung gegenüber der Schätzung
+		bei $N = 1\,000$.}
+	\label{tab:vergleich}
+	\begin{tabular}{clccccl}
+		\hline
+		Sz. & $(\gamma,\,r_s)$ &
+		$\sigma_{10^4}(\log_{10}J)$ &
+		$\Delta\log_{10}J$ &
+		$N_\mathrm{min}^{\mathrm{stabil}}$ &
+		Dominantes Problem \\
+		\hline
+		I  & $(1;\;1{,}0)$ & $0{,}11$ & $-0{,}11$ & $\approx 100$
+		& $\gamma$-$r_s$-Degeneracy, persistente Streuung \\
+		II & $(0;\;1{,}0)$ & $0{,}26$ & $+0{,}16$ & $\gtrsim 10\,000$
+		& Multimodaler Likelihood, bimodale Ausreißer \\
+		III & $(1;\;0{,}2)$ & $0{,}12$ & $-0{,}08$ & $\approx 100$
+		& $r_s \ll r_\mathrm{pl}$, Auflösungslimit \\
+		IV & $(0;\;0{,}2)$ & $0{,}04$ & $-0{,}14$ & $\approx 1\,000$
+		& Prior-Kollaps ($N\lesssim 100$), syst.\,$\gamma$-Bias ($N\gtrsim 10^3$) \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Zwei grundlegend verschiedene Fehlerquellen prägen die Ergebnisse.
+\emph{Prior-Wand-Kollapse} (Szenario~IV bei $N = 20$) sind auf die Kombination
+aus $\gamma = 0$ nahe der Prior-Grenze und einem kompakten Profil zurückzuführen;
+oberhalb von $N \approx 100$ verschwinden sie.  \emph{Degeneracy-bedingter Bias}
+(alle Szenarien, besonders ausgeprägt in I, II, IV) entsteht durch das nahezu
+flache $\sigma_\mathrm{los}(R)$-Plateau entlang der
+$(\gamma,\,r_s,\,\rho_0)$-Degeneracy-Richtung und verstärkt sich mit
+wachsendem $N$, da der Optimierer zunehmend auf einen spezifischen
+Degeneracy-Ast konvergiert.
+
+Das scheinbar günstigste Szenario~IV mit $\sigma(\log_{10}J) = 0{,}04\,\mathrm{dex}$
+weist den stärksten systematischen Bias auf.  Szenario~III ist demgegenüber das
+am wenigsten verzerrte: $\langle\hat\gamma\rangle = 1{,}01$ und
+$\langle\hat r_s\rangle = 0{,}21\,\mathrm{kpc}$ bei $N = 10\,000$ liegen nahe den
+wahren Werten, auch wenn die Streuung $\sigma(\log_{10}J) = 0{,}12\,\mathrm{dex}$
+höher ist.  Szenario~II ist trotz großem $N$ als unzuverlässig einzustufen,
+sofern keine engere Priori auf $\gamma$ oder $r_s$ angesetzt wird.
+
+\paragraph{Skalierung mit $N$.}
+Für Szenarien ohne Prior-Kollaps und ohne schwere Multimodalität folgt
+die Streuung näherungsweise dem statistischen Erwartungswert
+\begin{equation}
+	\sigma\!\left(\log_{10}J\right) \propto N^{-1/2}.
+	\label{eq:sigma_scaling}
+\end{equation}
+Bei den Szenarien~I und~III ist dieses Skalierungsgesetz durch das flache
+Likelihood-Plateau abgeschwächt; bei Szenario~IV bricht es für
+$N \gtrsim 1\,000$ zusammen, da der Optimierer auf einen festen
+Degeneracy-Ast konvergiert und $\sigma(\log_{10}J)$ saturationiert.

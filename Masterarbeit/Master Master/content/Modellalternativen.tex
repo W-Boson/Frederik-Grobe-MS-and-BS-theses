@@ -1,30 +1,125 @@
-\section{Modellierungsalternativen: Plummer und SFW}
+\section{Untersuchte Modellierungsalternativen}
 \label{sec:Alternativen}
 
-Neben der finalen gNFW-Jeans-Analyse wurden zwei alternative Modellierungsansätze implementiert und getestet: das Plummer-Modell mit expliziter Anisotropie und das Strigari-Frenk-White (SFW) Distributionsfunktionsmodell.
+Neben der finalen gNFW-Jeans-Analyse wurden zwei alternative Phasenraummodelle
+implementiert und getestet: ein Plummer-Modell mit expliziter
+Geschwindigkeitsanisotropie (konstant oder nach Osipkov-Merritt) sowie das
+Strigari-Frenk-White-Modell (SFW) mit separabler Verteilungsfunktion
+$f(E, J) = h(E)\,g(J)$. Das Plummer-Modell erwies sich bei kleinen Stichproben
+($N < 50$) als rechenzeitgünstiger, verschärft jedoch die Masse-Anisotropie-Entartung.
+Das SFW-Modell bietet größere Flexibilität im Anisotropieprofil, ist jedoch pro
+Sampling-Aufruf deutlich aufwändiger.\\
 
-Das \texttt{Plummer.py}-Modul implementiert ein Klassen-basiertes Modell, das die Jeans-Gleichung mit optionaler Geschwindigkeitsanisotropie löst. Die Anisotropie kann konstant sein (globales $\beta$), radial-variabel nach Osipkov-Merritt-Profil, oder tangential:
+Im Rahmen dieser Arbeit wurden neben der verwendeten isotropen Jeans-Analyse
+drei weitere Modellierungsansätze implementiert und auf ihre Eignung als
+Mock-Daten-Generator getestet: das SFW-Distributionsfunktionsmodell aus dem
+\textsc{StarSampler}-Paket, eine Jeans-Analyse mit Einasto-Dichteprofil sowie
+eine selbst implementierte Eddington-Inversion.
 
-\[
-\sigma_t^2(r) = (1 - \beta(r)) \sigma_r^2(r)
-\]
+\subsection*{SFW-Distributionsfunktionsmodell}
+\label{sec:SFW}
 
-mit $\beta(r) = r^2/(r^2 + r_a^2)$. Die radiale Dispersion $\sigma_r^2(r)$ wird durch Integration der modifizierten Jeans-Gleichung berechnet:
+Das \textsc{StarSampler}-Paket stellt mit dem \texttt{SFW}-Modell einen direkten
+Phasenraumzugang zur Verteilungsfunktion bereit, der im Rahmen dieser Arbeit als
+alternativer Modellierungsansatz getestet wurde. Die Distributionsfunktion lautet
 
-\[
-\frac{d(\nu \sigma_r^2)}{dr} + \frac{2\beta(r)}{r}\nu \sigma_r^2 = -\nu \frac{GM(r)}{r^2}
-\]
+\begin{equation}
+	f(E, J) = N \cdot E^a \cdot \left(E^q + E_c^q\right)^{d/q}
+	\cdot \left(E_{\max} - E\right)^e \cdot g(J),
+	\label{eq:sfw_df}
+\end{equation}
 
-Anschließend werden die Funktionswerte tabuliert und kubisch interpoliert, um effiziente Sampling-Evaluationen zu ermöglichen. Die Distribution Function wird aus diesen Profilen konstruiert und das Strigari-Frenk-White-Sampling wird angewendet.
+wobei die Anisotropiefunktion
 
-Das \texttt{sfw.py}-Modul realisiert einen direkten Parameterraum-Zugang zum SFW-Modell mit generalisiertem gNFW-Potential und flexibler Anisotropie-Struktur über Parameter $\alpha, \beta, \gamma$ sowie einen Anisotropie-Jump-Parameter $J_b$. Die Distribution Function wird evaluiert durch:
+\begin{equation}
+	g(J) \propto \left(\frac{J}{J_b}\right)^{b_0/\alpha} +
+	\left(\frac{J}{J_b}\right)^{b_1/\alpha}
+\end{equation}
 
-\[
-f(E, J) = N \cdot E^a \cdot (E^q + E_c^q)^{d/q} \cdot (E_{\max} - E)^e \cdot g(J)
-\]
+Übergänge zwischen radial anisotropen ($b_1 > b_0$) und tangential anisotropen
+($b_1 < b_0$) Regimen modelliert. Das zugehörige gNFW-Gravitationspotential wird
+über eine gaußsche hypergeometrische Funktion ${}_{2}F_1$ ausgewertet:
 
-mit potenz-Gesetz-Anisotropie $g(J) \propto (J/J_b)^{b_0}$ für niedrige Drehimpulse und $(J/J_b)^{b_1}$ für hohe. Dies ermöglicht Übergänge zwischen radial und tangential anisotropen Regimen.
+\begin{equation}
+	\Phi(r) = \frac{4\pi G \rho_0 r_s^2}{r} \cdot \left[
+	x^{3-\gamma}\,{}_2F_1\!\left(\frac{3-\gamma}{\alpha},
+	\frac{\beta-\gamma}{\alpha};\frac{3+\alpha-\gamma}{\alpha};-x^\alpha\right)
+	+ \cdots \right],
+\end{equation}
 
-Experimentelle Ergebnisse zeigen, dass das Plummer-Modell effizienter für kleine Samplegrößen ($N < 50$) ist, da es weniger numerische Integration erfordert. Jedoch verschärft sich die Entartung zwischen Masse und Anisotropie. Das SFW-Modell ist flexibler, benötigt aber mehr Rechenzeit für jeden Sampling-Aufruf.
+mit $x = r/r_s$. Das Modell ermöglicht damit die Erzeugung kinematischer
+Mock-Daten mit vollständiger Phasenrauminformation und flexibler
+Anisotropiestruktur. In der Praxis ist der Sampling-Aufruf pro Stern jedoch
+deutlich rechenintensiver als die Jeans-basierte Alternative, da bei jedem
+Sampling-Schritt das Potential und die Distributionsfunktion numerisch ausgewertet
+werden müssen.
 
-Die finale Implementierung behielt die reine Jeans-Analyse ohne Anisotropie bei, da die spektroskopischen Daten von Ursa Minor keine signifikante Anisotropie anzeigen ($\beta \approx 0 \pm 0.3$).
+\subsection*{Einasto-Dichteprofil}
+\label{sec:Einasto}
+
+Als Alternative zum gNFW-Profil wurde das Einasto-Profil
+
+\begin{equation}
+	\rho_\mathrm{Ein}(r) = \rho_{-2}\,\exp\!\left\{
+	-\frac{d_n}{\alpha}\left[\left(\frac{r}{r_{-2}}\right)^\alpha - 1\right]
+	\right\}, \quad d_n = \frac{3}{\alpha},
+	\label{eq:einasto}
+\end{equation}
+
+mit freien Parametern $(\rho_{-2},\, r_{-2},\, \alpha)$ implementiert und
+an SFW-Mock-Daten gefittet. Im Gegensatz zum gNFW-Profil besitzt das
+Einasto-Profil keinen echten inneren Steigungsparameter $\gamma$, sondern
+nähert sich im Zentrum einem endlichen Wert mit einer durch $\alpha$ gesteuerten
+Krümmung. Für typische dSph-Parameter ($\alpha \approx 0.1$--$0.3$) verhält es
+sich im beobachtbaren Radienbereich ähnlich wie ein flaches Core-Profil.
+
+Die Jeans-Analyse mit Einasto-Profil erfordert eine rein numerische Berechnung
+der eingeschlossenen Masse
+
+\begin{equation}
+	M_\mathrm{Ein}(<r) = 4\pi G \int_0^r r'^2\,\rho_\mathrm{Ein}(r')\,\mathrm{d}r',
+\end{equation}
+
+da keine geschlossene analytische Form wie beim gNFW-Profil (Gl.~\ref{eq:gnfw_mass})
+existiert. Numerische Tests zeigen, dass SFW-Mock-Daten durch Einasto-Fits
+gut reproduziert werden können; die 68\,\%-Hüllkurve überdeckt das wahre
+Profil im Radienbereich $0.05\,\mathrm{kpc} \lesssim r \lesssim 5\,\mathrm{kpc}$
+konsistent. Wegen des fehlenden analytischen $\gamma$-Parameters lässt sich
+aus Einasto-Fits jedoch kein direkter Rückschluss auf das Core-Cusp-Problem
+ziehen, weshalb das gNFW-Profil für die eigentliche Analyse bevorzugt wird.
+
+\subsection*{Eddington-Inversion}
+\label{sec:Eddington}
+
+Die Eddington-Inversion stellt gegenüber der Jeans-Gleichung einen
+konzeptionell direkteren Zugang zur Verteilungsfunktion dar: Gegeben ein
+Dichteprofil $\rho_*(r)$ der Sterne und ein Gravitationspotential $\Phi(r)$,
+liefert die Eddington-Formel die isotrope Verteilungsfunktion $f(E)$
+konsistent aus beiden:
+
+\begin{equation}
+	f(E) = \frac{1}{\sqrt{8}\,\pi^2}
+	\left[\int_{\Phi_0}^{E} \frac{\mathrm{d}^2\rho_*/\mathrm{d}\Phi^2}
+	{\sqrt{E - \Phi}}\,\mathrm{d}\Phi
+	+ \left.\frac{\mathrm{d}\rho_*/\mathrm{d}\Phi}{\sqrt{E-\Phi}}\right|_{\Phi_0}
+	\right].
+	\label{eq:eddington}
+\end{equation}
+
+Die praktische Umsetzung tabelliert $\rho_*(\Phi)$ via kubischer Interpolation
+im logarithmischen Raum ($\log\rho_*$ statt $\rho_*$) und berechnet die
+Ableitungen numerisch mit adaptiver Schrittweite
+$h = 10^{-5}|\Phi| + 10^{-6}$. Das Integral in Gl.~(\ref{eq:eddington}) wird
+über 100 gleichmäßig verteilte Stützstellen per Trapezregel ausgewertet;
+$f(E)$ wird anschließend auf einem Gitter von 150 Energiepunkten tabeliert
+und linear interpoliert.
+
+In der Praxis erwies sich die Methode als numerisch instabil: Die zweite
+Ableitung $\mathrm{d}^2\rho_*/\mathrm{d}\Phi^2$ reagiert empfindlich auf
+Interpolationsrauschen, was bei allgemeinen gNFW-Profilen mit $\gamma \neq
+0, 1, 2$ zu Oszillationen in $f(E)$ und damit zu unphysikalischen
+Verletzungen der Positivität führt. Ein weiteres konzeptionelles Limit besteht
+darin, dass Gl.~(\ref{eq:eddington}) ausschließlich $f(E)$ liefert und damit
+keine Anisotropiestruktur $f(E, L)$ modellierbar ist. Angesichts dieser
+Einschränkungen wird die Eddington-Inversion in der weiteren Analyse nicht
+verwendet; das Modul bleibt für zukünftige Vergleichsstudien erhalten.

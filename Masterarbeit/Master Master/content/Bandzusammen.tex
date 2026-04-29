@@ -1,3 +1,78 @@
+\subsection{Ergebnisse der isotropen Jeans-Analyse}
+\label{sec:results_isotropic}
+
+Die metallizitätsunabhängige isotrope Jeans-Analyse wird auf die Echtdaten
+der sechs klassischen dSph-Galaxien angewendet. In dieser Basiskonfiguration
+werden ausschließlich die Radialgeschwindigkeiten der Mitgliedssterne verwendet;
+eine Populationsaufteilung anhand der Metallizität findet nicht statt.
+Der freie Parametervektor $(\rho_0,\,r_s,\,\gamma,\,\beta)$ wird durch
+Maximierung der unbinnten Einzelstern-Gauß-Likelihood bestimmt.
+Die Ergebnisse stellen die Referenzlösung dar, gegen die alle
+metallizitätsbasierten Erweiterungen verglichen werden.
+
+\subsubsection{Ursa Minor}
+
+Für Ursa Minor stehen $N = 959$ Mitgliedssterne mit gemessenen
+Radialgeschwindigkeiten zur Verfügung, von denen $769$ zusätzlich
+$\mathrm{[Fe/H]}$-Messungen besitzen. Der isotrope Baseline-Fit
+konvergiert stabil zu
+%
+\begin{equation}
+	\rho_0 = 1{,}20 \times 10^{6}\,M_\odot\,\mathrm{kpc}^{-3}, \quad
+	r_s    = 8{,}46\,\mathrm{kpc}, \quad
+	\gamma = 1{,}22, \quad
+	\beta  = 0{,}16.
+	\label{eq:umi_baseline}
+\end{equation}
+%
+Der innere Steigungsindex $\gamma = 1{,}22$ liegt geringfügig oberhalb des
+NFW-Referenzwerts $\gamma = 1$ und ist damit konsistent mit einem leicht
+cuspigen Dichteprofil. Der Skalierungsradius $r_s = 8{,}46\,\mathrm{kpc}$
+überschreitet den Plummer-Radius der Sternverteilung
+($r_{\mathrm{pl}} = 0{,}447\,\mathrm{kpc}$) um nahezu zwei Größenordnungen
+und deutet darauf hin, dass der äußere Profilabfall durch die vorliegenden
+Daten kaum eingeschränkt wird -- ein bekanntes Phänomen bei dSph-Analysen
+mit begrenzter radialer Überdeckung. Die Anisotropie ist mit $\beta = 0{,}16$
+leicht radial, was im Einklang mit der Erwartung für ein System ohne
+ausgeprägte Rotationsstruktur steht.
+
+Der rekonstruierte astro\-physikalische J-Faktor beträgt
+$\log_{10}(J/\mathrm{GeV}^2\,\mathrm{cm}^{-5}) = 18{,}47$, was gegenüber dem
+Literaturwert von $18{,}95^{+0{,}27}_{-0{,}22}$ \cite{geringer2015} um
+$\Delta\log_{10}J \approx 0{,}48\,\mathrm{dex}$ nach unten abweicht.
+Diese Diskrepanz erklärt sich primär durch den großen Skalierungsradius
+$r_s$, der das gNFW-Profil im Zentralbereich abflacht und dadurch die
+Annihilationsrate reduziert. Die metallizitätsbasierte Analyse in
+Abschnitt~\ref{sec:results_populations} wird zeigen, inwiefern eine
+Populationsgewichtung diesen Effekt korrigiert.
+
+Im Vergleich mit der DESI-JAM-Analyse \cite{yang2025}, die
+$\gamma = 0{,}33^{+0{,}20}_{-0{,}16}$ liefert, überschätzt der isotrope
+Baseline-Fit den inneren Steigungsindex um $\Delta\gamma \approx 0{,}9$.
+Dieser Befund ist konsistent mit den Ergebnissen der Mock-Analyse
+(Abschnitt~\ref{sec:mock_results}), die gezeigt hat, dass das isotrope Modell
+bei cuspigen Profilen zwar unverzerrt konvergiert, bei flacheren Profilen
+jedoch systematisch zu hohen $\gamma$-Werten neigt. Da die Literatur Ursa
+Minor eher mit einem Core oder schwachen Cusp assoziiert
+\cite{yang2025, read2019}, legt dieses Ergebnis nahe, dass die
+Metallizitätsstruktur der Sternpopulation für eine korrekte Parameterrekonstruktion
+in diesem System wesentlich ist.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \section{Varianten der Analyse experimenteller Daten}
 \label{sec:Bandzusammen}
 

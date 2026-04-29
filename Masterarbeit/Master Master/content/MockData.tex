@@ -40,7 +40,7 @@ Verteilungsfunktionen (DFs) verwendet und damit eine engere Verbindung
 zur statistischen Mechanik kollisionsloser Systeme herstellt.
 
 % --------------------------------------------------------
-\subsection{Empirischer Mock-Generator}
+\subsection*{Empirischer Mock-Generator}
 \label{subsec:empirical_mock}
 
 Der empirische Mock-Generator ist in der Klasse \texttt{EmpiricalDFMockGenerator}
@@ -69,7 +69,7 @@ Tabelle~\ref{tab:galaxy_props} listet die wesentlichen freien Parameter.
 	\end{tabular}
 \end{table}
 
-\subsubsection{Räumliche Verteilung: Plummer-Profil}
+\subsubsection*{Räumliche Verteilung: Plummer-Profil}
 \label{subsubsec:plummer_sampling}
 
 Die räumliche Verteilung der synthetischen Sterne folgt einem Plummer-Profil,
@@ -113,7 +113,7 @@ eine anschließende Stauchung in der $y$-Richtung mit dem Achsenverhältnis $q$
 erzeugt die gewünschte Elliptizität, gefolgt von einer Rotation um den
 Positionswinkel $\vartheta_\mathrm{PA}$.
 
-\subsubsection{Kinematisches Modell mit Anisotropie}
+\subsubsection*{Kinematisches Modell mit Anisotropie}
 \label{subsubsec:kinematics_sampling}
 
 Die Geschwindigkeiten werden in einem sphärisch-lokalen Koordinatensystem
@@ -150,7 +150,7 @@ in der $x$-$y$-Ebene hinzuaddiert.
 Die beobachtbare Linien-der-Sicht-Geschwindigkeit ist definiert als
 $v_\mathrm{los} = v_z$ (Projektion entlang der Blickrichtung).
 
-\subsubsection{Metallizitäts- und Fehlermodell}
+\subsubsection*{Metallizitäts- und Fehlermodell}
 \label{subsubsec:metallicity_errors}
 
 Die Metallizität jedes synthetischen Sterns wird als unabhängige
@@ -166,7 +166,7 @@ und $\delta[\mathrm{Fe/H}] \sim \mathcal{N}(0,\, 0{,}1\,\mathrm{dex})$,
 was typischen Messungenauigkeiten moderner Spektrografen wie
 Keck/DEIMOS entspricht.
 
-\subsubsection{Ausgabeformat und Zwei-Populationen-Erweiterung}
+\subsubsection*{Ausgabeformat und Zwei-Populationen-Erweiterung}
 \label{subsubsec:output_format}
 
 Der fertige Mock-Katalog wird als \texttt{pandas DataFrame} mit den Spalten
@@ -188,7 +188,7 @@ Populationen mit frei wählbaren Fraktionsparametern $f_\mathrm{pop1}$ und
 $f_\mathrm{pop2} = 1 - f_\mathrm{pop1}$.
 
 % --------------------------------------------------------
-\subsection{Analytische Verteilungsfunktions-Modelle}
+\subsection*{Analytische Verteilungsfunktions-Modelle}
 \label{subsec:analytical_df}
 
 Als ergänzender Ansatz wurden analytische Verteilungsfunktionen implementiert,
@@ -196,7 +196,7 @@ die auf dem Jeans-Theorem basieren: In einem stationären, kollisionsfreien Syst
 hängt die DF $f$ nur von den Bewegungsintegralen ab.
 Das Modul \texttt{analytical\_df\_models.py} stellt hierfür vier Klassen bereit.
 
-\subsubsection{Generalisiertes NFW-Potential}
+\subsubsection*{Generalisiertes NFW-Potential}
 \label{subsubsec:gnfw}
 
 Die Klasse \texttt{GrNFWPotential} implementiert das verallgemeinerte
@@ -230,7 +230,7 @@ Das Gravitationspotential $\Phi(r) = -G\int_r^\infty M(<r')/r'^2\,\mathrm{d}r'$
 wird ebenfalls numerisch berechnet und liefert die Fluchtgeschwindigkeit
 $v_\mathrm{esc}(r) = \sqrt{-2\Phi(r)}$.
 
-\subsubsection{Isotrope Power-Law-Verteilungsfunktion}
+\subsubsection*{Isotrope Power-Law-Verteilungsfunktion}
 \label{subsubsec:isotropic_df}
 
 Die einfachste analytisch lösbare DF ist eine isotrope Funktion der Energie:
@@ -252,7 +252,7 @@ bewertet.
 Diese DF hat den Vorteil vollständiger Analytizität, setzt aber Isotropie
 ($\beta = 0$) voraus und erlaubt weder Rotation noch variable Anisotropie.
 
-\subsubsection{Aktionsintegral-Verteilungsfunktion}
+\subsubsection*{Aktionsintegral-Verteilungsfunktion}
 \label{subsubsec:action_df}
 
 Für eine realitätsnähere Beschreibung mit beliebiger Anisotropie und Rotation
@@ -276,7 +276,7 @@ bestimmt; anschließend werden gleichförmig vorgeschlagene Tripelwerte
 $(J_R, J_z, L_z)$ mit der normierten DF bewertet und mit Wahrscheinlichkeit
 $f(\mathbf{J}) / f_\mathrm{max}$ akzeptiert.
 
-\subsubsection{Zwei-Komponenten-DF}
+\subsubsection*{Zwei-Komponenten-DF}
 \label{subsubsec:two_component_df}
 
 Die Klasse \texttt{TwoComponentAnalyticDF} verallgemeinert den Ansatz auf
@@ -300,7 +300,7 @@ während die metallarme Population ausgedehnter
 und mit schwächerer Rotation auftritt.
 
 % --------------------------------------------------------
-\subsection{Vergleich der Ansätze}
+\subsection*{Vergleich der Ansätze}
 \label{subsec:df_comparison}
 
 Beide Mock-Generatoren verfolgen unterschiedliche Ziele und haben komplementäre
@@ -339,3 +339,370 @@ systematisch zu variieren.
 In der Praxis wurden beide Methoden kombiniert: Der empirische Generator
 lieferte die Hauptmenge der Testkataloge, während der analytische
 Ansatz zur Validierung bei bekanntem Potenzial eingesetzt wurde.
+
+
+
+
+\subsection*{Ergebnisse der anisotropen Baseline-Analyse der Mock-Daten}
+\label{sec:results_mock_baseline}
+
+Die metallizitätsfreie anisotrope Jeans-Analyse wird auf die synthetischen
+Mock-Datensätze aller sechs Systeme angewendet. Die Mocks wurden in zwei
+Varianten erzeugt: \emph{Mock~1} ohne explizite Metallizitätsstruktur in der
+Erzeugung -- alle Sterne entstammen einer kinematisch einheitlichen Population
+-- und \emph{Mock~2} mit zwei getrennten Metallizitätspopulationen, die sich in
+ihrer Plummer-Skalenl\"ange und damit in ihrer räumlichen Konzentration
+unterscheiden, entsprechend der chemodynamischen Struktur der jeweiligen
+Referenzgalaxie. Beide Mock-Typen umfassen jeweils $N = 5000$ Mitgliedssterne,
+was gegenüber den Originalstichproben einer Vergrößerung um den Faktor
+$5$--$20$ entspricht. Die Ergebnisse der Baseline-Läufe~1 und~2 sind in
+Tabelle~\ref{tab:mock_baseline_results} zusammengefasst.
+
+%
+\begin{table}[htbp]
+	\centering
+	\caption{Ergebnisse der anisotropen Baseline-Jeans-Analyse für die
+		Mock-Datensätze aller sechs dSph-Galaxien (je $N = 5000$).
+		Zum Vergleich sind die Ergebnisse der Originaldaten (Baseline~1)
+		mit aufgeführt. Werte mit $\gamma = -0{,}1^\dagger$ haben die untere
+		Parametergrenze erreicht. Die Spalte~$\Delta\log_{10}J$ gibt die
+		Differenz des Mock-J-Faktors gegenüber dem Originalergebnis an.
+		Alle Mock-Fits sind zwischen Baseline~1 und Baseline~2 auf
+		$|\Delta\log_{10}J| < 0{,}005\,\mathrm{dex}$ stabil.}
+	\label{tab:mock_baseline_results}
+	\begin{tabular}{llrcccrc}
+		\hline
+		Galaxie & Datensatz & $N$ & $r_s$ [kpc] & $\gamma$ & $\beta$
+		& $\log_{10}J$ & $\Delta\log_{10}J$ \\
+		\hline
+		Ursa Minor & Original & 959  & 8.46 & $1.22$         & $+0.16$ & 18.465 & -- \\
+		& Mock 1   & 5000 & 0.82 & $-0.10^\dagger$& $+0.39$ & 18.147 & $-0.32$ \\
+		& Mock 2   & 5000 & 0.47 & $-0.004$       & $-0.49$ & 18.889 & $+0.42$ \\
+		\hline
+		Draco      & Original & 262  & 0.60 & $0.28$         & $+0.42$ & 18.311 & -- \\
+		& Mock 1   & 5000 & 0.31 & $-0.10^\dagger$& $+0.16$ & 18.542 & $+0.23$ \\
+		\hline
+		Fornax     & Original & 2536 & 0.77 & $-0.10^\dagger$& $+0.16$ & 17.794 & -- \\
+		& Mock 1   & 5000 & 1.55 & $0.73$         & $-0.05$ & 17.668 & $-0.13$ \\
+		& Mock 2   & 5000 & 2.83 & $-0.10^\dagger$& $+0.54$ & 17.924 & $+0.13$ \\
+		\hline
+		Sculptor   & Original & 1370 & 0.47 & $0.05$         & $+0.15$ & 18.363 & -- \\
+		& Mock 1   & 5000 & 0.44 & $0.56$         & $+0.13$ & 17.986 & $-0.38$ \\
+		& Mock 2   & 5000 & 0.58 & $-0.10^\dagger$& $+0.33$ & 18.169 & $-0.19$ \\
+		\hline
+		Carina     & Original & 780  & 0.86 & $-0.10^\dagger$& $+0.36$ & 17.516 & -- \\
+		& Mock 1   & 5000 & 0.49 & $-0.10^\dagger$& $+0.39$ & 17.200 & $-0.32$ \\
+		& Mock 2   & 4999 & 0.47 & $-0.10^\dagger$& $+0.19$ & 18.477 & $+0.96$ \\
+		\hline
+		Sextans    & Original & 449  & 7.99 & $1.25$         & $+0.12$ & 18.068 & -- \\
+		& Mock 1   & 5000 & 0.52 & $-0.10^\dagger$& $+0.12$ & 17.816 & $-0.25$ \\
+		\hline
+	\end{tabular}
+\end{table}
+%
+
+
+\subsubsection*{Stabilität der Mock-Fits}
+
+Das auffälligste Gesamtergebnis ist die vollständige Stabilität aller
+Mock-Baseline-Fits: Für alle zehn Mock-Datensätze beträgt die Differenz des
+J-Faktors zwischen Baseline~1 und Baseline~2 weniger als
+$0{,}005\,\mathrm{dex}$ (typischerweise $< 0{,}002\,\mathrm{dex}$). Dies steht
+im scharfen Kontrast zu den Originaldaten, wo Sculptor und Sextans Diskrepanzen
+von $0{,}34$ bzw.\ $0{,}20\,\mathrm{dex}$ zeigen. Die Ursache liegt in der
+deutlich größeren Stichprobengröße der Mocks ($N = 5000$): Bei hohem $N$ wird
+die Likelihood-Oberfläche hinreichend scharf, dass alle lokalen Nebenmaxima
+unterdrückt werden und der Optimierer unabhängig vom Startpunkt das globale
+Minimum findet. Die multimodale Likelihood-Struktur, die bei den Originaldaten
+zur Startpunktabhängigkeit führt, ist also kein fundamentales Merkmal der
+Modellklasse, sondern eine Folge der begrenzten Datenlage der realen Spektroskopie.
+Gleichzeitig bedeutet dies, dass die in Abschnitt~\ref{sec:results_baseline}
+beobachteten Diskrepanzen zwischen B1 und B2 bei Sculptor und Sextans nicht
+als physikalische Mehrdeutigkeit, sondern als Ausdruck einer unterbestimmten
+Likelihood bei kleiner Stichprobe zu interpretieren sind.
+
+
+\subsubsection*{Verhalten des inneren Steigungsindex}
+
+Von den zehn Mock-Fits erreichen sieben die untere Parametergrenze
+$\gamma_{\min} = -0{,}1$. Lediglich Ursa Minor Mock~2 ($\gamma \approx -0{,}004$,
+de facto an der Grenze), Fornax Mock~1 ($\gamma = 0{,}73$) und Sculptor Mock~1
+($\gamma = 0{,}56$) liefern freie, positiv definite Steigungsindizes. Dieses
+Überwiegen der Grenz-Konvergenz ist zunächst überraschend, da mit einem
+Datensatz von $N = 5000$ eigentlich eine präzisere Parameterrekonstruktion
+erwartet werden könnte als bei den Originaldaten. Die Erklärung liegt in der
+Sensitivität des Fits auf den \emph{wahren} inneren Steigungsindex der
+generierten Mocks: Wurde ein Mock aus einem nahezu flachen Profil erzeugt
+($\gamma_{\mathrm{wahr}} \lesssim 0$), so konvergiert die Analyse mit
+wachsendem $N$ zunehmend sicher zur unteren Grenze -- analog zum Verhalten
+des kompakten Cored-Szenarios in der abstrakten Mock-Analyse aus
+Abschnitt~\ref{sec:mock_results}. Die hohe Stichprobengröße verstärkt damit
+das bereits für die Originaldaten beobachtete Muster, anstatt es aufzulösen.
+
+Der Vergleich zwischen Mock~1 und Mock~2 offenbart dabei systemspezifische
+Muster: Bei Ursa Minor trifft Mock~1 die untere Grenze ($\gamma = -0{,}1$),
+während Mock~2 einen flachen, aber nicht begrenzt rekonstruierten Wert liefert
+($\gamma \approx 0$). Bei Fornax und Sculptor verhält es sich entgegengesetzt
+-- Mock~1 liefert einen positiven, freien $\gamma$-Wert, Mock~2 trifft die
+Grenze. Dies spiegelt die unterschiedliche kinematische Signatur der
+jeweiligen Erzeugungsvariante wider: Mock~1 ohne Populationsstruktur erzeugt
+ein Geschwindigkeitsfeld, das mit einem der beiden Fits-Typen (frei oder an der
+Grenze) kompatibel ist, während die explizite Zwei-Populationen-Struktur in
+Mock~2 ein anderes Dispersionsprofil erzeugt, das die Analyse in die jeweils
+andere Regime treibt.
+
+
+\subsubsection*{J-Faktor im Vergleich zu Original und Literatur}
+
+Die J-Faktoren der Mock-Fits zeigen teils erhebliche Abweichungen gegenüber
+den Originalergebnissen und der Literatur. Besonders auffällig sind:
+
+\begin{itemize}
+	\item \textbf{Ursa Minor:} Mock~1 ($\log_{10}J = 18{,}15$) und Mock~2
+	($\log_{10}J = 18{,}89$) unterscheiden sich um $0{,}74\,\mathrm{dex}$
+	voneinander -- eine Streuung, die die Differenz zwischen dem niedrigsten
+	und höchsten Literaturwert aller sechs Galaxien übersteigt. Gegenüber dem
+	Originalergebnis ($18{,}47$) liegt Mock~1 um $-0{,}32\,\mathrm{dex}$ und
+	Mock~2 um $+0{,}42\,\mathrm{dex}$ verschoben.
+	
+	\item \textbf{Carina:} Mock~2 weicht mit $\log_{10}J = 18{,}48$ vom
+	Originalergebnis ($17{,}52$) um $+0{,}96\,\mathrm{dex}$ ab -- die größte
+	Einzelabweichung im gesamten Mock-Datensatz. Da $\gamma$ in beiden
+	Carina-Mocks die untere Grenze erreicht, ist diese Abweichung ausschließlich
+	auf den Skalierungsradius und die Zentraldichte zurückzuführen: Mock~2
+	wurde aus einer Population mit deutlich unterschiedlicher räumlicher
+	Verteilung erzeugt ($r_{\mathrm{pl}}$ der Population unterscheidet sich
+	von der mittleren Sternverteilung), was das projizierte Dispersionsprofil
+	und damit die rekonstruierten Profilparameter verschiebt.
+	
+	\item \textbf{Draco:} Mock~1 überschätzt den J-Faktor gegenüber dem
+	Originalergebnis ($+0{,}23\,\mathrm{dex}$) und stimmt besser mit dem
+	Literaturwert $18{,}84$--$19{,}09$ überein als das Originalfit-Ergebnis
+	selbst. Dies ist bemerkenswert, da für Draco keine kalibrierte
+	Metallizitätsskala vorliegt und der Mock aus einem vereinfachten
+	Einzel\-populationsmodell erzeugt wurde.
+	
+	\item \textbf{Sculptor:} Beide Mocks unterschätzen den J-Faktor des
+	Originalfits ($-0{,}38$ und $-0{,}19\,\mathrm{dex}$) und liegen damit
+	unterhalb des Literaturwerts $18{,}57$--$18{,}67$. Da Sculptor im
+	Originalfit eine ausgeprägte Multimodalität zeigt, ist der Mittelwert beider
+	Baseline-Originallösungen ($\bar{\log_{10}J} \approx 18{,}53$) ein
+	besserer Vergleichspunkt; beide Mocks liegen etwa $0{,}3$--$0{,}5\,\mathrm{dex}$
+	darunter.
+\end{itemize}
+
+
+\subsubsection*{Ursa Minor}
+
+Für Ursa Minor liegen zwei Mock-Datensätze vor, die qualitativ unterschiedliche
+Fits erzeugen. Mock~1 (Einzelpopulation, $N = 5000$) konvergiert stabil zur
+unteren Grenze $\gamma = -0{,}1$ mit $r_s = 0{,}82\,\mathrm{kpc}$ und einer
+deutlich positiveren Anisotropie ($\beta = +0{,}39$) als das Originalfit
+($\beta = +0{,}16$). Der J-Faktor $\log_{10}J = 18{,}15$ liegt
+$0{,}32\,\mathrm{dex}$ unterhalb des Originalergebnisses und
+$0{,}80\,\mathrm{dex}$ unterhalb des Literaturwerts
+$18{,}95^{+0{,}27}_{-0{,}22}$ \cite{geringer2015}. Das gegen die Grenze
+laufende $\gamma$ legt nahe, dass Mock~1 aus einer Population mit flachem
+innerem Profil erzeugt wurde -- inkonsistent mit dem cuspigen Original-Fit
+$\gamma = 1{,}22$.
+
+Mock~2 (Zwei-Populationen-Erzeugung, $N = 5000$) liefert einen qualitativ
+anderen Fit: $\gamma = -0{,}004 \approx 0$, $r_s = 0{,}47\,\mathrm{kpc}$,
+$\beta = -0{,}49$ (tangential), $\log_{10}J = 18{,}89$. Der Skalierungsradius
+liegt nun nahe dem Plummer-Radius ($r_{\mathrm{pl}} = 0{,}447\,\mathrm{kpc}$),
+was eine physikalisch plausible Einschränkung des äußeren Profils signalisiert.
+Die stark negative Anisotropie $\beta = -0{,}49$ weicht erheblich vom
+Originalergebnis ab und könnte auf eine Imbalance in der Erzeugung der
+Zwei-Populationen-Struktur hindeuten, bei der eine der Komponenten tangential
+anisotrope Orbits besitzt. Der J-Faktor $18{,}89$ überschätzt das
+Originalergebnis ($18{,}47$) um $0{,}42\,\mathrm{dex}$, liegt aber näher am
+Literaturwert als das cuspige Original-Fit dies vermuten ließe.
+Die Populationsgrenze des GMM liegt für Mock~2 bei
+$\mathrm{[Fe/H]}_{\mathrm{Grenze}} = -2{,}30$ -- nahe der Originalgrenze
+$-2{,}33$ -- was zeigt, dass die Zwei-Populationen-Struktur in der Erzeugung
+chemisch plausibel reproduziert wurde.
+
+
+\subsubsection*{Draco}
+
+Für Draco steht nur ein Mock-Datensatz (Einzelpopulation, $N = 5000$) zur
+Verfügung. Der Fit konvergiert vollständig stabil zur unteren Grenze
+$\gamma = -0{,}1$ mit $r_s = 0{,}31\,\mathrm{kpc}$ und $\beta = +0{,}16$,
+identisch in beiden Baseline-Läufen. Der Skalierungsradius ist deutlich kleiner
+als im Originalfit ($0{,}60\,\mathrm{kpc}$), bleibt aber in einem physikalisch
+sinnvollen Bereich relativ zu $r_{\mathrm{pl}} = 0{,}214\,\mathrm{kpc}$.
+
+Der J-Faktor $\log_{10}J = 18{,}54$ übersteigt das Originalergebnis um
+$+0{,}23\,\mathrm{dex}$ und nähert sich damit dem Literaturwert
+$18{,}84$--$19{,}09$ \cite{geringer2015,horigome2020} stärker an als das
+Originalfit. Dies ist physikalisch erklärbar: Der Mock wurde aus einem
+einzelnen Dichtemodell erzeugt, das die intrinsische kinematische Streuung
+durch die fehlende Zweipopulationsstruktur nicht abbildet. Das
+gegen die Grenze laufende $\gamma$ zeigt zudem, dass das Mock-Dichteprofil
+von Draco im flacheren Regime ($\gamma < 0{,}3$) liegt -- deutlich unterhalb
+des Originalfit-Ergebnisses ($\gamma = 0{,}28$), aber konsistent mit dem
+DESI-Wert $\gamma = 0{,}71^{+0{,}34}_{-0{,}35}$ auf dem
+$1{,}5\,\sigma$-Niveau. Zu beachten ist erneut, dass die für Draco verwendeten
+Metallizitätsäquivalente unkalibrierte Mg-Äquivalentbreiten darstellen (vgl.\
+Abschnitt~\ref{sec:results_baseline}), sodass die Mock-Erzeugung kein
+kalibriertes $\mathrm{[Fe/H]}$-Profil nutzt und Vergleiche mit der
+metallizitätsbasierten Zwei-Populationen-Analyse eingeschränkt interpretierbar
+sind.
+
+
+\subsubsection*{Fornax}
+
+Fornax zeigt das klarste Beispiel für den Einfluss der Erzeugungsstrategie auf
+den Fit. Mock~1 (Einzelpopulation) liefert den einzigen Mock-Fit des gesamten
+Datensatzes mit einem deutlich positiven $\gamma$: $\gamma = 0{,}73$,
+$r_s = 1{,}55\,\mathrm{kpc}$, $\beta = -0{,}05$ (nahezu isotrop).
+Der Skalierungsradius überschreitet den Plummer-Radius
+($r_{\mathrm{pl}} = 0{,}838\,\mathrm{kpc}$) um etwa $85\,\%$, bleibt aber
+in einer physikalisch interpretierbaren Größenordnung. Der J-Faktor
+$\log_{10}J = 17{,}67$ liegt $0{,}13\,\mathrm{dex}$ unterhalb des
+Literaturwerts $17{,}84^{+0{,}11}_{-0{,}06}$ \cite{geringer2015}, was eine
+gute Übereinstimmung darstellt. Bemerkenswert ist der Kontrast zum
+Originalfit, der gegen die untere $\gamma$-Grenze läuft: Die
+Einzelpopulations-Erzeugung erzeugt ein Geschwindigkeitsfeld, das mit einem
+moderat cuspigen Profil $\gamma \approx 0{,}7$ konsistent ist -- deutlich
+höher als die Literaturwerte $\gamma \approx 0{,}2$--$0{,}5$, aber ein
+Hinweis darauf, dass die Modellentartung der Originaldaten durch ein erhöhtes
+$N$ teilweise aufgelöst werden kann.
+
+Mock~2 (Zwei-Populationen-Erzeugung) trifft hingegen wieder die untere Grenze
+$\gamma = -0{,}1$, jetzt jedoch mit einem sehr großen Skalierungsradius
+$r_s = 2{,}83\,\mathrm{kpc}$ -- dem größten unter allen Mock-Fits mit
+nicht-trivialem (d.h.\ nicht durch große $r_s$ entartetem) Fit. Die stark
+radiale Anisotropie $\beta = +0{,}54$ -- die ausgeprägteste im gesamten
+Mock-Datensatz -- deutet darauf hin, dass die Zwei-Populationen-Struktur von
+Fornax eine radiale Orbitverteilung in der äußeren Population erzeugt, die
+das isotrope Dispersionsprofil verzerrt und den Fit in ein unphysikalisches
+Regime treibt. Der J-Faktor $17{,}92$ liegt trotz des entarteten $\gamma$
+nahe am Literaturwert ($\Delta\log_{10}J < 0{,}1\,\mathrm{dex}$), was
+abermals die relative J-Faktor-Robustheit gegenüber dem inneren
+Steigungsindex bestätigt. Die Populationsgrenze des GMM liegt für Mock~2 bei
+$\mathrm{[Fe/H]}_{\mathrm{Grenze}} = -1{,}15$, leicht metallämer als die
+Originalgrenze $-1{,}34$.
+
+
+\subsubsection*{Sculptor}
+
+Sculptor (Mock~1, Einzelpopulation) liefert $\gamma = 0{,}56$, $r_s = 0{,}44\,\mathrm{kpc}$,
+$\beta = +0{,}13$ und $\log_{10}J = 17{,}99$. Dies ist der physikalisch
+plausibelste Mock-Fit des gesamten Datensatzes: Der Skalierungsradius stimmt
+nahezu exakt mit dem Originalfit überein ($0{,}47\,\mathrm{kpc}$), die
+Anisotropie ist identisch ($+0{,}13$), und $\gamma = 0{,}56$ liegt im Bereich
+der Literaturwerte für Sculptor ($\gamma \approx 0{,}5$, Walker \& Pe\~{n}arrubia
+\cite{walker2011}; $\gamma = 0{,}68$, Read et al.\ \cite{read2019}).
+Der J-Faktor $17{,}99$ unterschätzt den Literaturwert ($18{,}57$--$18{,}67$)
+allerdings um $\Delta\log_{10}J \approx 0{,}6\,\mathrm{dex}$ -- die größte
+J-Faktor-Abweichung von der Literatur im gesamten Mock-Datensatz. Dies
+resultiert aus der Kombination aus dem relativ kleinen $r_s$ und dem
+moderat cuspigen $\gamma$: Da die Stichprobe keine Metallizitätsselektion
+erlaubt, mittelt der Fit über beide Populationen und findet ein Kompromiss-Profil,
+das weder die innere Kerndichte noch die äußere Massenverteilung korrekt
+reproduziert.
+
+Mock~2 (Zwei-Populationen-Erzeugung) zeigt das nun bekannte Muster:
+$\gamma$ trifft die untere Grenze ($-0{,}1$), $r_s = 0{,}58\,\mathrm{kpc}$,
+$\beta = +0{,}33$ und $\log_{10}J = 18{,}17$. Der Anisotropieparameter
+$\beta = +0{,}33$ ist höher als in Mock~1 ($+0{,}13$) und im Originalfit
+($+0{,}15$), was darauf hindeutet, dass die Zwei-Populationen-Erzeugung eine
+radialere Orbitstruktur impliziert. Der J-Faktor $18{,}17$ liegt zwischen
+Mock~1 ($17{,}99$) und dem Literaturwert und nähert sich letzterem besser
+an, obwohl $\gamma$ an der Grenze ist. Die GMM-Populationsgrenze liegt für
+Mock~2 bei $\mathrm{[Fe/H]}_{\mathrm{Grenze}} = -1{,}80$ -- deutlich
+metallreicher als die Originalgrenze $-2{,}33$, was auf eine stärkere
+Metallizitätsüberlappung der beiden erzeugten Populationen hindeutet.
+
+
+\subsubsection*{Carina}
+
+Carina ist das einzige System, bei dem alle Mock-Fits -- einschließlich beider
+Mocks -- die untere $\gamma$-Grenze erreichen. Dies ist konsistent mit dem
+Originalfit und bestätigt, dass Carina über alle Erzeugungsvarianten hinweg
+ein fundamentales Mismatch mit dem gNFW-Profil aufweist. Während Mock~1
+und Originalfit nahe beieinander liegen ($\Delta\log_{10}J = -0{,}32\,\mathrm{dex}$),
+weicht Mock~2 dramatisch ab ($\Delta\log_{10}J = +0{,}96\,\mathrm{dex}$
+gegenüber Original, $+1{,}28\,\mathrm{dex}$ gegenüber Mock~1).
+
+Dieser Ausreißer bedarf einer physikalischen Erklärung. Mock~2 wurde mit
+einer Zwei-Populationen-Struktur erzeugt, bei der die metallärmere Population
+mit lediglich $N_{\mathrm{P0}} = 30$ Sternen im Originalfit stark unterbesetzt
+ist (vgl.\ populations.csv). Die erzeugte zweite Population besitzt einen
+Plummer-Radius von nur $r_{\mathrm{pl,P1}} \approx 0{,}30\,\mathrm{kpc}$
+gegenüber $r_{\mathrm{pl}} = 0{,}308\,\mathrm{kpc}$ der Gesamtpopulation --
+also eine stark zentral konzentrierte Komponente, die eine ungewöhnlich hohe
+zentrale Dunkle-Materie-Dichte suggeriert. Der J-Faktor $18{,}48$ überschätzt
+nicht nur das Originalergebnis, sondern auch den Literaturwert
+$17{,}92^{+0{,}40}_{-0{,}28}$ \cite{geringer2015} um $0{,}56\,\mathrm{dex}$,
+und ist als Artefakt der Erzeugungsparameter zu werten, nicht als physikalische
+Eigenschaft von Carina.
+
+Die Anisotropieparameter beider Mocks unterscheiden sich ebenfalls erheblich
+($\beta_{\mathrm{M1}} = +0{,}39$ vs.\ $\beta_{\mathrm{M2}} = +0{,}19$), was
+die Sensitivität des anisotropen Fits auf die kinematische Signatur der
+Erzeugungsstruktur verdeutlicht.
+
+
+\subsubsection*{Sextans}
+
+Für Sextans liegt nur ein Mock-Datensatz vor (Einzelpopulation, $N = 5000$),
+der zu $\gamma = -0{,}1$, $r_s = 0{,}52\,\mathrm{kpc}$, $\beta = +0{,}12$
+und $\log_{10}J = 17{,}82$ konvergiert. Gegenüber dem Originaldatensatz ist
+dieses Ergebnis bemerkenswert: Während der Originalfit (Baseline~1) auf ein
+extrem cuspiges Profil mit $\gamma = 1{,}25$ und $r_s = 7{,}99\,\mathrm{kpc}$
+konvergierte, findet der Mock-Fit das genaue Gegenteil -- das flachstmögliche
+Profil, mit einem physikalisch realistischen $r_s$ nahe dem Plummer-Radius
+($r_{\mathrm{pl}} = 0{,}413\,\mathrm{kpc}$). Die Anisotropie
+$\beta = +0{,}12$ ist in beiden Fits identisch und stabil.
+
+Dieser starke Kontrast illustriert das in der abstrakten Mock-Analyse
+identifizierte Problem der $\gamma$-$r_s$-Entartung: Für Sextans existieren
+zwei Regime auf der Likelihood-Oberfläche -- ein cuspig-großer-$r_s$-Zweig
+und ein flat-kleiner-$r_s$-Zweig -- die beide mit den Originaldaten
+kompatibel sind, aber qualitativ unterschiedliche physikalische Eigenschaften
+implizieren. Die Mock-Daten ($N = 5000$) lösen diese Entartung zugunsten des
+flachen Zweigs auf, da das größere $N$ die Likelihood-Oberfläche im cuspigen
+Regime stärker penalisiert. Der J-Faktor $17{,}82$ liegt $0{,}25\,\mathrm{dex}$
+unterhalb des Originalergebnisses (B1: $18{,}07$) und nahe am Literaturwert
+$17{,}92^{+0{,}35}_{-0{,}29}$ \cite{geringer2015}, was die Mock-Rekonstruktion
+für Sextans als die literaturkonformste aller Baseline-Analysen auszeichnet.
+Die DESI-JAM-Analyse \cite{yang2025} findet $\gamma = 0{,}26^{+0{,}22}_{-0{,}12}$,
+was mit dem Mock-Ergebnis $\gamma \approx -0{,}1$ auf dem $2\,\sigma$-Niveau
+noch verträglich ist, jedoch die Unterschätzung des inneren Steigungsindex
+durch die metallizitätsfreie Analyse unterstreicht.
+
+
+\subsubsection*{Systemübergreifende Befunde}
+
+Die Analyse der Mock-Daten führt zu vier Schlussfolgerungen, die über die
+Einzelsysteme hinaus relevant sind.
+
+\emph{Erstens} belegt die vollständige Fit-Stabilität aller Mock-Läufe, dass
+die beobachtete Multimodalität bei den Originaldaten eine Folge kleiner
+Stichprobengrößen ist. Mit $N = 5000$ ist die Likelihood-Oberfläche hinreichend
+scharf, um eindeutige Konvergenz zu garantieren -- sowohl gegen die untere
+Profilgrenze als auch in freie Parameterbereiche.
+
+\emph{Zweitens} trifft die Mehrheit der Mock-Fits ($7$ von $10$) die untere
+$\gamma$-Grenze, was darauf hindeutet, dass die realen dSph-Profile im Mittel
+flacher sind als das gNFW-Modell bei isotrop-freiem Fit beschreiben kann. Die
+erhöhte Stichprobengröße verstärkt dieses Mismatch, anstatt es zu mildern.
+
+\emph{Drittens} zeigt der Vergleich zwischen Mock~1 (Einzelpopulation) und
+Mock~2 (Zwei-Populationen-Erzeugung), dass die Erzeugungsstrategie den
+rekonstruierten $\gamma$-Wert systematisch beeinflusst: Für Fornax und Sculptor
+liefert Mock~1 positive $\gamma$-Werte, während Mock~2 zur Grenze läuft; bei
+Ursa Minor ist es umgekehrt. Dies belegt, dass die chemodynamische
+Populationsstruktur nicht nur die Metallizitätsanalyse, sondern auch die
+metallizitätsfreie Baseline-Analyse messbar beeinflusst.
+
+\emph{Viertens} bleibt der J-Faktor auch in den Mock-Analysen gegenüber $\gamma$
+robuster als die Profilparameter einzeln: Trotz der weitgehenden
+Grenz-Konvergenz des $\gamma$ stimmen die Mock-J-Faktoren in den meisten
+Fällen innerhalb von $0{,}3\,\mathrm{dex}$ mit den Literaturwerten überein.
+Lediglich Carina Mock~2 ($\Delta\log_{10}J = +0{,}56$ gegenüber Literatur)
+und Ursa Minor Mock~1 ($\Delta\log_{10}J = -0{,}80$ gegenüber Literatur)
+zeigen größere Abweichungen, die auf Besonderheiten der Erzeugungsparameter
+zurückzuführen sind.

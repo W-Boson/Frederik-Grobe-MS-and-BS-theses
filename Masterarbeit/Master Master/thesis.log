@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (MiKTeX 25.4) (format=lualatex 2025.12.3)  17 APR 2026 11:23
+This is LuaHBTeX, Version 1.22.0 (MiKTeX 25.4) (format=lualatex 2025.12.3)  29 APR 2026 16:39
  system commands enabled.
 **thesis.tex
 (./thesis.tex
@@ -887,6 +887,13 @@ Package: floatbytocbasic 2023-08-16 v1.0 improved float package using tocbasic
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/xpatch/xpatch.sty
 Package: xpatch 2020/03/25 v0.3a Extending etoolbox patching commands
 ))
+(C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip84
+\multirow@cntb=\count342
+\multirow@dima=\skip85
+\bigstrutjot=\dimen195
+)
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/placeins/placeins.sty
 Package: placeins 2005/04/18  v 2.2
 )
@@ -906,7 +913,7 @@ hanced.sty
 Package: lscapeenhanced 2024-04-16 v1.0 improved lscape package
 Package lscapeenhanced Info: \landscape patched to make \textheight change opti
 onal on input line 72.
-\@lscapeenhanced@textheight=\skip84
+\@lscapeenhanced@textheight=\skip86
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
@@ -915,14 +922,14 @@ Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen195
-\captionmargin=\dimen196
-\caption@leftmargin=\dimen197
-\caption@rightmargin=\dimen198
-\caption@width=\dimen199
-\caption@indent=\dimen256
-\caption@parindent=\dimen257
-\caption@hangindent=\dimen258
+\caption@tempdima=\dimen196
+\captionmargin=\dimen197
+\caption@leftmargin=\dimen198
+\caption@rightmargin=\dimen199
+\caption@width=\dimen256
+\caption@indent=\dimen257
+\caption@parindent=\dimen258
+\caption@hangindent=\dimen259
 Package caption Info: KOMA-Script document class detected.
 
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption-koma.st
@@ -930,19 +937,19 @@ o
 File: caption-koma.sto 2023/09/08 v2.0e Adaption of the caption package to the 
 KOMA-Script document classes (AR)
 ))
-\c@caption@flags=\count342
-\c@continuedfloat=\count343
+\c@caption@flags=\count343
+\c@continuedfloat=\count344
 Package caption Info: float package is loaded.
 Package caption Info: KOMA-Script scrextend package detected.
-\caption@addmargin@hsize=\dimen259
-\caption@addmargin@linewidth=\dimen260
+\caption@addmargin@hsize=\dimen260
+\caption@addmargin@linewidth=\dimen261
 )
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/caption/subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
-\c@subfigure=\count344
+\c@subfigure=\count345
 Package caption Info: New subtype `subtable' on input line 238.
-\c@subtable=\count345
+\c@subtable=\count346
 ) (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/grffile/grffile.sty
 Package: grffile 2019/11/11 v2.1 Extended file name support for graphics (legac
 y)
@@ -951,38 +958,38 @@ line 40.
 )
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen261
-\lightrulewidth=\dimen262
-\cmidrulewidth=\dimen263
-\belowrulesep=\dimen264
-\belowbottomsep=\dimen265
-\aboverulesep=\dimen266
-\abovetopsep=\dimen267
-\cmidrulesep=\dimen268
-\cmidrulekern=\dimen269
-\defaultaddspace=\dimen270
-\@cmidla=\count346
-\@cmidlb=\count347
-\@aboverulesep=\dimen271
-\@belowrulesep=\dimen272
-\@thisruleclass=\count348
-\@lastruleclass=\count349
-\@thisrulewidth=\dimen273
+\heavyrulewidth=\dimen262
+\lightrulewidth=\dimen263
+\cmidrulewidth=\dimen264
+\belowrulesep=\dimen265
+\belowbottomsep=\dimen266
+\aboverulesep=\dimen267
+\abovetopsep=\dimen268
+\cmidrulesep=\dimen269
+\cmidrulekern=\dimen270
+\defaultaddspace=\dimen271
+\@cmidla=\count347
+\@cmidlb=\count348
+\@aboverulesep=\dimen272
+\@belowrulesep=\dimen273
+\@thisruleclass=\count349
+\@lastruleclass=\count350
+\@thisrulewidth=\dimen274
 )
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype.sty
 Package: microtype 2025/07/09 v3.2b Micro-typographical refinements (RS)
 \MT@toks=\toks31
 \MT@tempbox=\box72
-\MT@count=\count350
+\MT@count=\count351
 LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
 LaTeX Info: Redefining \leftprotrusion on input line 1088.
 \MT@prot@toks=\toks32
 LaTeX Info: Redefining \rightprotrusion on input line 1107.
 LaTeX Info: Redefining \textls on input line 1449.
-\MT@outer@kern=\dimen274
+\MT@outer@kern=\dimen275
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
-\MT@listname@count=\count351
+\MT@listname@count=\count352
 
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype-lua
 tex.def
@@ -992,7 +999,7 @@ Lua module: microtype 2025/07/09 v3.2b microtype module.
 Module microtype Info: overwriting function `keepligature' on input line 63
 LaTeX Info: Redefining \lsstyle on input line 779.
 LaTeX Info: Redefining \lslig on input line 779.
-\MT@outer@space=\skip85
+\MT@outer@space=\skip87
 )
 Package microtype Info: Loading configuration file microtype.cfg.
 
@@ -1006,7 +1013,7 @@ Package: biblatex 2024/03/21 v3.20 programmable bibliographies (PK/MW)
 
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
-\lrq@indent=\count352
+\lrq@indent=\count353
 
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
@@ -1018,63 +1025,63 @@ Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 \Urlmuskip=\muskip21
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-\c@tabx@nest=\count353
-\c@listtotal=\count354
-\c@listcount=\count355
-\c@liststart=\count356
-\c@liststop=\count357
-\c@citecount=\count358
-\c@citetotal=\count359
-\c@multicitecount=\count360
-\c@multicitetotal=\count361
-\c@instcount=\count362
-\c@maxnames=\count363
-\c@minnames=\count364
-\c@maxitems=\count365
-\c@minitems=\count366
-\c@citecounter=\count367
-\c@maxcitecounter=\count368
-\c@savedcitecounter=\count369
-\c@uniquelist=\count370
-\c@uniquename=\count371
-\c@refsection=\count372
-\c@refsegment=\count373
-\c@maxextratitle=\count374
-\c@maxextratitleyear=\count375
-\c@maxextraname=\count376
-\c@maxextradate=\count377
-\c@maxextraalpha=\count378
-\c@abbrvpenalty=\count379
-\c@highnamepenalty=\count380
-\c@lownamepenalty=\count381
-\c@maxparens=\count382
-\c@parenlevel=\count383
-\blx@tempcnta=\count384
-\blx@tempcntb=\count385
-\blx@tempcntc=\count386
-\c@blx@maxsection=\count387
-\blx@maxsegment@0=\count388
-\blx@notetype=\count389
-\blx@parenlevel@text=\count390
-\blx@parenlevel@foot=\count391
-\blx@sectionciteorder@0=\count392
-\blx@sectionciteorderinternal@0=\count393
-\blx@entrysetcounter=\count394
-\blx@biblioinstance=\count395
-\labelnumberwidth=\skip86
-\labelalphawidth=\skip87
-\biblabelsep=\skip88
-\bibitemsep=\skip89
-\bibnamesep=\skip90
-\bibinitsep=\skip91
-\bibparsep=\skip92
-\bibhang=\skip93
+\c@tabx@nest=\count354
+\c@listtotal=\count355
+\c@listcount=\count356
+\c@liststart=\count357
+\c@liststop=\count358
+\c@citecount=\count359
+\c@citetotal=\count360
+\c@multicitecount=\count361
+\c@multicitetotal=\count362
+\c@instcount=\count363
+\c@maxnames=\count364
+\c@minnames=\count365
+\c@maxitems=\count366
+\c@minitems=\count367
+\c@citecounter=\count368
+\c@maxcitecounter=\count369
+\c@savedcitecounter=\count370
+\c@uniquelist=\count371
+\c@uniquename=\count372
+\c@refsection=\count373
+\c@refsegment=\count374
+\c@maxextratitle=\count375
+\c@maxextratitleyear=\count376
+\c@maxextraname=\count377
+\c@maxextradate=\count378
+\c@maxextraalpha=\count379
+\c@abbrvpenalty=\count380
+\c@highnamepenalty=\count381
+\c@lownamepenalty=\count382
+\c@maxparens=\count383
+\c@parenlevel=\count384
+\blx@tempcnta=\count385
+\blx@tempcntb=\count386
+\blx@tempcntc=\count387
+\c@blx@maxsection=\count388
+\blx@maxsegment@0=\count389
+\blx@notetype=\count390
+\blx@parenlevel@text=\count391
+\blx@parenlevel@foot=\count392
+\blx@sectionciteorder@0=\count393
+\blx@sectionciteorderinternal@0=\count394
+\blx@entrysetcounter=\count395
+\blx@biblioinstance=\count396
+\labelnumberwidth=\skip88
+\labelalphawidth=\skip89
+\biblabelsep=\skip90
+\bibitemsep=\skip91
+\bibnamesep=\skip92
+\bibinitsep=\skip93
+\bibparsep=\skip94
+\bibhang=\skip95
 \blx@bcfin=\read2
 \blx@bcfout=\write3
 \blx@langwohyphens=\language3
-\c@mincomprange=\count396
-\c@maxcomprange=\count397
-\c@mincompwidth=\count398
+\c@mincomprange=\count397
+\c@maxcomprange=\count398
+\c@mincompwidth=\count399
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
@@ -1085,88 +1092,88 @@ Package biblatex Info: Trying to load biblatex style data model...
 Package biblatex Info: ... file 'numeric.dbx' not found.
 Package biblatex Info: Trying to load biblatex custom data model...
 Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
-\c@afterword=\count399
-\c@savedafterword=\count400
-\c@annotator=\count401
-\c@savedannotator=\count402
-\c@author=\count403
-\c@savedauthor=\count404
-\c@bookauthor=\count405
-\c@savedbookauthor=\count406
-\c@commentator=\count407
-\c@savedcommentator=\count408
-\c@editor=\count409
-\c@savededitor=\count410
-\c@editora=\count411
-\c@savededitora=\count412
-\c@editorb=\count413
-\c@savededitorb=\count414
-\c@editorc=\count415
-\c@savededitorc=\count416
-\c@foreword=\count417
-\c@savedforeword=\count418
-\c@holder=\count419
-\c@savedholder=\count420
-\c@introduction=\count421
-\c@savedintroduction=\count422
-\c@namea=\count423
-\c@savednamea=\count424
-\c@nameb=\count425
-\c@savednameb=\count426
-\c@namec=\count427
-\c@savednamec=\count428
-\c@translator=\count429
-\c@savedtranslator=\count430
-\c@shortauthor=\count431
-\c@savedshortauthor=\count432
-\c@shorteditor=\count433
-\c@savedshorteditor=\count434
-\c@labelname=\count435
-\c@savedlabelname=\count436
-\c@institution=\count437
-\c@savedinstitution=\count438
-\c@lista=\count439
-\c@savedlista=\count440
-\c@listb=\count441
-\c@savedlistb=\count442
-\c@listc=\count443
-\c@savedlistc=\count444
-\c@listd=\count445
-\c@savedlistd=\count446
-\c@liste=\count447
-\c@savedliste=\count448
-\c@listf=\count449
-\c@savedlistf=\count450
-\c@location=\count451
-\c@savedlocation=\count452
-\c@organization=\count453
-\c@savedorganization=\count454
-\c@origlocation=\count455
-\c@savedoriglocation=\count456
-\c@origpublisher=\count457
-\c@savedorigpublisher=\count458
-\c@publisher=\count459
-\c@savedpublisher=\count460
-\c@language=\count461
-\c@savedlanguage=\count462
-\c@origlanguage=\count463
-\c@savedoriglanguage=\count464
-\c@pageref=\count465
-\c@savedpageref=\count466
-\shorthandwidth=\skip94
-\shortjournalwidth=\skip95
-\shortserieswidth=\skip96
-\shorttitlewidth=\skip97
-\shortauthorwidth=\skip98
-\shorteditorwidth=\skip99
-\locallabelnumberwidth=\skip100
-\locallabelalphawidth=\skip101
-\localshorthandwidth=\skip102
-\localshortjournalwidth=\skip103
-\localshortserieswidth=\skip104
-\localshorttitlewidth=\skip105
-\localshortauthorwidth=\skip106
-\localshorteditorwidth=\skip107
+\c@afterword=\count400
+\c@savedafterword=\count401
+\c@annotator=\count402
+\c@savedannotator=\count403
+\c@author=\count404
+\c@savedauthor=\count405
+\c@bookauthor=\count406
+\c@savedbookauthor=\count407
+\c@commentator=\count408
+\c@savedcommentator=\count409
+\c@editor=\count410
+\c@savededitor=\count411
+\c@editora=\count412
+\c@savededitora=\count413
+\c@editorb=\count414
+\c@savededitorb=\count415
+\c@editorc=\count416
+\c@savededitorc=\count417
+\c@foreword=\count418
+\c@savedforeword=\count419
+\c@holder=\count420
+\c@savedholder=\count421
+\c@introduction=\count422
+\c@savedintroduction=\count423
+\c@namea=\count424
+\c@savednamea=\count425
+\c@nameb=\count426
+\c@savednameb=\count427
+\c@namec=\count428
+\c@savednamec=\count429
+\c@translator=\count430
+\c@savedtranslator=\count431
+\c@shortauthor=\count432
+\c@savedshortauthor=\count433
+\c@shorteditor=\count434
+\c@savedshorteditor=\count435
+\c@labelname=\count436
+\c@savedlabelname=\count437
+\c@institution=\count438
+\c@savedinstitution=\count439
+\c@lista=\count440
+\c@savedlista=\count441
+\c@listb=\count442
+\c@savedlistb=\count443
+\c@listc=\count444
+\c@savedlistc=\count445
+\c@listd=\count446
+\c@savedlistd=\count447
+\c@liste=\count448
+\c@savedliste=\count449
+\c@listf=\count450
+\c@savedlistf=\count451
+\c@location=\count452
+\c@savedlocation=\count453
+\c@organization=\count454
+\c@savedorganization=\count455
+\c@origlocation=\count456
+\c@savedoriglocation=\count457
+\c@origpublisher=\count458
+\c@savedorigpublisher=\count459
+\c@publisher=\count460
+\c@savedpublisher=\count461
+\c@language=\count462
+\c@savedlanguage=\count463
+\c@origlanguage=\count464
+\c@savedoriglanguage=\count465
+\c@pageref=\count466
+\c@savedpageref=\count467
+\shorthandwidth=\skip96
+\shortjournalwidth=\skip97
+\shortserieswidth=\skip98
+\shorttitlewidth=\skip99
+\shortauthorwidth=\skip100
+\shorteditorwidth=\skip101
+\locallabelnumberwidth=\skip102
+\locallabelalphawidth=\skip103
+\localshorthandwidth=\skip104
+\localshortjournalwidth=\skip105
+\localshortserieswidth=\skip106
+\localshorttitlewidth=\skip107
+\localshortauthorwidth=\skip108
+\localshorteditorwidth=\skip109
 Package biblatex Info: Trying to load enhanced support for Unicode engines...
 Package biblatex Info: ... file 'blx-unicode.def' found.
 
@@ -1182,19 +1189,19 @@ Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
  (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.def
 File: biblatex.def 2024/03/21 v3.20 biblatex compatibility (PK/MW)
-\c@textcitecount=\count467
-\c@textcitetotal=\count468
-\c@textcitemaxnames=\count469
-\c@biburlbigbreakpenalty=\count470
-\c@biburlbreakpenalty=\count471
-\c@biburlnumpenalty=\count472
-\c@biburlucpenalty=\count473
-\c@biburllcpenalty=\count474
+\c@textcitecount=\count468
+\c@textcitetotal=\count469
+\c@textcitemaxnames=\count470
+\c@biburlbigbreakpenalty=\count471
+\c@biburlbreakpenalty=\count472
+\c@biburlnumpenalty=\count473
+\c@biburlucpenalty=\count474
+\c@biburllcpenalty=\count475
 \biburlbigskip=\muskip22
 \biburlnumskip=\muskip23
 \biburlucskip=\muskip24
 \biburllcskip=\muskip25
-\c@smartand=\count475
+\c@smartand=\count476
 )
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
@@ -1208,8 +1215,8 @@ Package biblatex Info: ... file 'standard.bbx' found.
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/standard.b
 bx
 File: standard.bbx 2024/03/21 v3.20 biblatex bibliography style (PK/MW)
-\c@bbx:relatedcount=\count476
-\c@bbx:relatedtotal=\count477
+\c@bbx:relatedcount=\count477
+\c@bbx:relatedtotal=\count478
 ))
 Package biblatex Info: Trying to load citation style 'numeric'...
 Package biblatex Info: ... file 'numeric.cbx' found.
@@ -1269,22 +1276,22 @@ Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 lestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-\c@section@level=\count478
+\c@section@level=\count479
 )
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/generic/stringenc/stringenc.s
 ty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen275
-\Hy@linkcounter=\count479
-\Hy@pagecounter=\count480
+\@linkdim=\dimen276
+\Hy@linkcounter=\count480
+\Hy@pagecounter=\count481
  (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-05-20 v7.01m Hyperref: PDFDocEncoding definition (HO)
 ) (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count481
+\Hy@SavedSpaceFactor=\count482
  (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-05-20 v7.01m Hyperref: PDF Unicode definition (HO)
 )
@@ -1297,16 +1304,16 @@ Package hyperref Info: Plain pages OFF on input line 4172.
 Package hyperref Info: Backreferencing OFF on input line 4177.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4424.
-\c@Hy@tempcnt=\count482
+\c@Hy@tempcnt=\count483
 LaTeX Info: Redefining \url on input line 4763.
-\XeTeXLinkMargin=\dimen276
+\XeTeXLinkMargin=\dimen277
 
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 )
-\Fld@menulength=\count483
-\Field@Width=\dimen277
-\Fld@charsize=\dimen278
+\Fld@menulength=\count484
+\Field@Width=\dimen278
+\Fld@charsize=\dimen279
 Package hyperref Info: Hyper figures OFF on input line 6042.
 Package hyperref Info: Link nesting OFF on input line 6047.
 Package hyperref Info: Hyper index ON on input line 6050.
@@ -1319,16 +1326,16 @@ Package hyperref Info: PDF/A mode OFF on input line 6072.
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count484
-\c@Item=\count485
-\c@Hfootnote=\count486
+\Hy@abspage=\count485
+\c@Item=\count486
+\c@Hfootnote=\count487
 )
 Package hyperref Info: Driver (autodetected): hluatex.
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hluatex.def
 File: hluatex.def 2025-05-20 v7.01m Hyperref driver for luaTeX
-\Fld@listcount=\count487
-\c@bookmark@seq@number=\count488
-\Hy@SectionHShift=\skip108
+\Fld@listcount=\count488
+\c@bookmark@seq@number=\count489
+\Hy@SectionHShift=\skip110
 )
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
@@ -1336,7 +1343,7 @@ Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/bookmark/bkm-pdftex.def
 File: bkm-pdftex.def 2023-12-10 v1.31 bookmark driver for pdfTeX and luaTeX (HO
 )
-\BKM@id=\count489
+\BKM@id=\count490
 )) (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/ncctools/extdash.sty
 Package: extdash 2018/06/24 v1.3 Extended Dash Package (NCC)
 )) (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/graphics/color.sty
@@ -1352,6 +1359,30 @@ Package csquotes Info: ... found 'polyglossia' package.
  (./thesis.aux
 
 LaTeX Warning: Label `eq:jfactor' multiply defined.
+
+
+LaTeX Warning: Label `eq:sigma_t' multiply defined.
+
+
+LaTeX Warning: Label `eq:jfactor_2d' multiply defined.
+
+
+LaTeX Warning: Label `eq:jeans' multiply defined.
+
+
+LaTeX Warning: Label `eq:gnfw' multiply defined.
+
+
+LaTeX Warning: Label `sec:results_isotrop' multiply defined.
+
+
+LaTeX Warning: Label `tab:szenarien' multiply defined.
+
+
+LaTeX Warning: Label `tab:vergleich' multiply defined.
+
+
+LaTeX Warning: Label `eq:sigma_scaling' multiply defined.
 
 )
 \openout1 = thesis.aux
@@ -1542,16 +1573,16 @@ Package chemgreek Info: Activating mapping `fontspec' on line 16.
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count490
-\scratchdimen=\dimen279
+\scratchcounter=\count491
+\scratchdimen=\dimen280
 \scratchbox=\box73
-\nofMPsegments=\count491
-\nofMParguments=\count492
+\nofMPsegments=\count492
+\nofMParguments=\count493
 \everyMPshowfont=\toks33
-\MPscratchCnt=\count493
-\MPscratchDim=\dimen280
-\MPnumerator=\count494
-\makeMPintoPDFobject=\count495
+\MPscratchCnt=\count494
+\MPscratchDim=\dimen281
+\MPnumerator=\count495
+\makeMPintoPDFobject=\count496
 \everyMPtoPDFconversion=\toks34
 )
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-b
@@ -1625,7 +1656,330 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = thesis.bcf
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'thesis.bbl' found.
- (./thesis.bbl)
+ (./thesis.bbl
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Battaglia2008
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Benitez2019
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Bergstrom1998
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Bullock2017
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                ChangNecib2021
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                ChangNecib2021supp
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Cirelli2011
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                DESI2025
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Daylan2016
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Feroz2009
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                GeringerSameth2015
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Goodenough2009
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Hu2000
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Hui2017
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Kamada2017
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Kleyna2003
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Klypin1999
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Lora2013
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Moore1999
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Munoz2018
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Niemeyer2020
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Pontzen2012
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Read2005
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Read2016
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Read2019
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Simon2019
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Spergel2000
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Steigman2012
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Tulin2018
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Walker2009
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                Walker2009a
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                WalkerPenarrubia2011
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                breddels2013
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                dejonghe1992
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                fabrizio2016
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                geringer2015
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                horigome2020
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                hurley1998
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                kleyna2003
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                lokas2009
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                read2019
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                strigari2008
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                walker2007
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                walker2011
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                wolf2010
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+
+Package biblatex Warning: The following entry could not be found
+(biblatex)                in the database:
+(biblatex)                yang2025
+(biblatex)                Please verify the spelling and rerun
+(biblatex)                LaTeX afterwards.
+
+)
 Package biblatex Info: Reference section=0 on input line 16.
 Package biblatex Info: Reference segment=0 on input line 16.
 Package hyperref Info: Link coloring OFF on input line 16.
@@ -1642,11 +1996,9 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `latinmodern-math.otf' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-
-(C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
+ (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
-)
-(C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msb.cfg
+) (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 
@@ -1656,15 +2008,17 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ]
 Package tocbasic Info: character protrusion at toc deactivated on input line 21
 .
- (./thesis.toc)
+ (./thesis.toc
+
+[1
+
+])
 \tf@toc=\write4
 
 \openout4 = thesis.toc
 
 
-[1
-
-] (./content/motivation.tex
+[2] (./content/motivation.tex
 Underfull \hbox (badness 10000) in paragraph at lines 4--7
 
  []
@@ -1714,19 +2068,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 16--18
  []
 
 
-
-[2]
 Underfull \hbox (badness 10000) in paragraph at lines 19--20
 
  []
 
 
-LaTeX Warning: Citation 'SimonGeha2007' on page 3 undefined on input line 30.
 
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 3 undefined on input line 33.
-
-
+[2]
 Underfull \hbox (badness 10000) in paragraph at lines 35--36
 
  []
@@ -1753,12 +2101,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 50--53
  []
 
 
-
-[3]
 Underfull \hbox (badness 10000) in paragraph at lines 57--59
 
  []
 
+
+
+[3]
 
 LaTeX Warning: Citation 'Read2005' on page 4 undefined on input line 62.
 
@@ -1785,19 +2134,19 @@ Underfull \hbox (badness 10000) in paragraph at lines 84--85
  []
 
 
-
-[4]
-
-LaTeX Warning: Citation 'Spergel2000' on page 5 undefined on input line 86.
+LaTeX Warning: Citation 'Spergel2000' on page 4 undefined on input line 86.
 
 
-LaTeX Warning: Citation 'Tulin2018' on page 5 undefined on input line 86.
+LaTeX Warning: Citation 'Tulin2018' on page 4 undefined on input line 86.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 86--87
 
  []
 
+
+
+[4]
 
 LaTeX Warning: Citation 'Kamada2017' on page 5 undefined on input line 88.
 
@@ -1821,68 +2170,40 @@ Underfull \hbox (badness 10000) in paragraph at lines 104--105
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 109--110
+Underfull \hbox (badness 10000) in paragraph at lines 110--111
 
  []
 
 
-LaTeX Warning: Citation 'Simon2019' on page 5 undefined on input line 113.
-
-
-LaTeX Warning: Citation 'Walker2009' on page 5 undefined on input line 113.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 111--114
+Underfull \hbox (badness 10000) in paragraph at lines 112--115
 
  []
 
 
 
 [5]
-
-LaTeX Warning: Citation 'Simon2019' on page 6 undefined on input line 115.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 115--116
+Underfull \hbox (badness 10000) in paragraph at lines 116--117
 
  []
 
 
-LaTeX Warning: Citation 'Simon2019' on page 6 undefined on input line 121.
+LaTeX Warning: Citation 'Simon2019' on page 6 undefined on input line 122.
 
 
-LaTeX Warning: Citation 'Simon2019' on page 6 undefined on input line 123.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 119--127
+Underfull \hbox (badness 10000) in paragraph at lines 118--126
 
  []
 
 
 
 [6]
-
-LaTeX Warning: Citation 'Hayashi2020' on page 7 undefined on input line 152.
-
-
-LaTeX Warning: Reference `eq:plummer_surface' on page 7 undefined on input line
- 162.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 158--163
+Underfull \hbox (badness 10000) in paragraph at lines 162--167
 
  []
 
 
 
-[7]
-
-LaTeX Warning: Citation 'Chang' on page 8 undefined on input line 169.
-
-
-LaTeX Warning: Citation 'Necib' on page 8 undefined on input line 169.
-
-) (./content/Jeans-Gleichung.tex
+[7]) (./content/Jeans-Gleichung.tex
 Underfull \hbox (badness 10000) in paragraph at lines 14--18
 
  []
@@ -1890,32 +2211,21 @@ Underfull \hbox (badness 10000) in paragraph at lines 14--18
 
 
 [8]
-
-LaTeX Warning: Command \r invalid in math mode on input line 28.
-
-Missing character: There is no ̊ (U+030A) in font cmmi7!
-
-Underfull \hbox (badness 10000) in paragraph at lines 26--29
+Underfull \hbox (badness 10000) in paragraph at lines 36--39
 
  []
 
 
-LaTeX Warning: Citation 'Hayashi2020' on page 9 undefined on input line 48.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 44--49
+Underfull \hbox (badness 10000) in paragraph at lines 54--59
 
  []
 
 
 LaTeX Warning: Reference `eq:unbinned_likelihood' on page 9 undefined on input 
-line 64.
+line 74.
 
 
-LaTeX Warning: Citation 'Ackermann2011' on page 9 undefined on input line 73.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 69--90
+Underfull \hbox (badness 10000) in paragraph at lines 79--100
 
  []
 
@@ -1924,95 +2234,53 @@ Underfull \hbox (badness 10000) in paragraph at lines 69--90
 [9]
 
 [10]
+<Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i0.pn
+g, id=233, 376.7676pt x 257.2812pt>
+File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_
+i0.png Graphic file (type png)
+<use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i
+0.png>
+Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
+mma1/heatmap_N1000_i0.png  used on input line 177.
+(luatex.def)             Requested size: 341.43306pt x 233.16052pt.
 
-LaTeX Warning: Reference `eq:M_gnfw' on page 11 undefined on input line 146.
 
+[11<./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i
+0.png>]
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 11 undefined on input line 184
+LaTeX Warning: Citation 'ChangNecib2021' on page 12 undefined on input line 203
 .
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 178--185
+Underfull \hbox (badness 10000) in paragraph at lines 197--204
 
  []
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 11 undefined on input line 191
-.
-
-
-LaTeX Warning: Citation 'Strigari2007' on page 11 undefined on input line 197.
-
-
-
-[11]
-
-LaTeX Warning: Reference `eq:sigma_p' on page 12 undefined on input line 210.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 204--212
+Underfull \hbox (badness 10000) in paragraph at lines 223--231
 
  []
 
 
-LaTeX Warning: Reference `eq:sigma_p' on page 12 undefined on input line 213.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 213--222
-
- []
-
-
-LaTeX Warning: Reference `eq:sigma_p' on page 12 undefined on input line 234.
-
-
-LaTeX Warning: Reference `eq:jeans_solution' on page 12 undefined on input line
- 246.
-
-
-LaTeX Warning: Reference `eq:sigma_p' on page 12 undefined on input line 252.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 251--256
+Underfull \hbox (badness 10000) in paragraph at lines 232--241
 
  []
 
 
 
 [12]
+Underfull \hbox (badness 10000) in paragraph at lines 261--266
 
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 262.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 272.
+ []
 
 
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 275.
+
+[13]) (./content/JFaktor.tex
+
+LaTeX Warning: Citation 'Goodenough2009' on page 14 undefined on input line 5.
 
 
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 278.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 285.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 288.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 291.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 298.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 13 undefined on input line 301.
-
-) (./content/JFaktor.tex
-
-LaTeX Warning: Citation 'Goodenough2009' on page 13 undefined on input line 5.
-
-
-LaTeX Warning: Citation 'Daylan2016' on page 13 undefined on input line 5.
+LaTeX Warning: Citation 'Daylan2016' on page 14 undefined on input line 5.
 
 
 Overfull \hbox (9.86734pt too wide) in paragraph at lines 4--6
@@ -2021,9 +2289,6 @@ tinmodern-math.otf(1)/b/n/10.95 𝜋[] → 𝛾𝛾$ \TU/lmr/m/n/10.95 [[], []])
 . 
  []
 
-
-
-[13]
 
 LaTeX Warning: Citation 'Bergstrom1998' on page 14 undefined on input line 9.
 
@@ -2040,28 +2305,16 @@ Overfull \hbox (3.74553pt too wide) in paragraph at lines 41--42
  []
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 14 undefined on input line 50.
 
-
-
+[14]
 Underfull \hbox (badness 10000) in paragraph at lines 47--51
 
  []
 
 
-
-[14]
-
-LaTeX Warning: Reference `sec:degeneracy_halo' on page 15 undefined on input li
-ne 67.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 66--70
 
  []
-
-
-LaTeX Warning: Citation 'Hayashi2020' on page 15 undefined on input line 76.
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 71--80
@@ -2073,96 +2326,35 @@ LaTeX Warning: Reference `sec:degeneracy_halo' on page 15 undefined on input li
 ne 83.
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 15 undefined on input line 89.
-
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--90
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 91--97
+Underfull \hbox (badness 10000) in paragraph at lines 81--88
 
  []
 
 
 
 [15]
+Underfull \hbox (badness 10000) in paragraph at lines 89--94
 
-LaTeX Warning: Citation 'ChangNecib2021supp' on page 16 undefined on input line
- 101.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 16 undefined on input line 105
-.
-
-
-Overfull \hbox (15.06546pt too wide) in paragraph at lines 98--109
-[]\TU/lmr/m/n/10.95 Für Stich-pro-ben-grö-ßen $\TU/latinmodern-math.otf(1)/b
-/n/10.95 𝑁[] ≲ 100$ \TU/lmr/m/n/10.95 sind die Posterior-verteilungen der 
-DM-Haloparameter
  []
 
 
-Overfull \hbox (32.97975pt too wide) in paragraph at lines 98--109
+LaTeX Warning: Citation 'ChangNecib2021supp' on page 16 undefined on input line
+ 98.
+
+
+Overfull \hbox (32.97975pt too wide) in paragraph at lines 95--102
 \TU/lmr/m/n/10.95 na-he-zu flach und wer-den von den ge-wähl-ten Prior-Bereiche
 n do-mi-niert [[]].
  []
 
 
-LaTeX Warning: Citation 'Simon2019' on page 16 undefined on input line 120.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 16 undefined on input line 136.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 16 undefined on input line 139.
-
-
 
 [16]
 
-LaTeX Warning: Citation 'Simon2019' on page 17 undefined on input line 164.
-
-
-Overfull \hbox (10.20026pt too wide) in paragraph at lines 164--165
-[]\TU/lmr/m/n/10.95 Ei-ne kon-ser-va-ti-ve Ab-schät-zung des Ge-zei-ten-ra-di-u
-s lie-fert der Jacobi-Radius [[]]: 
- []
-
-
-LaTeX Warning: Citation 'Simon2019' on page 17 undefined on input line 173.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 17 undefined on input line 176.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 17 undefined on input line 180.
-
-
-LaTeX Warning: Citation 'Simon2019' on page 17 undefined on input line 184.
-
-
-LaTeX Warning: Citation 'Ackermann2011' on page 17 undefined on input line 206.
-
-
-
-LaTeX Warning: Citation 'Geringer-Sameth2015' on page 17 undefined on input lin
-e 206.
-
-
-LaTeX Warning: Citation 'Hayashi2020' on page 17 undefined on input line 210.
-
-
-LaTeX Warning: Reference `tab:galaxies' on page 17 undefined on input line 210.
+LaTeX Warning: Reference `tab:galaxies' on page 17 undefined on input line 198.
 
 
 ) (./content/jeans-modelling-analysis.tex
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 17 undefined on input line 6.
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 6--7
 
  []
@@ -2170,134 +2362,63 @@ Underfull \hbox (badness 10000) in paragraph at lines 6--7
 
 
 [17]
-
-LaTeX Warning: Reference `eq:likelihood_single' on page 18 undefined on input l
-ine 9.
-
-
-LaTeX Warning: Citation 'Liu2019' on page 18 undefined on input line 10.
-
-
-Overfull \hbox (10.0625pt too wide) in paragraph at lines 8--16
-\TU/lmr/m/n/10.95 scher und iso-tro-per Zwerg-ga-la-xie, wel-che den be-reits vo
-r-ge-stell-ten Struktur-Modellannahmen
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 8--16
+Underfull \hbox (badness 10000) in paragraph at lines 8--12
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 17--18
-
- []
-
-
-LaTeX Warning: Citation 'King1966' on page 18 undefined on input line 21.
-
-
-LaTeX Warning: Citation 'Osipkov1979' on page 18 undefined on input line 25.
-
-
-LaTeX Warning: Citation 'Merritt1985' on page 18 undefined on input line 25.
-
-
-LaTeX Warning: Citation 'StrigariFrenkWhite2017' on page 18 undefined on input 
-line 32.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 19--37
-
- []
+LaTeX Warning: Citation 'ChangNecib2021' on page 18 undefined on input line 22.
 
 
 
-[18]
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 38.
+LaTeX Warning: Citation 'ChangNecib2021' on page 18 undefined on input line 22.
 
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 47.
-
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 47.
-
-
-
-Underfull \hbox (badness 5711) in paragraph at lines 47--47
+Underfull \hbox (badness 5711) in paragraph at lines 22--22
 [][]|\TU/lmr/m/n/10 Wah-re DM-Haloparameter der vier si-mu-lier-ten Da-ten-sät-
 ze nach
  []
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 89.
 
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 99.
-
-
-
-LaTeX Warning: Reference `eq:sigma_proj' on page 19 undefined on input line 99.
-
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 93--100
+[18]
+Underfull \hbox (badness 10000) in paragraph at lines 68--75
 
  []
 
 
-LaTeX Warning: Citation 'Buchner2014' on page 19 undefined on input line 103.
-
-
-LaTeX Warning: Citation 'Feroz2009' on page 19 undefined on input line 103.
-
-
-LaTeX Warning: Reference `eq:M_gnfw' on page 19 undefined on input line 105.
-
-
-LaTeX Warning: Citation 'ChangNecib2021supp' on page 19 undefined on input line
- 105.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 111
-.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 19 undefined on input line 111
-.
+LaTeX Warning: Citation 'Feroz2009' on page 19 undefined on input line 78.
 
 
 
 [19]
+Underfull \hbox (badness 10000) in paragraph at lines 150--155
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 127
-.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 139
-.
+ []
 
 
 
 [20]
+Underfull \hbox (badness 10000) in paragraph at lines 156--157
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 21 undefined on input line 159
-.
-
-
-LaTeX Warning: Reference `eq:plummer_3d' on page 21 undefined on input line 186
-.
+ []
 
 
-LaTeX Warning: Reference `eq:jeans_solution' on page 21 undefined on input line
- 198.
+Underfull \hbox (badness 10000) in paragraph at lines 158--175
+
+ []
 
 
-Overfull \hbox (7.70705pt too wide) in paragraph at lines 219--224
+Overfull \hbox (10.45251pt too wide) in paragraph at lines 176--177
+[]\TU/lmr/m/n/10.95 Für die-se Ar-beit wur-de ein ei-ge-nes Modell-Modul ba-sie
+-rend auf der Plummer-Modellierung
+ []
+
+
+
+[21]
+Overfull \hbox (7.70705pt too wide) in paragraph at lines 222--227
 \TU/lmr/m/n/10.95 Die drei-di-men-sio-nal ge-sam-pel-ten Stern-po-si-tio-nen $\
 TU/latinmodern-math.otf(1)/b/n/10.95 (𝑥, 𝑦, 𝑧)$ \TU/lmr/m/n/10.95 und 
 Ge-schwin-dig-kei-ten $\TU/latinmodern-math.otf(1)/b/n/10.95 (𝑣[], 𝑣[], 
@@ -2305,14 +2426,7 @@ Ge-schwin-dig-kei-ten $\TU/latinmodern-math.otf(1)/b/n/10.95 (𝑣[], 𝑣[],
  []
 
 
-
-[21]
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 22 undefined on input line 238
-.
-
-
-Overfull \hbox (35.00839pt too wide) in paragraph at lines 276--301
+Overfull \hbox (35.00839pt too wide) in paragraph at lines 279--286
 \TU/lmr/m/n/10.95 Die frei-en Pa-ra-me-ter des Fits wer-den in-tern als $\TU/la
 tinmodern-math.otf(1)/b/n/10.95 ([][] 𝜌[],  [][] 𝑟[],  𝛾)$ \TU/lmr/m/n
 /10.95 bzw. $\TU/latinmodern-math.otf(1)/b/n/10.95 ([][] 𝜌[],  [][] 𝑟[], 
@@ -2323,256 +2437,378 @@ tinmodern-math.otf(1)/b/n/10.95 ([][] 𝜌[],  [][] 𝑟[],  𝛾)$ \TU/lmr/m/n
 
 [22]
 
-LaTeX Warning: Reference `eq:sigma_proj' on page 23 undefined on input line 322
-.
-
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: TU).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-
-Underfull \hbox (badness 10000) in paragraph at lines 377--378
-
- []
-
-) (./content/code-analysis-jeans.tex
-
 [23]
-Overfull \hbox (26.18079pt too wide) detected at line 9
-[][][]\TU/latinmodern-math.otf(1)/b/n/10.95 𝑀(< 𝑟)|[] = 4𝜋𝐺𝜌[]
-𝑟[] [] [] 𝑀(< 𝑟)|[] = 4𝜋𝐺𝜌[]𝑟[] []
- []
-
-
 
 [24]
-Overfull \hbox (180.5668pt too wide) detected at line 99
-[][][]\TU/latinmodern-math.otf(1)/b/n/10.95 ℒ[] = ℒ[] × ℒ[][]  [] ℒ[] 
-= −[] [] [] []  [] ℒ[] = [] []
- []
 
-
-
-[25]) (./content/starsampler.tex) (./content/Optimierung.tex
-Overfull \hbox (8.75674pt too wide) in paragraph at lines 4--15
-\TU/lmr/m/n/10.95 Die Aus-wer-tung ei-nes ein-zel-nen Jeans-Modells er-for-dert f
-ür je-den Pa-ra-me-ter-satz $\TU/latinmodern-math.otf(1)/b/n/10.95 (𝜌[], 
-𝑟[], 𝛾, 𝛽)$
- []
-
-
-LaTeX Warning: Citation 'Storn1997' on page 26 undefined on input line 19.
-
-
-LaTeX Warning: Citation 'Nocedal2006' on page 26 undefined on input line 49.
-
-
+[25]
 
 [26]
-Overfull \hbox (108.87312pt too wide) in paragraph at lines 67--78
-\TU/lmr/m/n/10.95 Für sehr gro-ße Stich-pro-ben wird al-ter-na-tiv ei-ne ge-bi
-nn-te Li-keli-hood ver-wen-det (\TU/lmtt/m/n/10.95 fit_dark_matter_binned_fast\
-TU/lmr/m/n/10.95 ).
- []
-
-
-LaTeX Warning: Citation 'Lam2015' on page 27 undefined on input line 92.
-
-
-Overfull \hbox (20.02089pt too wide) in paragraph at lines 103--110
-\TU/lmr/m/n/10.95 Integral für all-ge-mei-ne in-ne-re Stei-gun-gen $\TU/latinm
-odern-math.otf(1)/b/n/10.95 𝛾$ \TU/lmr/m/n/10.95 auf-tritt. Da de-ren Be-rech
--nung über \TU/lmtt/m/n/10.95 scipy.special
+Overfull \hbox (26.0383pt too wide) in paragraph at lines 611--629
+ [][] 
  []
 
 
 
 [27]
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
 
-Overfull \hbox (15.78575pt too wide) in paragraph at lines 123--134
-\TU/lmr/m/n/10.95 rech-net wer-den. Um dies ef-fi-zi-ent zu rea-li-sie-ren, wird
- zu-nächst ein \TU/lmtt/m/n/10.95 RegularGridInterpolator
- []
+LaTeX Warning: Reference `fig:mean_factor_aniso' on page 28 undefined on input 
+line 669.
 
 
-
-[28
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-Missing character: There is no γ (U+03B3) in font [lmmono10-regular]:!
-]
-Overfull \hbox (149.43317pt too wide) detected at line 175
-\TU/latinmodern-math.otf(1)/b/n/10.95 𝑟𝑒𝑠 = 𝑑𝑖𝑓𝑓𝑒𝑟
-𝑒𝑛𝑡𝑖𝑎𝑙[]𝑣𝑜𝑙𝑢𝑡𝑖𝑜𝑛(𝑛𝑒𝑔𝐿[]
-𝑜𝑔, 𝑙𝑜𝑔[]𝑜𝑢𝑛𝑑𝑠, 𝑚𝑎𝑥𝑖𝑡𝑒𝑟 = 50,
- 𝑝𝑜𝑝𝑠𝑖𝑧𝑒 = 5, 𝑠𝑒𝑒𝑑 = 42, 𝑐𝑎𝑙𝑙𝑏
-𝑎𝑐𝑘 = 𝑐𝑎𝑙𝑙𝑏𝑎𝑐𝑘, 𝑡𝑜𝑙 = 0.01)
- []
+LaTeX Warning: Reference `fig:std_logJ_aniso' on page 28 undefined on input lin
+e 669.
 
 
-Overfull \hbox (552.48926pt too wide) detected at line 210
-\TU/latinmodern-math.otf(1)/b/n/10.95 𝑠𝑖𝑔𝑚𝑎[]𝑟𝑖𝑑 = 
-𝑛𝑝.𝑒𝑚𝑝𝑡𝑦((𝑙𝑒𝑛(𝑟ℎ𝑜0[]𝑟𝑖𝑑), 𝑙
-𝑒𝑛(𝑟𝑠[]𝑟𝑖𝑑), 𝑙𝑒𝑛(𝑟[]𝑟𝑜𝑗)))𝑓𝑜
-𝑟𝑖, 𝑟ℎ𝑜0𝑖𝑛𝑒𝑛𝑢𝑚𝑒𝑟𝑎𝑡𝑒(𝑟ℎ𝑜0[]
-𝑟𝑖𝑑) ∶ 𝑓𝑜𝑟𝑗, 𝑟𝑠𝑖𝑛𝑒𝑛𝑢𝑚𝑒𝑟
-𝑎𝑡𝑒(𝑟𝑠[]𝑟𝑖𝑑) ∶ 𝑠𝑖𝑔𝑚𝑎[]𝑟𝑖𝑑[
-𝑖, 𝑗] = 𝑠𝑖𝑔𝑚𝑎[]𝑜𝑠[]𝑜𝑑𝑒𝑙[]𝑎𝑐ℎ
-𝑒𝑑(𝑟[]𝑟𝑜𝑗, 𝑟ℎ𝑜0, 𝑟𝑠, 𝑔𝑎𝑚𝑚𝑎[]
-𝑖𝑥𝑒𝑑, 𝑟[]𝑙)
+LaTeX Warning: Reference `fig:std_logJ_aniso' on page 28 undefined on input lin
+e 695.
+
+
+LaTeX Warning: Reference `fig:std_logJ_aniso' on page 28 undefined on input lin
+e 715.
+
+
+LaTeX Warning: Reference `fig:frac_good_aniso' on page 28 undefined on input li
+ne 717.
+
+
+
+[28]
+
+LaTeX Warning: Reference `fig:frac_good_aniso' on page 29 undefined on input li
+ne 739.
+
+) (./content/Modellalternativen.tex
+Underfull \hbox (badness 10000) in paragraph at lines 4--12
+
  []
 
 
 
 [29]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
 
 [30]
-Overfull \hbox (82.72961pt too wide) in paragraph at lines 289--293
-\TU/lmr/m/n/10.95 Die Im-ple-men-tie-rung mi-ni-miert Spei-cher-al-lo-ka-ti-on 
-durch: - Pre-allocated Ar-rays: \TU/lmtt/m/n/10.95 np.empty(r_proj.shape)
+
+LaTeX Warning: Reference `eq:gnfw_mass' on page 31 undefined on input line 83.
+
+) (./content/Galaxie-Jeans-Analyse.tex
+
+LaTeX Warning: Reference `sec:mock' on page 31 undefined on input line 4.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 31 undefined on input line 5.
+
+
+Overfull \hbox (46.67467pt too wide) in paragraph at lines 4--14
+\TU/lmr/m/n/10.95 Nach-dem in Kap. [] die Re-pro-du-zier-bar-keit der Er-geb-nis
+-se von Chang & Ne-cib [[]]
  []
 
 
-Overfull \hbox (22.04382pt too wide) detected at line 302
-[][][]\TU/latinmodern-math.otf(1)/b/n/10.95 𝑥 = [](𝑟/𝑟[], 10[]) [][] [
-] → [] []
+
+[31]
+
+LaTeX Warning: Citation 'Munoz2018' on page 32 undefined on input line 23.
+
+
+LaTeX Warning: Citation 'Walker2009' on page 32 undefined on input line 31.
+
+
+Overfull \hbox (15.90192pt too wide) in paragraph at lines 38--40
+[]\TU/lmr/m/n/10.95 In bei-den Fäl-len wer-den die pro-ji-zier-ten Win-kel-ab-s
+tän-de vom Ga-la-xien-zen-trum $\TU/latinmodern-math.otf(1)/b/n/10.95 ([][], [
+][])$
  []
 
-) (./content/Modellalternativen.tex
 
-[31]) (./content/Eddington-Versuch.tex
+LaTeX Warning: Reference `sec:mock' on page 32 undefined on input line 67.
 
-[32]) (./content/Anisotropie.tex
+
+Overfull \hbox (29.58083pt too wide) in paragraph at lines 70--74
+\TU/lmr/m/n/10.95 scher Mess-feh-ler mo-del-liert wur-de, flie-ßen hier die ge-
+mes-se-nen Einzelstern-Geschwindigkeitsfehler
+ []
+
+
+
+[32]
+
+LaTeX Warning: Reference `eq:elliptizitaet' on page 33 undefined on input line 
+90.
+
+
+LaTeX Warning: Reference `sec:numerik' on page 33 undefined on input line 100.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 33 undefined on input line 125.
+
+
+LaTeX Warning: Citation 'Walker2009a' on page 33 undefined on input line 126.
+
+
+Overfull \hbox (5.42596pt too wide) in paragraph at lines 140--159
+ [][] 
+ []
+
+
+LaTeX Warning: Citation 'Walker2009' on page 33 undefined on input line 159.
+
+
+LaTeX Warning: Citation 'Walker2009a' on page 33 undefined on input line 159.
+
+
+LaTeX Warning: Citation 'Walker2009' on page 33 undefined on input line 159.
+
+
+LaTeX Warning: Citation 'Walker2009a' on page 33 undefined on input line 159.
+
+
+LaTeX Warning: Citation 'GeringerSameth2015' on page 33 undefined on input line
+ 188.
+
+
+LaTeX Warning: Citation 'DESI2025' on page 33 undefined on input line 188.
+
+
+LaTeX Warning: Citation 'WalkerPenarrubia2011' on page 33 undefined on input li
+ne 188.
+
+
+LaTeX Warning: Citation 'Munoz2018' on page 33 undefined on input line 188.
+
+
+LaTeX Warning: Citation 'Walker2009' on page 33 undefined on input line 188.
+
+
+LaTeX Warning: Citation 'DESI2025' on page 33 undefined on input line 188.
+
+
+LaTeX Warning: Citation 'GeringerSameth2015' on page 33 undefined on input line
+ 188.
+
+
+LaTeX Warning: Citation 'DESI2025' on page 33 undefined on input line 188.
+
+
+LaTeX Warning: Citation 'WalkerPenarrubia2011' on page 33 undefined on input li
+ne 188.
+
+
+LaTeX Warning: Citation 'Munoz2018' on page 33 undefined on input line 188.
+
+
+LaTeX Warning: Citation 'Walker2009' on page 33 undefined on input line 188.
+
+
+LaTeX Warning: Citation 'DESI2025' on page 33 undefined on input line 188.
+
+
+Underfull \hbox (badness 2828) in paragraph at lines 188--188
+[][]|\TU/lmr/m/n/10 Li-te-ra-tur-wer-te der J-Faktoren $[][] \TU/latinmodern-ma
+th.otf(1)/m/n/10 𝐽$ \TU/lmr/m/n/10 in $\TU/latinmodern-math.otf(1)/m/n/10 [[
+][] [][]]$ \TU/lmr/m/n/10 bei In-te-gra-
+ []
+
+
+Underfull \hbox (badness 1377) in paragraph at lines 188--188
+\TU/lmr/m/n/10 ti-ons-win-keln na-he dem op-ti-ma-len Halb-licht-ra-di-us-win-ke
+l so-wie in-ne-
+ []
+
+
+Underfull \hbox (badness 3635) in paragraph at lines 188--188
+\TU/lmr/m/n/10 re Stei-gungs-in-di-zes $\TU/latinmodern-math.otf(1)/m/n/10 
+𝛾$ \TU/lmr/m/n/10 aus Jeans-Analysen [[],
+ []
+
+
+LaTeX Warning: Citation 'Simon2019' on page 33 undefined on input line 196.
+
+
+LaTeX Warning: Citation 'Kleyna2003' on page 33 undefined on input line 200.
+
+
+LaTeX Warning: Citation 'Lora2013' on page 33 undefined on input line 201.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 194--205
+
+ []
+
+
 
 [33]
-Overfull \hbox (12.9006pt too wide) in paragraph at lines 70--70
-[]\TU/lmtt/m/n/10.95 def compute_sigma_r_with_anisotropy(r_array, rho_0, r_s, ga
-mma, r_pl, r_a):[] 
+
+LaTeX Warning: Citation 'Read2019' on page 34 undefined on input line 212.
+
+
+LaTeX Warning: Citation 'DESI2025' on page 34 undefined on input line 214.
+
+
+LaTeX Warning: Citation 'GeringerSameth2015' on page 34 undefined on input line
+ 218.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 206--219
+
  []
 
 
-Overfull \hbox (1.68112pt too wide) in paragraph at lines 73--77
-[]\TU/lmr/m/n/10.95 Die Be-stim-mung von $\TU/latinmodern-math.otf(1)/b/n/10.95
- 𝛽(𝑟)$ \TU/lmr/m/n/10.95 aus Be-ob-ach-tun-gen ist no-to-risch schwie-rig:
- 1. Mass-Anisotropy
+
+[34]
+
+LaTeX Warning: Citation 'Battaglia2008' on page 35 undefined on input line 222.
+
+
+
+LaTeX Warning: Citation 'WalkerPenarrubia2011' on page 35 undefined on input li
+ne 228.
+
+
+Overfull \hbox (17.92941pt too wide) in paragraph at lines 220--235
+\TU/lmr/m/n/10.95 System un-ter den klas-si-schen dSphs. Tol-s-toy et al. (2004)
+ und Bat-ta-glia et al. [[]]
  []
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 220--235
 
-[34]) (./content/Ursa-Minor-Analyse.tex) (./content/Bandzusammen.tex
+ []
+
+
+LaTeX Warning: Citation 'Walker2009' on page 35 undefined on input line 238.
+
+
+LaTeX Warning: Citation 'Battaglia2008' on page 35 undefined on input line 240.
+
+
+
+LaTeX Warning: Citation 'WalkerPenarrubia2011' on page 35 undefined on input li
+ne 241.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 236--249
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 250--260
+
+ []
+
+
+LaTeX Warning: Citation 'DESI2025' on page 35 undefined on input line 268.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 261--273
+
+ []
+
+
 
 [35]
+Overfull \hbox (18.4762pt too wide) in paragraph at lines 304--324
+ [][] 
+ []
 
-LaTeX Warning: Reference `tab:dsph_params' on page 36 undefined on input line 4
-8.
+
+LaTeX Warning: Citation 'strigari2008' on page 36 undefined on input line 361.
+
+
+LaTeX Warning: Citation 'wolf2010' on page 36 undefined on input line 361.
 
 
 
 [36]
-Overfull \hbox (5.42596pt too wide) in paragraph at lines 52--70
- [][] 
- []
+
+LaTeX Warning: Citation 'geringer2015' on page 37 undefined on input line 368.
+
+
+LaTeX Warning: Citation 'yang2025' on page 37 undefined on input line 372.
+
+
+LaTeX Warning: Citation 'walker2007' on page 37 undefined on input line 388.
+
+
+LaTeX Warning: Citation 'wolf2010' on page 37 undefined on input line 410.
+
+
+LaTeX Warning: Citation 'geringer2015' on page 37 undefined on input line 411.
+
+
+LaTeX Warning: Citation 'horigome2020' on page 37 undefined on input line 411.
 
 
 
 [37]
 
-LaTeX Warning: Reference `eq:mass_estimator' on page 38 undefined on input line
- 112.
+LaTeX Warning: Citation 'walker2011' on page 38 undefined on input line 436.
+
+
+LaTeX Warning: Citation 'breddels2013' on page 38 undefined on input line 437.
+
+
+LaTeX Warning: Citation 'geringer2015' on page 38 undefined on input line 448.
+
+
+LaTeX Warning: Reference `sec:results_populations' on page 38 undefined on inpu
+t line 456.
+
+
+LaTeX Warning: Citation 'walker2011' on page 38 undefined on input line 478.
+
+
+LaTeX Warning: Citation 'dejonghe1992' on page 38 undefined on input line 487.
 
 
 
 [38]
 
-LaTeX Warning: Reference `eq:feh_calibration' on page 39 undefined on input lin
-e 236.
+LaTeX Warning: Citation 'geringer2015' on page 39 undefined on input line 493.
+
+
+LaTeX Warning: Citation 'horigome2020' on page 39 undefined on input line 493.
+
+
+LaTeX Warning: Citation 'lokas2009' on page 39 undefined on input line 523.
+
+
+LaTeX Warning: Citation 'geringer2015' on page 39 undefined on input line 527.
+
+
+LaTeX Warning: Citation 'hurley1998' on page 39 undefined on input line 535.
+
+
+LaTeX Warning: Citation 'fabrizio2016' on page 39 undefined on input line 535.
 
 
 
 [39]
 
-LaTeX Warning: Reference `eq:mass_estimator' on page 40 undefined on input line
- 263.
+LaTeX Warning: Citation 'geringer2015' on page 40 undefined on input line 564.
 
 
-
-[40]
-
-LaTeX Warning: Reference `eq:jfactor_2d' on page 41 undefined on input line 291
-.
+LaTeX Warning: Citation 'yang2025' on page 40 undefined on input line 565.
 
 
+LaTeX Warning: Reference `sec:mock_results' on page 40 undefined on input line 
+584.
 
-[41]
-
-LaTeX Warning: Reference `tab:jfactors' on page 42 undefined on input line 374.
-
-
-
-
-[42]
-Overfull \hbox (17.72966pt too wide) in paragraph at lines 430--446
-\TU/lmr/m/n/10.95 Daten (mit di-rekt be-stimm-ten $\TU/latinmodern-math.otf(1)/
-b/n/10.95 [[]]$\TU/lmr/m/n/10.95 -Werten) und MMFS-Daten (mit $\TU/latinmodern-
-math.otf(1)/b/n/10.95 𝛴[]$\TU/lmr/m/n/10.95 -Äquivalentbreiten,
- []
-
-
-LaTeX Warning: Reference `tab:params_full' on page 43 undefined on input line 4
-55.
-
-
-
-[43]
-
-[44]
-
-LaTeX Warning: Reference `eq:mass_estimator' on page 45 undefined on input line
- 579.
-
-
-Overfull \hbox (12.09457pt too wide) in paragraph at lines 593--601
-[]\TU/lmr/m/n/10.95 Bred-dels & Hel-mi (2013, A&A 558, A35) fin-den mit-tels nic
-ht-parametrischer Schwarzschild-
- []
-
-
-
-[45]
-
-[46]
-
-[47]
-
-LaTeX Warning: Reference `tab:params_full' on page 48 undefined on input line 7
-54.
-
-
-Overfull \hbox (62.85686pt too wide) in paragraph at lines 764--827
- [][] 
- []
-
-
-
-[48]) (./content/MockData.tex
+) (./content/MockData.tex
 Overfull \hbox (74.79936pt too wide) in paragraph at lines 5--8
 \TU/lmr/m/n/10.95 Die Ge-ne-rie-rung syn-the-ti-scher Stern-da-ten er-folgt mit Sam-pling aus der 6D-Phasenraumverteilungsfunktion
  []
 
 
 
-[49]
+[40]
 
-LaTeX Warning: Reference `tab:galaxy_props' on page 50 undefined on input line 
-50.
-
-
+[41]
 Overfull \hbox (18.40425pt too wide) in paragraph at lines 89--93
 \TU/lmr/m/n/10.95 zu-sam-men. Das Sam-pling der sphä-ri-schen Ra-di-en er-folgt
  mit-tels der \TU/lmr/m/it/10.95 In-ver-sen Transformations-
@@ -2580,7 +2816,7 @@ Overfull \hbox (18.40425pt too wide) in paragraph at lines 89--93
 
 
 
-[50]
+[42]
 Overfull \hbox (66.08125pt too wide) in paragraph at lines 172--179
 \TU/latinmodern-math.otf(1)/b/n/10.95 𝑣[]$\TU/lmr/m/n/10.95 , $\TU/latinmode
 rn-math.otf(1)/b/n/10.95 𝛿𝑣[]$\TU/lmr/m/n/10.95 , $\TU/latinmodern-math.o
@@ -2591,75 +2827,94 @@ lmtt/m/n/10.95 export_mock_to_keck_format()
 
 
 
-[51]
+[43]
 
-[52]
-
-LaTeX Warning: Reference `eq:action_df' on page 53 undefined on input line 292.
-
-
-
-LaTeX Warning: Reference `tab:df_comparison' on page 53 undefined on input line
- 307.
-
+[44]
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 
 
-[53]) (./content/Metallicity-Methoden.tex
-
-[54
+[45
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ✓ (U+2713) in font [lmroman10-regular]:+tlig;!
 ]
-
-LaTeX Warning: Reference `eq:jeans_solution' on page 55 undefined on input line
- 63.
-
-
-LaTeX Warning: Reference `eq:sigma_los' on page 55 undefined on input line 63.
+Overfull \hbox (3.36205pt too wide) in paragraph at lines 349--360
+\TU/lmr/m/n/10.95 Die me-tal-li-zi-täts-freie an-iso-tro-pe Jeans-Analyse wird auf die syn-the-ti-schen Mock-Datens
+ätze
+ []
 
 
-
-[55]
-
-LaTeX Warning: Reference `eq:sigma_los' on page 56 undefined on input line 131.
+Underfull \hbox (badness 2591) in paragraph at lines 371--371
+[][]|\TU/lmr/m/n/10 Er-geb-nis-se der an-iso-tro-pen Baseline-Jeans-Analyse f
+ür die Mock-
+ []
 
 
 
-LaTeX Warning: Reference `eq:jeans_solution' on page 56 undefined on input line
- 134.
+[46]
 
-
-LaTeX Warning: Reference `eq:sigma_los' on page 56 undefined on input line 135.
-
-
-
-
-[56]
-
-LaTeX Warning: Reference `eq:loglikelihood' on page 57 undefined on input line 
-220.
+LaTeX Warning: Reference `sec:mock_results' on page 47 undefined on input line 
+439.
 
 
 
-[57]
-
-LaTeX Warning: Command \r invalid in math mode on input line 267.
-
-
-
-[58]
-
-LaTeX Warning: Reference `eq:likelihood_single' on page 59 undefined on input l
-ine 289.
+[47]
+Overfull \hbox (5.48322pt too wide) in paragraph at lines 478--484
+[]\TU/lmr/bx/n/10.95 Dra-co: \TU/lmr/m/n/10.95 Mock 1 über-schätzt den J-Fakto
+r ge-gen-über dem Ori-gi-nal-ergeb-nis ($\TU/latinmodern-math.otf(1)/b/n/10.95
+ +0[]23 []$\TU/lmr/m/n/10.95 )
+ []
 
 
+LaTeX Warning: Citation 'geringer2015' on page 48 undefined on input line 504.
 
-[59]
-Overfull \hbox (44.90805pt too wide) detected at line 372
+
+
+[48]
+
+LaTeX Warning: Citation 'geringer2015' on page 49 undefined on input line 537.
+
+
+LaTeX Warning: Citation 'horigome2020' on page 49 undefined on input line 537.
+
+
+LaTeX Warning: Citation 'geringer2015' on page 49 undefined on input line 563.
+
+
+
+[49]
+
+LaTeX Warning: Citation 'walker2011' on page 50 undefined on input line 596.
+
+
+LaTeX Warning: Citation 'read2019' on page 50 undefined on input line 596.
+
+
+LaTeX Warning: Citation 'geringer2015' on page 50 undefined on input line 638.
+
+
+
+[50]
+
+LaTeX Warning: Citation 'geringer2015' on page 51 undefined on input line 669.
+
+
+LaTeX Warning: Citation 'yang2025' on page 51 undefined on input line 671.
+
+) (./content/Metallicity-Methoden.tex
+
+[51]
+
+LaTeX Warning: Command \r invalid in math mode on input line 41.
+
+
+
+[52]
+
+[53]
+Overfull \hbox (44.90805pt too wide) detected at line 146
 [][][][] \TU/latinmodern-math.otf(1)/b/n/10.95 ℒ[](𝜌[], 𝑟[], 𝛾, 
 𝛽[], 𝛽[]) = [] [] ℒ[](𝜎[](𝑅[]; 𝜌[], 𝑟[], 𝛾, 𝑟[], 
 𝛽[])) + [] [] ℒ[](𝜎[](𝑅[]; 𝜌[], 𝑟[], 𝛾, 𝑟[], 𝛽[])),
@@ -2667,91 +2922,383 @@ Overfull \hbox (44.90805pt too wide) detected at line 372
 
 
 
-[60]
-
-[61]
-Overfull \hbox (187.6221pt too wide) in paragraph at lines 466--476
+[54]
+Overfull \hbox (187.6221pt too wide) in paragraph at lines 240--250
 \TU/lmtt/m/n/10.95 = shared_result\TU/lmr/m/n/10.95 ), wäh-rend der nach-fol-ge
 n-de Code ei-ne ver-schach-tel-te Struk-tur \TU/lmtt/m/n/10.95 full_results['com
 bined_results']['rho0']
  []
 
 
-LaTeX Warning: Reference `eq:loglikelihood_weighted' on page 62 undefined on in
-put line 507.
+
+[55]
+
+[56]
+
+LaTeX Warning: Reference `sec:degeneracy_halo' on page 57 undefined on input li
+ne 374.
 
 
-LaTeX Warning: Reference `eq:loglikelihood_weighted' on page 62 undefined on in
-put line 512.
-
-
-
-[62]
-
-LaTeX Warning: Reference `eq:gnfw' on page 63 undefined on input line 566.
-
-
-LaTeX Warning: Reference `tab:ursa_minor_results' on page 63 undefined on input
- line 569.
+LaTeX Warning: Citation 'GeringerSameth2015' on page 57 undefined on input line
+ 379.
 
 
 
-[63]
+[57]
 
-LaTeX Warning: Reference `sec:degeneracy_halo' on page 64 undefined on input li
-ne 600.
+[58]
 
-
-LaTeX Warning: Citation 'GeringerSameth2015' on page 64 undefined on input line
- 605.
-
-
-
-[64]
-
-LaTeX Warning: Reference `eq:M_gnfw' on page 65 undefined on input line 662.
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 65 undefined on input line 666
+LaTeX Warning: Citation 'ChangNecib2021' on page 59 undefined on input line 440
 .
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 65 undefined on input line 690
+LaTeX Warning: Citation 'ChangNecib2021' on page 59 undefined on input line 464
 .
 
 
-
-[65]
-
-LaTeX Warning: Reference `tab:ursa_minor_results' on page 66 undefined on input
- line 717.
-
-
-Overfull \hbox (3.41508pt too wide) in paragraph at lines 728--755
+Overfull \hbox (3.41508pt too wide) in paragraph at lines 502--529
  [][] 
  []
 
 
-Overfull \hbox (5.92769pt too wide) in paragraph at lines 778--786
+
+[59]
+Overfull \hbox (5.92769pt too wide) in paragraph at lines 552--560
 []\TU/lmr/bx/n/10.95 Sys-te-ma-ti-scher Bi-as der Weighted-logL-Methode. \TU/lm
 r/m/n/10.95 Die Weighted-logL-Methode
  []
 
 
 
-[66]
+[60]
 
-LaTeX Warning: Citation 'GeringerSameth2015' on page 67 undefined on input line
- 806.
+LaTeX Warning: Citation 'GeringerSameth2015' on page 61 undefined on input line
+ 580.
 
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 67 undefined on input line 806
+LaTeX Warning: Citation 'ChangNecib2021' on page 61 undefined on input line 580
 .
 
-) (./content/diskussion.tex)
 
-[67] (./content/eid_versicherung.tex
-<unterschrift.png, id=582, 146.04562pt x 43.66313pt>
+Underfull \hbox (badness 5652) in paragraph at lines 612--612
+[][]|\TU/lmr/m/n/10 GMM-Metallizitätsgrenzen $[][]$ für Original- und Mock-
+ []
+
+
+Overfull \hbox (71.92787pt too wide) in paragraph at lines 641--694
+ [][] 
+ []
+
+
+
+[61]
+
+LaTeX Warning: Citation 'geringer2015' on page 62 undefined on input line 722.
+
+
+
+[62]
+
+LaTeX Warning: Citation 'kleyna2003' on page 63 undefined on input line 778.
+
+
+LaTeX Warning: Citation 'geringer2015' on page 63 undefined on input line 791.
+
+
+LaTeX Warning: Citation 'horigome2020' on page 63 undefined on input line 791.
+
+
+
+[63]
+
+LaTeX Warning: Reference `fig:mock2_comparison' on page 64 undefined on input l
+ine 854.
+
+
+
+[64]
+
+LaTeX Warning: Citation 'breddels2013' on page 65 undefined on input line 891.
+
+
+
+[65]
+
+LaTeX Warning: Citation 'hurley1998' on page 66 undefined on input line 938.
+
+
+LaTeX Warning: Citation 'walker2011' on page 66 undefined on input line 945.
+
+
+LaTeX Warning: Reference `tab:wlogL_comb_results' on page 66 undefined on input
+ line 960.
+
+
+
+[66]
+
+[67]
+
+[68]
+
+[69]
+Overfull \hbox (281.2938pt too wide) in paragraph at lines 1181--1235
+ [][] 
+ []
+
+
+
+[70]
+
+LaTeX Warning: Citation 'wolf2010' on page 71 undefined on input line 1266.
+
+
+Overfull \hbox (22.67786pt too wide) in paragraph at lines 1304--1307
+\TU/lmr/m/n/10.95 Auf den Mock-Datensätzen er-gibt sich ein kon-sis-ten-te-res Bild. Da die Mock-Populationsstruktur
+ []
+
+
+
+[71]
+Overfull \hbox (4.41069pt too wide) in paragraph at lines 1345--1348
+[]\TU/lmr/m/n/10.95 In der Combined-Methode ist $\TU/latinmodern-math.otf(1)/b/
+n/10.95 𝛽$ \TU/lmr/m/n/10.95 am we-nigs-ten ver-zer-rend: Die Shared-Halo-Bed
+ingung
+ []
+
+
+
+[72]) (./content/diskussion.tex) (./content/remains.tex
+
+LaTeX Warning: Citation 'Simon2019' on page 73 undefined on input line 12.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 73 undefined on input line 24.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 73 undefined on input line 28.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 73 undefined on input line 35.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 73 undefined on input line 42.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 73 undefined on input line 47.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 73 undefined on input line 50.
+
+
+
+[73]
+
+LaTeX Warning: Citation 'Walker2011' on page 74 undefined on input line 78.
+
+
+LaTeX Warning: Citation 'Breddels2013' on page 74 undefined on input line 78.
+
+
+LaTeX Warning: Citation 'Read2021' on page 74 undefined on input line 88.
+
+
+LaTeX Warning: Citation 'Simon2019' on page 74 undefined on input line 93.
+
+
+LaTeX Warning: Citation 'Walker2011' on page 74 undefined on input line 93.
+
+
+
+[74]
+
+[75]
+
+[76]
+
+[77]
+
+[78]
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+
+
+[79
+Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:+tlig;!
+]
+
+[80]
+
+[81]
+
+[82]
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 83 undefined on input line 610
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 83 undefined on input line 617
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 83 undefined on input line 622
+.
+
+
+
+[83]
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 84 undefined on input line 649
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 84 undefined on input line 665
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 84 undefined on input line 673
+.
+
+
+LaTeX Warning: Citation 'GeringerSameth2015' on page 84 undefined on input line
+ 685.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 84 undefined on input line 688
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021supp' on page 84 undefined on input line
+ 706.
+
+
+
+[84]
+
+LaTeX Warning: Citation 'ChangNecib2021supp' on page 85 undefined on input line
+ 720.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 85 undefined on input line 732
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 85 undefined on input line 744
+.
+
+
+LaTeX Warning: Reference `eq:likelihood_unbinned' on page 85 undefined on input
+ line 745.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 85 undefined on input line 753
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 85 undefined on input line 759
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 85 undefined on input line 770
+.
+
+
+
+[85]
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 86 undefined on input line 783
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 86 undefined on input line 794
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 86 undefined on input line 802
+.
+
+
+LaTeX Warning: Citation 'GeringerSameth2015' on page 86 undefined on input line
+ 804.
+
+
+LaTeX Warning: Citation 'GeringerSameth2015' on page 86 undefined on input line
+ 811.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 86 undefined on input line 818
+.
+
+
+LaTeX Warning: Citation 'Albert2017' on page 86 undefined on input line 820.
+
+
+LaTeX Warning: Citation 'Daylan2016' on page 86 undefined on input line 825.
+
+
+LaTeX Warning: Citation 'Calore2015' on page 86 undefined on input line 825.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 86 undefined on input line 829
+.
+
+
+LaTeX Warning: Citation 'ChangNecib2021' on page 86 undefined on input line 839
+.
+
+
+LaTeX Warning: Citation 'ReadSteger2017' on page 86 undefined on input line 839
+.
+
+
+
+[86]
+
+LaTeX Warning: Citation 'Barlow2004' on page 87 undefined on input line 855.
+
+
+Overfull \hbox (28.48529pt too wide) in paragraph at lines 857--863
+\TU/lmr/m/n/10.95 Bereiche der Posterior-verteilungen aus Schritt 1 wer-den als Prior-Grenzen f
+ür $[][]\TU/latinmodern-math.otf(1)/b/n/10.95 (𝑟[]/[])$
+ []
+
+
+LaTeX Warning: Citation 'ChangNecib2021supp' on page 87 undefined on input line
+ 870.
+
+
+
+[87]
+
+[88]
+
+[89]
+
+[90]
+Overfull \hbox (13.40813pt too wide) in paragraph at lines 1181--1198
+ [][] 
+ []
+
+
+
+[91]
+
+[92]
+Overfull \hbox (76.95615pt too wide) in paragraph at lines 1335--1353
+ [][] 
+ []
+
+
+
+[93])
+
+[94]
+
+[95]
+
+[96] (./content/eid_versicherung.tex
+<unterschrift.png, id=1088, 146.04562pt x 43.66313pt>
 File: unterschrift.png Graphic file (type png)
 <use unterschrift.png>
 Package luatex.def Info: unterschrift.png  used on input line 19.
@@ -2772,7 +3319,7 @@ Package luatex.def Info: unterschrift.png  used on input line 38.
 (luatex.def)             Requested size: 113.81102pt x 34.0271pt.
 )
 
-[68
+[97
 
 
 <./unterschrift.png>] (./thesis.aux)
@@ -2780,25 +3327,17 @@ Package luatex.def Info: unterschrift.png  used on input line 38.
 LaTeX2e <2025-06-01>
 L3 programming layer <2020/03/25>
  ***********
+Package rerunfilecheck Info: File `thesis.aux' has not changed.
+(rerunfilecheck)             Checksum: D59BF619250206DFF5AF9B2E2A594681;76379.
 
-
-Package rerunfilecheck Warning: File `thesis.aux' has changed. Rerun.
-
-Package rerunfilecheck Info: Checksums for `thesis.aux':
-(rerunfilecheck)             Before: 37E03C1BBE814AEF17268F232CFA4DFC;41250
-(rerunfilecheck)             After:  101A914C435C86C504F12A99D205A295;69739.
 
 LaTeX Warning: There were undefined references.
 
 
 LaTeX Warning: There were multiply-defined labels.
 
-
-Package rerunfilecheck Warning: File `thesis.toc' has changed. Rerun.
-
-Package rerunfilecheck Info: Checksums for `thesis.toc':
-(rerunfilecheck)             Before: D41D8CD98F00B204E9800998ECF8427E;0
-(rerunfilecheck)             After:  D7497211C680569A77F53F1789DA53FD;8033.
+Package rerunfilecheck Info: File `thesis.toc' has not changed.
+(rerunfilecheck)             Checksum: 8D2F6A08FF431C14536B8A85CF6FAF4F;7422.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                thesis
@@ -2810,16 +3349,17 @@ Package logreq Info: Writing requests to 'thesis.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 38829 strings out of 470209
- 100000,1977958 words of node,token memory allocated
- 1732 words of node memory still in use:
-   8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 2 margin_ke
-rn, 5 glyph, 270 attribute, 74 glue_spec, 270 attribute_list, 1 write nodes
-   avail lists: 1:6,2:859,3:476,4:115,5:643,6:60,7:8998,8:168,9:800,10:29,11:990
-,12:1
- 66116 multiletter control sequences out of 65536+600000
- 107 fonts using 33686503 bytes
- 113i,13n,104p,10919b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 39154 strings out of 470209
+ 125009,2373549 words of node,token memory allocated
+ 1797 words of node memory still in use:
+   8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 4 kern, 1 penalty, 1 margin_ke
+rn, 3 glyph, 261 attribute, 82 glue_spec, 261 attribute_list, 1 write, 14 pdf_ac
+tion nodes
+   avail lists: 1:7,2:1438,3:546,4:275,5:636,6:144,7:10110,8:96,9:908,10:30,11:1
+117,12:1
+ 66292 multiletter control sequences out of 65536+600000
+ 107 fonts using 33686231 bytes
+ 113i,13n,104p,10919b,2892s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman9-
 bold.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/
 lmroman6-regular.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentyp
@@ -2833,16 +3373,16 @@ h/latinmodern-math.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opent
 ype/public/lm/lmroman8-regular.otf><c:/users/micro/appdata/local/programs/miktex
 /fonts/opentype/public/lm/lmroman10-italic.otf><c:/users/micro/appdata/local/pro
 grams/miktex/fonts/opentype/public/lm/lmroman10-bold.otf><C:/Users/micro/AppData
-/Local/Programs/MiKTeX/fonts/opentype/public/lm-math/latinmodern-math.otf><C:/Us
-ers/micro/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm-math/latinmoder
-n-math.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/l
-m/lmroman10-regular.otf><c:/users/micro/appdata/local/programs/miktex/fonts/open
+/Local/Programs/MiKTeX/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/us
+ers/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman10-regul
+ar.otf><C:/Users/micro/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm-ma
+th/latinmodern-math.otf><c:/users/micro/appdata/local/programs/miktex/fonts/open
 type/public/lm/lmroman12-regular.otf><c:/users/micro/appdata/local/programs/mikt
 ex/fonts/opentype/public/lm/lmsans10-bold.otf><c:/users/micro/appdata/local/prog
 rams/miktex/fonts/opentype/public/lm/lmroman12-bold.otf>
-Output written on thesis.pdf (70 pages, 546548 bytes).
+Output written on thesis.pdf (100 pages, 762567 bytes).
 
-PDF statistics: 927 PDF objects out of 1000 (max. 8388607)
- 322 named destinations out of 1000 (max. 131072)
- 585 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1357 PDF objects out of 1440 (max. 8388607)
+ 493 named destinations out of 1000 (max. 131072)
+ 369 words of extra memory for PDF output out of 10000 (max. 100000000)
 

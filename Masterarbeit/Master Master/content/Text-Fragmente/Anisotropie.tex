@@ -1,0 +1,94 @@
+% Kapitel 2: Anisotropie in stellaren Systemen
+
+% Definition und Bedeutung
+Die Geschwindigkeitsanisotropie beschreibt die Bevorzugung bestimmter Bewegungsrichtungen in einem stellaren System:
+
+\[
+\beta(r) = 1 - \frac{\sigma_t^2(r)}{\sigma_r^2(r)} = 1 - \frac{\sigma_\theta^2 + \sigma_\phi^2}{2\sigma_r^2}
+\]
+
+mit:
+- \(\beta = 0\): isotrop (\(\sigma_r = \sigma_t\))
+- \(\beta > 0\): radial anisotrop (bevorzugt radiale Orbits)
+- \(\beta < 0\): tangential anisotrop (bevorzugt zirkulare Orbits)
+- \(\beta = 1\): rein radiale Orbits
+
+% Modifikation der Jeans-Gleichung
+Für anisotrope Systeme wird die Jeans-Gleichung zu:
+
+\[
+\frac{d(\nu \sigma_r^2)}{dr} + \frac{2\beta(r)}{r} \nu \sigma_r^2 = -\nu \frac{GM(r)}{r^2}
+\]
+
+und die projizierte Dispersion:
+
+\[
+\sigma_{\text{los}}^2(R) = \frac{2}{\Sigma(R)} \int_R^\infty \nu(r) \sigma_r^2(r) \left[1 - \beta(r) \frac{R^2}{r^2}\right] \frac{r\,dr}{\sqrt{r^2 - R^2}}
+\]
+
+Der Term \([1 - \beta(r) R^2/r^2]\) ist der Anisotropie-Gewichtungsfaktor.
+
+% Osipkov-Merritt Profil
+Das Osipkov-Merritt-Modell ist der Standard-Ansatz für radial-variable Anisotropie:
+
+\[
+\beta_{\text{OM}}(r) = \frac{r^2}{r^2 + r_a^2}
+\]
+
+mit Anisotropie-Radius \(r_a\). Eigenschaften:
+- \(\beta \to 0\) für \(r \ll r_a\) (isotrop im Zentrum)
+- \(\beta \to 1\) für \(r \gg r_a\) (radial außen)
+- Ein freier Parameter zusätzlich zur Massenverteilung
+
+Physikalische Motivation: Relaxation durch Zwei-Körper-Streuung führt zu zunehmender Radialanisotropie bei großen Radien.
+
+% Baes-Van Hese Modell
+Ein flexibleres Zwei-Parameter-Modell:
+\[
+\beta_{\text{BVH}}(r) = \beta_\infty - \frac{\beta_\infty - \beta_0}{1 + (r/r_a)^2}
+\]
+
+mit zentraler Anisotropie \(\beta_0\), asymptotischer Anisotropie \(\beta_\infty\) und Übergangsradius \(r_a\). Dies erlaubt auch tangentiale Anisotropie im Zentrum (\(\beta_0 < 0\)).
+
+% Numerische Lösung mit Anisotropie
+Die Integration der anisotropen Jeans-Gleichung erfordert die Lösung einer gewöhnlichen Differentialgleichung für \(\sigma_r^2(r)\):
+\begin{verbatim}
+def compute_sigma_r_with_anisotropy(r_array, rho_0, r_s, gamma, r_pl, r_a):
+    # ODE: d(nu*sigma_r^2)/dr = -nu*G*M/r^2 - 2*beta*nu*sigma_r^2/r
+    def derivatives(y, r):
+        nu = plummer_density(r, r_pl)
+        M = mass_enclosed(r, rho_0, r_s, gamma)
+        beta = beta_osipkov_merritt(r, r_a)
+        sigma_r_sq = y[0] / (nu + 1e-30)
+        dydr = -nu * G * M / r**2 - 2 * beta * nu * sigma_r_sq / r
+        return dydr
+    # Integration von r_max nach r_min (rückwärts)
+    r_max = r_array[-1]
+    y0 = [nu_max * M_max / r_max]  # Randbedingung
+    solution = odeint(derivatives, y0, r_array[::-1])
+    return solution[::-1, 0] / plummer_density(r_array, r_pl)
+\end{verbatim}
+
+% Observational Constraints
+Die Bestimmung von \(\beta(r)\) aus Beobachtungen ist notorisch schwierig:
+1. Mass-Anisotropy Degeneracy: Verschiedene \((M, \beta)\) Kombinationen passen gleich gut
+2. Datenmenge: Typisch \(N \sim 100-500\) Sterne pro dSph
+3. Statistische Unsicherheiten: \(\Delta\beta \sim 0.2-0.4\)
+
+Literaturwerte für dSphs:
+- Ursa Minor: \(\beta \approx 0 \pm 0.3\) (konsistent mit isotrop)
+- Fornax: \(\beta \approx 0 \pm 0.1\)
+- Sculptor: \(\beta \approx 0.2 \pm 0.2\) (leicht radial)
+
+% Implementation in Fit-Pipelines
+Erweiterung der Parameter-Bounds:
+\begin{verbatim}
+# Ohne Anisotropie: [rho_0, r_s, gamma]
+bounds_iso = [(1e5, 1e10), (0.1, 10.0), (-1, 2.9)]
+# Mit konstanter Anisotropie: [rho_0, r_s, gamma, beta]
+bounds_const = [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (-0.5, 0.9)]
+# Mit Osipkov-Merritt: [rho_0, r_s, gamma, r_a]
+bounds_OM = [(1e5, 1e10), (0.1, 10.0), (-1, 2.9), (0.1, 10.0)]
+\end{verbatim}
+
+Mehr Parameter erhöhen die Rechenzeit und können zu Entartungen führen. Empfehlung: Zunächst isotrop fitten, dann Anisotropie nur bei statistisch signifikanter Verbesserung einführen.

@@ -655,7 +655,7 @@ def compute_j_factor_angular(r_3d_max, rho_0, r_s, gamma, alpha_max, distance_kp
         R_pts = np.linspace(0.001, R_effective, N_R)
         y_pts = np.array([integrand_1d(R) for R in R_pts])
         J_integrated_R = np.trapezoid(y_pts, R_pts)
-        J_integrated = 2 * np.pi * J_integrated_R
+        J_integrated = (2 * np.pi / distance_kpc**2) * J_integrated_R
 
     else:
         # Fixed Grid Integration
@@ -664,10 +664,10 @@ def compute_j_factor_angular(r_3d_max, rho_0, r_s, gamma, alpha_max, distance_kp
 
         # Integration über Ringe: ∫₀^R_max J(R') * R' dR' * 2π
         integrand_R = J_profile * R_points
-        J_integrated = 2 * np.pi * np.trapezoid(integrand_R, R_points)
+        J_integrated = (2 * np.pi / distance_kpc**2) * np.trapezoid(integrand_R, R_points)
+        
 
     # Konvertiere Einheiten: [M☉²/kpc⁵] → [GeV²/cm⁵]
-
     M_sun_GeV = 1.118e57  # GeV/cm²
     kpc_cm = 3.086e21     # cm
 
@@ -682,7 +682,6 @@ def compute_j_factor_angular(r_3d_max, rho_0, r_s, gamma, alpha_max, distance_kp
         'alpha_max': alpha_max,
         'distance_kpc': distance_kpc
     }
-
 
 def calculate_sigma_los_radial(rproj, vlos, vlos_err=None, nbins=20, r_min=None, r_max=None):
     
@@ -708,6 +707,12 @@ def calculate_sigma_los_radial(rproj, vlos, vlos_err=None, nbins=20, r_min=None,
     sigma_intr = np.sqrt(sigma_intr_sq)
     
     return r_centers, sigma_obs, sigma_intr, sigma_los_err, count
+
+
+
+
+
+
 
 
 # =====================

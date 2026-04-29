@@ -16,16 +16,26 @@ mit $\nu(r)$ der Sterndichte, $\sigma_r(r)$ der radialen Geschwindigkeitsdispers
 $\beta(r) = 1 - \sigma_t^2/\sigma_r^2$ dem Anisotropieparameter und
 $M(<r)$ der eingeschlossenen Gesamtmasse des Systems.\\
 
+Es ergibt sich daraus für die radiale Geschwindigkeitsdispersion
+\begin{equation}
+	\sigma_r^2(r) = \frac{1}{\nu(r)\, r^{2\beta}}\int_r^{\infty} \nu(r')\, r'^{2\beta}\,\frac{G M(r')}{r'^2}\, \mathrm{d}r'\,.
+	\label{eq:sigma_r}
+\end{equation}
+
 Die einzige beobachtbare Größe ist die Line-of-Sight(LoS) Geschwindigkeit der beobachteten Sterne. Diese wird verglichen mit der modellierten LoS-Geschwindigkeitsdispersion
 $\sigma_\mathrm{p}(R)$, welche durch Integration von Gleichung~\eqref{eq:jeans} aus dem modellierten Helligkeitsprofil $I$, und Sterndichte-Profil $\nu$, und der radialen Geschwindigkeitsdispersion $\sigma_r$ berechnet werden kann
-$$\sigma_p^2(R)\, I(R) = 2\int_R^\infty \left(1 - \beta\frac{R^2}{r^2}\right) \frac{\nu(r)\,\sigma_r^2(r)\, r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r\,.$$
+\begin{equation}
+	\sigma_p^2(R)\, I(R) = 2\int_R^\infty \left(1 - \beta\frac{R^2}{r^2}\right) \frac{\nu(r)\,\sigma_r^2(r)\, r}{\sqrt{r^2 - R^2}}\,\mathrm{d}r\,.
+	\label{eq:sigma_p}
+\end{equation}
 
-Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in Abhängigkeit der räumlichen Position und sphärischer Symmetrie der DM-Halo ergibt sich eine Likelihood, dass ein Set kinematischer Sternendaten zu einem DM-Profil passt
+Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in Abhängigkeit der räumlichen Position und sphärischer Symmetrie der DM-Halo ergibt sich eine Likelihood, dass ein Set kinematischer Sternendaten zum der Geschwindigkeitsdispersion zu Grunde liegenden DM-Profil passt
 \begin{equation}
 	\mathcal{L} = \prod_{i=1}^{N_\mathrm{stars}} \frac{1}{\sqrt{2\pi\left(\sigma_p^2(R_i) + \sigma_{v_i}^2\right)}} \exp\left(-\frac{1}{2} \frac{(v_i - \bar{v})^2}{\sigma_p^2(R_i) + \sigma_{v_i}^2}\right)
+	\label{eq:likelihood}
 \end{equation}
 mit $v_i$ der gemessenen LoS-Geschwindigkeit des jeweiligen Sterns, $\bar{v}$ der durchschnittlichen LoS-Geschwindigkeit und $\Delta v_i^2$ dem erwarteten Geschwindigkeits-Messfehler.
-Die verbliebenen Freiheitsgrade in der sphärischen Jeans-Analyse sind die drei Dichte-Parameter $\rho_0,\,\gamma,$ und $\r_s$, sowie die Anisotropie $\beta$.\\
+Die verbliebenen Freiheitsgrade in der sphärischen Jeans-Analyse sind die drei Dichte-Parameter $\rho_0,\,\gamma,$ und $r_s$, sowie die Anisotropie $\beta$.\\
 
 Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt [...Quellen]. Die Elliptizität $\epsilon$ wirkt sich unter dieser Annahme auf die Berechnung der projizierten Geschwindigkeitsdispersion aus. Die projizierte Sichtliniengeschwindigkeitsdispersion $\sigma_{\mathrm{los}}(x, y)$ wird durch Integration der
 axisymmetrischen Jeans-Gleichungen entlang der Sichtlinie berechnet
@@ -43,9 +53,9 @@ an die Stelle des eindimensional projizierten $\sigma_p(R_i)$,
 	\label{eq:likelihood_axisym}
 \end{equation}
 Da die Dispersion nun entlang beider Achsen modelliert wird, enthält
-sie mehr Forminformation als ein rein radialer Dispersionsprofile,
+sie mehr Forminformation als ein rein radiales Dispersionsprofil,
 was die $\gamma$-$\beta_z$-Entartung gegenüber der sphärischen Analyse
-abschwächt \cite{Hayashi2020}.\\
+abschwächt\cite{hayashi_diversity_2020}.\\
 
 
 Liegen mehrere unabhängige Datensätze vor, die einen gemeinsamen
@@ -70,12 +80,12 @@ Dieser Ansatz findet in zwei verschiedenen Kontexten Anwendung.
 Zum einen können Beobachtungen \textit{mehrerer Galaxien} kombiniert
 werden, sofern die gesuchten physikalischen Parameter -- etwa
 Eigenschaften eines WIMP-Kandidaten -- für alle Ziele universell sind.
-\cite{Ackermann2011} nutzen dieses Prinzip, um Daten von zehn
+\cite{ackermann_constraining_2011} nutzt dieses Prinzip, um Daten von zehn
 Zwerggalaxien in einer gemeinsamen Analyse zusammenzufassen und
 damit deutlich robustere Obergrenzen auf den
 Annihilationsquerschnitt zu erzielen, als es Einzelanalysen
 erlaubt hätten.
-Zum anderen können innerhalb \textit{einer einzelnen Galaxie}
+Zum anderen können innerhalb einer \textit{einzelnen Galaxie}
 mehrere chemodynamisch distinkte Sternpopulationen simultan
 analysiert werden. In diesem Fall sind die DM-Halo-Parameter
 $\boldsymbol{\theta} = (\rho_0,\, r_s,\, \gamma)$ für alle
@@ -88,11 +98,11 @@ Radien sondieren, liefert die kombinierte Analyse eine stärkere
 Einschränkung der Halo-Parameter als die Analyse einer einzelnen
 Population allein.\\
 
-Eine ausführlichere Schilderung der Berechnung dieser Likelihoods findet sich in [...Hayashi, Ackermann].
-
+Eine ausführlichere Schilderung der Berechnung dieser Likelihoods findet sich in \cite{hayashi_dark_2018,ackermann_constraining_2011}.
 
 
 \subsection{Entartungen der Jeansgleichung}
+\label{sec:Entartung}
 
 Das größte Problem der Jeans-Analyse ist eine Mehrzahl starker Entartungen, die im Folgenden vorgestellt werden.
 
@@ -103,6 +113,7 @@ Höhere Anisotropie führt zu einer höheren radialen Geschwindigkeitsdispersion
 Die drei DM-Halo Parameter $\rho_0,\,r_s$ und $\gamma$ laufen alle über die eingeschlossene Masse in die Modellwerte ein, welche sich analytisch aus den postulierten Dichteprofilen ergibt:
 \begin{equation}
 	M_\mathrm{DM}^\mathrm{gNFW}(r) = \frac{4\pi\rho_0 r_s^3}{3-\gamma} \left(\frac{r}{r_s}\right)^{3-\gamma} {}_2F_1\!\left(3-\gamma,\, 3-\gamma;\, 4-\gamma;\, -\frac{r}{r_s}\right)
+	\label{eq:M_gnfw}
 \end{equation}
 \begin{equation}
 	M_\mathrm{DM}^\mathrm{NFW}(r) = 4\pi\rho_0 r_s^3 \left[\ln\!\left(1 + \frac{r}{r_s}\right) - \frac{r/r_s}{1 + r/r_s}\right]
@@ -110,6 +121,7 @@ Die drei DM-Halo Parameter $\rho_0,\,r_s$ und $\gamma$ laufen alle über die ein
 \end{equation}
 \begin{equation}
 	M_\mathrm{DM}^\mathrm{NFWc}(r) = 4\pi\rho_0 r_s^3 \left[\ln\!\left(1 + \frac{r}{r_s}\right)- \frac{r(2r_s^2 + 2r_s r + r^2)}{2r_s(r_s + r)^2}\right]
+	\label{eq:M_nfwc}
 \end{equation}
 
 
@@ -158,7 +170,14 @@ Massenprofil nur von der Kombination~$\rho_0 r_s^3$ ab.
 Folglich kann eine Verdopplung von~$r_s$ durch eine Reduktion von~$\rho_0$
 um den Faktor~8 kompensiert werden, ohne die Gesamtmasse im äußeren
 Bereich wesentlich zu verändern. Diese Entartung führt zu einem breiten,
-diagonalen Band in der $(\rho_0, r_s)$-Posteriorebene [...Bild].
+diagonalen Band in der $(\rho_0, r_s)$-Posteriorebene(s. \ref{img:1}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=12cm]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i0.png}
+	\caption{}
+	\label{img:1}
+\end{figure}
 
 \paragraph{$\gamma$-$r_s$-Entartung (innere Steigung vs.\ Skalenradius).}
 Das gNFW-Profil wechselt sein Skalierungsverhalten von~$\rho \propto r^{-\gamma}$
@@ -188,13 +207,13 @@ $N_\mathrm{Sterne} \lesssim 10^4$ signifikant
 Zusammengefasst wirken alle drei Entartungen gemeinsam darauf hin, den
 inneren Steigungsparameter~$\gamma$ praktisch uneinschränkbar zu machen,
 solange die Stichprobengröße zu gering ist.
-Chang \& Necib~(\citeyear{ChangNecib2021}) demonstrieren dies explizit,
+Chang \& Necib~(\citeyear{chang_dark_2021}) demonstrieren dies explizit,
 indem sie sukzessiv~$\rho_0$ und~$r_s$ auf ihre wahren Werte fixieren: Nur
 wenn \emph{beide} Parameter festgehalten werden, konvergiert die
 Posteriorverteilung von~$\gamma$ eng um den wahren Wert.
 Dies unterstreicht, dass eine robuste Einschränkung des Core-Cusp-Parameters
 ohne Vorabkenntnis der übrigen Haloparameter -- etwa über eine
-Masse-Konzentrations-Relation~\cite{Strigari2007} -- erst für
+Masse-Konzentrations-Relation~\cite{strigari_redefining_2008} -- erst für
 $N_\mathrm{Sterne} \gtrsim 10^4$ erreichbar ist.
 
 
@@ -214,23 +233,14 @@ Die projizierte Dispersionsgleichung~\eqref{eq:sigma_p} enthält~$I(R)$
 im Nenner und~$\nu(r)$ unter dem Integral.
 Ein Fehler in der Bestimmung des stellaren Skalenradius~$r_*$ verändert
 daher die \emph{räumliche Gewichtung} der Sterne im Integranden und
-beeinflusst direkt die inferred DM-Massenverteilung.
+beeinflusst direkt die zu Grunde liegende DM-Massenverteilung.
 Physikalisch bedeutet ein größeres~$r_*$ eine ausgedehntere
 Sternverteilung, was -- bei gleichem~$\sigma_p^2(R)$ -- durch ein tieferes
 Gravitationspotential, d.\,h.\ eine höhere Normierung~$\rho_0$ des
 DM-Profils, kompensiert wird.\\
 
-Im Plummer-Modell sind Sterndichte und Oberflächenhelligkeit durch
-\begin{align}
-	\nu(r) &= \frac{3L}{4\pi r_*^3}
-	\left(1 + \frac{r^2}{r_*^2}\right)^{-5/2},
-	\label{eq:plummer3d}
-	\\[4pt]
-	I(R) &= \frac{L\,r_*^2}{\pi\,\left(R^2 + r_*^2\right)^2}
-	\label{eq:plummer2d}
-\end{align}
-gegeben.
-Setzt man Gl.~\eqref{eq:plummer3d} und~\eqref{eq:plummer2d} in
+
+Setzt man Gl.~\eqref{eq:pl_light} und~\eqref{eq:pl_profile} aus dem Plummer-Profil in
 Gl.~\eqref{eq:sigma_p} ein, ergibt sich der Integrand proportional zu
 \begin{equation}
 	\frac{\nu(r)\,\sigma_r^2(r)}{I(R)}
@@ -243,7 +253,7 @@ Gl.~\eqref{eq:sigma_p} ein, ergibt sich der Integrand proportional zu
 Eine Skalierung $r_* \to \lambda r_*$ verändert das Verhältnis
 in Gl.~\eqref{eq:integrand_ratio} und damit das projizierte
 Dispersionsprofil~$\sigma_p^2(R)$.
-Da~$\sigma_r^2(r)$ über Gl.~\eqref{eq:jeans_solution} von~$M(r)$
+Da~$\sigma_r^2(r)$ über Gl.~\eqref{eq:sigma_r} von~$M(r)$
 -- und damit von~$(\rho_0,\,r_s,\,\gamma)$ -- abhängt, entsteht eine
 direkte Kopplungsentartung zwischen den Lichtprofilparametern~$(L, r_*)$
 und den DM-Haloparametern.
@@ -255,48 +265,48 @@ Integrationsgewicht nach innen und verleitet den Fit dazu,~$\rho_0$ zu
 überschätzen, um das beobachtete~$\sigma_p^2(R)$ zu reproduzieren.\\
 
 
-\subsection{Voraussetzungen und systematische Unsicherheiten}
+\subsection*{Voraussetzungen und systematische Unsicherheiten}
 \label{subsec:systematik}
 
 Die Ableitung dynamischer Massen aus Geschwindigkeitsdispersionen erfordert drei
-zentrale Annahmen, deren Gültigkeit nicht offensichtlich ist \cite{Simon2019}:
+zentrale Annahmen, deren Gültigkeit nicht offensichtlich ist\cite{simon_faintest_2019}:
 
 \paragraph{Dynamisches Gleichgewicht.}
 Jeans-Modelle setzen voraus, dass sich das stellare System in einem stationären,
 dynamischen Gleichgewichtszustand befindet.
 Gezeitenstörungen durch die Milchstraße könnten die beobachtete Geschwindigkeitsdispersion
 verfälschen und damit die abgeleitete Masse verzerren.
-\textit{Gaia}-Eigenbewegungsmessungen zeigen, dass sich die meisten UFDs derzeit nahe
+\textit{Gaia}-Eigenbewegungsmessungen zeigen, dass sich die meisten dSphs derzeit nahe
 ihren Orbitperizentern befinden, wobei die typischen Perizentrumabstände $\sim 40\,\mathrm{kpc}$
 betragen -- groß genug, um signifikante Gezeitenstörungen der stellaren Komponente
-für die meisten Objekte auszuschließen \cite{Simon2019}.
+für die meisten Objekte auszuschließen \cite{simon_faintest_2019}.
 Frühere Simulationsstudien legen zudem nahe, dass die instantane Geschwindigkeitsdispersion
 eines Zwergs selbst nach Gezeitenstörungen ein guter Indikator für die gebundene Masse
-bleibt \cite{Simon2019}.
+bleibt \cite{simon_faintest_2019}.
 Eine bekannte Ausnahme bildet Tucana\,III, das mit einem Perizentrumabstand von nur
 $\sim 3\,\mathrm{kpc}$ deutliche Gezeitenschweife aufweist und dessen Kinematik
-daher mit Vorsicht zu interpretieren ist \cite{Simon2019}.
+daher mit Vorsicht zu interpretieren ist \cite{simon_faintest_2019}.
 
 \paragraph{Binärsterne.}
 Falls ein signifikanter Anteil der beobachteten Sterne Mitglieder von Doppelsternsystemen
 sind, kann die gemessene Geschwindigkeitsdispersion gegenüber dem intrinsischen Wert erhöht
 sein -- besonders problematisch bei kleinen Stichproben.
 Für klassische dSphs wurden Binärsternen keine signifikante Auswirkung auf die gemessene
-Dispersion nachgewiesen \cite{Simon2019}.
+Dispersion nachgewiesen \cite{simon_faintest_2019}.
 Für UFDs gibt es Einzelfälle (Boötes\,II, Triangulum\,II), in denen ein einzelner
 Binärstern die zuvor berichtete Geschwindigkeitsdispersion erheblich beeinflusst hat
-\cite{Simon2019}.
+\cite{simon_faintest_2019}.
 Mehrfachbeobachtungen über verschiedene Epochen sowie Bayes'sche Modellierung der
 Binärpopulation erlauben eine Korrektur; nach dieser Korrektur stimmen die
-Dispersionen im Rahmen der Unsicherheiten mit den unkorrigierten Werten überein \cite{Simon2019}.
+Dispersionen im Rahmen der Unsicherheiten mit den unkorrigierten Werten überein \cite{simon_faintest_2019}.
 
 \paragraph{Vordergrundkontamination.}
 Fehlidentifizierte Milchstraßen-Vordergrundsterne können ebenfalls die Dispersionsmessung
 verfälschen.
 Da potenzielle Kontaminanten ähnliche Geschwindigkeiten wie die dSph-Mitglieder aufweisen
 müssen, ist ihre Wirkung auf die abgeleitete Metallizitätsverteilung in der Regel stärker
-als auf die Geschwindigkeitsdispersion \cite{Simon2019}.
+als auf die Geschwindigkeitsdispersion \cite{simon_faintest_2019}.
 \textit{Gaia}-Astrometrie ermöglicht es heute, Mitgliedssterne anhand ihrer Eigenbewegung
 von Vordergrundsternen zu trennen und verbessert damit die Mitgliedsselektion erheblich
-\cite{Simon2019}.
+\cite{simon_faintest_2019}.
 
