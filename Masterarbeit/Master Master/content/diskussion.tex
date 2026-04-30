@@ -1,12 +1,66 @@
 \section{Diskussion}
+\label{sec:discussion}
 
+Die Ergebnisse dieser Arbeit zeigen, dass die sphärische anisotrope
+Jeans-Analyse für alle sechs betrachteten dSph-Galaxien physikalisch
+plausible J-Faktoren liefert, die im Rahmen der methodischen
+Unsicherheiten mit Literaturwerten konsistent sind. Diese Robustheit
+des J-Faktors steht dabei in deutlichem Kontrast zur gleichzeitig
+schlechten Einschränkbarkeit des inneren Steigungsindex $\gamma$, der
+für alle Systeme innerhalb der verfügbaren Stichprobengrößen
+unterbestimmt bleibt, womit die Schlussfolgerungen von
+\cite{chang_dark_2021} auf reale Beobachtungsdaten und anisotrope
+Modelle übertragen und bestätigt werden.
 
+Die Analyse der Beobachtungsdaten zeigt, dass Core-artige Systeme
+systematisch schwerer rekonstruierbar sind als cuspartige: Mehrere
+Galaxien laufen gegen die untere $\gamma$-Parametergrenze, und für
+Sculptor sowie Sextans tritt ausgeprägte Startpunktabhängigkeit
+auf, die auf eine degenerierte $\gamma$-$r_s$-Likelihood-Ebene mit
+zwei kompetitiven Minima zurückzuführen ist. Die Mock-Analyse belegt,
+dass diese Multimodalität kein fundamentales Merkmal der Modellklasse
+ist, sondern direkt aus der begrenzten Stichprobengröße resultiert
+und bei ausreichend großen Datensätzen verschwindet.
 
+Die metallizitätsbasierten Erweiterungen verbessern die
+Parameterrekonstruktion nicht generisch, sondern nur dann, wenn die
+chemodynamische Populationsstruktur des jeweiligen Systems stabil
+identifizierbar und die Metallizitätsdaten kalibriert sind. Sculptor,
+mit seiner klaren bimodalen Sternentstehungsgeschichte, profitiert am
+stärksten; für Systeme mit unkalibrierter Metallizitätsskala oder zu
+kleinen Teilpopulationen versagt die Populations-Methode. Dieser Befund
+unterstreicht, dass der Informationsgewinn aus der
+chemodynamischen Struktur streng an die Qualität der zugrunde
+liegenden spektroskopischen Daten gebunden ist.
 
-
-
-
-%Diese Arbeit hat den Spinor-Helizitäts-Formalismus für klassische Streuexperimente der QED und QCD erläutert und aufgezeigt, wie ansonsten umständliche bis hin zu händisch kaum mögliche Rechnungen kurz und nachvollziehbar zu übersichtlichen Ergebnissen geführt werden können. Insbesondere wird aus der Bhabha-Streuung und der Gluon-Gluon-Streuung jeweils deutlich, inwiefern der Spinor-Helizitäts-Formalismus ausgenutzt werden kann, um aus Symmetrien signifikante Rechenersparnisse zu gewinnen oder alternativ zur Kontrolle der aufgezeigten Rechenmethoden zu dienen.In der durchgeführten Rechnung zur $gg\rightarrow gg\,$-Streuung ließ sich durch die Wahl spezifischer Referenzvektoren zeigen, dass nur zwei von vier Diagrammen einen Beitrag zu Amplitude liefern. Von den 16 möglichen Helizitätskombinationen war nur die Berechnung für eine Helizitätenkombination aufgrund der beschriebenen Eigenschaften von MHV-Amplituden und den Symmetrien des Systems nötig, womit sich die Anzahl einzeln zu berechnender Amplituden von 64 auf drei reduzieren ließ. Dabei bleibt die Anschaulichkeit und Struktur der klassischen Rechnung anhand von Feynman-Diagrammen erhalten.Die Konvertierung aller notwendigen algebraischen Formelteile, Impulse und Polarisationen in Weyl-Spinoren ermöglicht es zudem, ohne die Verwendung komplexer Identitäten Terme zu vereinfachen. Die in niedrigster Ordnung für die Prozesse $e^+e^-\rightarrow e^+e^-$ und $gg\rightarrow gg$ ermittelten Ergebnisse stimmen mit den entsprechenden Literaturwerten überein \cite[vgl.][548]{Schwartz} und sind numerisch leicht überprüfbar. 
-
+Mehrere konzeptionelle Erweiterungen konnten im Rahmen dieser Arbeit
+nicht weiter vertieft werden. Die implementierten alternativen
+Verteilungsfunktions-Modelle, wie etwa 
+die Strigari-Frenk-White-DF bieten eine physikalisch strengere
+Grundlage als die Jeans-Gleichung und wären für eine
+systematische Untersuchung der $\gamma$-$r_s$-Entartung auf DF-Niveau
+ein natürlicher nächster Schritt. Der implementierte analytische
+Mock-Generator, der auf expliziten Verteilungsfunktionen basiert und
+damit eine vollständig kontrollierbare Testumgebung für die
+Analysepipeline bietet, wurde nur zur Kreuzvalidierung eingesetzt und
+ermöglicht weitergehende Untersuchungen zum systematischen Bias
+einzelner Methoden. Eine methodisch naheliegende Erweiterung der
+Analyse wäre die Verwendung kontinuierlicher
+Mitgliedschaftswahrscheinlichkeiten anstelle der harten
+GMM-Zuordnung, was insbesondere für stark kontaminierte Systeme wie
+Sextans die effektive Stichprobengröße und damit die Fit-Stabilität
+erhöhen würde. Wichtiger wäre jedoch eine realistischere Modellierung
+des kinematischen Profils im empirischen Mock-Generator: Der
+konstante Anisotropieparameter und das radial uniforme
+Dispersionsprofil nähern die tatsächliche Struktur der Galaxien nur
+grob an. Eine Erweiterung auf ein variables $\beta(r)$-Profil würde
+die Konsistenz zwischen Mock und Originaldaten systematisch verbessern.
+Schließlich eröffnet die empirische Mock-Erzeugung durch Rückwärtsnutzung
+der gefitteten gNFW-Parameter eine weitere Anwendungsperspektive:
+Vorhersage-Mocks für zukünftige Beobachtungskampagnen mit größeren
+Stichproben, etwa durch DESI oder 4MOST, könnten als direkter
+Konsistenztest der hier erzielten Jeans-Ergebnisse dienen und eine
+Brücke zwischen der vorliegenden Analyse und zukünftigen kinematischen
+Untersuchungen schlagen.
 
 

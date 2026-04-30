@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as colors
 from scipy.stats import binned_statistic
 import Plummer
-import Eddington
+#import Eddington
 from simple_stellar_plot import plot_stellar_positions_2d
 from star_sampler import rejection_sample
 from scipy.special import hyp2f1
@@ -28,7 +28,7 @@ import pandas as pd
 
 #True-Werte
 gamma_glob=0.0
-r_s_glob=1.0
+r_s_glob=0.2
 r_p_glob=r_s_glob
 rho_0_glob=6.4e7
 glob_bounds=[(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9)]
@@ -256,7 +256,7 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, a = 32):
 _sigma_los_cache = {}
 
 def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, a = 32):
-    key = ( rho_0, r_s, gamma, r_pl)
+    key = (tuple(r_proj), rho_0, r_s, gamma, r_pl)
     if key in _sigma_los_cache:
         return _sigma_los_cache[key]
 
@@ -366,9 +366,6 @@ def logL_binned_numba(sigma_mean, vlos_mean, sigma_err, vlos_err, deltav=2.0):
         ll += llstar
     
     return -ll
-
-
-
 
 
 def fit_dark_matter_binned_fast(r_proj, v_los, r_pl, bounds, maxruntime=300, maxiter=30, popsize=5, seed=35, a=32):
@@ -707,12 +704,6 @@ def calculate_sigma_los_radial(rproj, vlos, vlos_err=None, nbins=20, r_min=None,
     sigma_intr = np.sqrt(sigma_intr_sq)
     
     return r_centers, sigma_obs, sigma_intr, sigma_los_err, count
-
-
-
-
-
-
 
 
 # =====================

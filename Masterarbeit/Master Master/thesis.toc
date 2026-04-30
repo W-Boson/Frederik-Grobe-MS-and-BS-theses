@@ -4,77 +4,44 @@
 \contentsline {section}{\numberline {3}Untersuchung sphäroidaler Zwerggalaxien}{5}{section.3}%
 \contentsline {section}{\numberline {4}Jeans-Gleichung}{8}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Entartungen der Jeansgleichung}{10}{subsection.4.1}%
-\contentsline {paragraph}{\nonumberline $\mitrho _0$-$\mitgamma $-Entartung (Normierung vs.\ innere Steigung).}{10}{paragraph*.10}%
-\contentsline {paragraph}{\nonumberline $\mitrho _0$-$r_s$-Entartung (Normierung vs.\ Skalenradius).}{11}{paragraph*.12}%
-\contentsline {paragraph}{\nonumberline $\mitgamma $-$r_s$-Entartung (innere Steigung vs.\ Skalenradius).}{12}{paragraph*.15}%
-\contentsline {paragraph}{\nonumberline Dynamisches Gleichgewicht.}{13}{paragraph*.19}%
-\contentsline {paragraph}{\nonumberline Binärsterne.}{13}{paragraph*.21}%
-\contentsline {paragraph}{\nonumberline Vordergrundkontamination.}{13}{paragraph*.23}%
+\contentsline {paragraph}{\nonumberline $\mitrho _0$-$\mitgamma $-Entartung (Normierung vs.\ innere Steigung).}{11}{paragraph*.11}%
+\contentsline {paragraph}{\nonumberline $\mitrho _0$-$r_s$-Entartung (Normierung vs.\ Skalenradius).}{11}{paragraph*.13}%
+\contentsline {paragraph}{\nonumberline $\mitgamma $-$r_s$-Entartung (innere Steigung vs.\ Skalenradius).}{12}{paragraph*.16}%
+\contentsline {paragraph}{\nonumberline Dynamisches Gleichgewicht.}{13}{paragraph*.20}%
+\contentsline {paragraph}{\nonumberline Binärsterne.}{14}{paragraph*.22}%
+\contentsline {paragraph}{\nonumberline Vordergrundkontamination.}{14}{paragraph*.24}%
 \contentsline {section}{\numberline {5}Indirekte Dunkle Materie Detektion}{14}{section.5}%
-\contentsline {paragraph}{\nonumberline Teilchenphysik-Term $\symcal {P}(E)$}{14}{paragraph*.26}%
-\contentsline {paragraph}{\nonumberline Der astrophysikalische J-Faktor}{15}{paragraph*.28}%
+\contentsline {paragraph}{\nonumberline Teilchenphysik-Term $\symcal {P}(E)$}{15}{paragraph*.27}%
+\contentsline {paragraph}{\nonumberline Der astrophysikalische J-Faktor}{15}{paragraph*.29}%
 \contentsline {section}{\numberline {6}Analyse idealisierter Mockdaten}{18}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Methoden und Ergebnisse nach Chang \& Necib (2021)}{18}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Simulationsrahmen}{20}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Ergebnisse der isotropen Jeans-Analyse idealisierter Mock-Daten}{24}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.2}Simulationsrahmen}{21}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Ergebnisse der isotropen Jeans-Analyse}{24}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Ergebnisse der anisotropen Jeans-Analyse}{26}{subsection.6.4}%
 \contentsline {section}{\numberline {7}Untersuchte Modellierungsalternativen}{29}{section.7}%
 \contentsline {section}{\numberline {8}Jeans-Analyse der sechs klassischen Zwerggalaxien}{31}{section.8}%
-\contentsline {section}{\numberline {9}Mock-Daten}{40}{section.9}%
-\contentsline {section}{\numberline {10}Erzeugung synthetischer Galaxiedaten}{41}{section.10}%
-\contentsline {section}{\numberline {11}Inklusion von Metallizitäts-Verteilungen}{52}{section.11}%
-\contentsline {section}{\numberline {12}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{57}{section.12}%
-\contentsline {paragraph}{\nonumberline Versagen bei Originaldaten: Ursa Minor und Draco.}{63}{paragraph*.111}%
-\contentsline {paragraph}{\nonumberline Erfolg bei Originaldaten: Fornax, Sculptor, Carina, Sextans.}{63}{paragraph*.113}%
-\contentsline {paragraph}{\nonumberline Weighted dv auf Mock~2.}{65}{paragraph*.117}%
-\contentsline {paragraph}{\nonumberline Populations-Methode auf Mock~2.}{65}{paragraph*.119}%
-\contentsline {paragraph}{\nonumberline Charakteristische Eigenschaft: kein Abrutschen zur unteren Grenze.}{66}{paragraph*.124}%
-\contentsline {paragraph}{\nonumberline $\mitbeta $-Instabilität.}{67}{paragraph*.126}%
-\contentsline {paragraph}{\nonumberline Ursa Minor.}{67}{paragraph*.128}%
-\contentsline {paragraph}{\nonumberline Draco.}{67}{paragraph*.130}%
-\contentsline {paragraph}{\nonumberline Fornax und Carina: systematisches Versagen bei Core-Profilen.}{68}{paragraph*.132}%
-\contentsline {paragraph}{\nonumberline Sculptor und Sextans.}{68}{paragraph*.134}%
-\contentsline {paragraph}{\nonumberline Konzeptionelle Stellung.}{68}{paragraph*.137}%
-\contentsline {paragraph}{\nonumberline Systematische Eigenschaften.}{69}{paragraph*.139}%
-\contentsline {paragraph}{\nonumberline Ursa Minor.}{69}{paragraph*.141}%
-\contentsline {paragraph}{\nonumberline Draco.}{69}{paragraph*.143}%
-\contentsline {paragraph}{\nonumberline Fornax.}{69}{paragraph*.145}%
-\contentsline {paragraph}{\nonumberline Sculptor und Carina.}{69}{paragraph*.147}%
-\contentsline {paragraph}{\nonumberline Sextans.}{70}{paragraph*.149}%
-\contentsline {section}{\numberline {13}Diskussion}{73}{section.13}%
-\contentsline {section}{\numberline {14}Remains}{73}{section.14}%
-\contentsline {subsubsection}{\numberline {14.0.1}Der Wolf-Schätzer}{73}{subsubsection.14.0.1}%
-\contentsline {subsubsection}{\numberline {14.0.2}Masse-zu-Leuchtkraft-Verhältnisse}{74}{subsubsection.14.0.2}%
-\contentsline {subsection}{\numberline {14.1}Projizierte Geschwindigkeitsdispersion}{75}{subsection.14.1}%
-\contentsline {section}{\numberline {15}Beobachtungstechniken und Herausforderungen}{75}{section.15}%
-\contentsline {subsection}{\numberline {15.1}Kinematische Daten}{75}{subsection.15.1}%
-\contentsline {subsection}{\numberline {15.2}Systematische Unsicherheiten}{75}{subsection.15.2}%
-\contentsline {section}{\numberline {16}Likelihood-Analyse und Parameterschätzung}{75}{section.16}%
-\contentsline {subsection}{\numberline {16.1}Unbinned Likelihood}{75}{subsection.16.1}%
-\contentsline {subsection}{\numberline {16.2}Bayessche Inferenz}{75}{subsection.16.2}%
-\contentsline {subsection}{\numberline {16.3}Model Comparison}{75}{subsection.16.3}%
-\contentsline {section}{\numberline {17}Aktuelle Resultate und Interpretationen}{76}{section.17}%
-\contentsline {subsection}{\numberline {17.1}Klassische Zwerge}{76}{subsection.17.1}%
-\contentsline {subsection}{\numberline {17.2}Ultra-Faint Dwarfs}{76}{subsection.17.2}%
-\contentsline {section}{\numberline {18}Zukunftsperspektiven}{76}{section.18}%
-\contentsline {subsection}{\numberline {18.1}Beobachtungstechnologien}{76}{subsection.18.1}%
-\contentsline {subsection}{\numberline {18.2}Theoretische Entwicklungen}{76}{subsection.18.2}%
-\contentsline {subsection}{\numberline {18.3}Kritische Stichprobengrößen}{76}{subsection.18.3}%
-\contentsline {section}{\numberline {19}Fazit}{77}{section.19}%
-\contentsline {section}{\numberline {20}Entwicklung Galaxie-Untersuchungen}{77}{section.20}%
-\contentsline {section}{\numberline {21}Jeans-Gleichung}{81}{section.21}%
-\contentsline {subsection}{\numberline {21.1}Systematische Unsicherheiten}{83}{subsection.21.1}%
-\contentsline {subsubsection}{\numberline {21.1.1}Einfluss der Stichprobengröße}{83}{subsubsection.21.1.1}%
-\contentsline {subsubsection}{\numberline {21.1.2}Einfluss von Messfehlern und Sternpositionen}{84}{subsubsection.21.1.2}%
-\contentsline {subsubsection}{\numberline {21.1.3}J-Faktor-Unsicherheiten und Priorabhängigkeit}{84}{subsubsection.21.1.3}%
-\contentsline {subsubsection}{\numberline {21.1.4}Parameterentartungen}{85}{subsubsection.21.1.4}%
-\contentsline {subsection}{\numberline {21.2}Grenzen der sphärischen Jeans-Analyse}{85}{subsection.21.2}%
-\contentsline {subsection}{\numberline {21.3}Lichtprofil Entartung}{87}{subsection.21.3}%
-\contentsline {paragraph}{\nonumberline Prior-Wand-Treffer in $\hat \mitgamma $ bei $N = 1\,000$.}{92}{paragraph*.171}%
-\contentsline {paragraph}{\nonumberline Multimodalität bei $N = 10\,000$.}{92}{paragraph*.173}%
-\contentsline {paragraph}{\nonumberline Persistente Reststreuung.}{92}{paragraph*.175}%
-\contentsline {paragraph}{\nonumberline Kleines $N$: Prior-Wand-Kollaps.}{93}{paragraph*.181}%
-\contentsline {paragraph}{\nonumberline Mittleres $N$: unverzerrte Konvergenz.}{93}{paragraph*.183}%
-\contentsline {paragraph}{\nonumberline Großes $N$: systematischer $\mitgamma $-Bias.}{93}{paragraph*.185}%
-\contentsline {paragraph}{\nonumberline Skalierung mit $N$.}{94}{paragraph*.189}%
-\contentsline {section}{\nonumberline Literatur}{95}{section*.191}%
+\contentsline {section}{\numberline {9}Erzeugung synthetischer Galaxiedaten}{40}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Empirischer Mock-Generator}{41}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Analytische Verteilungsfunktions-Modelle}{43}{subsection.9.2}%
+\contentsline {section}{\numberline {10}Inklusion von Metallizitäts-Verteilungen}{52}{section.10}%
+\contentsline {section}{\numberline {11}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{57}{section.11}%
+\contentsline {paragraph}{\nonumberline Versagen bei Originaldaten: Ursa Minor und Draco.}{63}{paragraph*.99}%
+\contentsline {paragraph}{\nonumberline Erfolg bei Originaldaten: Fornax, Sculptor, Carina, Sextans.}{63}{paragraph*.101}%
+\contentsline {paragraph}{\nonumberline Weighted dv auf Mock~2.}{65}{paragraph*.105}%
+\contentsline {paragraph}{\nonumberline Populations-Methode auf Mock~2.}{65}{paragraph*.107}%
+\contentsline {paragraph}{\nonumberline Charakteristische Eigenschaft: kein Abrutschen zur unteren Grenze.}{66}{paragraph*.112}%
+\contentsline {paragraph}{\nonumberline $\mitbeta $-Instabilität.}{67}{paragraph*.114}%
+\contentsline {paragraph}{\nonumberline Ursa Minor.}{67}{paragraph*.116}%
+\contentsline {paragraph}{\nonumberline Draco.}{67}{paragraph*.118}%
+\contentsline {paragraph}{\nonumberline Fornax und Carina: systematisches Versagen bei Core-Profilen.}{68}{paragraph*.120}%
+\contentsline {paragraph}{\nonumberline Sculptor und Sextans.}{68}{paragraph*.122}%
+\contentsline {paragraph}{\nonumberline Konzeptionelle Stellung.}{68}{paragraph*.125}%
+\contentsline {paragraph}{\nonumberline Systematische Eigenschaften.}{69}{paragraph*.127}%
+\contentsline {paragraph}{\nonumberline Ursa Minor.}{69}{paragraph*.129}%
+\contentsline {paragraph}{\nonumberline Draco.}{69}{paragraph*.131}%
+\contentsline {paragraph}{\nonumberline Fornax.}{69}{paragraph*.133}%
+\contentsline {paragraph}{\nonumberline Sculptor und Carina.}{69}{paragraph*.135}%
+\contentsline {paragraph}{\nonumberline Sextans.}{70}{paragraph*.137}%
+\contentsline {section}{\numberline {12}Diskussion}{73}{section.12}%
+\contentsline {section}{\nonumberline Literatur}{75}{section*.147}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

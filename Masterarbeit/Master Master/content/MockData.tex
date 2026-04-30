@@ -1,25 +1,3 @@
-\section{Mock-Daten}
-\label{sec:Mockdaten}
-
-% StarSampler und Rejection Sampling
-Die Generierung synthetischer Sterndaten erfolgt mit Sampling aus der 6D-Phasenraumverteilungsfunktion \(f(\mathbf{x}, \mathbf{v})\), meist via Rejection Sampling:
-1. Envelope-Funktion \(g\) mit \(g \geq f\)
-2. Zufallsziehungen aus \(g\), Akzeptanz mit \(f/g\).
-
-% Projektion und Observables
-3D-Koordinaten werden zu observablen Größen wie \(R = \sqrt{x^2 + y^2}\), \(v_{\text{los}} = v_z\) projiziert.
-Messfehler können einfach als additive Gauss-Störung überlagert werden.
-
-% Bias-Korrektur: Lineare Regression
-Systematische Abweichungen werden zum Beispiel durch lineare Modelle \(\sigma_{\text{fit}}(r) = a \cdot \sigma_{\text{true}}(r) + b\) mit Korrektur \(\sigma_{\text{corr}} = (\sigma_{\text{fit}} - b)/a\) modelliert und via Regression über alle Realisationen quantifiziert.
-
-% Individuelle Fit-Diagnostik
-Für jede Mock-Realisation werden Vergleichsplots von true/fit/bias-corrected Profilen erzeugt.
-
-% Statistische Auswertung
-Über viele Realisationen werden Bias (Medianfehler) und Scatter (Standardabweichung) für \(\rho_0, r_s, \gamma\) bestimmt. Typisches Ziel ist Bias <10% und Scatter <20% ab ca. \(N>100\) Sterne.
-
-
 \section{Erzeugung synthetischer Galaxiedaten}
 \label{sec:mock_generator}
 
@@ -40,18 +18,16 @@ Verteilungsfunktionen (DFs) verwendet und damit eine engere Verbindung
 zur statistischen Mechanik kollisionsloser Systeme herstellt.
 
 % --------------------------------------------------------
-\subsection*{Empirischer Mock-Generator}
+\subsection{Empirischer Mock-Generator}
 \label{subsec:empirical_mock}
 
-Der empirische Mock-Generator ist in der Klasse \texttt{EmpiricalDFMockGenerator}
-implementiert. Er erzeugt synthetische Sternkataloge für eine Galaxie mit
-vorgegebenen physikalischen Eigenschaften, die in der Konfigurationsklasse
-\texttt{GalaxyProperties} gespeichert werden.
+Der empirische Mock-Generator erzeugt synthetische Sternkataloge für eine Galaxie mit
+vorgegebenen physikalischen Eigenschaften, die in der Konfigurationsklasse gespeichert werden.
 Tabelle~\ref{tab:galaxy_props} listet die wesentlichen freien Parameter.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Freie Parameter der Klasse \texttt{GalaxyProperties}}
+	\caption{Freie Parameter}
 	\label{tab:galaxy_props}
 	\begin{tabular}{lll}
 		\hline
@@ -188,7 +164,7 @@ Populationen mit frei wählbaren Fraktionsparametern $f_\mathrm{pop1}$ und
 $f_\mathrm{pop2} = 1 - f_\mathrm{pop1}$.
 
 % --------------------------------------------------------
-\subsection*{Analytische Verteilungsfunktions-Modelle}
+\subsection{Analytische Verteilungsfunktions-Modelle}
 \label{subsec:analytical_df}
 
 Als ergänzender Ansatz wurden analytische Verteilungsfunktionen implementiert,

@@ -26,7 +26,7 @@ import time
 import pandas as pd
 
 #True-Werte
-gamma_glob=1.0
+gamma_glob=0.0
 r_s_glob=1.0
 r_p_glob=r_s_glob
 rho_0_glob=6.4e7
@@ -267,7 +267,7 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, beta_param, q=1, a=32):
 
 _sigma_los_cache = {}
 def sigma_los_model_cached(r_proj, rho_0, r_s, gamma, r_pl, beta, q=1, a = 32):
-    key = (tuple(r_proj), rho_0, r_s, gamma, r_pl)
+    key = (tuple(r_proj), rho_0, r_s, gamma, r_pl, beta, q)
     if key in _sigma_los_cache:
         return _sigma_los_cache[key]
 
@@ -301,8 +301,7 @@ def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight
         v2   = v_los[i] **2
         ll_star = -0.5 * (np.log(2 * np.pi * s2dv2) + v2 / s2dv2)
         if use_weight:
-            #weight = np.exp(-0.5 * (r_proj[i] / r_pl*weight_scale)**2)
-            weight = 1.0 / (1.0 + (v2 / (9.0 * s2dv2)))
+            weight = np.exp(-0.5 * (r_proj[i] / r_pl*weight_scale)**2)
         else:
             weight = 1.0
         ll += weight * ll_star
@@ -804,7 +803,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             elif sample_size < 5000:
                 res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=15, popsize=5, seed=random_seed, a=32)
             else:
-                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=8, popsize=4, seed=random_seed, a=32)
+                res = fit_dark_matter(r_proj, v_los, r_pl, bounds, r_proj.min(), r_proj.max(), max_runtime=300, maxiter=6, popsize=4, seed=random_seed, a=32)
             end = time.perf_counter()
             logger.info(f"Optimierung dauerte {end - start:.4f} Sekunden")
         

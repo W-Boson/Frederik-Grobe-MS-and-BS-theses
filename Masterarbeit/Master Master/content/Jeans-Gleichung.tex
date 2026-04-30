@@ -29,6 +29,13 @@ $\sigma_\mathrm{p}(R)$, welche durch Integration von Gleichung~\eqref{eq:jeans} 
 	\label{eq:sigma_p}
 \end{equation}
 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=12cm]{Finale Grafiken - Ideale Mocks/Figure 2025-12-17 102213.png}
+	\caption{Radiale Geschwindigkeitsdispersion in Abhängigkeit verschiedener gNFW-Parameterkombinationen bei einer Dichtenormierung von $\rho_0=6.4\cdot10^7\,\mathrm{M_\odot\,kpc^{-3}}\,.$}
+	\label{img:0}
+\end{figure}
+
 Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in Abhängigkeit der räumlichen Position und sphärischer Symmetrie der DM-Halo ergibt sich eine Likelihood, dass ein Set kinematischer Sternendaten zum der Geschwindigkeitsdispersion zu Grunde liegenden DM-Profil passt
 \begin{equation}
 	\mathcal{L} = \prod_{i=1}^{N_\mathrm{stars}} \frac{1}{\sqrt{2\pi\left(\sigma_p^2(R_i) + \sigma_{v_i}^2\right)}} \exp\left(-\frac{1}{2} \frac{(v_i - \bar{v})^2}{\sigma_p^2(R_i) + \sigma_{v_i}^2}\right)
@@ -37,7 +44,7 @@ Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in 
 mit $v_i$ der gemessenen LoS-Geschwindigkeit des jeweiligen Sterns, $\bar{v}$ der durchschnittlichen LoS-Geschwindigkeit und $\Delta v_i^2$ dem erwarteten Geschwindigkeits-Messfehler.
 Die verbliebenen Freiheitsgrade in der sphärischen Jeans-Analyse sind die drei Dichte-Parameter $\rho_0,\,\gamma,$ und $r_s$, sowie die Anisotropie $\beta$.\\
 
-Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt [...Quellen]. Die Elliptizität $\epsilon$ wirkt sich unter dieser Annahme auf die Berechnung der projizierten Geschwindigkeitsdispersion aus. Die projizierte Sichtliniengeschwindigkeitsdispersion $\sigma_{\mathrm{los}}(x, y)$ wird durch Integration der
+Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt \cite{hayashi_diversity_2020}. Die Elliptizität $\epsilon$ wirkt sich unter dieser Annahme auf die Berechnung der projizierten Geschwindigkeitsdispersion aus. Die projizierte Sichtliniengeschwindigkeitsdispersion $\sigma_{\mathrm{los}}(x, y)$ wird durch Integration der
 axisymmetrischen Jeans-Gleichungen entlang der Sichtlinie berechnet
 und ist nun eine zweidimensionale Funktion der Himmelskoordinaten
 $(x, y)$ entlang der Haupt- und Nebenachse des Lichtprofils.
@@ -71,7 +78,7 @@ der Einzellikelihoods
 	\label{eq:combined_likelihood}
 \end{equation}
 
-wobei $\mathcal{L}_k$ die in Gleichung~\eqref{eq:unbinned_likelihood}
+wobei $\mathcal{L}_k$ die in Gleichung~\eqref{eq:likelihood}
 definierte unbinned sphärische Gauß-Likelihood für den $k$-ten
 Datensatz bezeichnet. Die Produktstruktur setzt voraus, dass die
 einzelnen Datensätze $d_k$ statistisch unabhängig voneinander sind.
@@ -175,7 +182,7 @@ diagonalen Band in der $(\rho_0, r_s)$-Posteriorebene(s. \ref{img:1}).
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=12cm]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i0.png}
-	\caption{}
+	\caption{Heatmap der Likelihood für $\gamma=1$ in der $\log{\r_s}$(x-Achse) $\log{\rho_0}$(y-Achse) Ebene. Das theoretische Minimum liegt bei $\log{\r_s}=1\,,\;\log{\rho_0}\simeq7.8\,.$}
 	\label{img:1}
 \end{figure}
 

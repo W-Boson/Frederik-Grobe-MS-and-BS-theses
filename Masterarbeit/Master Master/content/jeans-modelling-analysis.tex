@@ -1,4 +1,5 @@
 \section{Analyse idealisierter Mockdaten}
+\label{sec:mock}
 
 \subsection{Methoden und Ergebnisse nach Chang \& Necib (2021)}
 \label{sec:chang_necib}
@@ -73,6 +74,7 @@ Die mittlere projizierte Geschwindigkeitsdispersion $\sigma_p$ ist
 der empirische Median über alle 40 generierten Mock-Datensätze
 eines Parametersatzes \cite{chang_dark_2021}, mit $\sigma_p^2(R)$ aus der projizierten Jeans-Gleichung (Gl.~\ref{eq:sigma_p}).\\
 
+[Graph Sigma\_los in Abhängigkeit der Parameter]
 
 
 Ihre Analyse wurde mit einem \textsc{PyMultiNest}-Modul (\cite{buchner_statistics_2014}) unter Verwendung eines Nested-Sampling-Algorithmus \textsc{MultiNest} (\cite{Feroz2009}) durchgeführt.
@@ -106,7 +108,7 @@ als weiterer Freiheitsgrad untersucht: Eine vollständig in das
 DM-Halo eingebettete Sternverteilung ($r_* \ll r_s$) reduziert
 die Sensitivität des Fits auf die äußeren Regionen des DM-Profils,
 während eine weit ausgedehnte Sternverteilung ($r_* > r_s$) die
-innere Dichte schlechter einschränkt.[...Quelle]
+innere Dichte schlechter einschränkt \cite{chang_dark_2021}.
 
 \subsection*{Schlussfolgerungen als Ausgangspunkt dieser Arbeit}
 \label{sec:cn_schluss}
@@ -216,33 +218,16 @@ werden in der DF auf null gesetzt, wobei
 $v_\mathrm{esc}(r) = \sqrt{-2\Phi(r)}$ das lokale
 Fluchtgeschwindigkeitsprofil des gNFW-Potentials ist.
 
-%-----------------------------------------------------------
-\subsubsection*{Projektion der Mock-Daten}
+Die Mock-Daten werden im Ruhesystem der Galaxie generiert, sodass die Geschwindigkeiten direkt der Geschwindigkeitsdispersion entsprechen.
 
-Die dreidimensional gesampelten Sternpositionen
-$(x, y, z)$ und Geschwindigkeiten $(v_x, v_y, v_z)$
-werden durch einfache geometrische Projektion in
-Observablen überführt. Der projizierte Abstand zum
-Galaxienzentrum beträgt
-\begin{equation}
-	R_\perp = \sqrt{x^2 + y^2}\,,
-	\label{eq:rproj}
-\end{equation}
-und die Sichtliniengeschwindigkeit ist
-\begin{equation}
-	v_\mathrm{los} = v_z\,.
-	\label{eq:vlos}
-\end{equation}
-Damit entspricht die Beobachtungsrichtung der
-$z$-Achse des gesampelten Systems. Jedem Stern wird wie in der ursprünglichen Studie
-anschließend ein Geschwindigkeitsmessfehler von
-$\delta v = 2{,}0\,\mathrm{km\,s^{-1}}$ zugewiesen,
-der dem typischen Wert aktueller Beobachtungen
-entspricht \cite{chang_dark_2021} und in der Likelihood
-in Quadratur zur intrinsischen Dispersion addiert wird.
 
 %-----------------------------------------------------------
-\subsubsection*{Hypergeometrische Lookup-Tabelle}
+\subsubsection*{Analytisch-numerische Berechnung der Jeans-Analyse}
+
+Die dreidimensional gesampelten Sternpositionen $(x, y, z)$ und Geschwindigkeiten $(v_x, v_y, v_z)$ werden auf den projizierten Radius $R_\perp = \sqrt{x^2 + y^2}$
+und Sichtliniengeschwindigkeit ist $v_\mathrm{los} = v_z$ reduziert.
+Damit entspricht die Beobachtungsrichtung der $z$-Achse des gesampelten Systems. Jedem Stern wird wie in der ursprünglichen Studie ein Geschwindigkeitsmessfehler von
+$\delta v = 2{,}0\,\mathrm{km\,s^{-1}}$ zugewiesen, der dem typischen Wert aktueller Beobachtungen entspricht \cite{chang_dark_2021}.
 
 Die geschlossene Formel für die eingeschlossene Masse
 des gNFW-Profils (Gl.~\ref{eq:M_enc}) enthält für
@@ -273,9 +258,6 @@ $r$-Achse der Tabelle ist logarithmisch in zwei
 Segmenten diskretisiert: fein für $r/r_s \leq 1$
 und grob für $r/r_s > 1$.
 
-%-----------------------------------------------------------
-\subsubsection*{Parametrisierung und Optimierungsstrategie}
-
 Die freien Parameter des Fits werden intern als
 $(\log_{10}\rho_0,\,\log_{10}r_s,\,\gamma)$ bzw.\
 $(\log_{10}\rho_0,\,\log_{10}r_s,\,\gamma,\,\beta)$
@@ -284,14 +266,39 @@ die oft über mehrere Größenordnungen streuenden
 Posteriorverteilungen von $\rho_0$ und $r_s$ und
 verbessert die Konvergenzeigenschaften des Optimierers.
 
-Für die Maximierung der likelihod wird ebenfalls der Logarithmus verwendet, welcher streng monoton ist, die Auflösung innerhalb des betrachteten Bereichs deutlich erhöht, sowie die bis zu zehntausendfachen Multiplikationen zu Additionen vereinfacht.
+Die Priorbereiche für die Parameter sind in Tabelle \ref{tab:my_priors} zusammengefasst.
+
+\begin{table}[h]
+	\centering
+	\caption{Priorbereiche der freien Parameter im Jeans-Fit.
+		Der Optimierer arbeitet intern auf dem transformierten Raum
+		$(\log_{10}\rho_0,\,\log_{10}r_s,\,\gamma)$ bzw.\
+		$(\log_{10}\rho_0,\,\log_{10}r_s,\,\gamma,\,\beta)$.
+		Ein Eintrag \textit{fest} bedeutet, dass der Parameter
+		nicht gefittet wird.}
+	\label{tab:priors}
+	\begin{tabular}{llcc}
+		\hline\hline
+		Parameter & Symbol & Einheit & Priorbereich \\
+		\hline
+		Dichte-Normierung   & $\rho_0$  & $\mathrm{M_\odot\,kpc^{-3}}$ & $[10^5,\;10^{10}]$  \\
+		Skalenradius        & $r_s$     & kpc & $[0.1,\;10]$    \\
+		Innere Steigung      & $\gamma$  & -- & $[-0.1,\;2.9]$    \\
+		Anisotropie         & $\beta$ & -- & $[-0.5,\;0.9]$   \\
+		Geschwindigkeit & $\bar{v}$ & km/s & $[-40,\;40]$\\
+		Radius & $R$ & kpc & $[0,\;10\cdot r_{pl}$\\
+		\hline\hline
+	\end{tabular}
+\end{table}
+
+Für die eigentliche Optimierung wird der Logarithmus der Likelihood maximiert, welcher streng monoton ist, die Auflösung innerhalb des betrachteten Bereichs deutlich erhöht, sowie die bis zu zehntausendfachen Multiplikationen zu Additionen vereinfacht
 \begin{equation}
 	\ln \mathcal{L} = -\frac{1}{2} \sum_{i=1}^{N}
 	\left[
 	\frac{\left(v_{\mathrm{los},i} - \bar{v}\right)^2}
 	{\sigma_{\mathrm{los}}^2(R_i) + \delta_i^2}
 	+ \ln\!\left(2\pi\bigl(\sigma_{\mathrm{los}}^2(R_i) + \delta_i^2\bigr)\right)
-	\right]
+	\right]\,.
 	\label{eq:log_likelihood}
 \end{equation}
 Die Minimierung der negativen Log-Likelihood erfolgt
@@ -313,17 +320,18 @@ mit $N_i$ Sternen wird durch den Standard Error der Standardabweichung
 approximiert:
 \begin{equation}
 	\Delta\sigma_i \approx \frac{\sigma_i}{\sqrt{2N_i - 1}}\,,
+	\label{eq:sigma_fehler}
 \end{equation}
 wobei die intrinsische Dispersion aus der beobachteten durch
 Abzug des mittleren quadratischen Messfehlers gewonnen wird:
 \begin{equation}
 	\sigma_{\mathrm{intr},i}^2 = \sigma_{\mathrm{obs},i}^2
 	- \langle\delta v^2\rangle_i\,.
+	\label{eq:sigma_intr}
 \end{equation}
 Diese Korrektur ist nur sinnvoll, wenn
 $\sigma_\mathrm{obs} \gg \langle\delta v\rangle$; andernfalls
 dominiert der Messfehler die beobachtete Dispersion vollständig.
-
 
 
 Die Berechnung der modellierten Sichtliniengeschwindigkeitsdispersion $\sigma_p(R)$
@@ -336,9 +344,6 @@ zwischengespeichert.
 Die Bin-Anzahl für die gebinnte Likelihood-Variante wird
 adaptiv als $n_\mathrm{bins} = \min\!\left(\left\lfloor\sqrt{N_*}\right\rfloor,\; 15\right)$
 gewählt.
-
-%-----------------------------------------------------------
-\subsubsection*{Projizierte Dispersionsberechnung}
 
 Die modellierte projizierte Sichtliniengeschwindigkeitsdispersion
 $\sigma_p(R)$ (Gl.~\ref{eq:sigma_p}) wird numerisch
@@ -357,399 +362,205 @@ identisch ist, wird das Ergebnis in einem
 Parameter-Cache zwischengespeichert, um redundante
 Neuberechnungen während des Feintunings zu vermeiden.
 
-%-----------------------------------------------------------
-\subsubsection*{Erweiterung auf anisotrope Jeans-Analyse}
+Für die Berechnung des J-Faktors nach \ref{eq:jfactor} ein Abschneideradius von $R_\mathrm{max} = 25\,r_\mathrm{pl}$ verwendet. Als Beobachtungswinkel wird 
+$\alpha_\mathrm{max} = 0.5^\circ$ und als angenommene Distanz $d = 50\,\mathrm{kpc}$ angesetzt, was den Werten typischer klassischer dSphs entspricht.
+Das Ergebnis wird mit dem Umrechnungsfaktor
+$$	C = \left(\frac{M_\odot}{\mathrm{GeV}/c^2}\right)^2 \cdot \left(\frac{\mathrm{kpc}}{\mathrm{cm}}\right)^5 = (1.118\times10^{57})^2 \cdot (3.086\times10^{21})^{-5} \;\mathrm{\frac{GeV^2\,cm^{-5}}{(M_\odot^2\,kpc^{-5})}}$$
+in die astrophysikalisch gebräuchliche Einheit $\mathrm{GeV^2\,cm^{-5}}$ 
+umgerechnet.
 
-Die anisotrope Analyse
-erweitert das isotrope Modell durch $\beta$ als freien
-Parameter mit Priorbereich $\beta \in [-0{,}5,\,0{,}9]$.
-Der Integrationskernel der Jeans-Gleichung erhält die
-Gewichtsfunktion $g(r) = r^{2\beta}$, und die
-projizierte Dispersionsformel enthält den
-Anisotropiefaktor $\bigl(1 - \beta\,R^2/r^2\bigr)$
-gemäß
-\begin{equation}
-	\sigma_p^2(R)\,I(R)
-	= 2\int_R^\infty
-	\left(1 - \beta\,\frac{R^2}{r^2}\right)
-	\nu(r)\,\sigma_r^2(r)\,
-	\frac{r\,dr}{\sqrt{r^2 - R^2}}\,.
-	\label{eq:sigma_proj_aniso}
-\end{equation}
-Zudem wird für eine gebinnte Likeli\-hood-Variante
-eine kombinierte Gauß-Poisson-Log-Likelihood eingesetzt:
-\begin{equation}
-	\ln\mathcal{L}_\mathrm{comb}
-	= \ln\mathcal{L}_\mathrm{Gauß}
-	+ \sum_k \Bigl[
-	n_k \ln\lambda_k - \lambda_k
-	- \ln\Gamma(n_k + 1)
-	\Bigr]\,,
-	\label{eq:combined_ll}
-\end{equation}
-wobei $n_k$ die Sternanzahl und
-$\lambda_k \propto I(R_k)\,\Delta\Omega_k$ die
-erwartete Anzahl im $k$-ten Radialbin sind.
-Der Poisson-Term bestraft damit Modelle, die die
-räumliche Sternverteilung schlecht reproduzieren,
-während der Gauß-Term auf die Kinematik sensitiv ist.
-
-
-\subsection*{Ergebnisse der Mock-Analyse}
-
-
-
-Ergebnisse mit freien Parametern extrem volatil, auch bei gleichem Mock-Set; deutlich zu hohe Dichten im Zentrum, auch bei großen Datensätzen.
-
-Einschränkung durch Priors, aber sehr aufzwingend; hängt nur am Prior-Wert
-
-Experimente mit Weighting; schlussendlich höhere Gewichtung fürs Zentrum
-
-
-Isotrop:
-
-Lange Testreihe zur Bestimmung bester cutoffs (Geschwindigkeit, Radien etc.) dennoch starke Abweichungen in hohen Radien.
-
-
-
-
-
-
-
-
-
-
-
-
-\subsection{Ergebnisse der isotropen Jeans-Analyse idealisierter Mock-Daten}
+\subsection{Ergebnisse der isotropen Jeans-Analyse}
 \label{sec:results_isotrop}
 
-Die vier Szenarien (Tabelle~\ref{tab:szenarien}) spannen die relevante
-Parameterebene $(\gamma, r_s) \in \{0,1\} \times \{0{,}2,\,1{,}0\}\,\mathrm{kpc}$
-auf und erlauben damit eine systematische Charakterisierung der Analysegrenzen
-der isotropen sphärischen Jeans-Methode. Die Ergebnisse von Chang \& Necib zeigen, dass eine
+In dieser Arbeit wurden zunächst die selben vier in Tabelle \ref{tab:parametersaetze_cn} aufgeführten Parametersätze analysiert.
+
+[Experimente mit Grenzparametern, Notwendigkeit von Grenzen, Priorgrenzen und diversen numerischen Größen, 26km/s / 3km/s Fluchtgeschwindigkeit; Experimente mit Weighting]
+
+Die Ergebnisse von Chang \& Necib zeigen, dass eine
 robuste Einschränkung des inneren Dichteindex $\gamma$ sowie des
 J-Faktors erst ab Stichprobengrößen $N \gtrsim 10\,000$ möglich wird -- eine
 Schwelle, die für alle derzeit bekannten klassischen dSphs weit oberhalb der
 verfügbaren spektroskopischen Datensätze liegt. Die vier Szenarien dieser
-Arbeit können die \emph{stochastisch dominierte} Unsicherheit
-bei kleinen $N$ reproduzieren, weisen jedoch auch einen \emph{systematisch dominierten} Bias bei großen $N$ auf, 
-welcher vermutlich auf die auch in \cite{chang_dark_2021} besprochene gNFW-Parameterentartung zurückzuführen ist.
+Arbeit können die stochastisch dominierte Unsicherheit
+bei kleinen $N$ reproduzieren, sowie Hinweise auf systematische Biases auch bei großen $N$ finden.
+Eine Übersicht der reproduzierten DM-Dichten findet sich in \ref{fig:DM_dichte}.
 
-\begin{table}[ht]
+\begin{figure}[h]
 	\centering
-	\caption{Übersicht der vier isotropen Szenarien.
-		$\rho_0 = 6{,}4\times10^7\,M_\odot\,\mathrm{kpc}^{-3}$,
-		$r_\mathrm{pl} = 1{,}0\,\mathrm{kpc}$, $d = 50\,\mathrm{kpc}$,
-		$\alpha_\mathrm{max} = 0{,}5^\circ$.}
-	\label{tab:szenarien}
-	\begin{tabular}{clccc}
-		\hline
-		Sz. & Bezeichnung & $\gamma_\mathrm{wahr}$ & $r_{s,\mathrm{wahr}}$ [kpc]
-		& $r_s / r_\mathrm{pl}$ \\
-		\hline
-		I   & Cusp, weiträumig & $1$ & $1{,}0$ & $1{,}0$ \\
-		II  & Kern, weiträumig & $0$ & $1{,}0$ & $1{,}0$ \\
-		III & Cusp, kompakt    & $1$ & $0{,}2$ & $0{,}2$ \\
-		IV  & Kern, kompakt    & $0$ & $0{,}2$ & $0{,}2$ \\
-		\hline
-	\end{tabular}
-\end{table}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/Figure 2026-04-30 114552.png}
+		\caption*{}
+		\label{fig:a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Figure 2026-04-29 232058.png}
+		\caption*{}
+		\label{fig:b}
+	\end{subfigure}
+	\vspace{0.5em}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma1/Figure 2026-04-30 135816.png}
+		\caption*{}
+		\label{fig:c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma0/Figure 2025-12-02 195529.png}
+		\caption*{}
+		\label{fig:d}
+	\end{subfigure}
+	\caption{Rekonstruierte DM-Dichteprofile $\rho(r)$ für Parametersets I bis IV. Für jedes Sample ist der theoretische Verlauf schwarz gestrichelt, der Median der Realisationen dick in Farbe und im Band 68\% der Werte über die 10 Realisationen hinweg.}
+	\label{fig:DM_dichte}
+\end{figure}
 
-In den Ergebnissen zeigt sich ein klarer Unterschied Trennung in der Rekonstruierbarkeit von Cusp- und Core-Profilen durch die isotrope Jeans-Analyse.
-Alle Iteration bei jeder Stichprobengröße der Cusp-Profile ($\gamma = 1$, Szenarien~I und~III) fanden ein Minimum innerhalb der Prior-Grenzen,
-während Ergebnisse der Core-Profile ($\gamma = 0$, Szenarien~II und~IV) regelmäßig an Randwerten festhingen, und auch bei großen Stichproben systematisch $\gamma$ überschätzten.
+Auch konnte die besprochene starke Entartung der drei DM-Parameter klar nachgewiesen werden. Allein die deutliche Prior-Einschränkung einer der drei Größen führte zu signifikant stabileren Ergebnissen bereits für Samplegrößen von 100 und 1000 Sternen.
 
+Im Vergleich zu den Ergebnissen der isotropen Analyse von Chang \& Necib konnte durch Anpassung der numerischen Größen und Priorbereiche deutlich konsistentere und näher an der wahren DM-Dichte liegende Kurven insbesondere für Stichproben mit 10.000 Sternen erzeugt werden.
 
-die Schwäche der projizierten
-Sichtlinien-Dispersion $\sigma_\mathrm{los}(R)$ als Diagnostik für den
-inneren Dichteindex bei flachen Profilen. Diesen Befund teilt die vorliegende
-Analyse vollständig mit \cite{chang_dark_2021}, die für Core-Profile die
-systematischsten Schwierigkeiten bei der Parameterrekonstruktion finden.
+In den Ergebnissen zeigt sich ein Unterschied in der Rekonstruierbarkeit von Cusp- und Core-Profilen durch die isotrope Jeans-Analyse.
+Alle Iteration bei jeder Stichprobengröße der Cusp-Profile ($\gamma = 1$, Szenarien~I und~III) fanden ein Minimum innerhalb der Prior-Grenzen, neigten aber zu größeren Abweichungen mit wechselnden Über- und Unterschätzungen von $\gamma$,
+während Ergebnisse der Core-Profile ($\gamma = 0$, Szenarien~II und~IV) regelmäßig an Randwerten festhingen, bei niedrigen Samplegrößen systematisch $\gamma$ überschätzten, sowie sich deutlich anfälliger für Änderungen der Priorbereiche und numerischen Größen zeigten.
 
-Die Tabellen~\ref{tab:sz1}--\ref{tab:sz4} sowie der Szenarienvergleich
-in Tabelle~\ref{tab:vergleich} zeigen die vollständige $N$-Abhängigkeit der
-J-Faktor-Statistik. Für kleine Stichproben ($N \leq 100$) dominiert die
-stochastische Streuung: $\sigma(\log_{10}J)$ übersteigt in allen Szenarien
-$0{,}4\,\mathrm{dex}$, im Extremfall Szenario~IV bei $N = 20$ sogar
-$3{,}18\,\mathrm{dex}$ infolge von Prior-Wand-Kollaps-Ereignissen, die den
-J-Faktor um bis zu $7\,\mathrm{dex}$ nach unten verschieben. Diese
-katastrophalen Ausreißer sind charakteristisch für das kompakte Core-Profil
-($r_s = 0{,}2\,\mathrm{kpc} \ll r_\mathrm{pl}$) und entstehen, wenn der
-Optimierer auf ein Regime mit verschwindendem innerem Dichtegradienten
-konvergiert, in dem das Halo-Profil innerhalb des Beobachtungsfensters
-praktisch konstant erscheint. Chang \& Necib beschreiben ein analoges
-Phänomen für Ultra-Faint-Dwarfs mit sehr kleinen Halblichtradiusssen und
-geringen Messfehler-zu-Dispersionsverhältnissen: Bei unzureichender
-Datenlage ist eine zuverlässige Einschränkung des gNFW-Profils de facto
-unmöglich.
+Unter Vernachlässigung numerischer Faktoren hängt die Genauigkeit die Dichteverteilung zu rekonstruieren vollständig an der Genauigkeit der Rekonstruktion des Verlaufs der theoretischen projizierten Geschwindigkeitsdispersion, welche aus diesem Grund zusammen mit der Geschwindigkeitsdispersion aller Sterne im Sample dargestellt wurde. Es ist dabei über alle Versuchsreihen hinweg ein klarer konstanter multiplikativer systematischer Fehler zwischen der gemessenen Geschwindigkeitsdispersion der Mock-Daten und dem theoretischen Verlauf zu sehen, welcher vermutlich ein Ergebnis der numerischen Berechnung der Mock-Daten und der Geschwindigkeitsdispersion ist.
+%$$\sigma_{p,\textrm{fit}}=\sigma_{p,\textrm{wahr}}\cdot(1.424\pm 0.009)\,.$$
+Durch die Summenstruktur des Logarithmus der Likelihood führen derartige multiplikative Abweichungen der Geschwindigkeitsdispersion zu keiner Änderung des Ergebnis.
+%\begin{align}
+%	\ln\mathcal{L}(k\rho_0,\, r_s,\, \gamma) 
+%	&= -\frac{1}{2}\sum_{i=1}^{N}\left[\ln\!\bigl(2\pi k\tilde{\sigma}_i^2\bigr) 
+%	+ \frac{v_i^2}{k\tilde{\sigma}_i^2}\right] \notag \\
+%	&= -\frac{1}{2}\sum_{i=1}^{N}\left[\ln(2\pi) + \ln k 
+%	+ \ln\tilde{\sigma}_i^2 + \frac{v_i^2}{k\tilde{\sigma}_i^2}\right] \notag\,. \\
+%	&= \underbrace{-\frac{N}{2}\ln k 
+%		- \frac{1}{2k}\sum_{i=1}^{N}\frac{v_i^2}{\tilde{\sigma}_i^2}}_{\text{hängt nur von }k\text{ ab}}
+%	\underbrace{-\frac{1}{2}\sum_{i=1}^{N}
+%		\ln\!\bigl(2\pi\tilde{\sigma}_i^2\bigr)}_{=\ln\mathcal{L}(k\rho_0,\, r_s,\, \gamma)}
+%\end{align}
 
-Ab $N \approx 100$--$1\,000$ (szenarienabhängig) endet das stochastische
-Dominanzregime, und die charakteristischen systematischen Effekte treten
-hervor. Im direkten Szenariovergleich fällt auf, dass die Abnahme von
-$\sigma(\log_{10}J)$ mit wachsendem $N$ -- die theoretisch dem
-$N^{-1/2}$-Skalierungsgesetz folgen sollte -- in allen vier Fällen
-abgeschwächt oder gebrochen ist:
-
-\begin{equation}
-	\sigma(\log_{10}J) \propto N^{-\alpha}, \quad \alpha < \tfrac{1}{2},
-	\label{eq:sigma_scaling}
-\end{equation}
-wobei $\alpha$ szenarienabhängig variiert und für Szenario~IV bei großen
-$N$ praktisch gegen null geht -- ein Zeichen, dass die Streuung nicht
-mehr durch Stichproben-Rauschen, sondern durch degenerierte Konvergenz
-dominiert wird. Chang \& Necib beobachten eine analoge Sättigungscharakteristik
-und schlussfolgern, dass zusätzliche Beobachtungsdaten jenseits von
-$N \approx 5\,000$ für die J-Faktor-Einschränkung einen abnehmenden
-Grenznutzen haben, sofern das Modell nicht durch externe Randbedingungen
-ergänzt wird.
-
-Beide Cusp-Szenarien zeigen eine qualitativ ähnliche $N$-Abhängigkeit,
-unterscheiden sich aber in ihrer Sensitivität auf den Skalenradius. In
-Szenario~I ($r_s = r_\mathrm{pl} = 1{,}0\,\mathrm{kpc}$) befinden sich die
-meisten beobachteten Sterne im Übergangsbereich des Profils, wo der innere
-Index $\gamma$ den stärksten Einfluss auf $\sigma_\mathrm{los}(R)$ hat.
-Dies führt bei $N = 1\,000$ zu einer treffenden Rekonstruktion
-$\langle\hat\gamma\rangle = 1{,}06$, aber der Skalenradius wird mit
-$\langle\hat r_s\rangle = 2{,}10\,\mathrm{kpc}$ bereits um den Faktor~2
-überschätzt. Bei $N = 10\,000$ verschiebt sich das Ergebnis entlang der
-$(\gamma \searrow, r_s \nearrow)$-Entartungsrichtung auf
-$\langle\hat\gamma\rangle = 0{,}85$ und $\langle\hat r_s\rangle = 1{,}50\,\mathrm{kpc}$
--- beide Parameter bewegen sich vom wahren Wert weg, obwohl die Präzision
-$\sigma(\log_{10}J) = 0{,}11\,\mathrm{dex}$ nahezu konstant bleibt. Dies
-illustriert das zentrale Problem, das auch \cite{chang_dark_2021} herausarbeiten:
-Die isotrope Jeans-Analyse rekonstruiert primär eine auf der
-Entartungsmannigfaltigkeit projizierte Linearkombination aus $\gamma$ und
-$r_s$, nicht die Parameter selbst.
-
-Szenario~III ($r_s = 0{,}2\,\mathrm{kpc} \ll r_\mathrm{pl}$) befindet
-sich in einem fundamental anderen geometrischen Regime: Der Skalenradius
-liegt weit innerhalb des Beobachtungsfensters, sodass der Großteil der Sterne
-das äußere Profil $\rho \propto r^{-(3-\gamma)}$ abtastet, das $\gamma$-unabhängig
-ist. Dennoch erzeugt der Profil-Knick bei $r = r_s$ eine messbare Signatur
-in $\sigma_\mathrm{los}(R)$, die Prior-Wand-Treffer verhindert und bei
-$N = 10\,000$ zu einem nahezu unverzerrten Mittelwert
-$\langle\hat\gamma\rangle = 1{,}01$ führt -- mit einer jedoch großen Streuung
-$\sigma_{\hat\gamma} = 0{,}38$ pro Realisierung. Die J-Faktor-Streuung
-$\sigma(\log_{10}J) = 0{,}12\,\mathrm{dex}$ bei $N = 10\,000$ ist kaum
-kleiner als in Szenario~I, was das durch $r_s < r_\mathrm{pl}$ gesetzte
-fundamentale Auflösungslimit illustriert. Szenario~III ist von den vier
-Szenarien dasjenige mit dem geringsten systematischen Bias:
-$\langle\hat\gamma\rangle = 1{,}01$ und
-$\langle\hat r_s\rangle = 0{,}21\,\mathrm{kpc}$ stimmen bei $N = 10\,000$
-sehr gut mit den wahren Parametern überein, und $\Delta\log_{10}J = -0{,}08$
-gegenüber dem $N = 1\,000$-Schätzwert ist klein. Für die reale dSph-Analyse
-ist dieses Szenario am ehesten auf Systeme wie Ursa Minor relevant, deren
-gNFW-Skalenradius ebenfalls kleiner als der Plummer-Radius der Sternverteilung
-vermutet wird.
-
-Die Core-Szenarien zeigen das reichhaltigste und physikalisch interessanteste
-Fehlerverhalten. Bei $r_s = r_\mathrm{pl}$ (Szenario~II) ist die
-Likelihood-Oberfläche in der $(\gamma, r_s)$-Ebene so flach, dass die Analyse
-auch bei $N = 10\,000$ keine stabile Lösung findet: Zwei von zehn
-Realisierungen konvergieren auf ein alternatives lokales Minimum bei
-$\hat\gamma \approx 1{,}27$, $\hat r_s \approx 2{,}7\,\mathrm{kpc}$ mit
-$\log_{10}J \approx 22{,}76$ -- rund $0{,}65\,\mathrm{dex}$ über den
-verbleibenden acht Realisierungen. Diese bimodale Lösung entspricht einem
-cuspigen Ersatzprofil, das dieselbe projizierte Dispersion wie das wahre
-Core-Profil erzeugt, aber eine fundamental andere innere Dichtestruktur hat.
-Die persistente Reststreuung $\sigma(\log_{10}J) = 0{,}26\,\mathrm{dex}$
-bei $N = 10\,000$ ist der höchste Wert aller vier Szenarien und macht
-Szenario~II zum einzigen Fall, für den selbst maximale Stichprobengrößen
-keine verlässliche J-Faktor-Schätzung liefern. \cite{chang_dark_2021} beschreiben
-eine strukturell analoge Situation für ihre Core-Mock-Galaxien: Der innere
-Dichteindex $\gamma$ ist de facto unbestimmbar, und die Posterior-Verteilung
-schließt systematisch cuspy Lösungen ein, die das wahre Profil weit verlassen.
-Sie schlussfolgern, dass ein weiträumiges Core-Profil die ungünstigste
-Konstellation für die isotrope Jeans-Analyse darstellt -- ein Befund, der
-durch Szenario~II dieser Arbeit vollständig bestätigt wird.
-
-Das kompakte Core-Szenario~IV ($\gamma = 0$, $r_s = 0{,}2\,\mathrm{kpc}$)
-zeigt eine qualitativ andere, dreiphasige Dynamik. Für $N \leq 20$ kollabieren
-zwei von zehn Realisierungen katastrophal auf die Prior-Wand $\hat\gamma = -1$
-mit $\log_{10}J \approx 12{,}68$ -- eine Unterschätzung um $7\,\mathrm{dex}$,
-die den J-Faktor um einen Faktor $10^7$ reduziert. Diese Ausreißer dominieren
-die Gesamtstreuung $\sigma(\log_{10}J) = 3{,}18\,\mathrm{dex}$ bei $N = 20$.
-Ab $N \approx 1\,000$ verschwinden Prior-Kollapse vollständig, und die Parameter
-werden gut reproduziert: $\langle\hat\gamma\rangle = 0{,}02 \approx 0$ und
-$\langle\hat r_s\rangle = 0{,}20\,\mathrm{kpc}$. Bei $N = 10\,000$ kehrt sich
-dieses Bild jedoch um: Die Parameter driften konsistent auf
-$\langle\hat\gamma\rangle = 0{,}37$ und $\langle\hat r_s\rangle = 0{,}30\,\mathrm{kpc}$,
-während $\sigma(\log_{10}J) = 0{,}04\,\mathrm{dex}$ -- der kleinste Wert aller
-vier Szenarien -- eine trügerisch hohe Präzision suggeriert. Der J-Faktor
-wird um $\approx 0{,}14\,\mathrm{dex}$ unterschätzt. Dieser Effekt hat eine
-klare physikalische Erklärung: Der Optimierer konvergiert mit wachsendem $N$
-präziser auf einen spezifischen Ast der Entartungsmannigfaltigkeit, der
-von den wahren Profilparametern abweicht. Mehr Daten führen nicht zu besserer
-Parameterrekonstruktion, sondern zu höherer Präzision bei falschem Ergebnis
--- ein Phänomen, das \cite{chang_dark_2021} explizit als eine der Hauptgefahren
-der unbinnten Jeans-Analyse für Core-Profile hervorheben und das auch im
-Kontext der realen Daten von Fornax und Carina relevant sein wird, deren
-wahre Profile mit $\gamma \approx 0{,}2$--$0{,}4$ ebenfalls im flachen Regime
-liegen.
-
-Der direkte Vergleich zwischen den vier Szenarien bei $N = 10\,000$
-(Tabelle~\ref{tab:vergleich}) offenbart eine inverse Beziehung zwischen
-Präzision und Akkuratheit: Das scheinbar beste Ergebnis mit
-$\sigma(\log_{10}J) = 0{,}04\,\mathrm{dex}$ (Szenario~IV) hat den größten
-systematischen Bias, während das schlechteste mit
-$\sigma(\log_{10}J) = 0{,}26\,\mathrm{dex}$ (Szenario~II) zumindest keinen
-einseitigen Bias zeigt. Szenario~III ist in beiden Dimensionen ausgewogen
-($\sigma = 0{,}12\,\mathrm{dex}$, $\Delta\log_{10}J = -0{,}08$) und
-repräsentiert das für reale dSphs günstigste Regime. Diese Konstellation ist
-konsistent mit der Empfehlung von \cite{chang_dark_2021}, vor allem Systeme mit
-kleinem effektiven Kernradius relativ zum Halblichtradiuss und mit
-nachgewiesener Cusp-Struktur für kinematische Folgebeobachtungen zu
-priorisieren -- in ihrem Fall explizit Ursa Minor und Draco.
-
-\begin{table}[ht]
+\begin{figure}[h]
 	\centering
-	\caption{Vergleich der vier Szenarien bei $N = 10\,000$.
-		$\Delta\log_{10}J = \langle\log_{10}J\rangle_{N=10^4}
-		- \langle\log_{10}J\rangle_{N=10^3}$; negativ = Unterschätzung.}
-	\label{tab:vergleich}
-	\begin{tabular}{clccl}
-		\hline
-		Sz. & $(\gamma,\;r_s)$
-		& $\sigma_{10^4}(\log_{10}J)$
-		& $\Delta\log_{10}J$
-		& Dominantes Problem \\
-		\hline
-		I  & $(1;\;1{,}0)$ & $0{,}11$ & $-0{,}11$
-		& $\gamma$-$r_s$-Entartung, persistente Streuung \\
-		II & $(0;\;1{,}0)$ & $0{,}26$ & $+0{,}16$
-		& Multimodaler Likelihood, bimodale Ausreißer \\
-		III & $(1;\;0{,}2)$ & $0{,}12$ & $-0{,}08$
-		& $r_s \ll r_\mathrm{pl}$, Auflösungslimit \\
-		IV & $(0;\;0{,}2)$ & $0{,}04$ & $-0{,}14$
-		& Prior-Kollaps ($N \lesssim 100$),
-		syst.\ $\gamma$-Bias ($N \gtrsim 10^3$) \\
-		\hline
-	\end{tabular}
-\end{table}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_20_01.png}
+		\caption*{}
+		\label{fig:a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_100_01.png}
+		\caption*{}
+		\label{fig:b}
+	\end{subfigure}
+	\vspace{0.5em}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_1000_01.png}
+		\caption*{}
+		\label{fig:c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_10000_01.png}
+		\caption*{}
+		\label{fig:d}
+	\end{subfigure}
+	\caption{Projizierte Geschwindigkeitsdispersionen der ersten Realisation der Samplegrößen 20, 100, 1000 und 10000 zum Parameterset III ($r_s=1\,, \gamma=0$). In blau gestrichelt die numerisch berechnete Geschwindigkeitsdispersion aus den Ursprungs-Parametern, in rot die aus den Fit-Parametern berechnete Dispersion; in schwarz die Geschwindigkeitsdispersion aller Sterne der Realisation, in Blau die gebinte Dispersion mit Fehlerbalken nach \ref{eq:sigma_fehler}, in Grün die intrinsische Dispersion nach \ref{eq:sigma_intr}.}
+	\label{fig:sigma_los}
+\end{figure}
 
-Übertragen auf die verfügbaren Stichprobengrößen der klassischen dSphs --
-$N \approx 200$--$2500$ Mitgliedssterne -- befinden sich alle sechs Systeme
-in einem Regime, das in dieser Analyse zwischen dem $N = 100$- und
-$N = 1\,000$-Niveau liegt. In diesem Übergangsbereich sind stochastische
-Streuungen von $\sigma(\log_{10}J) \approx 0{,}3$--$0{,}5\,\mathrm{dex}$ zu
-erwarten, Prior-Wand-Treffer möglich (insbesondere für Core-Profile nahe
-der Parametergrenze), und systematische Biases durch Degeneracy-Konvergenz
-beginnen sich zu manifestieren, sind aber noch nicht vollständig ausgebildet.
-Chang \& Necib identifizieren genau dieses $N$-Fenster als die
-kritische Übergangszone, in der weder stochastische noch systematische Fehler
-dominieren und die Analyse damit am schwersten zu kalibrieren ist. Die
-Ergebnisse der Realdata-Analyse in Abschnitt~\ref{sec:results_baseline}
-werden zeigen, dass Systeme wie Sculptor und Sextans genau dieses Verhalten
-zeigen -- mit ausgeprägter Startpunktabhängigkeit und multimodalen
-Likelihood-Oberflächen, die direkt den Szenarien~II und~IV im Übergangsregime
-entsprechen.
+Aus der Darstellung \ref{fig:sigma_los} zeigt sich der geringe Einfluss klassischer Geschwindigkeits-Messfehler auf die Jeansanalyse, sowie die Aussagekraft der numerischen Berechnung über die Geschwindigkeitsverteilung der betrachteten Messdaten.
 
-\subsection*{Anisotrope Jeans-Analyse}
+[Probleme bei niedrigen Radien->Einschätzung für Zentrum]
+
+
+\subsection{Ergebnisse der anisotropen Jeans-Analyse}
 \label{sec:aniso_jeans}
 
-Das im vorherigen Abschnitt vorgestellte isotrope Modell wird erweitert, indem
-der Geschwindigkeitsanisotropieparameter~$\beta$ als zusätzlicher freier Parameter
-behandelt wird. Der vierdimensionale gNFW-Parametervektor
-$(\rho_0,\,r_s,\,\gamma,\,\beta)$ wird dann simultan aus der Stellarkinematik
-über die unbinnte Einzelstern-Gauß-Likelihood inferiert.
 
-Die eingesetzten diagnostischen Größen sind dieselben wie im isotropen Fall:
-der mediane Korrekturfaktor
-$\langle f\rangle \equiv \mathrm{med}(\hat{\sigma}_{\mathrm{los}}/\sigma_{\mathrm{los}}^{\mathrm{true}})$,
-der Anteil gut konvergierter Fits
-$f_{\mathrm{gut}} \equiv P(|f-1|<0{,}2)$ sowie die
-Streuung des rekonstruierten J-Faktors $\mathrm{std}(\log_{10}J)$.
+Die anisotrope Analyse erweitert das isotrope Modell durch $\beta$ als freien Parameter.
+Wie erwartet sorgt der weitere Freiheitsgrad für eine deutliche Verschlechterung der Ergebnisqualität, welche insbesondere bei hohen Samplegrößen deutlich wird (vgl. \ref{fig:DM_dichte_ani}).
+Zudem häufen sich massiv Randstellenergebnisse, wodurch insbesondere bei hohen Skalenfaktoren in Tendenz zu niedrige $\gamma$ Werte ermittelt werden, während bei niedrigem Skalenfaktor konsistent Cusp-förmige Dichteverteilungen ermittelt werden. Die dabei auftretende scheinbare Stabilität einzelner Ergebnisse liegt dabei ebenfalls daran, dass selbe Randstellen gewählt werden. Die Erweiterung des Prior-Bereichs bis in unphysikalische Bereiche hinein ändert an diesem Ergebnis nichts, wodurch ausschließlich schlechtere Ergebnisse erzielt werden. 
 
-
-\subsubsection*{Cuspiges Profil: $\gamma = 1$, $r_s = 1{,}0\,\mathrm{kpc}$}
-
-Für das NFW-ähnliche Szenario mit $(\gamma=1,\,r_s=1{,}0\,\mathrm{kpc})$ liefert
-der gewichtete anisotrope Fit über den gesamten Stichprobengrößenbereich robuste
-Ergebnisse (Abb.~\ref{fig:mean_factor_aniso}--\ref{fig:std_logJ_aniso}).
-Bereits bei $N=100$ ist der mediane Korrekturfaktor nahezu unverzerrt
-($\langle f\rangle = 1{,}001$), und er bleibt es auch bei $N=10\,000$
-($\langle f\rangle = 0{,}993$). Der Anteil gut konvergierter Realisierungen
-steigt monoton mit~$N$ und erreicht $f_{\mathrm{gut}} = 100\,\%$ bei
-$N = 10\,000$. Die J-Faktor-Streuung sinkt von
-$\mathrm{std}(\log_{10}J) = 0{,}67\,\mathrm{dex}$ bei $N=20$ auf
-$0{,}26\,\mathrm{dex}$ bei $N=10\,000$. Der rekonstruierte
-Anisotropieparameter häuft sich bei großem~$N$ um
-$\hat\beta \approx -0{,}06$, konsistent mit der (nahezu) isotropen Eingabe
-der Mockkdaten. Der innere Steigungsindex zeigt einen moderaten negativen Bias
-($\Delta\gamma \approx -0{,}5$ bei $N=10\,000$), der auf eine partielle
-Entartung zwischen $\gamma$ und $\beta$ im vierdimensionalen Parameterraum
-hindeutet. Entscheidend ist jedoch, dass sich diese Entartung nicht auf den
-J-Faktor überträgt -- das integrierte Sichtlinien-Dispersionsprofil ist auch
-dann gut bestimmt, wenn einzelne Profilparameter es nicht sind.
-
-
-\subsubsection*{Kompaktes cuspiges Profil: $\gamma = 1$, $r_s = 0{,}2\,\mathrm{kpc}$}
-
-Das kompakte cuspige Szenario ($\gamma=1$, $r_s=0{,}2\,\mathrm{kpc}$) stellt
-die günstigste Konfiguration für die anisotrope Analyse dar.
-Bei $N=100$ erreicht die Konvergenzrate bereits $f_{\mathrm{gut}} = 90\,\%$,
-und ab $N \geq 1\,000$ belegen sowohl die Konvergenz ($100\,\%$) als auch
-die J-Faktor-Streuung ($\mathrm{std}(\log_{10}J) = 0{,}089\,\mathrm{dex}$
-bei $N=1\,000$; $0{,}022\,\mathrm{dex}$ bei $N=10\,000$) eine hochzuverlässige
-Rekonstruktion (Abb.~\ref{fig:std_logJ_aniso}). Der mediane Korrekturfaktor
-stabilisiert sich bei $\langle f\rangle \approx 1{,}08$ mit einem
-außergewöhnlich kleinen Interquartilsbereich
-($\mathrm{IQR}/2 = 0{,}008$ bei $N=10\,000$), was auf eine leichte
-systematische Überschätzung von $\sigma_{\mathrm{los}}$ hindeutet, die sich
-nur langsam mit~$N$ verringert. Der Bias im inneren Steigungsindex ist hier
-deutlich kleiner als im Fall $r_s=1{,}0\,\mathrm{kpc}$
-($\Delta\gamma \approx -0{,}14$ bei $N=10\,000$), was darauf hindeutet, dass
-der steilere Geschwindigkeitsdispersionsgradient des kompakten Profils die
-$\gamma$-$\beta$-Entartung teilweise auflöst. Der Anisotropieparameter wird
-bei großem~$N$ als $\hat\beta \approx 0{,}08$ rekonstruiert.
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Irregular/Figure 2025-12-17 140022.png}
+		\caption*{}
+		\label{fig:a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Alt/Figure 2025-12-03 193052.png}
+		\caption*{}
+		\label{fig:b}
+	\end{subfigure}
+	\vspace{0.5em}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma1/Figure 2025-11-03 183851.png}
+		\caption*{}%[...noch nicht richtig]
+		\label{fig:c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma0/Figure 2025-11-03 210527.png}
+		\caption*{}%[...noch nicht richtig]
+		\label{fig:d}
+	\end{subfigure}
+	\caption{Rekonstruierte DM-Dichteprofile $\rho(r)$ für Parametersets I bis IV der anisotropen Analyse unter Verwendung der \textit{regulären} Likelihood.}
+	\label{fig:DM_dichte_ani}
+\end{figure}
 
 
-\subsubsection*{Cored-Profil: $\gamma = 0$, $r_s = 1{,}0\,\mathrm{kpc}$}
+Wie von Chang \& Necib besprochen sorgt das Festhalten eines Parameters erneut für vergleichbare Ergebnisse mit der isotropen Analyse. Als Alternative dazu wurde die Möglichkeit anderer Verbesserungen durch Abänderung numerischer Größen und Ergänzungen zur Analyse geprüft, um Ergebnisse von Haften an Randstellen abzuhalten. Während alternative Modellierungen und Verfeinerung der numerischen Schritte keine besseren Ergebnisse lieferten, führten zwei Methoden zu deutlich verbesserten Ergebnissen:\\
+Durch Hinzunahme eines Gaußschen Priors konnten Randstellen vermieden werden, und es ergaben sich zur isotropen Analyse vergleichbare Ergebnisse. Dieser Schritt stellt jedoch ein klares Vorwissen um die eigentlichen Parameter voraus, oder führt zu einer deutlichen Abweichung hin zur Mitte des gewählten Priorbereichs.\\
+Die besten Ergebnisse lieferten die Ergänzung der Likelihood durch eine räumliche Gewichtung. Jedem Stern $i$ wird dabei ein Gewicht
+$$	w_i = \exp\!\left(-\frac{1}{2}\left(\frac{R_i \cdot s}{r_\mathrm{pl}}\right)^2\right)$$
+zugewiesen, mit $R_i$ dem projizierten Radius, $r_\mathrm{pl}$ dem Plummer-Radius und  $s$ dem Gewichtungsfaktor welcher basierend auf längerer Untersuchung auf $s=2$ gesetzt wurde. Die gewichtete Log-Likelihood ergibt sich damit zu
+\begin{equation}
+	\ln\mathcal{L}_w = \sum_{i=1}^{N} w_i \cdot \ln\mathcal{L}_i \,.
+\end{equation}
 
-Für das Cored-Szenario ($\gamma=0$, $r_s=1{,}0\,\mathrm{kpc}$) verschlechtert
-sich die Rekonstruktion deutlich. Der mediane Korrekturfaktor schwankt ohne
-systematischen Konvergenztrend zwischen $0{,}84$ und $1{,}10$, und
-$\mathrm{std}(\log_{10}J)$ verbleibt bei allen~$N$ oberhalb von
-$1{,}0\,\mathrm{dex}$, einschließlich $N=10\,000$
-(Abb.~\ref{fig:std_logJ_aniso}). Die Konvergenzrate stagniert bei
-$f_{\mathrm{gut}} \approx 50\text{--}55\,\%$ und verbessert sich mit
-wachsender Stichprobe nicht (Abb.~\ref{fig:frac_good_aniso}).
-Der innere Steigungsindex wird formal ohne Bias rekonstruiert
-($\hat\gamma \approx 0{,}02 \approx \gamma_{\mathrm{wahr}}$ bei großem~$N$),
-und dennoch demonstriert die persistente J-Faktor-Streuung, dass die
-Entartungsstruktur der Cored-Profil-Likelihood nicht aufgelöst wird.
-Bestätigt wird dies durch eine substantielle Verbesserung der
-besten Log-Likelihood gegenüber dem wahren Parameterwert
-($\Delta\ln\mathcal{L} \approx 140$ bei $N=10\,000$): Der Optimierer findet
-konsistent Parameterbereiche, die die Daten besser beschreiben als das
-zugrundeliegende wahre Modell -- ein charakteristisches Zeichen für das
-Zusammenspiel zwischen coredominierten Dichteprofilen und dem neu
-eingeführten Anisotropie-Freiheitsgrad.
+Durch diesen Schritt, für den kein Vorwissen über die DM-Verteilung jenseits der messbaren räumlichen Verteilung der Tracer-Population notwendig ist, verringert sich die Zahl an Randstellen-Treffern deutlich und die Konsistenz und Genauigkeit der Voraussagen steigt deutlich, wie in \ref{fig:DM_dichte_aniw} im Vergleich zu \ref{fig:DM_dichte_ani} zu sehen ist.
 
-
-\subsubsection*{Kompaktes Cored-Profil: $\gamma = 0$, $r_s = 0{,}2\,\mathrm{kpc}$}
-
-Das kompakte Cored-Szenario ($\gamma=0$, $r_s=0{,}2\,\mathrm{kpc}$) stellt
-die anspruchsvollste Konfiguration dar. Der mediane Korrekturfaktor ist bei
-allen untersuchten Stichprobengrößen dauerhaft niedrig
-($\langle f\rangle \approx 0{,}73\text{--}0{,}76$), und der Anteil gut
-konvergierter Fits \emph{sinkt} mit wachsender Stichprobengröße -- bei
-$N=10\,000$ erreicht er $f_{\mathrm{gut}}=0\,\%$
-(Abb.~\ref{fig:frac_good_aniso}). Dieses Verhalten signalisiert eine
-fundamentale Modell-Daten-Inkompatibilität: Mit wachsender Stichprobe
-löst die Likelihood-Oberfläche die Spannung zwischen dem angenommenen
-gNFW-Profil und dem wahren Core-Profil immer präziser auf, was den
-Optimierer zu unphysikalischen Parameterwerten treibt
-($\hat\gamma \approx -0{,}65$ bei $N=10\,000$, deutlich unterhalb der
-unteren Grenze des Priors). Die J-Faktor-Streuung sinkt zwar von
-$2{,}3\,\mathrm{dex}$ bei $N=20$ auf $0{,}25\,\mathrm{dex}$ bei $N=10\,000$;
-die gleichzeitig sinkende Konvergenzrate und eine Likelihood-Verbesserung
-von $\Delta\ln\mathcal{L} \approx 145$ gegenüber den wahren Parametern zeigen
-jedoch, dass der Fit mit zunehmender Sicherheit zu einer falschen Lösung
-konvergiert, anstatt die Wahrheit zu rekonstruieren.
-Dieses Szenario stellt damit eine grundlegende Grenze der gNFW-basierten
-anisotropen Jeans-Analyse dar, wenn diese auf genuinen Core-Profilen der
-Dunklen Materie angewendet wird.
-
-
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Figure 2025-12-13 201623.png}
+		\caption*{}
+		\label{fig:a}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Figure 2025-12-14 155546.png}
+		\caption*{}
+		\label{fig:b}
+	\end{subfigure}
+	\vspace{0.5em}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma1/Figure 2025-12-13 142130.png}
+		\caption*{}
+		\label{fig:c}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma0/Figure 2025-12-13 164221.png}
+		\caption*{}
+		\label{fig:d}
+	\end{subfigure}
+	\caption{Rekonstruierte DM-Dichteprofile $\rho(r)$ für Parametersets I bis IV der anisotropen Analyse unter Verwendung einer \textit{gewichteten} Likelihood.}
+	\label{fig:DM_dichte_aniw}
+\end{figure}
