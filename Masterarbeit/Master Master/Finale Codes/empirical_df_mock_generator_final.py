@@ -21,6 +21,7 @@ class GalaxyProperties:
                  sigma_r: float = 10,
                  q: float = 1,
                  pa_deg: float = 0.0,
+                 inclination_deg: float = 90.0,
                  metallicity_mean: float = 0,
                  metallicity_sigma: float = 0.5,
                  beta: float = 0.0,
@@ -34,9 +35,19 @@ class GalaxyProperties:
                  distance_kpc=100):
         
         self.sigma_r = sigma_r  # Radiale Geschwindigkeitsdispersion sigma_r [km/s]
-        self.q = q  # Achsenverhältnis (b/a)
+        self.q0 = q  # projiziertes Achsenverhältnis (b/a)
         self.pa_rad = np.radians(pa_deg)
         self.pa_deg = pa_deg
+        self.inclination_deg = inclination_deg
+        self.inclination_rad = np.radians(inclination_deg)
+        val = (q**2 - np.cos(self.inclination_rad)**2) / np.sin(self.inclination_rad)**2
+        if val <= 0:
+            raise ValueError(
+                f"Inkonsistente Parameter: q0={q:.3f} und i={inclination_deg:.1f}° "
+                f"ergeben q_3D²={val:.4f} ≤ 0. "
+                f"Bedingung: q0 > |cos(i)| = {abs(np.cos(self.inclination_rad)):.3f}"
+            )
+        self.q = np.sqrt(val)
         
         self.ra_center=ra_center
         self.dec_center=dec_center
@@ -158,7 +169,7 @@ class EmpiricalDFMockGenerator:
     def generate_mock_population(self,N_stars: int, verbose: bool = True) -> pd.DataFrame:
         if verbose:
             print(f"\n Generiere {N_stars} Mock-Sterne\n")
-        r, x, y, z = self._sample_spatial_positions(N_stars)
+        r, x, y, z, x_sph, y_sph, z_sph = self.sample_spatial_positions(N_stars)
         R_proj = np.sqrt(x**2 + y**2)
         
         if verbose:
@@ -168,7 +179,7 @@ class EmpiricalDFMockGenerator:
             print(f"    Achsenverhältnis (σ_y/σ_x): {y.std()/x.std():.3f} (erwartet ≈ {self.q:.3f})")
         
         # === SCHRITT 2: GESCHWINDIGKEITEN ===
-        v_los, vx, vy, vz = self._sample_velocities_full(r, R_proj, x, y, z)
+        v_los, vx, vy, vz = self.sample_velocities_full(r, R_proj, x, y, z, x_sph, y_sph, z_sph)
         
         if verbose:
             print(f"  ✓ Geschwindigkeiten gesampelt (mit konstanter Rotation um y-Achse)")
@@ -218,122 +229,107 @@ class EmpiricalDFMockGenerator:
         
         return mock_data
     
-    def _sample_spatial_positions(self, N_stars: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-        """
-        Sample räumliche Positionen aus Plummer-Dichte
-        
-        Vorgehen:
-        1. Sample aus CDF der Plummer-Dichte → r (sphärisch)
-        2. Konvertiere zu kartesisch (sphärisch)
-        3. Stauchung mit q in y-Richtung
-        
-        Returns
-        -------
-        r, x, y, z : np.ndarray
-            Sphärischer Radius und kartesische Koordinaten (mit q-Stauchung)
-        """
-        # === Sample sphärische Radien aus PLUMMER-CDF ===
+    def sample_spatial_positions(self, N_stars: int) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+
+        # === Sample sphärische Radien aus Plummer-CDF ===
         u = np.random.uniform(0, 1, N_stars)
         r = self.cdf_inv_3d(u)
         
-        # === Random Winkel ===
-        # Gleichmäßig auf Sphäre verteilt
-        theta = np.arccos(np.random.uniform(-1, 1, N_stars))  # Polar angle
-        phi = np.random.uniform(0, 2*np.pi, N_stars)           # Azimuthal angle
+        # === Random Winkel (sphärisch) ===
+        theta = np.arccos(np.random.uniform(-1, 1, N_stars))
+        phi = np.random.uniform(0, 2*np.pi, N_stars)
         
-        # === Konvertiere zu kartesisch (SPHÄRISCH) ===
+        # === Konvertiere zu kartesisch (sphärisch) ===
         x_sph = r * np.sin(theta) * np.cos(phi)
         y_sph = r * np.sin(theta) * np.sin(phi)
         z_sph = r * np.cos(theta)
         
-        y_sph = y_sph * self.q  # y-Richtung mit q skaliert
-        
+        # --- 3. Stauchung entlang intrinsischer Kurzachse ---
+        z_sph_copy = z_sph
+        z_sph = z_sph * self.q   
+
+        # --- 4. Rotation in Beobachterrahmen: Kippen um x-Achse mit Inklination i ---
+        #   i = 90°  (edge-on)
+        #   i =  0°  (face-on)
+        sin_i = np.sin(self.props.inclination_rad)
+        cos_i = np.cos(self.props.inclination_rad)
+
+        x_obs =  x_sph
+        z_obs =  y_sph * sin_i + z_sph * cos_i
+        y_obs =  y_sph * cos_i - z_sph * sin_i
+
+        # --- 5. Position-Angle-Rotation in der Himmelsebene ---
         cos_pa = np.cos(self.props.pa_rad)
         sin_pa = np.sin(self.props.pa_rad)
-        
-        x = x_sph * cos_pa - y_sph * sin_pa
-        y = x_sph * sin_pa + y_sph * cos_pa
-        z = z_sph
-        
-        return r, x, y, z
+        x = x_obs * cos_pa - y_obs * sin_pa
+        y = x_obs * sin_pa + y_obs * cos_pa
+        z = z_obs   # Sichtlinie, unverändert
+
+        # r_sph: sphärischer 3D-Radius (für Kinematik-Profil)
+        r_sph = np.sqrt(x_sph**2 + y_sph**2 + (z_sph / self.q)**2)
+
+        return r_sph, x, y, z, x_sph, y_sph, z_sph_copy 
     
-    def _sample_velocities_full(self,r: np.ndarray, R_proj: np.ndarray,x: np.ndarray,y: np.ndarray, z: np.ndarray) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    
-        # Lokale Geschwindigkeitsdispersion
+    def sample_velocities_full(self, r, R_proj, x, y, z, x_sph, y_sph, z_sph):
+            
         sigma_r_local = self.sigma_r_func(r)
         sigma_t_local = self.sigma_t_func(r)
-        # --- 1. Zufällige (dispersive) Komponenten ---
-        
-        # Radiale Komponente in 3D
-        v_r = np.random.normal(0, sigma_r_local, len(r))
-        
-        # Zwei tangentiale Komponenten
-        v_t_mag = np.random.normal(0, sigma_t_local, len(r))
-        phi_t = np.random.uniform(0, 2*np.pi, len(r))
-
-        v_t1 = v_t_mag * np.cos(phi_t)
-        v_t2 = v_t_mag * np.sin(phi_t)
-        
-        # Richtungsvektoren der sphärischen Basis (aus Position)
-        # r-Einheitsvektor
-        r_hat_x = x / r
-        r_hat_y = y / r
-        r_hat_z = z / r
-        
-        # Wähle zwei orthogonale Tangentialvektoren
-        # t1 = in Richtung (z-Achse × r), t2 = r × t1
-        # (damit sind t1, t2 orthogonal zu r_hat)
-        kx, ky, kz = 0.0, 0.0, 1.0  # z-Achse
-        t1_x = ky * r_hat_z - kz * r_hat_y
-        t1_y = kz * r_hat_x - kx * r_hat_z
-        t1_z = kx * r_hat_y - ky * r_hat_x
-        t1_norm = np.sqrt(t1_x**2 + t1_y**2 + t1_z**2)
-        # Falls r || z-Achse: ersatzweise x-Richtung
-        mask = t1_norm == 0
-        t1_x[mask], t1_y[mask], t1_z[mask] = 1.0, 0.0, 0.0
-        t1_norm[mask] = 1.0
-        t1_x /= t1_norm
-        t1_y /= t1_norm
-        t1_z /= t1_norm
-        
-        # t2 = r_hat × t1
-        t2_x = r_hat_y * t1_z - r_hat_z * t1_y
-        t2_y = r_hat_z * t1_x - r_hat_x * t1_z
-        t2_z = r_hat_x * t1_y - r_hat_y * t1_x
-        
-        # Zusammensetzen der zufälligen 3D-Geschwindigkeit
-        v_disp_x = v_r * r_hat_x + v_t1 * t1_x + v_t2 * t2_x
-        v_disp_y = v_r * r_hat_y + v_t1 * t1_y + v_t2 * t2_y
-        v_disp_z = v_r * r_hat_z + v_t1 * t1_z + v_t2 * t2_z
-        
-        # --- 2. Systematische Rotation um y-Achse mit konstantem Betrag v_rot ---
-        
+    
+        # r_hat aus Körperrahmen (zsph ungestaucht → korrekt sphärisch)
+        norm = r + 1e-12
+        r_hat_x = x_sph / norm
+        r_hat_y = y_sph / norm
+        r_hat_z = z_sph / norm
+    
+        # Tangentialvektoren
+        kx, ky, kz = 0.0, 0.0, 1.0
+        t1x = ky * r_hat_z - kz * r_hat_y
+        t1y = kz * r_hat_x - kx * r_hat_z
+        t1z = kx * r_hat_y - ky * r_hat_x
+        t1norm = np.sqrt(t1x**2 + t1y**2 + t1z**2)
+        mask = t1norm < 1e-10
+        t1x[mask], t1y[mask], t1z[mask] = 1.0, 0.0, 0.0
+        t1norm[mask] = 1.0
+        t1x /= t1norm; t1y /= t1norm; t1z /= t1norm
+        t2x = r_hat_y * t1z - r_hat_z * t1y
+        t2y = r_hat_z * t1x - r_hat_x * t1z
+        t2z = r_hat_x * t1y - r_hat_y * t1x
+    
+        # Zufällige Geschwindigkeitskomponenten
+        vr  = np.random.normal(0, sigma_r_local, len(r))
+        vt1 = np.random.normal(0, sigma_t_local, len(r))
+        vt2 = np.random.normal(0, sigma_t_local, len(r))
+    
+        v_disp_x = vr * r_hat_x + vt1 * t1x + vt2 * t2x
+        v_disp_y = vr * r_hat_y + vt1 * t1y + vt2 * t2y
+        v_disp_z = vr * r_hat_z + vt1 * t1z + vt2 * t2z
+    
+        # Rotation (im Körperrahmen)
         v_rot = 0.0
-        if self.props.include_rotation and self.props.v_rot > 0:
+        if self.props.include_rotation and self.props.v_rot != 0:
             v_rot = self.props.v_rot
-        
-        # Koordinaten im Rotations-Ebene (x–z-Ebene, Rotationsachse = y)
-        # Winkel im x–y-Plane: φ_rot = atan2(x, y)
-        phi_rot = np.arctan2(y,x)
-        v_rot_x = -v_rot * np.sin(phi_rot)
-        v_rot_y = v_rot * np.cos(phi_rot)
-        v_rot_z = np.zeros_like(v_rot_x)
-        
-        
-        vx_sph = v_disp_x + v_rot_x
-        vy_sph = v_disp_y + v_rot_y
-        vz_sph = v_disp_z + v_rot_z
-        
+            phi_rot = np.arctan2(y_sph, x_sph)
+            v_disp_x += -v_rot * np.sin(phi_rot)
+            v_disp_y +=  v_rot * np.cos(phi_rot)
+    
+        # Inklinationsrotation (identisch zu samplespatialpositions)
+        sin_i = np.sin(self.props.inclination_rad)
+        cos_i = np.cos(self.props.inclination_rad)
+        vxobs =  v_disp_x
+        vyobs =  v_disp_y * sin_i + v_disp_z * cos_i
+        vzobs = -v_disp_y * cos_i + v_disp_z * sin_i   # Sichtlinie
+    
+        # Position Angle
         cos_pa = np.cos(self.props.pa_rad)
         sin_pa = np.sin(self.props.pa_rad)
-        vx = vx_sph * cos_pa - vy_sph * sin_pa
-        vy = vx_sph * sin_pa + vy_sph * cos_pa
-        vz = vz_sph
-        
-        v_los = vz
-        
-        return v_los, vx, vy, vz
+        vx =  vxobs * cos_pa - vyobs * sin_pa
+        vy =  vxobs * sin_pa + vyobs * cos_pa
+        vz =  vzobs
     
+        vlos = vz
+        return vlos, vx, vy, vz
+    
+
     def _sample_metallicity(self, R_proj: np.ndarray) -> np.ndarray:
         """Sample Metallizität [Fe/H]"""
         return np.random.normal(self.metallicity_mean,self.metallicity_sigma,len(R_proj))
@@ -465,6 +461,7 @@ class PopulationProperties:
                  sigma_r: float = 6.6,
                  q: float = 0.67,
                  pa_deg: float = 65,
+                 inclination_deg: float = 90.0,
                  metallicity_mean: float = -2.0,
                  metallicity_sigma: float = 0.35,
                  beta: float = 0.0,
@@ -478,7 +475,7 @@ class PopulationProperties:
                  distance_kpc=100):
         
         self.sigma_r = sigma_r  # Radiale Geschwindigkeitsdispersion sigma_r [km/s]
-        self.q = q  # Achsenverhältnis (b/a)
+        self.q0 = q  # projiziertes Achsenverhältnis (b/a)
         self.pa_rad = np.radians(pa_deg)
         self.pa_deg = pa_deg
         
@@ -488,11 +485,19 @@ class PopulationProperties:
         
         self.name = name
         self.sigma_r = sigma_r
-        self.q = q
+        self.q0 = q
         self.pa_rad = np.radians(pa_deg)
         self.pa_deg = pa_deg
-        #factor = (0.5**(-2/3) - 1)**(-0.5)
-        #self.r_pl = factor * r_h
+        self.inclination_deg = inclination_deg
+        self.inclination_rad = np.radians(inclination_deg)
+        val = (q**2 - np.cos(self.inclination_rad)**2) / np.sin(self.inclination_rad)**2
+        if val <= 0:
+            raise ValueError(
+                f"Inkonsistente Parameter: q0={q:.3f} und i={inclination_deg:.1f}° "
+                f"ergeben q_3D²={val:.4f} ≤ 0. "
+                f"Bedingung: q0 > |cos(i)| = {abs(np.cos(self.inclination_rad)):.3f}"
+            )
+        self.q = np.sqrt(val)
         self.r_pl = r_p
         self.beta = beta
         self.include_rotation = include_rotation
@@ -560,103 +565,107 @@ class EmpiricalDFMockGeneratorWithPopulations:
             
             setattr(pop, 'sigma_t_func', sigma_t_func)
     
-    def _sample_spatial_positions(self, N_stars: int, pop: PopulationProperties):
-        """Sample räumliche Positionen mit pa_deg und q-Stauchung - KORRIGIERT"""
-        
+    def sample_spatial_positions(self, N_stars: int, pop) -> tuple:
+
         # === Sample sphärische Radien aus Plummer-CDF ===
         u = np.random.uniform(0, 1, N_stars)
         r = pop.cdf_inv_3d(u)
         
         # === Random Winkel (sphärisch) ===
-        theta = np.arccos(np.random.uniform(-1, 1, N_stars))  # Polar angle
-        phi = np.random.uniform(0, 2*np.pi, N_stars)          # Azimuthal angle
+        theta = np.arccos(np.random.uniform(-1, 1, N_stars))
+        phi = np.random.uniform(0, 2*np.pi, N_stars)
         
         # === Konvertiere zu kartesisch (sphärisch) ===
         x_sph = r * np.sin(theta) * np.cos(phi)
         y_sph = r * np.sin(theta) * np.sin(phi)
         z_sph = r * np.cos(theta)
         
-        # === Stauchung mit q in y-Richtung ===
-        y_sph = y_sph * pop.q
-        
-        # === Position Angle Rotation (pa_rad) ===
-        cos_pa = np.cos(pop.pa_rad)
-        sin_pa = np.sin(pop.pa_rad)
-        
-        x = x_sph * cos_pa - y_sph * sin_pa
-        y = x_sph * sin_pa + y_sph * cos_pa
-        z = z_sph
-        
-        return r, x, y, z
-    
-    def _sample_velocities_full(self, r, R_proj, x, y, z, pop):
-        """Sample Geschwindigkeiten"""
+        # --- 3. Stauchung entlang intrinsischer Kurzachse ---
+        z_sph_copy = z_sph
+        z_sph = z_sph * pop.q   
 
-        sigma_r = pop.sigma_r_func(r)
-        sigma_t = pop.sigma_t_func(r)
-    
-        # --- 1. DISPERSION (Zufällige Komponenten) ---
-        v_r = np.random.normal(0, sigma_r, size=len(r))
-        v_t1 = np.random.normal(0, sigma_t, size=len(r))
-        v_t2 = np.random.normal(0, sigma_t, size=len(r))
-        
-        r_hat_x = x / r
-        r_hat_y = y / r
-        r_hat_z = z / r
-        
-        kx, ky, kz = 0.0, 0.0, 1.0  # z-Achse
-        t1_x = ky * r_hat_z - kz * r_hat_y
-        t1_y = kz * r_hat_x - kx * r_hat_z
-        t1_z = kx * r_hat_y - ky * r_hat_x
-        t1_norm = np.sqrt(t1_x**2 + t1_y**2 + t1_z**2)
-        
-        # Fallback für r || z-Achse
-        mask = t1_norm == 0
-        t1_x[mask], t1_y[mask], t1_z[mask] = 1.0, 0.0, 0.0
-        t1_norm[mask] = 1.0
-        
-        t1_x /= t1_norm
-        t1_y /= t1_norm
-        t1_z /= t1_norm
-        
-        t2_x = r_hat_y * t1_z - r_hat_z * t1_y
-        t2_y = r_hat_z * t1_x - r_hat_x * t1_z
-        t2_z = r_hat_x * t1_y - r_hat_y * t1_x
-        
-        # Zusammensetzen der Dispersion in 3D
-        v_disp_x = v_r * r_hat_x + v_t1 * t1_x + v_t2 * t2_x
-        v_disp_y = v_r * r_hat_y + v_t1 * t1_y + v_t2 * t2_y
-        v_disp_z = v_r * r_hat_z + v_t1 * t1_z + v_t2 * t2_z
-        
-        # --- 2. ROTATION um z-Achse (LoS) ---
-        v_rot = 0.0
-        if pop.include_rotation and pop.v_rot > 0:
-            v_rot = pop.v_rot
-            
-        # Positionswinkel in der x-y-Ebene
-        phi_rot = np.arctan2(y, x)
-                
-        # Tangentiale Rotationsgeschwindigkeit
-        v_rot_x = -v_rot * np.sin(phi_rot)
-        v_rot_y = v_rot * np.cos(phi_rot)
-        v_rot_z = np.zeros_like(v_rot_x)
-            
-        # --- 3. SUMME: Dispersion + Rotation ---
-        vx_sph = v_disp_x + v_rot_x
-        vy_sph = v_disp_y + v_rot_y
-        vz_sph = v_disp_z + v_rot_z
-        
-        # --- 4. Position Angle Rotation ---
+        # --- 4. Rotation in Beobachterrahmen: Kippen um x-Achse mit Inklination i ---
+        #   i = 90°  (edge-on)
+        #   i =  0°  (face-on)
+        sin_i = np.sin(pop.inclination_rad)
+        cos_i = np.cos(pop.inclination_rad)
+
+        x_obs =  x_sph
+        z_obs =  y_sph * sin_i + z_sph * cos_i   # projiziert auf Himmel (Minor-Achse)
+        y_obs =  y_sph * cos_i - z_sph * sin_i   # Sichtlinie (line-of-sight)
+
+        # --- 5. Position-Angle-Rotation in der Himmelsebene ---
         cos_pa = np.cos(pop.pa_rad)
         sin_pa = np.sin(pop.pa_rad)
-            
-        vx = vx_sph * cos_pa - vy_sph * sin_pa
-        vy = vx_sph * sin_pa + vy_sph * cos_pa
-        vz = vz_sph
+        x = x_obs * cos_pa - y_obs * sin_pa
+        y = x_obs * sin_pa + y_obs * cos_pa
+        z = z_obs   # Sichtlinie, unverändert
+
+        # r_sph: sphärischer 3D-Radius (für Kinematik-Profil)
+        r_sph = np.sqrt(x_sph**2 + y_sph**2 + (z_sph / pop.q)**2)  # rückgerechneter sphär. r
+
+        return r_sph, x, y, z, x_sph, y_sph, z_sph_copy 
+
     
-        v_los = vz
+    def sample_velocities_full(self, r, R_proj, x, y, z, x_sph, y_sph, z_sph, pop):
         
-        return v_los, vx, vy, vz
+        sigma_r_local = pop.sigma_r_func(r)
+        sigma_t_local = pop.sigma_t_func(r)
+    
+        # r_hat aus Körperrahmen (zsph ungestaucht → korrekt sphärisch)
+        norm = r + 1e-12
+        r_hat_x = x_sph / norm
+        r_hat_y = y_sph / norm
+        r_hat_z = z_sph / norm
+    
+        # Tangentialvektoren
+        kx, ky, kz = 0.0, 0.0, 1.0
+        t1x = ky * r_hat_z - kz * r_hat_y
+        t1y = kz * r_hat_x - kx * r_hat_z
+        t1z = kx * r_hat_y - ky * r_hat_x
+        t1norm = np.sqrt(t1x**2 + t1y**2 + t1z**2)
+        mask = t1norm < 1e-10
+        t1x[mask], t1y[mask], t1z[mask] = 1.0, 0.0, 0.0
+        t1norm[mask] = 1.0
+        t1x /= t1norm; t1y /= t1norm; t1z /= t1norm
+        t2x = r_hat_y * t1z - r_hat_z * t1y
+        t2y = r_hat_z * t1x - r_hat_x * t1z
+        t2z = r_hat_x * t1y - r_hat_y * t1x
+    
+        # Zufällige Geschwindigkeitskomponenten
+        vr  = np.random.normal(0, sigma_r_local, len(r))
+        vt1 = np.random.normal(0, sigma_t_local, len(r))
+        vt2 = np.random.normal(0, sigma_t_local, len(r))
+    
+        v_disp_x = vr * r_hat_x + vt1 * t1x + vt2 * t2x
+        v_disp_y = vr * r_hat_y + vt1 * t1y + vt2 * t2y
+        v_disp_z = vr * r_hat_z + vt1 * t1z + vt2 * t2z
+    
+        # Rotation (im Körperrahmen)
+        v_rot = 0.0
+        if pop.include_rotation and pop.v_rot != 0:
+            v_rot = pop.v_rot
+            phi_rot = np.arctan2(y_sph, x_sph)
+            v_disp_x += -v_rot * np.sin(phi_rot)
+            v_disp_y +=  v_rot * np.cos(phi_rot)
+    
+        # Inklinationsrotation (identisch zu samplespatialpositions)
+        sin_i = np.sin(pop.inclination_rad)
+        cos_i = np.cos(pop.inclination_rad)
+        vxobs =  v_disp_x
+        vyobs =  v_disp_y * sin_i + v_disp_z * cos_i
+        vzobs = -v_disp_y * cos_i + v_disp_z * sin_i   # Sichtlinie
+    
+        # Position Angle
+        cos_pa = np.cos(pop.pa_rad)
+        sin_pa = np.sin(pop.pa_rad)
+        vx =  vxobs * cos_pa - vyobs * sin_pa
+        vy =  vxobs * sin_pa + vyobs * cos_pa
+        vz =  vzobs
+    
+        vlos = vz
+        return vlos, vx, vy, vz
+
     
     
     def _sample_metallicity(self, R_proj, pop):
@@ -686,9 +695,9 @@ class EmpiricalDFMockGeneratorWithPopulations:
             if verbose:
                 print(f"  ► {pop.name}: {N_pop} Sterne")
             
-            r, x, y, z = self._sample_spatial_positions(N_pop, pop)
+            r, x, y, z, x_sph, y_sph, z_sph = self.sample_spatial_positions(N_pop, pop)
             R_proj = np.sqrt(x**2 + y**2)
-            v_los, vx, vy, vz = self._sample_velocities_full(r, R_proj, x, y, z, pop)
+            v_los, vx, vy, vz = self.sample_velocities_full(r, R_proj, x, y, z, x_sph, y_sph, z_sph, pop)
             fe_h = self._sample_metallicity(R_proj, pop)
             v_los_error = self._add_kinematic_errors(v_los)
             fe_h_error = self._add_metallicity_errors(fe_h)
@@ -819,10 +828,11 @@ if __name__ == "__main__":
     
     #Ursa Minor (Pace 2020)
     props1 = GalaxyProperties(
-        r_p=0.447,           # Half-light radius [kpc]
+        r_p=0.407,           # Half-light radius [kpc]
         sigma_r=8.7,         # Geschwindigkeitsdispersion [km/s]
-        q=0.41,              # Achsenverhältnis
+        q=0.45,              # Achsenverhältnis
         pa_deg=40,
+        inclination_deg=79.2,
         metallicity_mean=-2.13,
         metallicity_sigma=0.35,
         beta=-0.3,           # Anisotropie
@@ -840,8 +850,9 @@ if __name__ == "__main__":
     props1 = GalaxyProperties(
     r_p = 0.308,           
     sigma_r = 6.6,        
-    q = 0.67,             
-    pa_deg = 30,          
+    q = 0.64,             
+    pa_deg = 30,   
+    inclination_deg=70.7,       
     metallicity_mean = -1.72,      
     metallicity_sigma = 0.33,
     beta = 0.1,
@@ -856,11 +867,12 @@ if __name__ == "__main__":
 )
     
     #Fornax
-    props = GalaxyProperties(
+    props1 = GalaxyProperties(
         r_p = 0.838,           
         sigma_r=11.7,       
         q=0.71,            
         pa_deg=45,
+        inclination_deg=72.3,
         metallicity_mean=-1.04,
         metallicity_sigma=0.33,
         beta=0.0,        
@@ -880,6 +892,7 @@ if __name__ == "__main__":
         sigma_r=9.2,        
         q=0.67,            
         pa_deg=-2,
+        inclination_deg=72.6,
         metallicity_mean=-1.68,
         metallicity_sigma=0.46,
         beta=0.4,         
@@ -899,6 +912,7 @@ if __name__ == "__main__":
         sigma_r=7.9,         
         q=0.70,              
         pa_deg=33,
+        inclination_deg=70.9,
         metallicity_mean=-1.94,
         metallicity_sigma=0.47,
         beta=-0.3,         
@@ -913,11 +927,12 @@ if __name__ == "__main__":
     )
     
     #Draco
-    props0 = GalaxyProperties(
+    props = GalaxyProperties(
         r_p=0.214,           
         sigma_r=9.1,         
         q=0.71,              
         pa_deg=87,
+        inclination_deg=63.0,
         metallicity_mean=-1.98,
         metallicity_sigma=0.42,
         beta=-0.4,         
@@ -1077,7 +1092,7 @@ if __name__ == "__main__":
     plt.show()
     
     # === EXPORT ===
-    mock_keck = generator.export_mock_to_keck_format(mock, output_filename="mock_keck_format_Draco.csv")
+    mock_keck = generator.export_mock_to_keck_format(mock, output_filename="mock_keck_format_.csv")
     
     print("\n✅ Alle Plots und Analysen abgeschlossen!")
 
@@ -1093,6 +1108,7 @@ if __name__ == "__main__":
             sigma_r=4.9,
             q=0.25,
             pa_deg=40,
+            inclination_deg=79.2,
             metallicity_mean=-2.05,
             metallicity_sigma=0.26,
             beta=-0.3,
@@ -1109,6 +1125,7 @@ if __name__ == "__main__":
             sigma_r=11.5,
             q=0.67,
             pa_deg=40,
+            inclination_deg=79.2,
             metallicity_mean=-2.29,
             metallicity_sigma=0.36,
             beta=-0.3,
@@ -1118,12 +1135,13 @@ if __name__ == "__main__":
         
     #Carina
         # Metal-rich (jung)
-        pop_mr0 = PopulationProperties(
+        pop_mr1 = PopulationProperties(
             name="Metal-rich",
             r_p=0.287,
             sigma_r=7.6,
             q=0.79,
             pa_deg=30,
+            inclination_deg=70.7,
             metallicity_mean=-1.75,
             metallicity_sigma=0.21,
             beta=-0.3,
@@ -1134,12 +1152,13 @@ if __name__ == "__main__":
             distance_kpc=105.0
             )
         # Metal-poor (alt)
-        pop_mp0 = PopulationProperties(
+        pop_mp1 = PopulationProperties(
             name="Metal-poor",
             r_p=0.425,
             sigma_r=10.4,
             q=0.71,
             pa_deg=30,
+            inclination_deg=70.7,
             metallicity_mean=-2.15,
             metallicity_sigma=0.28,
             beta=-0.3,
@@ -1149,12 +1168,13 @@ if __name__ == "__main__":
         
     #Fornax (Amorisco 2012)
         # Metal-rich (jung)
-        pop_mr = PopulationProperties(
+        pop_mr1 = PopulationProperties(
             name="Metal-rich",
             r_p=0.556,
             sigma_r=10.0,
             q=0.71,
             pa_deg=45,
+            inclination_deg=72.3,
             metallicity_mean=-0.86,
             metallicity_sigma=0.23,
             beta=-0.0,
@@ -1165,12 +1185,13 @@ if __name__ == "__main__":
             distance_kpc=147.0
             )
         # Metal-poor (alt)
-        pop_mp = PopulationProperties(
+        pop_mp1 = PopulationProperties(
             name="Metal-poor",
             r_p=0.860,
             sigma_r=14.4,
             q=0.71,
             pa_deg=45,
+            inclination_deg=72.3,
             metallicity_mean=-1.32,
             metallicity_sigma=0.29,
             beta=-0.0,
@@ -1180,12 +1201,13 @@ if __name__ == "__main__":
         
     #Sculptor Amorisco 2012b , Battaglia 2008
         # Metal-rich (jung)
-        pop_mr0 = PopulationProperties(
+        pop_mr = PopulationProperties(
             name="Metal-rich",
             r_p=0.217,
             sigma_r=5.5,
             q=0.67,
             pa_deg=-2,
+            inclination_deg=72.6,
             metallicity_mean=-1.4,
             metallicity_sigma=0.6,
             beta=0.4,
@@ -1196,12 +1218,13 @@ if __name__ == "__main__":
             distance_kpc=86.0
             )
         # Metal-poor (alt)
-        pop_mp0 = PopulationProperties(
+        pop_mp = PopulationProperties(
             name="Metal-poor",
             r_p=0.341,
             sigma_r=10.6,
             q=0.67,
             pa_deg=-2,
+            inclination_deg=72.6,
             metallicity_mean=-2.0,
             metallicity_sigma=0.6,
             beta=0.4,
@@ -1488,5 +1511,5 @@ if __name__ == "__main__":
         plt.show()
         
         # === EXPORT ===
-        mock_keck = generator.export_mock_to_keck_format(mock_two, output_filename="two_pop_mock_Draco.csv")
+        mock_keck = generator.export_mock_to_keck_format(mock_two, output_filename="two_pop_mock_.csv")
         print("\n Alle Plots und Analysen abgeschlossen!")

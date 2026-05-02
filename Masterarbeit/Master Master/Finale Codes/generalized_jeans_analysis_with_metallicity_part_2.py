@@ -50,40 +50,40 @@ GALAXY_CONFIG = {
         'ra_center_deg': 227.24, #(15 + 9/60 + 7.7/3600) * 15  15h09m07.7s
         'dec_center_deg': 67.22, # 67 + 13/60 + 4/3600,        67°13′04″
         'distance_kpc': 76.0,
-        'plummer_radius_kpc': 0.447,
+        'plummer_radius_kpc': 0.407,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
-        'q': 0.41
+        'q': 0.45
     },
     'ursa_minor_mock': {
         'name': 'Ursa Minor',
         'ra_center_deg': 227.24, #(15 + 9/60 + 7.7/3600) * 15  15h09m07.7s
         'dec_center_deg': 67.22, # 67 + 13/60 + 4/3600,        67°13′04″
         'distance_kpc': 76.0,
-        'plummer_radius_kpc': 0.447,
+        'plummer_radius_kpc': 0.407,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
-        'q': 0.41
+        'q': 0.45
     },
     'ursa_minor_mock_2': {
         'name': 'Ursa Minor',
         'ra_center_deg': 227.24, #(15 + 9/60 + 7.7/3600) * 15  15h09m07.7s
         'dec_center_deg': 67.22, # 67 + 13/60 + 4/3600,        67°13′04″
         'distance_kpc': 76.0,
-        'plummer_radius_kpc': 0.447,
+        'plummer_radius_kpc': 0.407,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
-        'q': 0.41
+        'q': 0.45
     },
     'carina': {
         'name': 'Carina',
         'ra_center_deg': 100.41,
         'dec_center_deg': -50.96,
-        'distance_kpc': 105.0,
+        'distance_kpc': 106.0,
         'plummer_radius_kpc': 0.308,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.67,
+        'q': 0.64,
         'feh_mean': -1.72,             
         'feh_uncertainty': 0.33,        
     },
@@ -91,21 +91,21 @@ GALAXY_CONFIG = {
         'name': 'Carina',
         'ra_center_deg': 100.41,
         'dec_center_deg': -50.96,
-        'distance_kpc': 105.0,
+        'distance_kpc': 106.0,
         'plummer_radius_kpc': 0.308,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.67
+        'q': 0.64
     },
     'carina_mock_2': {
         'name': 'Carina',
         'ra_center_deg': 100.41,
         'dec_center_deg': -50.96,
-        'distance_kpc': 105.0,
+        'distance_kpc': 106.0,
         'plummer_radius_kpc': 0.308,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.67
+        'q': 0.64
     },
     'fornax': {
         'name': 'Fornax',
@@ -927,6 +927,110 @@ def plot_fit_results(data, res=None, r_pl=None, config=None, rho0_fit=None, rs_f
 # ============================================================
 # BATCH ANALYSIS FOR MULTIPLE GALAXIES
 # ============================================================
+def save_per_galaxy_csvs(results_by_method: dict, outputdir: str):
+    """
+    Speichert pro Galaxie eine eigene CSV mit allen Methoden untereinander.
+    
+    results_by_method: dict  { method_label: dfresults (pd.DataFrame) }
+        z.B. {'baseline': df_base, 'weighted': df_weighted, 'populations': df_pop}
+    """
+    # Alle Zeilen aller Methoden zusammenführen mit method-Spalte
+    frames = []
+    for method_label, df in results_by_method.items():
+        df = df.copy()
+        df['method'] = method_label
+        frames.append(df)
+    df_all = pd.concat(frames, ignore_index=True)
+
+    # Pro galaxykey eine eigene CSV
+    for galaxykey in df_all['galaxykey'].unique():
+        df_gal = df_all[df_all['galaxykey'] == galaxykey].copy()
+        galaxy_name = df_gal['galaxy'].iloc[0] if 'galaxy' in df_gal.columns else galaxykey
+
+        rows = []
+        for _, row in df_gal.iterrows():
+            method = row.get('method', 'NA')
+            nstars  = row.get('nstars', 'NA')
+            rpl     = row.get('rpl', 'NA')
+            rho0    = row.get('rho0', float('nan'))
+            rs      = row.get('rs', float('nan'))
+            gamma   = row.get('gamma', float('nan'))
+            beta    = row.get('beta', float('nan'))
+            log10J  = row.get('log10J', float('nan'))
+            NFeH    = row.get('NFeH', 'NA')
+            FeHmedian = row.get('FeHmedian', 'NA')
+            FeHrange  = row.get('FeHrange', 'NA')
+            combmethod = row.get('combinationmethod', 'NA')
+
+            # Populations-Unterzeilen aus populationresults extrahieren
+            pop_results = row.get('populationresults')
+            if isinstance(pop_results, dict) and 'populations' in pop_results:
+                pops = pop_results['populations']
+                for pop_id in sorted(pops):
+                    p = pops[pop_id]
+                    bounds = p.get('boundaries', [float('-inf'), float('inf')])
+                    feh_range = f"{bounds[0]:.3f} - {bounds[1]:.3f}" if bounds else 'NA'
+                    rows.append({
+                        'Method':       f"{method} / Pop {pop_id}",
+                        'FeH_boundary': feh_range,
+                        'Nstars':       p.get('nstars', 'NA'),
+                        'rpl_kpc':      rpl,
+                        'rho0':         p.get('rho0', float('nan')),
+                        'rs_kpc':       p.get('rs', float('nan')),
+                        'gamma':        p.get('gamma', float('nan')),
+                        'beta':         p.get('beta', float('nan')),
+                        'log10J':       float('nan'),
+                        'NFeH':         p.get('nmeasured', 'NA'),
+                        'FeH_median':   p.get('fehmedian', 'NA'),
+                        'FeH_range':    feh_range,
+                        'combination':  combmethod,
+                    })
+                # COMBINED-Zeile
+                rows.append({
+                    'Method':       f"{method} / COMBINED",
+                    'FeH_boundary': 'NA',
+                    'Nstars':       nstars,
+                    'rpl_kpc':      rpl,
+                    'rho0':         rho0,
+                    'rs_kpc':       rs,
+                    'gamma':        gamma,
+                    'beta':         beta,
+                    'log10J':       log10J,
+                    'NFeH':         NFeH,
+                    'FeH_median':   FeHmedian,
+                    'FeH_range':    FeHrange,
+                    'combination':  combmethod,
+                })
+            else:
+                # Einfache Methode (baseline, weighted) – eine Zeile
+                rows.append({
+                    'Method':       method,
+                    'FeH_boundary': 'NA',
+                    'Nstars':       nstars,
+                    'rpl_kpc':      rpl,
+                    'rho0':         rho0,
+                    'rs_kpc':       rs,
+                    'gamma':        gamma,
+                    'beta':         beta,
+                    'log10J':       log10J,
+                    'NFeH':         NFeH,
+                    'FeH_median':   FeHmedian,
+                    'FeH_range':    FeHrange,
+                    'combination':  combmethod,
+                })
+
+        df_out = pd.DataFrame(rows)
+        # Zahlen runden für Lesbarkeit
+        for col in ['rho0', 'rs_kpc', 'gamma', 'beta', 'log10J']:
+            if col in df_out.columns:
+                df_out[col] = pd.to_numeric(df_out[col], errors='coerce').round(4)
+
+        csvpath = f"{outputdir}/{galaxykey}.csv"
+        df_out.to_csv(csvpath, index=False)
+        print(f"  Per-galaxy CSV gespeichert: {csvpath}")
+
+
+
 
 def batch_analyze(galaxy_files_dict, metallicity_method='none', alpha_weight=1.5):
     """
@@ -1134,7 +1238,17 @@ if __name__ == "__main__":
     comparison_file = f"{output_dir}/comparison_all_methods.csv"
     df_comparison.to_csv(comparison_file, index=False)
     print(f"\nVergleichstabelle gespeichert: {comparison_file}")
-        
+     
+    results_by_method = {}
+    if results_baseline is not None:
+        results_by_method['baseline']    = results_baseline
+    if results_weighted is not None:
+        results_by_method['weighted']    = results_weighted
+    if results_populations is not None:
+        results_by_method['populations'] = results_populations
+    save_per_galaxy_csvs(results_by_method, output_dir)
+    
+    
     print("="*70)
     print(" ✓ ANALYSIS COMPLETE")
     print("="*70)

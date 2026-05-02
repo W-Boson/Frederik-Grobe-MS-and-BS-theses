@@ -195,12 +195,9 @@ modelliert, wobei $\nu(r)$ die Plummer-Sternendichte
 Geschwindigkeit und die Faktoren $4\pi r^2$ sowie $v_t$
 die Jacobi-Determinanten der sphärischen Ortskoordinaten
 bzw.\ der azimutalen Geschwindigkeitsintegration sind.
-Für konstante Anisotropie $\beta = \mathrm{const.}$
-gilt dabei
-\begin{equation}
-	\sigma_t^2(r) = (1 - \beta)\cdot 2\,\sigma_r^2(r)\,.
-	\label{eq:sigma_t}
-\end{equation}
+Im Folgenden wird außschließlich von einer konstanten Anisotropie $\beta = \mathrm{const.}$ ausgegangen. In diesem Fall
+gilt
+$$\sigma_t^2(r) = (1 - \beta)\cdot 2\,\sigma_r^2(r)\,.$$
 Das radiale Dispersionsprofil $\sigma_r^2(r)$ folgt ebenfalls der Berechnung nach \ref{eq:sigma_r}. 
 Dabei wird die äußere Integralgrenze auf $R_\mathrm{max} = 25\,r_\star$ gesetzt,
 was in Vorabtests als ausreichend für die Konvergenz des
@@ -266,7 +263,7 @@ die oft über mehrere Größenordnungen streuenden
 Posteriorverteilungen von $\rho_0$ und $r_s$ und
 verbessert die Konvergenzeigenschaften des Optimierers.
 
-Die Priorbereiche für die Parameter sind in Tabelle \ref{tab:my_priors} zusammengefasst.
+Die Priorbereiche für die Parameter sind in Tabelle \ref{tab:priors} zusammengefasst.
 
 \begin{table}[h]
 	\centering
@@ -316,7 +313,7 @@ DE-Ergebnis mit L-BFGS-B lokal verfeinert; das Endresultat ist das Minimum
 beider Läufe.
 
 Die statistische Unsicherheit des Dispersionsschätzers in einem Bin
-mit $N_i$ Sternen wird durch den Standard Error der Standardabweichung
+mit $N_i$ Sternen wird durch die Standardabweichung
 approximiert:
 \begin{equation}
 	\Delta\sigma_i \approx \frac{\sigma_i}{\sqrt{2N_i - 1}}\,,
@@ -360,7 +357,7 @@ $\sigma_p(R_i;\,\rho_0, r_s, \gamma)$ für einen
 festen Parametervektor und alle $N$ Sternpositionen
 identisch ist, wird das Ergebnis in einem
 Parameter-Cache zwischengespeichert, um redundante
-Neuberechnungen während des Feintunings zu vermeiden.
+Neuberechnungen während der genaueren Berechnung zu vermeiden.
 
 Für die Berechnung des J-Faktors nach \ref{eq:jfactor} ein Abschneideradius von $R_\mathrm{max} = 25\,r_\mathrm{pl}$ verwendet. Als Beobachtungswinkel wird 
 $\alpha_\mathrm{max} = 0.5^\circ$ und als angenommene Distanz $d = 50\,\mathrm{kpc}$ angesetzt, was den Werten typischer klassischer dSphs entspricht.
@@ -373,15 +370,11 @@ umgerechnet.
 \label{sec:results_isotrop}
 
 In dieser Arbeit wurden zunächst die selben vier in Tabelle \ref{tab:parametersaetze_cn} aufgeführten Parametersätze analysiert.
+Dafür wird zunächst der isotrope Fall $\beta=0$ behandelt, wodurch sich die Zahl gefitteter Parameter von vier auf drei reduziert und eine Mehrzahl von Entartungen wegfällt.
 
 [Experimente mit Grenzparametern, Notwendigkeit von Grenzen, Priorgrenzen und diversen numerischen Größen, 26km/s / 3km/s Fluchtgeschwindigkeit; Experimente mit Weighting]
 
-Die Ergebnisse von Chang \& Necib zeigen, dass eine
-robuste Einschränkung des inneren Dichteindex $\gamma$ sowie des
-J-Faktors erst ab Stichprobengrößen $N \gtrsim 10\,000$ möglich wird -- eine
-Schwelle, die für alle derzeit bekannten klassischen dSphs weit oberhalb der
-verfügbaren spektroskopischen Datensätze liegt. Die vier Szenarien dieser
-Arbeit können die stochastisch dominierte Unsicherheit
+Die vier Szenarien dieser Arbeit können die stochastisch dominierte Unsicherheit
 bei kleinen $N$ reproduzieren, sowie Hinweise auf systematische Biases auch bei großen $N$ finden.
 Eine Übersicht der reproduzierten DM-Dichten findet sich in \ref{fig:DM_dichte}.
 
@@ -483,7 +476,7 @@ Aus der Darstellung \ref{fig:sigma_los} zeigt sich der geringe Einfluss klassisc
 \label{sec:aniso_jeans}
 
 
-Die anisotrope Analyse erweitert das isotrope Modell durch $\beta$ als freien Parameter.
+Die anisotrope Analyse erweitert das isotrope Modell durch $\beta$ als freien Parameter, wobei die Mock-Daten für diese Analysen weiterhin isotrop ($\beta=0$) bleiben.
 Wie erwartet sorgt der weitere Freiheitsgrad für eine deutliche Verschlechterung der Ergebnisqualität, welche insbesondere bei hohen Samplegrößen deutlich wird (vgl. \ref{fig:DM_dichte_ani}).
 Zudem häufen sich massiv Randstellenergebnisse, wodurch insbesondere bei hohen Skalenfaktoren in Tendenz zu niedrige $\gamma$ Werte ermittelt werden, während bei niedrigem Skalenfaktor konsistent Cusp-förmige Dichteverteilungen ermittelt werden. Die dabei auftretende scheinbare Stabilität einzelner Ergebnisse liegt dabei ebenfalls daran, dass selbe Randstellen gewählt werden. Die Erweiterung des Prior-Bereichs bis in unphysikalische Bereiche hinein ändert an diesem Ergebnis nichts, wodurch ausschließlich schlechtere Ergebnisse erzielt werden. 
 
@@ -525,12 +518,12 @@ Wie von Chang \& Necib besprochen sorgt das Festhalten eines Parameters erneut f
 Durch Hinzunahme eines Gaußschen Priors konnten Randstellen vermieden werden, und es ergaben sich zur isotropen Analyse vergleichbare Ergebnisse. Dieser Schritt stellt jedoch ein klares Vorwissen um die eigentlichen Parameter voraus, oder führt zu einer deutlichen Abweichung hin zur Mitte des gewählten Priorbereichs.\\
 Die besten Ergebnisse lieferten die Ergänzung der Likelihood durch eine räumliche Gewichtung. Jedem Stern $i$ wird dabei ein Gewicht
 $$	w_i = \exp\!\left(-\frac{1}{2}\left(\frac{R_i \cdot s}{r_\mathrm{pl}}\right)^2\right)$$
-zugewiesen, mit $R_i$ dem projizierten Radius, $r_\mathrm{pl}$ dem Plummer-Radius und  $s$ dem Gewichtungsfaktor welcher basierend auf längerer Untersuchung auf $s=2$ gesetzt wurde. Die gewichtete Log-Likelihood ergibt sich damit zu
+zugewiesen, mit $R_i$ dem projizierten Radius, $r_\mathrm{pl}$ dem Plummer-Radius und  $s$ dem Gewichtungsfaktor welcher basierend auf längerer Untersuchung auf $s=3$ gesetzt wurde. Die gewichtete Log-Likelihood ergibt sich damit zu
 \begin{equation}
 	\ln\mathcal{L}_w = \sum_{i=1}^{N} w_i \cdot \ln\mathcal{L}_i \,.
 \end{equation}
 
-Durch diesen Schritt, für den kein Vorwissen über die DM-Verteilung jenseits der messbaren räumlichen Verteilung der Tracer-Population notwendig ist, verringert sich die Zahl an Randstellen-Treffern deutlich und die Konsistenz und Genauigkeit der Voraussagen steigt deutlich, wie in \ref{fig:DM_dichte_aniw} im Vergleich zu \ref{fig:DM_dichte_ani} zu sehen ist.
+Durch diesen Schritt, für den kein Vorwissen über die DM-Verteilung jenseits der messbaren räumlichen Verteilung der Tracer-Population notwendig ist, verringert sich die Zahl an Randstellen-Treffern und die Konsistenz und Genauigkeit der Voraussagen steigt deutlich, wie in \ref{fig:DM_dichte_aniw} im Vergleich zu \ref{fig:DM_dichte_ani} zu sehen ist.
 
 \begin{figure}[h]
 	\centering

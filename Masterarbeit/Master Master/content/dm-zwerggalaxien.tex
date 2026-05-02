@@ -124,12 +124,15 @@ UFDs gelten weiterhin als Galaxien, da sie signifikante Mengen dunkler Materie a
 Wenngleich UFDs ebenfalls geeignete Objekte zur Untersuchung dunkler Materie darstellen, sind sie aufgrund ihrer geringeren Leuchtkraft, Größe und neueren Entdeckung weniger untersucht und für detaillierte Analysen weniger geeignet.
 Die in dieser Arbeit verwendeten Vergleichswerte und Annahmen beziehen sich daher im Folgenden stets auf \textit{klassische} dSphs.\\
 
-Die zur Analyse verwendeten Strukturparameter der dSphs sind der projizierte Halblichtradius $r_{l,1/2}$, der rechnerisch äquivalente Halbmassenradius $r_{m,1/2}$ auch als Plummer-Radius oder Skalenfaktor $r_{pl}$ im Kontext des Plummer-Modells bezeichnet, die Elliptizität $q$, die Oberflächenhelligkeit $I(R)$ und die Geschwindigkeitsdispersion $\sigma(r)\,.$
+Die zur Analyse verwendeten Strukturparameter der dSphs sind der Halbmassenradius $r_{m,1/2}$  der rechnerisch äquivalente projizierte Halblichtradius $r_{l,1/2}$, auch als Plummer-Radius oder Skalenfaktor $r_{pl}$ im Kontext des Plummer-Modells bezeichnet, die Elliptizität $q$, die Oberflächenhelligkeit $I(R)$ und die Geschwindigkeitsdispersion $\sigma(r)\,.$
 
-Der projizierte Halblichtradius bezeichnet den Abstand zum Zentrum der Galaxie, aus dessen zweidimensionaler Umkreis die Hälfte der Helligkeit entstammt. Im Folgenden wird stets davon ausgegangen, dass Helligkeit in den behandelten Kontexten proportional zur anwesenden baryonischen Masse ist.\\
-Der Halbmassenradius bezeichnet den Radius, in dessen Sphäre die Hälfte der baryonischen Masse liegt. Unter der Annahme einer sphärischen Verteilung der baryonischen Masse ist der geometrische Zusammenhang beider Größen
-$$\frac{r_{m,1/2}}{r_{l,1/2}} = \left(1/{0.5^{2/3}} - 1\right)^{-0.5} \approx 0.7664\,.$$
-
+Der Halbmassenradius bezeichnet den Radius, in dessen Sphäre die Hälfte der baryonischen Masse liegt.\\
+Der projizierte Halblichtradius bezeichnet den Abstand zum Zentrum der Galaxie, aus dessen zweidimensionaler Umkreis die Hälfte der Helligkeit entstammt. Im Folgenden wird stets davon ausgegangen, dass Helligkeit in den behandelten Kontexten proportional zur anwesenden baryonischen Masse ist.
+Unter der Annahme einer sphärischen Verteilung der baryonischen Masse ist der geometrische Zusammenhang beider Größen
+\begin{equation}
+	\frac{r_{m,1/2}}{r_{l,1/2}} = \left(2^{2/3} - 1\right)^{-0.5} \approx 0.7664\,.
+	\label{eq:r_m}
+\end{equation}
 Basierend auf photometrischen Untersuchungen wird das baryonische Radialprofil von dSphs am besten durch ein Sérsic-Profil beschrieben
 $$I(R) = \frac{L \, b_n^{2n}}{2\pi \, n \, \Gamma(2n) \, r_{pl}^2}
 \exp\left\{-b_n\left[\left(\frac{R}{r_{pl}}\right)^{1/n} - 1\right]\right\}$$
@@ -145,23 +148,40 @@ In dieser Arbeit wird wie in den meisten Publikationen ein Plummer-Profil als N�
 	I(R) = \frac{L}{\pi r_{pl}^2}\left(1 + \frac{R^2}{r_{pl}^2}\right)^{-2}
 	\label{eq:pl_light}
 \end{equation}
-Reale Zwerggalaxien weisen messbare Elliptizitäten auf, die das sphärische Plummer-Profil
-grundsätzlich nicht beschreibt. Diese elliptische Geometrie lässt sich durch einen elliptischen Äquivalenzradius $r_q$ beschreiben
+
+%-------------
+[...]
+Reale Zwerggalaxien weisen messbare Elliptizitäten auf, die das sphärische Plummer-Profil grundsätzlich nicht beschreibt. Diese elliptische Geometrie der dreidimensionalen Sterndichteverteilung lässt sich durch einen ellipsoidalen Radius
 \begin{equation}
-	(r_q)^2 = x^2 + \frac{y^2}{q^2}, \qquad q \equiv \frac{b}{a} = 1 - \epsilon,
+	m^2 = r'^2 + \frac{z^2}{q^2}, \qquad q \equiv \frac{b}{a} = 1 - \epsilon,
 	\label{eq:elliptical_radius}
 \end{equation}
-wobei $a$ und $b$ die große und kleine Halbachse des
-projizierten Isophoten-Ellipsoiden bezeichnen und
-$\epsilon \in [0,\,1)$ die Elliptizität ist \cite{hayashi_diversity_2020}.
-Das projizierte elliptische Lichtprofil lautet dann
+beschreiben, wobei $r' = \sqrt{x^2+y^2}$ der Abstand von der Symmetrieachse, $z$ die Koordinate entlang der kurzen Achse, $a$ und $b$ die große und kleine Halbachse des dreidimensionalen Ellipsoids und $\epsilon \in [0,1)$ die Elliptizität ist.
+
+Da das Gravitationspotential der Dunklen Materie als sphärisch angenommen wird, hängt die radiale Geschwindigkeitsdispersion $\sigma_r^2$ nur vom sphärischen Radius $r = \sqrt{r'^2 + z^2}$ ab. Die Jeans-Gleichung wird daher über alle Richtungen bei festem $r$ winkelgemittelt, was auf eine effektive sphärisch äquivalente Sterndichte führt:
 \begin{equation}
-	I(r_q) = \frac{L}{\pi\, q\, r_{pl}^2}
-	\left(1 + \frac{m^2}{r_{pl}^2}\right)^{-2},
-	\label{eq:plummer_elliptical}
+	\nu_{\rm eff}(r) = \frac{1}{2}\int_{-1}^{1} \nu_{\rm Pl}!\left(m(r,u)\right) du,
+	\qquad m(r,u) = r\sqrt{1 + u^2!\left(\tfrac{1}{q^2}-1\right)},
+	\label{eq:nu_eff_def}
 \end{equation}
-wobei der Faktor $q^{-1}$ die Normierung auf die Gesamtluminosität
-$L$ sicherstellt. Im sphärischen Grenzfall $q = 1$ ($\epsilon = 0$)
+wobei $u = \cos\theta$. Für das Plummer-Profil $\nu_{\rm Pl}(m) = \tfrac{3}{4\pi r_{\rm pl}^3}(1 + m^2/r_{\rm pl}^2)^{-5/2}$ lässt sich dieses Integral analytisch auswerten:
+\begin{equation}
+	\nu_{\rm eff}(r) = \frac{1}{4\pi,r_{\rm pl}^3}\cdot\frac{3A + 2B}{A^2,C^{3/2}},
+	\label{eq:nu_eff_analytic}
+\end{equation}
+mit den Abkürzungen $A = 1 + r^2/r_{\rm pl}^2$, $B = (r^2/r_{\rm pl}^2)(q^{-2}-1)$ und $C = 1 + r^2/(q^2 r_{\rm pl}^2)$. Im Grenzfall $q=1$ gilt $B=0$, $C=A$, und Gl.~\eqref{eq:nu_eff_analytic} reduziert sich exakt auf das Standard-Plummer-Profil.
+
+Die zugehörige projizierte Oberflächendichte ergibt sich durch Abel-Projektion von $\nu_{\rm eff}$. Da die Normierung von $\nu_{\rm eff}$ gegenüber dem sphärischen Profil exakt den Faktor $\kappa(q) = q$ trägt, gilt näherungsweise
+\begin{equation}
+	\Sigma_{\rm eff}(R) \approx q \cdot \Sigma_{\rm Pl}(R)
+	= \frac{q}{\pi,r_{\rm pl}^2}\left(1 + \frac{R^2}{r_{\rm pl}^2}\right)^{-2},
+	\label{eq:sigma_eff}
+\end{equation}
+wobei der Faktor $q$ die reduzierte Gesamtnormierung durch die abgeplattete Sterndichteverteilung widerspiegelt. Im Grenzfall $q=1$ reduziert sich Gl.~\eqref{eq:sigma_eff} auf das Standard-Plummer-Lichtprofil.
+
+%---------
+
+Im sphärischen Grenzfall $q = 1$ ($\epsilon = 0$)
 reduziert sich Gl.~\eqref{eq:plummer_elliptical} auf das
 Standard-Plummer-Profil Gl.~\eqref{eq:pl_light}.\\
 

@@ -20,28 +20,28 @@
 \contentsline {subsection}{\numberline {6.4}Ergebnisse der anisotropen Jeans-Analyse}{26}{subsection.6.4}%
 \contentsline {section}{\numberline {7}Untersuchte Modellierungsalternativen}{29}{section.7}%
 \contentsline {section}{\numberline {8}Jeans-Analyse der sechs klassischen Zwerggalaxien}{31}{section.8}%
-\contentsline {section}{\numberline {9}Erzeugung synthetischer Galaxiedaten}{40}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Empirischer Mock-Generator}{41}{subsection.9.1}%
-\contentsline {subsection}{\numberline {9.2}Analytische Verteilungsfunktions-Modelle}{43}{subsection.9.2}%
-\contentsline {section}{\numberline {10}Inklusion von Metallizitäts-Verteilungen}{52}{section.10}%
-\contentsline {section}{\numberline {11}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{57}{section.11}%
-\contentsline {paragraph}{\nonumberline Versagen bei Originaldaten: Ursa Minor und Draco.}{63}{paragraph*.99}%
-\contentsline {paragraph}{\nonumberline Erfolg bei Originaldaten: Fornax, Sculptor, Carina, Sextans.}{63}{paragraph*.101}%
-\contentsline {paragraph}{\nonumberline Weighted dv auf Mock~2.}{65}{paragraph*.105}%
-\contentsline {paragraph}{\nonumberline Populations-Methode auf Mock~2.}{65}{paragraph*.107}%
-\contentsline {paragraph}{\nonumberline Charakteristische Eigenschaft: kein Abrutschen zur unteren Grenze.}{66}{paragraph*.112}%
-\contentsline {paragraph}{\nonumberline $\mitbeta $-Instabilität.}{67}{paragraph*.114}%
-\contentsline {paragraph}{\nonumberline Ursa Minor.}{67}{paragraph*.116}%
-\contentsline {paragraph}{\nonumberline Draco.}{67}{paragraph*.118}%
-\contentsline {paragraph}{\nonumberline Fornax und Carina: systematisches Versagen bei Core-Profilen.}{68}{paragraph*.120}%
-\contentsline {paragraph}{\nonumberline Sculptor und Sextans.}{68}{paragraph*.122}%
-\contentsline {paragraph}{\nonumberline Konzeptionelle Stellung.}{68}{paragraph*.125}%
-\contentsline {paragraph}{\nonumberline Systematische Eigenschaften.}{69}{paragraph*.127}%
-\contentsline {paragraph}{\nonumberline Ursa Minor.}{69}{paragraph*.129}%
-\contentsline {paragraph}{\nonumberline Draco.}{69}{paragraph*.131}%
-\contentsline {paragraph}{\nonumberline Fornax.}{69}{paragraph*.133}%
-\contentsline {paragraph}{\nonumberline Sculptor und Carina.}{69}{paragraph*.135}%
-\contentsline {paragraph}{\nonumberline Sextans.}{70}{paragraph*.137}%
-\contentsline {section}{\numberline {12}Diskussion}{73}{section.12}%
-\contentsline {section}{\nonumberline Literatur}{75}{section*.147}%
+\contentsline {section}{\numberline {9}Erzeugung synthetischer Galaxiedaten}{44}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Empirischer Mock-Generator}{45}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Analytische Verteilungsfunktions-Modelle}{47}{subsection.9.2}%
+\contentsline {section}{\numberline {10}Inklusion von Metallizitäts-Verteilungen}{55}{section.10}%
+\contentsline {section}{\numberline {11}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{61}{section.11}%
+\contentsline {paragraph}{\nonumberline Versagen bei Originaldaten: Ursa Minor und Draco.}{67}{paragraph*.105}%
+\contentsline {paragraph}{\nonumberline Erfolg bei Originaldaten: Fornax, Sculptor, Carina, Sextans.}{67}{paragraph*.107}%
+\contentsline {paragraph}{\nonumberline Weighted dv auf Mock~2.}{68}{paragraph*.111}%
+\contentsline {paragraph}{\nonumberline Populations-Methode auf Mock~2.}{69}{paragraph*.113}%
+\contentsline {paragraph}{\nonumberline Charakteristische Eigenschaft: kein Abrutschen zur unteren Grenze.}{70}{paragraph*.118}%
+\contentsline {paragraph}{\nonumberline $\mitbeta $-Instabilität.}{71}{paragraph*.120}%
+\contentsline {paragraph}{\nonumberline Ursa Minor.}{71}{paragraph*.122}%
+\contentsline {paragraph}{\nonumberline Draco.}{71}{paragraph*.124}%
+\contentsline {paragraph}{\nonumberline Fornax und Carina: systematisches Versagen bei Core-Profilen.}{71}{paragraph*.126}%
+\contentsline {paragraph}{\nonumberline Sculptor und Sextans.}{72}{paragraph*.128}%
+\contentsline {paragraph}{\nonumberline Konzeptionelle Stellung.}{72}{paragraph*.131}%
+\contentsline {paragraph}{\nonumberline Systematische Eigenschaften.}{72}{paragraph*.133}%
+\contentsline {paragraph}{\nonumberline Ursa Minor.}{73}{paragraph*.135}%
+\contentsline {paragraph}{\nonumberline Draco.}{73}{paragraph*.137}%
+\contentsline {paragraph}{\nonumberline Fornax.}{73}{paragraph*.139}%
+\contentsline {paragraph}{\nonumberline Sculptor und Carina.}{73}{paragraph*.141}%
+\contentsline {paragraph}{\nonumberline Sextans.}{73}{paragraph*.143}%
+\contentsline {section}{\numberline {12}Diskussion}{77}{section.12}%
+\contentsline {section}{\nonumberline Literatur}{79}{section*.153}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

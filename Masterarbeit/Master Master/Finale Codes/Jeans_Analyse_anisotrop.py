@@ -171,6 +171,14 @@ def plummer_density(r, r_pl):
     return (3 / (4 * np.pi * r_pl**3)) * (1 + (r / r_pl)**2)**(-2.5)
 
 @njit(fastmath=True, inline='always')
+def eff_plummer_density(r, rpl, q):
+    rrl2 = (r / rpl)**2
+    A = 1.0 + rrl2
+    B = rrl2 * (1.0/q**2 - 1.0)
+    C = 1.0 + rrl2 / q**2   # = A + B
+    return (3.0*A + 2.0*B) / (4.0 * np.pi * rpl**3 * A**2 * C**1.5)
+
+@njit(fastmath=True, inline='always')
 def plummer_surface_density(r, r_pl):
     """
     Equation 22
@@ -241,8 +249,10 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, beta_param, q=1, a=32):
         r_arr = np.linspace(r_i + 1e-5, R_max, N_points)
         #r_arr = np.logspace(np.log10(r_i + epsilon), np.log10(R_max),N_points)
         M_arr = mass_gnfw_vectorized(r_arr, rho_0, r_s, gamma)
-        r_arel = np.sqrt((q + 1) / (2*q)) * r_arr
-        nu_arr = plummer_density(r_arel, r_pl)
+        if q==1:
+            nu_arr = plummer_density(r_arr, r_pl)
+        else:
+            nu_arr = eff_plummer_density(r_arr, r_pl, q)
         g_rarr = r_arr**(2*beta_param)
         
         integrand = nu_arr * M_arr * g_rarr / r_arr**2
@@ -260,8 +270,7 @@ def sigma_los_scalar_fast(r, rho_0, r_s, gamma, r_pl, beta_param, q=1, a=32):
     # Integration: ∫ ν σ_r² [1 - β R²/r²] r/√(r²-R²) dr
     integrand_los = nusigma_r2 * beta_weights * r3d_valid / np.sqrt(delta_valid)
     num = np.trapezoid(integrand_los, r3d_valid)
-    r_el = np.sqrt((q + 1) / (2*q)) * r
-    denom = plummer_surface_density(r_el, r_pl)
+    denom = q * plummer_surface_density(r, r_pl)
     
     return np.sqrt(2.0 * num / denom)
 
@@ -292,7 +301,7 @@ def logL_weighted_numba(v_los, sigmas, delta_v, weights):
     return ll
 
 @njit(fastmath=True, parallel=True)
-def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight=False, weight_scale=2):
+def logL_single_star_numba(r_proj, v_los, r_pl, sigmas, delta_v=None, use_weight=False, weight_scale=3):
     ll = 0.0
     for i in prange(r_proj.size):
         s2 = sigmas[i]**2
@@ -785,7 +794,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
         # True-Werte setzen
         rho0_true, rs_true, gamma_true, r_pl_true = rho_0_glob ,r_p_glob ,gamma_glob , r_p_glob
         
-        sigmas_true = sigma_los_vectorized(r_proj, rho0_true, rs_true, gamma_true, r_pl_true, beta_glob)
+        sigmas_true = sigma_los_vectorized(r_proj, rho0_true, rs_true, gamma_true, r_pl_true, beta_glob, q=1)
         n_stars = len(r_proj)
         delta_v = np.full(n_stars, 2.0)
         ll_true = logL_single_star_numba(r_proj, v_los, r_pl, sigmas_true, delta_v)
@@ -838,7 +847,7 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
             gamma_fit = to_physical_space(res.x)[2]
             beta_fit = to_physical_space(res.x)[3]
             # Modell-Dispersion mit Fit-Parametern
-            sigmas_fit_vec = sigma_los_vectorized(r_proj, rho0_fit, rs_fit, gamma_fit, r_pl, beta_fit)
+            sigmas_fit_vec = sigma_los_vectorized(r_proj, rho0_fit, rs_fit, gamma_fit, r_pl, beta_fit, q=1)
             n_stars = len(r_proj)
             delta_v = np.full(n_stars, 2.0)
             ll_fit = logL_single_star_numba(r_proj, v_los, r_pl, sigmas_fit_vec, delta_v)
@@ -853,8 +862,8 @@ def fit_mock_sample(sample_size, v, num_samples=10, r_pl=r_p_glob):
                 nbins = max(int(np.sqrt(len(r_proj))/2), 5)  # Auto Bin-Anzahl
                 r_obs, sigma_obs, sigma_intr, sigma_err, count = calculate_sigma_los_radial(r_proj, v_los, vlos_err=2.0, nbins=nbins)
                 r_smooth = np.logspace(np.log10(r_pl*0.01), np.log10(r_pl*15), 200)
-                sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl, beta_fit, a=32)
-                sigma_true_smooth = sigma_los_vectorized(r_smooth, rho0_true, rs_true, gamma_true, r_pl, beta_fixed, a=32)
+                sigma_fit_smooth = sigma_los_vectorized(r_smooth, rho0_fit, rs_fit, gamma_fit, r_pl, beta_fit, q=1, a=32)
+                sigma_true_smooth = sigma_los_vectorized(r_smooth, rho0_true, rs_true, gamma_true, r_pl, beta_fixed, q=1, a=32)
     
                 fig, ax = plt.subplots(figsize=(10, 7))
                 ax.plot(r_smooth, sigma_true_smooth, 'b--', linewidth=2.5, label=f'True: ρ₀={rho0_true:.2e}, r_s={rs_true:.2f}, γ={gamma_true:.2f}', alpha=0.6)
