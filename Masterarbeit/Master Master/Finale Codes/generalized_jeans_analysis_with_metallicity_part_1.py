@@ -51,7 +51,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.407,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
-        'q': 0.45
+        'q': 0.41
     },
     'ursa_minor_mock': {
         'name': 'Ursa Minor',
@@ -61,7 +61,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.407,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
-        'q': 0.45
+        'q': 0.41
     },
     'ursa_minor_mock_2': {
         'name': 'Ursa Minor',
@@ -71,7 +71,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.407,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,  # J-factor integration angle [deg]
-        'q': 0.45
+        'q': 0.41
     },
     'carina': {
         'name': 'Carina',
@@ -81,7 +81,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.308,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.64,
+        'q': 0.55,
         'feh_mean': -1.72,             
         'feh_uncertainty': 0.33,        
     },
@@ -93,7 +93,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.308,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.64
+        'q': 0.55
     },
     'carina_mock_2': {
         'name': 'Carina',
@@ -103,7 +103,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.308,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.64
+        'q': 0.55
     },
     'fornax': {
         'name': 'Fornax',
@@ -113,7 +113,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.838,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.8,
-        'q': 0.71,
+        'q': 0.64,
         'feh_mean': -1.04,
         'feh_uncertainty': 0.33
     },
@@ -125,7 +125,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.838,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.8,
-        'q': 0.71
+        'q': 0.64
     },
     'fornax_mock_2': {
         'name': 'Fornax',
@@ -135,7 +135,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.838,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.8,
-        'q': 0.71
+        'q': 0.64
     },
     'sculptor': {
         'name': 'Sculptor',
@@ -145,7 +145,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.280,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.67,
+        'q': 0.60,
         'feh_mean': -1.68,
         'feh_uncertainty': 0.46
     },
@@ -157,7 +157,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.280,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.67
+        'q': 0.60
     },
     'sculptor_mock_2': {
         'name': 'Sculptor',
@@ -167,7 +167,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.280,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.67
+        'q': 0.60
     },
     'sextans': {
         'name': 'Sextans',
@@ -177,7 +177,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.413,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.70,
+        'q': 0.62,
         'feh_mean': -1.94,
         'feh_uncertainty': 0.47
     },
@@ -189,7 +189,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.413,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.70
+        'q': 0.62
     },
     'draco': {
         'name': 'Draco',
@@ -199,7 +199,7 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.214,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.71
+        'q': 0.55
     },
     'draco_mock': {
         'name': 'Draco',
@@ -209,9 +209,10 @@ GALAXY_CONFIG = {
         'plummer_radius_kpc': 0.214,
         'bounds': [(1e5, 1e10), (0.1, 10.0), (-0.1, 2.9), (-0.5, 0.9)],
         'alpha_max': 0.5,
-        'q': 0.71
+        'q': 0.55
     }
 }
+
 
 
 
@@ -877,10 +878,10 @@ def save_per_galaxy_csvs(results_by_method: dict, outputdir: str):
             gamma   = row.get('gamma', float('nan'))
             beta    = row.get('beta', float('nan'))
             log10_J  = row.get('log10_J', float('nan'))
-            N_FeH    = row.get('NFeH', 'NA')
-            FeH_median = row.get('FeHmedian', 'NA')
-            FeH_range  = row.get('FeHrange', 'NA')
-            comb_method = row.get('combinationmethod', 'NA')
+            N_FeH    = row.get('N_FeH', 'NA')
+            FeH_median = row.get('FeH_median', 'NA')
+            FeH_range  = row.get('FeH_range', 'NA')
+            comb_method = row.get('combination_method', 'NA')
 
             # Populations-Unterzeilen aus populationresults extrahieren
             pop_results = row.get('populationresults')
@@ -945,7 +946,7 @@ def save_per_galaxy_csvs(results_by_method: dict, outputdir: str):
             if col in df_out.columns:
                 df_out[col] = pd.to_numeric(df_out[col], errors='coerce').round(4)
 
-        csvpath = f"{output_dir}/{galaxy_key}.csv"
+        csvpath = f"{output_dir}/{galaxy_key}_2.csv"
         df_out.to_csv(csvpath, index=False)
         print(f"  Per-galaxy CSV gespeichert: {csvpath}")
 

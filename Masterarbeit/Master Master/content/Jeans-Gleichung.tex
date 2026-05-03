@@ -44,22 +44,11 @@ Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in 
 mit $v_i$ der gemessenen LoS-Geschwindigkeit des jeweiligen Sterns, $\bar{v}$ der durchschnittlichen LoS-Geschwindigkeit und $\Delta v_i^2$ dem erwarteten Geschwindigkeits-Messfehler.
 Die verbliebenen Freiheitsgrade in der sphärischen Jeans-Analyse sind die drei Dichte-Parameter $\rho_0,\,\gamma,$ und $r_s$, sowie die Anisotropie $\beta$.\\
 
-Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt \cite{walker_universal_2009,strigari_dynamical_2017,hayashi_diversity_2020}. Modellierungen einer nicht-sphärischen DM-Verteilung sind, wenngleich weniger erforscht, ebenfalls möglich, und ermöglichen in Theorie eine Verbesserung der Anisotropie-Entartungen des Systems \cite{hayashi_diversity_2020}. 
-Auch unter Annahme einer sphärischen DM-Dichte läuft die Elliptizität durch das Lichtprofil $\nu(r)$ in die Berechnung der projizierten Geschwindigkeitsdispersion \ref{eq:sigma_p} ein, welche dadurch zu einer zweidimensionalen Funktion $\sigma_p(x, y)$ entlang der Haupt- und Nebenachse des Lichtprofils wird.
-In der unbinned Likelihood tritt daher $\sigma_{\mathrm{los}}(x_i, y_i)$ an die Stelle des eindimensional projizierten $\sigma_p(R_i)$,
-\begin{equation*}
-	\mathcal{L} = \prod_{i=1}^{N}
-	\frac{1}{\sqrt{2\pi\!\left(\sigma_{\mathrm{los}}^2(x_i,y_i)
-			+ \delta v_i^2\right)}}
-	\exp\!\left(-\frac{(v_i - \bar{v})^2}
-	{2\!\left(\sigma_{\mathrm{los}}^2(x_i,y_i)
-		+ \delta v_i^2\right)}\right).
-	\label{eq:likelihood_axisym}
-\end{equation*}
-Da die Dispersion nun entlang beider Achsen modelliert wird, enthält
-sie mehr Forminformation als ein rein radiales Dispersionsprofil,
-was die $\gamma$-$\beta_$-Entartung gegenüber der sphärischen Analyse
-abschwächt\cite{hayashi_diversity_2020}.\\
+Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt \cite{walker_universal_2009,strigari_dynamical_2017,hayashi_diversity_2020}. Modellierungen einer nicht-sphärischen DM-Verteilung sind, wenngleich weniger erforscht, ebenfalls möglich, und ermöglichen in Theorie eine Verbesserung der Anisotropie-Entartungen des Systems \cite{hayashi_diversity_2020}. Da die Dispersion durch die Verformung Achsen-abhängig wird, enthält sie mehr Forminformation als ein rein radiales Dispersionsprofil,
+was die $\gamma$-$\beta$-Entartung gegenüber der sphärischen Analyse
+abschwächt\cite{hayashi_diversity_2020}. Die zentrale Herausforderung der Umsetzung einer ellipsoiden Analyse ist die Bestimmung der eigentlichen Elliptizität über den Inklinationswinkel. Da die gestauchten Scheiben der betrachteten dSphs nicht in unserer Sichtlinie liegen, sondern um einen Inklinationswinkel $\phi$ zu uns geneigt, sehen Beobachtungen ein Achsenverhältnis von 
+$$q_{\text{proj}}=\sqrt{q^2\sin\phi+\cos\phi}\,.$$
+Die Bestimmung des eigentlichen Achsenverhältnis kann daher nur über eine zylindrische Jeans-Analyse mit zusätzlichem freien Parameter bestimmt werden, wie in \cite{hayashi_diversity_2020} oder über eine Analyse der allerdings meist zu geringen Eigenrotation.
 
 
 Liegen mehrere unabhängige Datensätze vor, die einen gemeinsamen

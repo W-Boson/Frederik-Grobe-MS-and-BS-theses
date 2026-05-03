@@ -195,7 +195,7 @@ modelliert, wobei $\nu(r)$ die Plummer-Sternendichte
 Geschwindigkeit und die Faktoren $4\pi r^2$ sowie $v_t$
 die Jacobi-Determinanten der sphärischen Ortskoordinaten
 bzw.\ der azimutalen Geschwindigkeitsintegration sind.
-Im Folgenden wird außschließlich von einer konstanten Anisotropie $\beta = \mathrm{const.}$ ausgegangen. In diesem Fall
+Im Folgenden wird ausschließlich von einer konstanten Anisotropie $\beta = \mathrm{const.}$ ausgegangen. In diesem Fall
 gilt
 $$\sigma_t^2(r) = (1 - \beta)\cdot 2\,\sigma_r^2(r)\,.$$
 Das radiale Dispersionsprofil $\sigma_r^2(r)$ folgt ebenfalls der Berechnung nach \ref{eq:sigma_r}. 
@@ -263,7 +263,10 @@ die oft über mehrere Größenordnungen streuenden
 Posteriorverteilungen von $\rho_0$ und $r_s$ und
 verbessert die Konvergenzeigenschaften des Optimierers.
 
-Die Priorbereiche für die Parameter sind in Tabelle \ref{tab:priors} zusammengefasst.
+Die Priorbereiche für die Parameter sind in Tabelle \ref{tab:priors} zusammengefasst. Grundsätzlich sind Werte von $\gamma\eqgtr 3$ und $\gamma<0$ unphysikalisch, das sie zu nicht konvergenten Massen, oder Zentren mit abnehmender Dichte führen würden, was nicht ohne Elemente wie relevante Rotation möglich wäre. Da sich in Versuchen gezeigt hat, dass eine untere Grenze von 0 für $\gamma$ zu einer Häufung von Randstellen-Ergebnissen führte, wurde wie von \cite{chang_dark_2021} eine Grenze im leicht negativen Bereich gewählt. 
+Ebenso unphysikalisch sind Werte von $\beta>1\,.$ Zudem waren keine Literaturwerte für $\beta$ außerhalb des Bereichs $[-0.2,\;0.5]$ zu finden \cite{abdo_observations_2010, ackermann_constraining_2011, hayashi_diversity_2020, walker_universal_2009}. Fluchtgeschwindigkeiten für die behandelten Parameterbereiche liegen zwischen 5 und 30 km/s.
+
+In den Umfangreichen Untersuchungen geeigneter Prior- und Mockerstellungs-Grenzen wurde festgestellt, dass vermutlich insbesondere aufgrund der steigenden numerischen Unsicherheit weitere Grenzen nicht zu weiter gestreuten Ergebnissen, aber zu inkonsistenteren Ergebnissen führten, weswegen engere Grenzbereiche als in \cite{chang_dark_2021} gewählt wurden, die allerdings in Durchläufen nicht zu übermäßigen Randstellen-Treffern oder einem eingeschränkten Ergebnisrahmen führten.\\
 
 \begin{table}[h]
 	\centering
@@ -282,8 +285,8 @@ Die Priorbereiche für die Parameter sind in Tabelle \ref{tab:priors} zusammenge
 		Skalenradius        & $r_s$     & kpc & $[0.1,\;10]$    \\
 		Innere Steigung      & $\gamma$  & -- & $[-0.1,\;2.9]$    \\
 		Anisotropie         & $\beta$ & -- & $[-0.5,\;0.9]$   \\
-		Geschwindigkeit & $\bar{v}$ & km/s & $[-40,\;40]$\\
-		Radius & $R$ & kpc & $[0,\;10\cdot r_{pl}$\\
+		Geschwindigkeit & $v$ & km/s & $[-40,\;40]$\\
+		Radius & $R$ & kpc & $[0,\;10\cdot r_{pl}]$\\
 		\hline\hline
 	\end{tabular}
 \end{table}
@@ -366,13 +369,13 @@ $$	C = \left(\frac{M_\odot}{\mathrm{GeV}/c^2}\right)^2 \cdot \left(\frac{\mathrm
 in die astrophysikalisch gebräuchliche Einheit $\mathrm{GeV^2\,cm^{-5}}$ 
 umgerechnet.
 
+Es wurden wie für die Wahl der Priorgrenzen umfangreiche Untersuchungen zur Wahl der numerischen Parameter sowohl zur Berechnung der Likelihood als auch der Minimierung durchgeführt, wobei insbesondere der deutliche Rückgang des Einflusses einer kleinschrittigen Minimierung und der feineren Betrachtung zentrumsferner Datenpunkte bei hohen Samplegrößen deutlich wurde. Allgemein führte die Verringerung numerischer Fehlergrößen zu signifikant besseren Ergebnissen bei kleinen Samples und kaum merklichen Verbesserungen bei großen Samples über alle Jeans-Analysen hinweg. Die schlussendlich gewählten Optimierungen wurden basierend auf den gewonnenen Erkenntnissen der relevantesten numerischen Größen so gewählt, dass Berechnungszeiten unter 24 Stunden blieben.
+
 \subsection{Ergebnisse der isotropen Jeans-Analyse}
 \label{sec:results_isotrop}
 
 In dieser Arbeit wurden zunächst die selben vier in Tabelle \ref{tab:parametersaetze_cn} aufgeführten Parametersätze analysiert.
-Dafür wird zunächst der isotrope Fall $\beta=0$ behandelt, wodurch sich die Zahl gefitteter Parameter von vier auf drei reduziert und eine Mehrzahl von Entartungen wegfällt.
-
-[Experimente mit Grenzparametern, Notwendigkeit von Grenzen, Priorgrenzen und diversen numerischen Größen, 26km/s / 3km/s Fluchtgeschwindigkeit; Experimente mit Weighting]
+Dafür wird zunächst der isotrope Fall $\beta=0$ behandelt, wodurch sich die Zahl freier Parameter von vier auf drei reduziert und eine Mehrzahl von Entartungen wegfällt.
 
 Die vier Szenarien dieser Arbeit können die stochastisch dominierte Unsicherheit
 bei kleinen $N$ reproduzieren, sowie Hinweise auf systematische Biases auch bei großen $N$ finden.
@@ -469,7 +472,9 @@ Durch die Summenstruktur des Logarithmus der Likelihood führen derartige multip
 
 Aus der Darstellung \ref{fig:sigma_los} zeigt sich der geringe Einfluss klassischer Geschwindigkeits-Messfehler auf die Jeansanalyse, sowie die Aussagekraft der numerischen Berechnung über die Geschwindigkeitsverteilung der betrachteten Messdaten.
 
-[Probleme bei niedrigen Radien->Einschätzung für Zentrum]
+Es wurde für die isotrope Jeans-Analyse eine Reihe von Likelihood-Gewichtungen getestet. Sowohl räumliche Gewichtungen für zentrale und Rand-Regionen, als auch Gewichtungen median-naher Geschwindigkeiten führten zu keiner relevanten Verbesserung oder Verschlechterung der Ergebnisse bei allen Sample-Größen.
+
+Es wurde jedoch deutlich, dass eine breite logarithmische räumliche Verteilung der Datenpunkte bei kleinen Samplegrößen von besonderer Bedeutung sind, wodurch insbesondere Ergebnisse des Parametersets IV, deren Häufung in einem besonders schmalen räumlichen Band liegt, eine deutlich höhere Instabilität aufwiesen.
 
 
 \subsection{Ergebnisse der anisotropen Jeans-Analyse}
@@ -478,7 +483,7 @@ Aus der Darstellung \ref{fig:sigma_los} zeigt sich der geringe Einfluss klassisc
 
 Die anisotrope Analyse erweitert das isotrope Modell durch $\beta$ als freien Parameter, wobei die Mock-Daten für diese Analysen weiterhin isotrop ($\beta=0$) bleiben.
 Wie erwartet sorgt der weitere Freiheitsgrad für eine deutliche Verschlechterung der Ergebnisqualität, welche insbesondere bei hohen Samplegrößen deutlich wird (vgl. \ref{fig:DM_dichte_ani}).
-Zudem häufen sich massiv Randstellenergebnisse, wodurch insbesondere bei hohen Skalenfaktoren in Tendenz zu niedrige $\gamma$ Werte ermittelt werden, während bei niedrigem Skalenfaktor konsistent Cusp-förmige Dichteverteilungen ermittelt werden. Die dabei auftretende scheinbare Stabilität einzelner Ergebnisse liegt dabei ebenfalls daran, dass selbe Randstellen gewählt werden. Die Erweiterung des Prior-Bereichs bis in unphysikalische Bereiche hinein ändert an diesem Ergebnis nichts, wodurch ausschließlich schlechtere Ergebnisse erzielt werden. 
+Zudem häufen sich massiv Randstellenergebnisse, wodurch insbesondere bei hohen Skalenfaktoren in Tendenz zu niedrige $\gamma$ Werte ermittelt werden, während bei niedrigem Skalenfaktor konsistent Cusp-förmige Dichteverteilungen ermittelt werden. Die dabei auftretende scheinbare Stabilität einzelner Ergebnisse liegt dabei ebenfalls daran, dass spezifische Randstellen gehäuft erreicht werden. Die Erweiterung des Prior-Bereichs bis in unphysikalische Bereiche hinein ändert an diesem Ergebnis nichts und führte ausschließlich zu instabileren Ergebnissen. 
 
 \begin{figure}[h]
 	\centering
@@ -517,8 +522,8 @@ Zudem häufen sich massiv Randstellenergebnisse, wodurch insbesondere bei hohen 
 Wie von Chang \& Necib besprochen sorgt das Festhalten eines Parameters erneut für vergleichbare Ergebnisse mit der isotropen Analyse. Als Alternative dazu wurde die Möglichkeit anderer Verbesserungen durch Abänderung numerischer Größen und Ergänzungen zur Analyse geprüft, um Ergebnisse von Haften an Randstellen abzuhalten. Während alternative Modellierungen und Verfeinerung der numerischen Schritte keine besseren Ergebnisse lieferten, führten zwei Methoden zu deutlich verbesserten Ergebnissen:\\
 Durch Hinzunahme eines Gaußschen Priors konnten Randstellen vermieden werden, und es ergaben sich zur isotropen Analyse vergleichbare Ergebnisse. Dieser Schritt stellt jedoch ein klares Vorwissen um die eigentlichen Parameter voraus, oder führt zu einer deutlichen Abweichung hin zur Mitte des gewählten Priorbereichs.\\
 Die besten Ergebnisse lieferten die Ergänzung der Likelihood durch eine räumliche Gewichtung. Jedem Stern $i$ wird dabei ein Gewicht
-$$	w_i = \exp\!\left(-\frac{1}{2}\left(\frac{R_i \cdot s}{r_\mathrm{pl}}\right)^2\right)$$
-zugewiesen, mit $R_i$ dem projizierten Radius, $r_\mathrm{pl}$ dem Plummer-Radius und  $s$ dem Gewichtungsfaktor welcher basierend auf längerer Untersuchung auf $s=3$ gesetzt wurde. Die gewichtete Log-Likelihood ergibt sich damit zu
+$$	w_i = \exp\!\left(-\frac{1}{2}\left(\frac{r_i \cdot s}{r_\mathrm{pl}}\right)^2\right)$$
+zugewiesen, mit $r_i$ dem projizierten Radius, $r_\mathrm{pl}$ dem Plummer-Radius und  $s$ dem Gewichtungsfaktor, welcher basierend auf längerer Untersuchung auf $s=3$ gesetzt wurde. Die gewichtete Log-Likelihood ergibt sich damit zu
 \begin{equation}
 	\ln\mathcal{L}_w = \sum_{i=1}^{N} w_i \cdot \ln\mathcal{L}_i \,.
 \end{equation}

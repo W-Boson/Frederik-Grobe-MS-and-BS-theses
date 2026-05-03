@@ -19,6 +19,861 @@
 
 \refsection{0}
   \datalist[entry]{nty/global//global/global/global}
+    \entry{abdo_observations_2010}{article}{}{}
+      \name{author}{162}{}{%
+        {{hash=12d3c25aac6efc924165675e6322edac}{%
+           family={Abdo},
+           familyi={A\bibinitperiod},
+           given={A.\bibnamedelimi A.},
+           giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=682d80d4153127d79ca8c4c06bde6d1d}{%
+           family={Ackermann},
+           familyi={A\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=b86b174de6de20ba3c08329803c7f0f8}{%
+           family={Ajello},
+           familyi={A\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a143f9d08ea297ef815d8f058f8053ec}{%
+           family={Atwood},
+           familyi={A\bibinitperiod},
+           given={W.\bibnamedelimi B.},
+           giveni={W\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=fad9d677c50c988325895d1a6bff8a5c}{%
+           family={Baldini},
+           familyi={B\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=5533334f9069b7477fed1b823185e9a7}{%
+           family={Ballet},
+           familyi={B\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d172d29a607306dfe485657cebb66551}{%
+           family={Barbiellini},
+           familyi={B\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=26d88d291624c0b68aa97e639a59348b}{%
+           family={Bastieri},
+           familyi={B\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=1973b8b9947bff3c717c3749094bcc8d}{%
+           family={Bechtol},
+           familyi={B\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=207b0094c4e771c429494a2ad65334f1}{%
+           family={Bellazzini},
+           familyi={B\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a17fc97fbd4237934aa6f083a42dc2d9}{%
+           family={Berenji},
+           familyi={B\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=68ab361b93cb280f8c78bcc48d19418a}{%
+           family={Bloom},
+           familyi={B\bibinitperiod},
+           given={E.\bibnamedelimi D.},
+           giveni={E\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=2ae829b02f474c8f081896487f167f32}{%
+           family={Bonamente},
+           familyi={B\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=16b39cc5a78c5f9b132f1ead4f940d6f}{%
+           family={Borgland},
+           familyi={B\bibinitperiod},
+           given={A.\bibnamedelimi W.},
+           giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=b350f3fa49c4522ed1be6c579f34fb1f}{%
+           family={Bregeon},
+           familyi={B\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=9d3d6719d709ce2c79875755b7cc74a7}{%
+           family={Brez},
+           familyi={B\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=5cff58ee0b8b62d74144e51b0307eea7}{%
+           family={Brigida},
+           familyi={B\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9832b33d82b41a6a65a560c147b156ce}{%
+           family={Bruel},
+           familyi={B\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=bf7c625a002c21f5626301bd42be076d}{%
+           family={Burnett},
+           familyi={B\bibinitperiod},
+           given={T.\bibnamedelimi H.},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=152f7406ccb6e30d0e823f282d5ea987}{%
+           family={Buson},
+           familyi={B\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=f993125b456fcbfb47980f354328c4fc}{%
+           family={Caliandro},
+           familyi={C\bibinitperiod},
+           given={G.\bibnamedelimi A.},
+           giveni={G\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=393c69a4423919a17431c8a7fbe397c3}{%
+           family={Cameron},
+           familyi={C\bibinitperiod},
+           given={R.\bibnamedelimi A.},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=ea6199cc225596fe491dc02b776fb804}{%
+           family={Caraveo},
+           familyi={C\bibinitperiod},
+           given={P.\bibnamedelimi A.},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=b0b291657f4d1309b70103269a8b3cd2}{%
+           family={Casandjian},
+           familyi={C\bibinitperiod},
+           given={J.\bibnamedelimi M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=c70058af882641b84ebcff31a4eedf4e}{%
+           family={Cecchi},
+           familyi={C\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=44190c76a465f1ba3543d5b6bac230e8}{%
+           family={Chekhtman},
+           familyi={C\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=209d2c89228d34bb75d0817e570182ea}{%
+           family={Cheung},
+           familyi={C\bibinitperiod},
+           given={C.\bibnamedelimi C.},
+           giveni={C\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+        {{hash=e0c3cca67b88e536844c0eeddeaf6384}{%
+           family={Chiang},
+           familyi={C\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a8f7e5db802b08d37dbe4eab5de4a272}{%
+           family={Ciprini},
+           familyi={C\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3d4df21372187552ff553e4932575d2d}{%
+           family={Claus},
+           familyi={C\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=b899cb49bbb67506d3050ff2eb07137c}{%
+           family={Cohen-Tanugi},
+           familyi={C\bibinithyphendelim T\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=8db3b89611bc95c04a6121c776fd1445}{%
+           family={Conrad},
+           familyi={C\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0872a970171187184fb366c3bd5849c7}{%
+           family={De\bibnamedelima Angelis},
+           familyi={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=73f5b2f5515db1312d188ebff61022b0}{%
+           family={De\bibnamedelima Palma},
+           familyi={D\bibinitperiod\bibinitdelim P\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=8113e62c1686ec32d738555d424b1ee3}{%
+           family={Digel},
+           familyi={D\bibinitperiod},
+           given={S.\bibnamedelimi W.},
+           giveni={S\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=282af643f95f97e06866a9f128d56f14}{%
+           family={Do\bibnamedelima Couto\bibnamedelimb E\bibnamedelima Silva},
+           familyi={D\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim E\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=5d7ce95cc8b67980fe65d6fc5e896e54}{%
+           family={Drell},
+           familyi={D\bibinitperiod},
+           given={P.\bibnamedelimi S.},
+           giveni={P\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=5e6f6b31e33852020a70e944261ed60a}{%
+           family={Drlica-Wagner},
+           familyi={D\bibinithyphendelim W\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=9e1615248ed098207959799b9cd8db30}{%
+           family={Dubois},
+           familyi={D\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=374bd254fbe4808134773196e2ef386c}{%
+           family={Dumora},
+           familyi={D\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7fe59e2d8ffb6e0e68d6639ac1e4edd4}{%
+           family={Farnier},
+           familyi={F\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=bb96c319546b3a1f542e3f0a8ad522c8}{%
+           family={Favuzzi},
+           familyi={F\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=4a529c3ad4ff0aa9ac872da7f9f3d30f}{%
+           family={Fegan},
+           familyi={F\bibinitperiod},
+           given={S.\bibnamedelimi J.},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=842c738377277f10df2786055bf9ec00}{%
+           family={Focke},
+           familyi={F\bibinitperiod},
+           given={W.\bibnamedelimi B.},
+           giveni={W\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=afa380e59e04f3bd3e56b16d5efc9100}{%
+           family={Fortin},
+           familyi={F\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=c5d3907a199366799122f4072e5e0cc3}{%
+           family={Frailis},
+           familyi={F\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=c0aad98fcbf9bd17714d878757b89af5}{%
+           family={Fukazawa},
+           familyi={F\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=a31916d9665d22abbdd4ae031d2122a8}{%
+           family={Fusco},
+           familyi={F\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=dc6cd682c5b794153a6e43b9f78e7bd3}{%
+           family={Gargano},
+           familyi={G\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=6c674ff80b2d72d665d0af918b3d729b}{%
+           family={Gehrels},
+           familyi={G\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=3a3e96464748bc7caab62d3301abc5f1}{%
+           family={Germani},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=23a6692251b832f60c3c7a623b1028f5}{%
+           family={Giebels},
+           familyi={G\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=5cb7f70915c2a3fd9674810b837c3d99}{%
+           family={Giglietto},
+           familyi={G\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=028371a6aaad0383e06f2bfc6315d96b}{%
+           family={Giordano},
+           familyi={G\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=a1209874530539072ae6e11a4644fdf3}{%
+           family={Glanzman},
+           familyi={G\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=38d6488f668b2bf20910702160d6f30c}{%
+           family={Godfrey},
+           familyi={G\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=839663d6aae05cb6b9ec04dbea1f5871}{%
+           family={Grenier},
+           familyi={G\bibinitperiod},
+           given={I.\bibnamedelimi A.},
+           giveni={I\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=a02612aab112e8045a1f7a2bb77e761f}{%
+           family={Grove},
+           familyi={G\bibinitperiod},
+           given={J.\bibnamedelimi E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=ed05765c311c547f13d3e578b90ec174}{%
+           family={Guillemot},
+           familyi={G\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=aacdd8ae6430de008cdeb7f8690b28de}{%
+           family={Guiriec},
+           familyi={G\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c8f5b8c66307acfad27e2568f3ba689f}{%
+           family={Gustafsson},
+           familyi={G\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=1318924040e869aa4fb32abc136f92a5}{%
+           family={Harding},
+           familyi={H\bibinitperiod},
+           given={A.\bibnamedelimi K.},
+           giveni={A\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=bf04045090ab24395591ba692bf5d346}{%
+           family={Hays},
+           familyi={H\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=bd8d7e031df1c278f7371e948cecdfa8}{%
+           family={Horan},
+           familyi={H\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=18235c9276f7b1f26e35b0579b6f47af}{%
+           family={Hughes},
+           familyi={H\bibinitperiod},
+           given={R.\bibnamedelimi E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=20dbf23e85036b45a12130895e02d804}{%
+           family={Jackson},
+           familyi={J\bibinitperiod},
+           given={M.\bibnamedelimi S.},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=424fa35dd33e9beb5393af82747cf7de}{%
+           family={Jeltema},
+           familyi={J\bibinitperiod},
+           given={T.\bibnamedelimi E.},
+           giveni={T\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=26cc4daa368d395ea9d0e5812ca7d1f1}{%
+           family={Jóhannesson},
+           familyi={J\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=d4b972a5f6e0fc0c9a8d7168a0102ac3}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={A.\bibnamedelimi S.},
+           giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=eccc0e7c4a08e87a0a53c534680a9cee}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={R.\bibnamedelimi P.},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=511f2d9cd96b53fb05ed4d8481ff8255}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={W.\bibnamedelimi N.},
+           giveni={W\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=5ef9bec9e8ebd1ee4b56767492be40db}{%
+           family={Kamae},
+           familyi={K\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=45c2437965d1b7c77c83aaeb62795e64}{%
+           family={Katagiri},
+           familyi={K\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=5f1b2b0c949ad33a3e2a9944c79189a4}{%
+           family={Kataoka},
+           familyi={K\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=637308d23a746ce38e46a262ceaff380}{%
+           family={Kerr},
+           familyi={K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3c525fbf89288277185850aa456ea8e1}{%
+           family={Knödlseder},
+           familyi={K\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=50b34ef9a6a142fb33b8bc3780563118}{%
+           family={Kuss},
+           familyi={K\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fe6dbb0cd36e1779552b6cd01e957aba}{%
+           family={Lande},
+           familyi={L\bibinitperiod},
+           given={J.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1778e0352f4fca9d826117302f2ac3ee}{%
+           family={Latronico},
+           familyi={L\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=a7e02ca5cfe505c84427960afd08d77d}{%
+           family={Lemoine-Goumard},
+           familyi={L\bibinithyphendelim G\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=00660ad33003f07c76e90246610b9f72}{%
+           family={Longo},
+           familyi={L\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=18cbd2b583400dcbaceb4cb5714dd0c3}{%
+           family={Loparco},
+           familyi={L\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=8ada42b0c8665df6a16b4ab77069fd0b}{%
+           family={Lott},
+           familyi={L\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod}}}%
+        {{hash=7c232e2a2a3faacc33ba47d1318342b3}{%
+           family={Lovellette},
+           familyi={L\bibinitperiod},
+           given={M.\bibnamedelimi N.},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=3e486ea609aca95020ef0e697bffa339}{%
+           family={Lubrano},
+           familyi={L\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=d54dd7aebf456ab96be7f9f113de3a2c}{%
+           family={Madejski},
+           familyi={M\bibinitperiod},
+           given={G.\bibnamedelimi M.},
+           giveni={G\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=46e6d1d177eac1a0849743dc86a36f6b}{%
+           family={Makeev},
+           familyi={M\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a9e128980bbaf8850178d73eec6de1f4}{%
+           family={Mazziotta},
+           familyi={M\bibinitperiod},
+           given={M.\bibnamedelimi N.},
+           giveni={M\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=f762e140ddae9b174370508093597668}{%
+           family={{McEnery}},
+           familyi={M\bibinitperiod},
+           given={J.\bibnamedelimi E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=0c2e376dcfa72e005bc5e6d249e859ac}{%
+           family={Meurer},
+           familyi={M\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=0aa6d3ff2b47502777129c97613fe69f}{%
+           family={Michelson},
+           familyi={M\bibinitperiod},
+           given={P.\bibnamedelimi F.},
+           giveni={P\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=d0f112e4a318ad29e1d83e6193ebffe5}{%
+           family={Mitthumsiri},
+           familyi={M\bibinitperiod},
+           given={W.},
+           giveni={W\bibinitperiod}}}%
+        {{hash=6ce376bd034be5053131189e76e69a26}{%
+           family={Mizuno},
+           familyi={M\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=477c0e3d3f179e0440c41cad3dcdcb73}{%
+           family={Moiseev},
+           familyi={M\bibinitperiod},
+           given={A.\bibnamedelimi A.},
+           giveni={A\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=5da21a581c9b01751f81f0d4061e0fbb}{%
+           family={Monte},
+           familyi={M\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=9672e0abd74d1a4f74e3de40b8e5ce9f}{%
+           family={Monzani},
+           familyi={M\bibinitperiod},
+           given={M.\bibnamedelimi E.},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=f0c030a7bfcb4ec4df4810b03e0b9f81}{%
+           family={Moretti},
+           familyi={M\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=de760f2d2492d9a9b70b2810e4f7bcfa}{%
+           family={Morselli},
+           familyi={M\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=f02b7e884525141c6f909b996386f7bb}{%
+           family={Moskalenko},
+           familyi={M\bibinitperiod},
+           given={I.\bibnamedelimi V.},
+           giveni={I\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+        {{hash=8d56d8a4511b7f5a96921d68dab3a56b}{%
+           family={Murgia},
+           familyi={M\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=586288d0ca4dfb88ee4983f2ce26ae83}{%
+           family={Nolan},
+           familyi={N\bibinitperiod},
+           given={P.\bibnamedelimi L.},
+           giveni={P\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=be63388dd7153f22848acf3d70e91f0f}{%
+           family={Norris},
+           familyi={N\bibinitperiod},
+           given={J.\bibnamedelimi P.},
+           giveni={J\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=21f1fead2927480eeaa6e7c2a554758a}{%
+           family={Nuss},
+           familyi={N\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=a2cb9f27b73533661e96c7f2c5789c92}{%
+           family={Ohsugi},
+           familyi={O\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=d90f4483132da349dd3991d860de8da4}{%
+           family={Omodei},
+           familyi={O\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=070ba7d682dd26d77c37bcb87b1711b8}{%
+           family={Orlando},
+           familyi={O\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+        {{hash=fc23ad159abaea629dcc31ca965acc26}{%
+           family={Ormes},
+           familyi={O\bibinitperiod},
+           given={J.\bibnamedelimi F.},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=da338749d0bc6f4dfe15e7158f0feaa8}{%
+           family={Paneque},
+           familyi={P\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=71246fc699fe82b2a738a473817da94c}{%
+           family={Panetta},
+           familyi={P\bibinitperiod},
+           given={J.\bibnamedelimi H.},
+           giveni={J\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=d5e0f2e13fd8e7e7d1dc32f778e651e4}{%
+           family={Parent},
+           familyi={P\bibinitperiod},
+           given={D.},
+           giveni={D\bibinitperiod}}}%
+        {{hash=1bc722224d41c4012b36eb9db67c1fef}{%
+           family={Pelassa},
+           familyi={P\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+        {{hash=39d982883469afab8b6a0241d8c39453}{%
+           family={Pepe},
+           familyi={P\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=60636df20883e0f5c11cc53b34f71ac3}{%
+           family={Pesce-Rollins},
+           familyi={P\bibinithyphendelim R\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a5fb1bf0163c3fcc245dbb4164528d52}{%
+           family={Piron},
+           familyi={P\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=5c92e9048a04706334dc133fb95123fa}{%
+           family={Porter},
+           familyi={P\bibinitperiod},
+           given={T.\bibnamedelimi A.},
+           giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=84ba62f8aa310c459d1f1cff2f7f6c76}{%
+           family={Profumo},
+           familyi={P\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1598b501404a50a8d9ee37996332b7bd}{%
+           family={Rainò},
+           familyi={R\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=b290320c73df9cd994c057f09c702629}{%
+           family={Rando},
+           familyi={R\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a97ac213353bbfe8f28d37c0f4b4e2d2}{%
+           family={Razzano},
+           familyi={R\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=fec204e34669b5adf6179b70ff033d76}{%
+           family={Reimer},
+           familyi={R\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=0ae396a3a4fbdfb23a1700e510df9748}{%
+           family={Reimer},
+           familyi={R\bibinitperiod},
+           given={O.},
+           giveni={O\bibinitperiod}}}%
+        {{hash=c3fa07f24470abc04a29964718941074}{%
+           family={Reposeur},
+           familyi={R\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=122d4c7290c84cfed522df04676af15b}{%
+           family={Ritz},
+           familyi={R\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=757e20288b7dfddc5cfa5c5ba9463b7a}{%
+           family={Rodriguez},
+           familyi={R\bibinitperiod},
+           given={A.\bibnamedelimi Y.},
+           giveni={A\bibinitperiod\bibinitdelim Y\bibinitperiod}}}%
+        {{hash=c2c353344f0538430e45cabfc257a5e7}{%
+           family={Roth},
+           familyi={R\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=05641778cc2e412f8d4d32bda0803ad2}{%
+           family={Sadrozinski},
+           familyi={S\bibinitperiod},
+           given={H.\bibnamedelimi F.-W.},
+           giveni={H\bibinitperiod\bibinitdelim F\bibinithyphendelim W\bibinitperiod}}}%
+        {{hash=0f59c48b0d61dbdd01b15342f0e914c0}{%
+           family={Sander},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=3d42e9f201a604ea8f1786945476ba70}{%
+           family={Parkinson},
+           familyi={P\bibinitperiod},
+           given={P.\bibnamedelimi M.\bibnamedelimi Saz},
+           giveni={P\bibinitperiod\bibinitdelim M\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=040b983b469446f0b0c19b1dad84bfdd}{%
+           family={Scargle},
+           familyi={S\bibinitperiod},
+           given={J.\bibnamedelimi D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=7e6ea3e3ce72619f39c81f7a126eae27}{%
+           family={Schalk},
+           familyi={S\bibinitperiod},
+           given={T.\bibnamedelimi L.},
+           giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=22d55093a4b9e1e45ead2c7867105da9}{%
+           family={Sellerholm},
+           familyi={S\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d391371c2a235a709060afeee3efd4a0}{%
+           family={Sgrò},
+           familyi={S\bibinitperiod},
+           given={C.},
+           giveni={C\bibinitperiod}}}%
+        {{hash=d501bc1a74a0938760ae4bbe6d063d41}{%
+           family={Siskind},
+           familyi={S\bibinitperiod},
+           given={E.\bibnamedelimi J.},
+           giveni={E\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=9cb7dda294423859194849b7983d1642}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={D.\bibnamedelimi A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=21c406907647239d1cd6a13e00d390c9}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={P.\bibnamedelimi D.},
+           giveni={P\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=2b75a2cd024110bdabef871104f65786}{%
+           family={Spandre},
+           familyi={S\bibinitperiod},
+           given={G.},
+           giveni={G\bibinitperiod}}}%
+        {{hash=7208c7873b2860300f82826a77007a5c}{%
+           family={Spinelli},
+           familyi={S\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=43f0ed382f1fddce2940af0f1c98e421}{%
+           family={Strickman},
+           familyi={S\bibinitperiod},
+           given={M.\bibnamedelimi S.},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=ad950ce234630f9bd4971f318b8c63df}{%
+           family={Suson},
+           familyi={S\bibinitperiod},
+           given={D.\bibnamedelimi J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=43558cba708926505c83c780b4f0786a}{%
+           family={Takahashi},
+           familyi={T\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=132b7538c98165f9376c9de0f2f3094d}{%
+           family={Takahashi},
+           familyi={T\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=4e902ea439118ac341fde5b9e0333860}{%
+           family={Tanaka},
+           familyi={T\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=c3783b38a9f18dea7cdf73be5d6ad68f}{%
+           family={Thayer},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi B.},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=4fd56bb19d14a295c8ef21968d50797c}{%
+           family={Thayer},
+           familyi={T\bibinitperiod},
+           given={J.\bibnamedelimi G.},
+           giveni={J\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=7cae2571e3456abc0462868ba5fab133}{%
+           family={Thompson},
+           familyi={T\bibinitperiod},
+           given={D.\bibnamedelimi J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=a15e02658bc054a9a95627d4b6149921}{%
+           family={Tibaldo},
+           familyi={T\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+        {{hash=fc9c5dcc97653748324673ab7f560987}{%
+           family={Torres},
+           familyi={T\bibinitperiod},
+           given={D.\bibnamedelimi F.},
+           giveni={D\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=faab433081015e23bb484fe8c2856852}{%
+           family={Tramacere},
+           familyi={T\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=450d5914ec5ded5b757423225844dc7a}{%
+           family={Uchiyama},
+           familyi={U\bibinitperiod},
+           given={Y.},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=aa6ee09faeb4b422908d33f189ca4b0c}{%
+           family={Usher},
+           familyi={U\bibinitperiod},
+           given={T.\bibnamedelimi L.},
+           giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=1d81c96980f232dcc469ee6cf4a70826}{%
+           family={Vasileiou},
+           familyi={V\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+        {{hash=e4641781ed329c026f95a7e25bcc3e8a}{%
+           family={Vilchez},
+           familyi={V\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=d7831935f8152c2c03aa6076d45f7a19}{%
+           family={Vitale},
+           familyi={V\bibinitperiod},
+           given={V.},
+           giveni={V\bibinitperiod}}}%
+        {{hash=03119f09cca4bf5cb3f51b40d8cbab84}{%
+           family={Waite},
+           familyi={W\bibinitperiod},
+           given={A.\bibnamedelimi P.},
+           giveni={A\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=f94399510b1be6d7fab7d889d00b68d8}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={P.},
+           giveni={P\bibinitperiod}}}%
+        {{hash=8eca9946632770fe829b28e66f11bb89}{%
+           family={Winer},
+           familyi={W\bibinitperiod},
+           given={B.\bibnamedelimi L.},
+           giveni={B\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=eb9c92a0fcea527394c65b63ef60aa79}{%
+           family={Wood},
+           familyi={W\bibinitperiod},
+           given={K.\bibnamedelimi S.},
+           giveni={K\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=0b9042cd98e11a224ede41841dd69543}{%
+           family={Ylinen},
+           familyi={Y\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=65651cc170f400c2b7bfd976ff183255}{%
+           family={Ziegler},
+           familyi={Z\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=da70a275246c2092ba91b8c55fd76d1c}{%
+           family={Bullock},
+           familyi={B\bibinitperiod},
+           given={James\bibnamedelima S.},
+           giveni={J\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=3996c40d276c446d488846169f01643a}{%
+           family={Kaplinghat},
+           familyi={K\bibinitperiod},
+           given={Manoj},
+           giveni={M\bibinitperiod}}}%
+        {{hash=95fed2fe5a7fbaf736c94f3d90d7f673}{%
+           family={Martinez},
+           familyi={M\bibinitperiod},
+           given={Gregory\bibnamedelima D.},
+           giveni={G\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \strng{namehash}{de10c857338a8e21e76f7707fcbfe566}
+      \strng{fullhash}{df3a794e78de74acd3d4d2c8afe1e48a}
+      \strng{fullhashraw}{df3a794e78de74acd3d4d2c8afe1e48a}
+      \strng{bibnamehash}{de10c857338a8e21e76f7707fcbfe566}
+      \strng{authorbibnamehash}{de10c857338a8e21e76f7707fcbfe566}
+      \strng{authornamehash}{de10c857338a8e21e76f7707fcbfe566}
+      \strng{authorfullhash}{df3a794e78de74acd3d4d2c8afe1e48a}
+      \strng{authorfullhashraw}{df3a794e78de74acd3d4d2c8afe1e48a}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{20}
+      \field{issn}{0004-637X, 1538-4357}
+      \field{journaltitle}{The Astrophysical Journal}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{number}{1}
+      \field{shortjournal}{{ApJ}}
+      \field{title}{{OBSERVATIONS} {OF} {MILKY} {WAY} {DWARF} {SPHEROIDAL} {GALAXIES} {WITH} {THE} \textit{{FERMI}} -{LARGE} {AREA} {TELESCOPE} {DETECTOR} {AND} {CONSTRAINTS} {ON} {DARK} {MATTER} {MODELS}}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{712}
+      \field{year}{2010}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{147\bibrangedash 158}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1088/0004-637X/712/1/147
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\3HH8SC92\\Abdo et al. - 2010 - OBSERVATIONS OF MILKY WAY DWARF SPHEROIDAL GALAXIES WITH THE FERMI -LARGE AREA TELESCOPE DETE.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://iopscience.iop.org/article/10.1088/0004-637X/712/1/147
+      \endverb
+      \verb{url}
+      \verb https://iopscience.iop.org/article/10.1088/0004-637X/712/1/147
+      \endverb
+    \endentry
     \entry{ackermann_constraining_2011}{article}{}{}
       \name{author}{153}{}{%
         {{hash=682d80d4153127d79ca8c4c06bde6d1d}{%
@@ -2050,6 +2905,81 @@
       \verb https://academic.oup.com/mnras/article/327/2/L21/1042208
       \endverb
     \endentry
+    \entry{martinez-garcia_internal_2021}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=6b2b70b7e9f6e6a11b8482fe391a7e03}{%
+           family={Martínez-García},
+           familyi={M\bibinithyphendelim G\bibinitperiod},
+           given={Alberto\bibnamedelima Manuel},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=762dd90160d0380e434f60feb186b372}{%
+           family={Pino},
+           familyi={P\bibinitperiod},
+           given={Andrés\bibnamedelima del},
+           giveni={A\bibinitperiod\bibinitdelim d\bibinitperiod}}}%
+        {{hash=a220549f7d4ca9f2f1a8691d0e1ddbad}{%
+           family={Aparicio},
+           familyi={A\bibinitperiod},
+           given={Antonio},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d45fe89ee23c8859f3ca9ed64e58e599}{%
+           family={Marel},
+           familyi={M\bibinitperiod},
+           given={Roeland\bibnamedelimb P.\bibnamedelimi van\bibnamedelima der},
+           giveni={R\bibinitperiod\bibinitdelim P\bibinitperiod\bibinitdelim v\bibinitperiod\bibinitdelim d\bibinitperiod}}}%
+        {{hash=15ae8c4bac1a4b25b3d99783278b05d9}{%
+           family={Watkins},
+           familyi={W\bibinitperiod},
+           given={Laura\bibnamedelima L.},
+           giveni={L\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{da227ae33e3f702188b74c167f488a83}
+      \strng{fullhash}{48ebfe87e2feee449b99d0ea208f844e}
+      \strng{fullhashraw}{48ebfe87e2feee449b99d0ea208f844e}
+      \strng{bibnamehash}{da227ae33e3f702188b74c167f488a83}
+      \strng{authorbibnamehash}{da227ae33e3f702188b74c167f488a83}
+      \strng{authornamehash}{da227ae33e3f702188b74c167f488a83}
+      \strng{authorfullhash}{48ebfe87e2feee449b99d0ea208f844e}
+      \strng{authorfullhashraw}{48ebfe87e2feee449b99d0ea208f844e}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{abstract}{We present an analysis of the kinematics of 14 satellites of the Milky Way ({MW}). We use proper motions ({PMs}) from the \$Gaia\$ Early Data Release 3 ({EDR}3) and line-of-sight velocities (\$v\_\{{\textbackslash}mathrm\{los\}\}\$) available in the literature to derive the systemic 3D motion of these systems. For six of them, namely the Carina, Draco, Fornax, Sculptor, Sextans, and Ursa Minor dwarf spheroidal galaxies ({dSph}), we study the internal kinematics projecting the stellar {PMs} into radial, \$V\_R\$ (expansion/contraction), and tangential, \$V\_T\$ (rotation), velocity components with respect to the centre of mass. We find significant rotation in the Carina (\${|}V\_T{|} = 9.6 {\textbackslash}pm 4.5 {\textbackslash} \{{\textbackslash}rm\{km {\textbackslash} s{\textasciicircum}\{-1\}\}\}{\textbackslash}{>}\$), Fornax (\${|}V\_T{|} = 2.8 {\textbackslash}pm 1.3 {\textbackslash} \{{\textbackslash}rm\{km {\textbackslash} s{\textasciicircum}\{-1\}\}\}{\textbackslash}{>}\$), and Sculptor (\${|}V\_T{|} = 3.0 {\textbackslash}pm 1.0 {\textbackslash} \{{\textbackslash}rm\{km {\textbackslash} s{\textasciicircum}\{-1\}\}\}{\textbackslash}{>}\$) {dSphs}. Besides the Sagittarius {dSph}, these are the first measurements of internal rotation in the plane of the sky in the {MW}'s classical {dSphs}. All galaxies except Carina show \${|}V\_T{|} / σ\_v {<} 1\$. We find that slower rotators tend to show, on average, larger sky-projected ellipticity (as expected for a sample with random viewing angles) and are located at smaller Galactocentric distances (as expected for tidal stirring scenarios in which rotation is transformed into random motions as satellites sink into the parent halo). However, these trends are small and not statistically significant, indicating that rotation has not played a dominant role in shaping the 3D structure of these galaxies. Either tidal stirring had a weak impact on the evolution of these systems or it perturbed them with similar efficiency regardless of their current Galactocentric distance.}
+      \field{day}{6}
+      \field{eprinttype}{arxiv}
+      \field{issn}{0035-8711, 1365-2966}
+      \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
+      \field{langid}{english}
+      \field{month}{7}
+      \field{number}{4}
+      \field{title}{Internal rotation of Milky Way dwarf spheroidal satellites with \$Gaia\$ Early Data Release 3}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{505}
+      \field{year}{2021}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{5884\bibrangedash 5895}
+      \range{pages}{12}
+      \verb{doi}
+      \verb 10.1093/mnras/stab1568
+      \endverb
+      \verb{eprint}
+      \verb 2104.00662 [astro-ph]
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\SKSSPFUE\\Martínez-García et al. - 2021 - Internal rotation of Milky Way dwarf spheroidal satellites with \$Gaia\$ Early Data Release 3.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb http://arxiv.org/abs/2104.00662
+      \endverb
+      \verb{url}
+      \verb http://arxiv.org/abs/2104.00662
+      \endverb
+      \keyw{Astrophysics - Astrophysics of Galaxies}
+    \endentry
     \entry{merritt_spherical_1985}{article}{}{}
       \name{author}{1}{}{%
         {{hash=41811beb71bf2a9116384e0ad5637cac}{%
@@ -3405,6 +4335,72 @@
       \endverb
       \verb{url}
       \verb https://academic.oup.com/mnras/article/278/2/488/1068497
+      \endverb
+    \endentry
+    \entry{zhu_discrete_2016}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=12c0b71f808f992b82df4b4d881c722e}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Ling},
+           giveni={L\bibinitperiod}}}%
+        {{hash=ab54f63d3d13db7f276f9c4ad717e092}{%
+           family={Van\bibnamedelimb De\bibnamedelima Ven},
+           familyi={V\bibinitperiod\bibinitdelim D\bibinitperiod\bibinitdelim V\bibinitperiod},
+           given={Glenn},
+           giveni={G\bibinitperiod}}}%
+        {{hash=15ae8c4bac1a4b25b3d99783278b05d9}{%
+           family={Watkins},
+           familyi={W\bibinitperiod},
+           given={Laura\bibnamedelima L.},
+           giveni={L\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=1e4b9026bfd4444037f91d39833ea485}{%
+           family={Posti},
+           familyi={P\bibinitperiod},
+           given={Lorenzo},
+           giveni={L\bibinitperiod}}}%
+      }
+      \strng{namehash}{ac96ca2e40b7e7cbbaf0ef761a04624a}
+      \strng{fullhash}{0d7a4a2aef521efb8fbc5a9ccb2515f9}
+      \strng{fullhashraw}{0d7a4a2aef521efb8fbc5a9ccb2515f9}
+      \strng{bibnamehash}{ac96ca2e40b7e7cbbaf0ef761a04624a}
+      \strng{authorbibnamehash}{ac96ca2e40b7e7cbbaf0ef761a04624a}
+      \strng{authornamehash}{ac96ca2e40b7e7cbbaf0ef761a04624a}
+      \strng{authorfullhash}{0d7a4a2aef521efb8fbc5a9ccb2515f9}
+      \strng{authorfullhashraw}{0d7a4a2aef521efb8fbc5a9ccb2515f9}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{21}
+      \field{issn}{0035-8711, 1365-2966}
+      \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{number}{1}
+      \field{shortjournal}{Mon. Not. R. Astron. Soc.}
+      \field{shorttitle}{A discrete chemo-dynamical model of the dwarf spheroidal galaxy Sculptor}
+      \field{title}{A discrete chemo-dynamical model of the dwarf spheroidal galaxy Sculptor: mass profile, velocity anisotropy and internal rotation}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{463}
+      \field{year}{2016}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1117\bibrangedash 1135}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1093/mnras/stw2081
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\VI7RSRT7\\Zhu et al. - 2016 - A discrete chemo-dynamical model of the dwarf spheroidal galaxy Sculptor mass profile, velocity ani.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/mnras/article-lookup/doi/10.1093/mnras/stw2081
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/mnras/article-lookup/doi/10.1093/mnras/stw2081
       \endverb
     \endentry
   \enddatalist

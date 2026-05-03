@@ -1,0 +1,55 @@
+\section{Modellierungsalternativen: Plummer und SFW}
+\label{sec:Alternativen}
+
+Neben der finalen gNFW-Jeans-Analyse wurden zwei alternative Modellierungsansätze implementiert und getestet: das Plummer-Modell mit expliziter Anisotropie und das Strigari-Frenk-White (SFW) Distributionsfunktionsmodell.
+
+Das \texttt{Plummer.py}-Modul implementiert ein Klassen-basiertes Modell, das die Jeans-Gleichung mit optionaler Geschwindigkeitsanisotropie löst. Die Anisotropie kann konstant sein (globales $\beta$), radial-variabel nach Osipkov-Merritt-Profil, oder tangential:
+
+\[
+\sigma_t^2(r) = (1 - \beta(r)) \sigma_r^2(r)
+\]
+
+mit $\beta(r) = r^2/(r^2 + r_a^2)$. Die radiale Dispersion $\sigma_r^2(r)$ wird durch Integration der modifizierten Jeans-Gleichung berechnet:
+
+\[
+\frac{d(\nu \sigma_r^2)}{dr} + \frac{2\beta(r)}{r}\nu \sigma_r^2 = -\nu \frac{GM(r)}{r^2}
+\]
+
+Anschließend werden die Funktionswerte tabuliert und kubisch interpoliert, um effiziente Sampling-Evaluationen zu ermöglichen. Die Distribution Function wird aus diesen Profilen konstruiert und das Strigari-Frenk-White-Sampling wird angewendet.
+
+Das \texttt{sfw.py}-Modul realisiert einen direkten Parameterraum-Zugang zum SFW-Modell mit generalisiertem gNFW-Potential und flexibler Anisotropie-Struktur über Parameter $\alpha, \beta, \gamma$ sowie einen Anisotropie-Jump-Parameter $J_b$. Die Distribution Function wird evaluiert durch:
+
+\[
+f(E, J) = N \cdot E^a \cdot (E^q + E_c^q)^{d/q} \cdot (E_{\max} - E)^e \cdot g(J)
+\]
+
+mit potenz-Gesetz-Anisotropie $g(J) \propto (J/J_b)^{b_0}$ für niedrige Drehimpulse und $(J/J_b)^{b_1}$ für hohe. Dies ermöglicht Übergänge zwischen radial und tangential anisotropen Regimen.
+
+Experimentelle Ergebnisse zeigen, dass das Plummer-Modell effizienter für kleine Samplegrößen ($N < 50$) ist, da es weniger numerische Integration erfordert. Jedoch verschärft sich die Entartung zwischen Masse und Anisotropie. Das SFW-Modell ist flexibler, benötigt aber mehr Rechenzeit für jeden Sampling-Aufruf.
+
+Die finale Implementierung behielt die reine Jeans-Analyse ohne Anisotropie bei, da die spektroskopischen Daten von Ursa Minor keine signifikante Anisotropie anzeigen ($\beta \approx 0 \pm 0.3$).
+
+
+Das \texttt{Eddington.py}-Modul implementiert die Eddington-Inversion als strukturell unterschiedliches Verfahren zur Distribution-Function-Konstruktion. Anstelle der Jeans-Gleichung nutzt dieses Verfahren die Umkehrung des klassischen Eddington-Problems: Gegeben eine räumliche Dichte $\rho(r)$ und ein Gravitationspotential $\Phi(r)$, findet Eddington die konsistente Distribution Function $f(E)$.
+
+Die Eddington-Inversion lautet:
+
+\[
+f(E) = \frac{1}{\sqrt{8}\pi^2} \left[\frac{d}{d\Phi}\Bigg|_\Phi \int_{\Phi_0}^{\Phi} \frac{d^2\rho/d\Phi^2}{\sqrt{E - \Phi}} d\Phi + \frac{d\rho/d\Phi|_{\Phi_0}}{\sqrt{E - \Phi_0}}\right]
+\]
+
+Die praktische Implementation tabelliert zunächst $\rho(\Phi)$ via kubischer Interpolation und berechnet Ableitungen numerisch mit adaptiver Schrittweite $h = 0.0001 \times |\Phi| + 10^{-6}$. Die Integration erfolgt via Trapezregel über 100 Punkte zur Stabilität.
+
+Ein zentrales Problem erwies sich bei Numerik: Das Eddington-Verfahren ist sensitiv auf Rauschen in $d^2\rho/d\Phi^2$, besonders weil die zweite Ableitung diskretisiert wird. Abhilfe schaffte die logarithmische Interpolation der Dichte ($\log \rho$ statt $\rho$), die relative Fehler stärker gewichtet:
+
+\[
+\frac{d\ln\rho}{d\Phi} = \frac{1}{\rho}\frac{d\rho}{d\Phi}
+\]
+
+Die Eddington-Distribution $f(E)$ wird anschließend tabelliert auf 150 Energiepunkten und bilinear interpoliert für Sampling.
+
+Experimentelle Ergebnisse zeigen: Während die Eddington-Inversion theoretisch eleganter ist, leidet sie in der Praxis unter numerischer Instabilität bei komplexen Profilen. Für das gNFW-Modell mit $\gamma \neq 0, 1, 2$ entstehen Oszillationen in $f(E)$, die zu unphysikalischen Verletzungen der Positivität führen. 
+
+Ein weiteres Problem: Die Eddington-Methode verliert Information über radiale Struktur. Sie liefert nur $f(E)$, nicht $f(E, L)$. Damit lässt sich keine Anisotropie-Struktur modellieren. 
+
+Die finale Entscheidung fiel auf die Jeans-Methode, da sie physikalisch transparenter ist und bessere numerische Stabilität bietet. Das Eddington-Modul bleibt als Fallback und für Vergleichsstudien erhalten.
