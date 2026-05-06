@@ -32,13 +32,13 @@ $\sigma_\mathrm{p}(R)$, welche durch Integration von Gleichung~\eqref{eq:jeans} 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width=12cm]{Finale Grafiken - Ideale Mocks/Figure 2025-12-17 102213.png}
-	\caption{Radiale Geschwindigkeitsdispersion in Abhängigkeit verschiedener gNFW-Parameterkombinationen bei einer Dichtenormierung von $\rho_0=6.4\cdot10^7\,\mathrm{M_\odot\,kpc^{-3}}\,.$}
+	\caption{Radiale Geschwindigkeitsdispersion in Abhängigkeit verschiedener gNFW-Parameterkombinationen bei einer Dichtenormierung von $\rho_0=6.4\cdot10^7\,\mathrm{M_\odot\,kpc^{-3}}$ und einem Plummer-Radius von $r_{\text{pl}}=1\,\mathrm{kpc}\,.$}
 	\label{img:0}
 \end{figure}
 
 Unter der Annahme einer gaußschen Verteilung der Geschwindigkeitsdispersion in Abhängigkeit der räumlichen Position und sphärischer Symmetrie der DM-Halo ergibt sich eine Likelihood, dass ein Set kinematischer Sternendaten zum der Geschwindigkeitsdispersion zu Grunde liegenden DM-Profil passt
 \begin{equation}
-	\mathcal{L} = \prod_{i=1}^{N_\mathrm{stars}} \frac{1}{\sqrt{2\pi\left(\sigma_p^2(R_i) + \sigma_{v_i}^2\right)}} \exp\left(-\frac{1}{2} \frac{(v_i - \bar{v})^2}{\sigma_p^2(R_i) + \sigma_{v_i}^2}\right)
+	\mathcal{L} = \prod_{i=1}^{N_\mathrm{stars}} \mathcal{L}_i = \prod_{i=1}^{N_\mathrm{stars}} \frac{1}{\sqrt{2\pi\left(\sigma_p^2(R_i) + \sigma_{v_i}^2\right)}} \exp\left(-\frac{1}{2} \frac{(v_i - \bar{v})^2}{\sigma_p^2(R_i) + \sigma_{v_i}^2}\right)
 	\label{eq:likelihood}
 \end{equation}
 mit $v_i$ der gemessenen LoS-Geschwindigkeit des jeweiligen Sterns, $\bar{v}$ der durchschnittlichen LoS-Geschwindigkeit und $\Delta v_i^2$ dem erwarteten Geschwindigkeits-Messfehler.
@@ -47,7 +47,10 @@ Die verbliebenen Freiheitsgrade in der sphärischen Jeans-Analyse sind die drei 
 Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt \cite{walker_universal_2009,strigari_dynamical_2017,hayashi_diversity_2020}. Modellierungen einer nicht-sphärischen DM-Verteilung sind, wenngleich weniger erforscht, ebenfalls möglich, und ermöglichen in Theorie eine Verbesserung der Anisotropie-Entartungen des Systems \cite{hayashi_diversity_2020}. Da die Dispersion durch die Verformung Achsen-abhängig wird, enthält sie mehr Forminformation als ein rein radiales Dispersionsprofil,
 was die $\gamma$-$\beta$-Entartung gegenüber der sphärischen Analyse
 abschwächt\cite{hayashi_diversity_2020}. Die zentrale Herausforderung der Umsetzung einer ellipsoiden Analyse ist die Bestimmung der eigentlichen Elliptizität über den Inklinationswinkel. Da die gestauchten Scheiben der betrachteten dSphs nicht in unserer Sichtlinie liegen, sondern um einen Inklinationswinkel $\phi$ zu uns geneigt, sehen Beobachtungen ein Achsenverhältnis von 
-$$q_{\text{proj}}=\sqrt{q^2\sin\phi+\cos\phi}\,.$$
+\begin{equation}
+	q_{\text{proj}}=\sqrt{q^2\sin\phi+\cos\phi}\,.
+	\label{eq:q_eff}
+\end{equation}
 Die Bestimmung des eigentlichen Achsenverhältnis kann daher nur über eine zylindrische Jeans-Analyse mit zusätzlichem freien Parameter bestimmt werden, wie in \cite{hayashi_diversity_2020} oder über eine Analyse der allerdings meist zu geringen Eigenrotation.
 
 
@@ -102,7 +105,7 @@ Das größte Problem der Jeans-Analyse ist eine Mehrzahl starker Entartungen, di
 \subsubsection*{Masse-Anisotropie Entartung}
 Höhere Anisotropie führt zu einer höheren radialen Geschwindigkeitsdispersion im Vergleich zur tangentialen Dispersion. Da nur die Geschwindigkeitsdispersion in LoS-Richtung gemessen werden kann, äußert sich dies durch höhere gemessene Geschwindigkeiten in der Nähe des Zentrums, wo die Sichtlinie eher der Radialachse entspricht. Der selbe Effekt tritt als Folge höherer DM-Dichte im Zentrum auf.
 
-\subsubsection*{DM-Profil-Parameter Entartung}
+\subsubsection*{gNFW-Parameter Entartung}
 Die drei DM-Halo Parameter $\rho_0,\,r_s$ und $\gamma$ laufen alle über die eingeschlossene Masse in die Modellwerte ein, welche sich analytisch aus den postulierten Dichteprofilen ergibt:
 \begin{equation}
 	M_\mathrm{DM}^\mathrm{gNFW}(r) = \frac{4\pi\rho_0 r_s^3}{3-\gamma} \left(\frac{r}{r_s}\right)^{3-\gamma} {}_2F_1\!\left(3-\gamma,\, 3-\gamma;\, 4-\gamma;\, -\frac{r}{r_s}\right)
@@ -117,8 +120,6 @@ Die drei DM-Halo Parameter $\rho_0,\,r_s$ und $\gamma$ laufen alle über die ein
 	\label{eq:M_nfwc}
 \end{equation}
 
-
-\paragraph{$\rho_0$-$\gamma$-Entartung (Normierung vs.\ innere Steigung).}
 Für $r \ll r_s$ vereinfacht sich das gNFW-Profil zu
 \begin{equation}
 	\rho(r) \approx \rho_0\left(\frac{r}{r_s}\right)^{-\gamma},
@@ -145,9 +146,8 @@ wenn
 \end{equation}
 d.\,h.\ entlang der durch Gl.~\eqref{eq:degen} definierten Kurve
 im $(\rho_0,\gamma)$-Parameterraum bleibt das Massenprofil im
-beobachtbaren Radienbereich näherungsweise konstant.
+beobachtbaren Radienbereich näherungsweise konstant.\\
 
-\paragraph{$\rho_0$-$r_s$-Entartung (Normierung vs.\ Skalenradius).}
 Im Grenzfall $r \gg r_s$ dominiert in Gl.~\eqref{eq:M_gnfw} der
 logarithmische Term, und die NFW-Einschlussmasse ~\eqref{eq:M_nfw} vereinfacht sich zu
 \begin{equation}
@@ -163,7 +163,7 @@ Massenprofil nur von der Kombination~$\rho_0 r_s^3$ ab.
 Folglich kann eine Verdopplung von~$r_s$ durch eine Reduktion von~$\rho_0$
 um den Faktor~8 kompensiert werden, ohne die Gesamtmasse im äußeren
 Bereich wesentlich zu verändern. Diese Entartung führt zu einem breiten,
-diagonalen Band in der $(\rho_0, r_s)$-Posteriorebene(s. \ref{img:1}).
+diagonalen Band in der $(\rho_0, r_s)$-Posteriorebene(s. \ref{img:1}).\\
 
 \begin{figure}[H]
 	\centering
@@ -172,7 +172,6 @@ diagonalen Band in der $(\rho_0, r_s)$-Posteriorebene(s. \ref{img:1}).
 	\label{img:1}
 \end{figure}
 
-\paragraph{$\gamma$-$r_s$-Entartung (innere Steigung vs.\ Skalenradius).}
 Das gNFW-Profil wechselt sein Skalierungsverhalten von~$\rho \propto r^{-\gamma}$
 (für $r \ll r_s$) zu~$\rho \propto r^{-3}$ (für $r \gg r_s$) am
 Übergangspunkt~$r \sim r_s$.
@@ -195,8 +194,6 @@ $\rho_0$-$\gamma$-Entartung, bleibt jedoch für Stichprobengrößen
 $N_\mathrm{Sterne} \lesssim 10^4$ signifikant
 \cite{ChangNecib2021}.\\
 
-
-
 Zusammengefasst wirken alle drei Entartungen gemeinsam darauf hin, den
 inneren Steigungsparameter~$\gamma$ praktisch uneinschränkbar zu machen,
 solange die Stichprobengröße zu gering ist.
@@ -208,6 +205,55 @@ Dies unterstreicht, dass eine robuste Einschränkung des Core-Cusp-Parameters
 ohne Vorabkenntnis der übrigen Haloparameter -- etwa über eine
 Masse-Konzentrations-Relation~\cite{strigari_redefining_2008} -- erst für
 $N_\mathrm{Sterne} \gtrsim 10^4$ erreichbar ist.
+
+\paragraph*{Anistotropie - gNFW-Parameter Entartung .}
+Der Anisotropieparameter $\beta$ geht über die projizierte Dispersionsgleichung~(\ref{eq:sigma_p})
+direkt in das beobachtbare Dispersionsprofil $\sigma_p^2(R)$ ein. Eine radial
+anisotrope Orbitstruktur ($\beta > 0$) erhöht die radiale Geschwindigkeitsdispersion
+$\sigma_r$ gegenüber der tangentialen Dispersion $\sigma_t$, was sich in einer
+erhöhten Line-of-Sight-Dispersion im Zentralbereich äußert, wo die Sichtlinie
+näherungsweise mit der Radialrichtung zusammenfällt. Derselbe Effekt tritt bei
+einem höheren Zentraldichteparameter $\rho_0$ beziehungsweise einem steileren
+inneren Profil $\gamma$ auf, da beide die eingeschlossene Masse -- und damit das
+Gravitationspotential -- im inneren Bereich erhöhen. Folglich können unterschiedliche
+Kombinationen aus $(\beta, \gamma)$ nahezu identische projizierte Dispersionsprofile
+erzeugen, ohne dass eine kinematische Messung allein zwischen beiden Ursachen
+unterscheiden kann~\cite{Binney1982, Chang2021}.
+
+Formal lässt sich die Entartung aus Gl.~(4.4) ablesen: Der Integrand enthält den
+Faktor $(1 - \beta\, R^2/r^2)$, der für $\beta > 0$ die Gewichtung der zentralen
+Sterne erhöht. Eine Erhöhung von $\beta$ um $\Delta\beta$ kann daher näherungsweise
+durch eine Verringerung von $\gamma$ kompensiert werden, wenn
+\begin{equation}
+	\Delta \sigma_p^2(R)\big|_{\Delta\beta} \approx
+	-\Delta \sigma_p^2(R)\big|_{\Delta\gamma},
+	\label{eq:beta_gamma_degen}
+\end{equation}
+was entlang einer Kurve im $(\beta, \gamma)$-Parameterraum gilt, auf der das
+Dispersionsprofil $\sigma_p^2(R)$ konstant bleibt. Da die Entartungsrichtung von
+$\beta$ und $\gamma$ dieselbe ist wie jene der $\rho_0$-$\gamma$-Entartung,
+verstärken sich beide Effekte gegenseitig: Ein gleichzeitiger Fit von $\beta$ und
+$\gamma$ führt zu einer deutlich breiteren Posterior-Verteilung als der Fall, in
+dem $\beta$ auf einen festen Wert fixiert wird~\cite{Chang2021}.
+
+Eine schwächere, aber nicht vernachlässigbare Entartung besteht zwischen $\beta$
+und dem Skalenradius $r_s$. Da $r_s$ den radialen Bereich festlegt, in dem das
+gNFW-Profil von der inneren Steigung $\gamma$ in das äußere Verhalten $\rho \propto
+r^{-3}$ übergeht, beeinflusst er die Form des Dispersionsprofils $\sigma_p^2(R)$
+vor allem bei mittleren und äußeren projizierten Radien. Eine Verschiebung zu größerem
+$r_s$ -- also einem weiter außen liegenden Übergangsbereich -- erhöht die mittlere
+eingeschlossene Masse im beobachtbaren Bereich und erzeugt ein flacheres
+Dispersionsprofil. Dieser Effekt kann teilweise durch eine stärkere radiale Anisotropie
+$\beta > 0$ kompensiert werden, die ihrerseits das zentrale Gewicht des Integranden
+erhöht und das Profil im Inneren anhebt. Die $\beta$-$r_s$-Entartung ist typischerweise
+schwächer als die $\beta$-$\gamma$-Entartung, da $r_s$ und $\beta$ unterschiedliche
+radiale Bereiche des Profils dominieren.
+
+Da für die klassischen dSphs in der Regel nur Sichtliniengeschwindigkeiten vorliegen, ist $\beta(r)$ prinzipiell nicht direkt messbar.
+Eine vollständige Behandlung erfordert entweder die Fixierung von $\beta$ auf
+einen Literaturwert, die Verwendung eines radiusabhängigen Anisotropieprofils $\beta(r)$ mit eigenem Prior~\cite{osipkov_spherical_1979, merritt_spherical_1985}, oder die Nutzung mehrerer unabhängiger kinematischer Tracer-Populationen, die denselben Halo bei verschiedenen Radien sondieren und somit die Masse-Anisotropie-Entartung partiell aufbrechen~\cite{battaglia_kinematic_2008}.
+
+
 
 
 \subsubsection*{Lichtprofil-Entartung}

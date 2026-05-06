@@ -2,6 +2,11 @@
 \section{Remains}
 
 
+Falls keine messbare Streuung im $\Sigma\mathrm{Fe}$-Index vorhanden ist ($\sigma{\Sigma\mathrm{Fe}} < 10^{-3}$,Å), wird auf den Literaturwert $k = 5{,}5,\mathrm{dex}/\mathrm{\AA}$ nach Walker et al.~\cite{walker_stellar_2009} zurückgegriffen.
+
+
+
+
 \subsubsection{Der Wolf-Schätzer}
 \label{subsubsec:wolf}
 
@@ -1381,3 +1386,1018 @@ Bei den Szenarien~I und~III ist dieses Skalierungsgesetz durch das flache
 Likelihood-Plateau abgeschwächt; bei Szenario~IV bricht es für
 $N \gtrsim 1\,000$ zusammen, da der Optimierer auf einen festen
 Degeneracy-Ast konvergiert und $\sigma(\log_{10}J)$ saturationiert.
+
+
+
+
+
+% ============================================================
+
+
+\subsubsection*{Weighted-dv-Methode (v1)}
+Die Weighted-dv-Methode liefert für den experimentellen Datensatz
+nahezu identische Parameter wie die Baseline: $\gamma = 1.221$,
+$r_s = 8.477\,\mathrm{kpc}$, $\log_{10}(J) = 18.47$.
+Die Methode verändert den Fit kaum, da die durch Metallizitäts-
+gewichtung modifizierte Geschwindigkeitsdispersion bei der
+vorliegenden Sternanzahl und Metallizitätsverteilung keinen
+signifikanten Einfluss auf die Posteriorverteilung der
+DM-Parameter ausübt.
+
+\subsubsection*{Weighted-logL-Methode (v2)}
+Die Weighted-logL-Methode führt bei den experimentellen Daten zu
+einer deutlichen Parameterverschiebung: $\gamma$ steigt auf
+$1.576$, während der Skalenradius auf $r_s = 3.762\,\mathrm{kpc}$
+abfällt -- eine Reduktion um $\sim 56\,\%$ gegenüber der Baseline.
+Gleichzeitig invertiert $\beta$ von $+0.161$ auf $-0.477$,
+was einen Wechsel von leicht radialer zu stark tangentialer
+Anisotropie bedeutet. Der J-Faktor steigt auf
+$\log_{10}(J) = 18.84$ (+0.38\,dex gegenüber Baseline).
+Diese qualitative Parameteränderung deutet darauf hin, dass die
+Metallizitätsgewichtung in der Likelihood die relative
+Sensitivität des Fits auf verschiedene Radienbereiche verändert
+und damit in eine andere Region des entarteten Parameterraums
+konvergiert. Da beide Lösungen -- Baseline und Weighted-logL --
+ein ähnliches $\sigma_p^2(R)$ reproduzieren können, ist die
+physikalische Interpretation der resultierenden Parameter
+mit Vorsicht zu behandeln.
+
+\subsubsection*{Combined-Likelihood-Methode (v2)}
+Die Combined-Methode liefert $\gamma = 0.591$ und
+$r_s = 0.183\,\mathrm{kpc}$ bei $\rho_0 \approx 8.2 \times
+10^8\,M_\odot\,\mathrm{kpc}^{-3}$. Dieser Parametervektor
+liegt in einem qualitativ anderen Bereich des Parameterraums als
+die Baseline: hohe Normierung, kleiner Skalenradius, mittlerer
+Core-Cusp-Parameter. Das Profil ist damit als intermediate-Profil
+zwischen Core und Cusp zu interpretieren. Der J-Faktor
+$\log_{10}(J) = 18.59$ (+0.12\,dex gegenüber Baseline) bleibt
+im moderaten Bereich, obwohl $\rho_0$ um fast drei Größenordnungen
+größer ist als in der Baseline -- was erneut die kompensatorische
+Wirkung der Parameterentartungen illustriert.
+
+\subsubsection*{Populations-Methode (v1) -- Ausreißer}
+Die Populations-Methode liefert für die experimentellen Daten
+einen J-Faktor von $\log_{10}(J) = 21.07$, also einen Ausreißer
+von $+2.61\,\mathrm{dex}$ gegenüber der Baseline. Dies entspricht
+einer Überschätzung des J-Faktors um den Faktor $\sim 400$.
+Ursache ist die Parameterinstabilität der Einzelpopulationsfits:
+\begin{itemize}
+	\item Population~0 ($[\text{Fe/H}] < -2.33$, $N = 225$
+	Sterne): $\gamma = 6.84$, $r_s = 0.128\,\mathrm{kpc}$
+	\item Population~1 ($[\text{Fe/H}] > -2.33$, $N = 544$
+	Sterne): $\gamma = 8.25$, $r_s = 2.344\,\mathrm{kpc}$
+\end{itemize}
+Die $\gamma$-Werte von $\sim 7$--$8$ sind physikalisch vollständig
+unphysikalisch (für $\gamma \geq 3$ divergiert die eingeschlossene
+Masse bei endlichem Radius, Gl.~\ref{eq:M_gnfw}). Sie
+entstehen durch das Zusammenwirken zweier Effekte: Erstens sind
+die Teilpopulationen mit $N = 225$ und $N = 544$ Sternen zu
+klein für stabile Einzelfits -- nach Chang \&
+Necib~(\cite{ChangNecib2021}) sind erst ab
+$N \gtrsim 10^4$ Sternen robuste $\gamma$-Schätzungen möglich.
+Zweitens ist die Prior-Untergrenze für $\gamma$ in dieser
+Implementierung nicht bei $-0.1$, sondern effektiv unbegrenzt
+nach oben, so dass der Fit in unphysikalische Regionen des
+Parameterraums abgleitet. Da der J-Faktor $\propto \rho_0^2$
+skaliert und $\rho_0$ durch die abnormen $\gamma$-Werte
+ebenfalls massiv überschätzt wird, resultiert ein artefaktisch
+erhöhter J-Faktor. Dieses Ergebnis ist als \emph{numerisches
+	Artefakt} und nicht als physikalisch bedeutsames Signal
+zu werten.
+
+% ============================================================
+\subsection*{Mock-Datensätze (N = 5000 Sterne)}
+\label{sec:results_mock}
+
+\subsubsection*{Mock 1: Core-Profil ($\gamma_\mathrm{true} \approx 0$)}
+Für den ersten Mock-Datensatz -- einem Core-Profil -- erreichen
+alle Baseline-Methoden $\gamma = -0.1$, was der eingestellten
+Prior-Untergrenze entspricht. Dies belegt, dass auch mit
+$N = 5000$ Sternen der innere Steigungsparameter für ein
+Core-Profil nicht einschränkbar ist: Der Posterior ist flach bis
+zur Grenze und liefert kein statistisch bevorzugtes $\gamma$.
+Dies ist konsistent mit dem Core-Cusp-Problem in der Jeans-
+Modellierung~\cite{ChangNecib2021}. Die Weighted-logL-Methode
+bricht aus diesem Muster aus und liefert $\gamma = 1.14$,
+also fälschlicherweise einen starken Cusp. Dieser systematische
+Bias der Methode auf Core-Datensätzen ist ein Warnsignal:
+Die Metallizitätsgewichtung in der Likelihood scheint das Profil
+systematisch in Richtung cuspidigerer Lösungen zu drängen, was
+bei der Interpretation der Ergebnisse auf echten Daten
+berücksichtigt werden muss.
+
+\subsubsection*{Mock 2: Intermediate-Profil ($\gamma_\mathrm{true} \approx 0$)}
+Der zweite Mock-Datensatz entspricht einem intermediären Profil
+nahe einem Core ($\gamma_\mathrm{true} \approx 0.008$).
+Baseline, Combined und Populations liefern hier konsistent
+$\gamma \approx 0.0$--$0.16$, was qualitativ korrekt ist.
+Die Weighted-dv- und Weighted-logL-Methoden liefern jedoch
+$\gamma \approx 0.63$--$0.63$, also eine systematische
+Überschätzung des Cusps. Bemerkenswert ist die gute Übereinstimmung
+der J-Faktoren aller Methoden für Mock\,2: Sie liegen eng
+beieinander im Bereich $\log_{10}(J) = 18.88$--$18.99$
+($\Delta < 0.12\,\mathrm{dex}$), was darauf hindeutet, dass
+die Entartungen des Parameterraums den J-Faktor für diesen
+Datensatz weniger stark beeinflussen als $\gamma$ selbst.
+
+% ============================================================
+\subsection*{Methodenvergleich und Implikationen}
+\label{sec:method_comparison}
+
+Tabelle~\ref{tab:ursa_minor_results} fasst die Fit-Parameter und
+J-Faktoren für alle Methoden und Datensätze zusammen.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Zusammenfassung der gNFW-Fit-Parameter und
+		J-Faktoren für Ursa Minor. Angegeben sind die MAP-Schätzwerte
+		für $\rho_0$, $r_s$, $\gamma$, $\beta$ und
+		$\log_{10}(J/\mathrm{GeV}^2\,\mathrm{cm}^{-5})$.}
+	\label{tab:ursa_minor_results}
+	\setlength{\tabcolsep}{5pt}
+	\begin{tabular}{llccccc}
+		\hline\hline
+		Datensatz & Methode &
+		$\log_{10}(\rho_0)$ & $r_s$ & $\gamma$ & $\beta$ &
+		$\log_{10}(J)$ \\
+		& & $[M_\odot\,\mathrm{kpc}^{-3}]$ & [kpc] & & &
+		$[\mathrm{GeV}^2\,\mathrm{cm}^{-5}]$ \\
+		\hline
+		Exp.\ ($N{=}959$) & Baseline        & 6.08 & 8.46 & 1.22  & $+0.16$ & 18.47 \\
+		& Weighted dv     & 6.08 & 8.48 & 1.22  & $+0.16$ & 18.47 \\
+		& Populations     & 8.76 & 1.70 & 0.78  & $-0.13$ & \textbf{21.07} \\
+		& Weighted logL   & 6.12 & 3.76 & 1.58  & $-0.48$ & 18.84 \\
+		& Combined        & 8.91 & 0.18 & 0.59  & $-0.11$ & 18.59 \\
+		\hline
+		Mock 1 ($N{=}5000$) & Baseline      & 8.22 & 0.82 & $-0.10^*$ & $+0.39$ & 18.15 \\
+		& Weighted dv   & 8.22 & 0.82 & $-0.10^*$ & $+0.39$ & 18.15 \\
+		& Populations   & 8.41 & 0.62 & $-0.07$   & $+0.14$ & 18.32 \\
+		& Weighted logL & 7.03 & 1.72 & 1.14      & $-0.46$ & 18.35 \\
+		& Combined      & 8.36 & 0.55 & 0.02      & $+0.04$ & 18.20 \\
+		\hline
+		Mock 2 ($N{=}5000$) & Baseline      & 8.77 & 0.49 & 0.01 & $-0.49$ & 18.89 \\
+		& Weighted dv   & 8.08 & 1.06 & 0.63 & $-0.49$ & 18.99 \\
+		& Populations   & 8.51 & 0.71 & 0.16 & $-0.14$ & 18.88 \\
+		& Weighted logL & 8.07 & 1.04 & 0.63 & $-0.49$ & 18.94 \\
+		& Combined      & 8.75 & 0.49 & 0.06 & $-0.49$ & 18.90 \\
+		\hline\hline
+	\end{tabular}
+	\\[2pt]
+	\footnotesize{$^*$Prior-Untergrenze erreicht ($\gamma_\mathrm{min} = -0.1$).
+		\textbf{Fett}: Ausreißer (numerisches Artefakt).}
+\end{table}
+
+Aus dem Methodenvergleich lassen sich folgende Schlussfolgerungen
+ziehen:
+
+\begin{enumerate}
+	
+	\item \textbf{Robustheit der Baseline.}
+	Die Standard-Jeans-Analyse ohne Metallizitätsgewichtung ist
+	über beide Code-Versionen hinweg vollständig reproduzierbar und
+	liefert konsistente J-Faktoren. Sie dient als verlässliche
+	Referenzmethode.
+	
+	\item \textbf{Weighted-dv $\approx$ Baseline.}
+	Die Gewichtung der Geschwindigkeitsdispersion mit dem
+	metallizitätsbasierten $dv$-Term verändert die Fit-Parameter
+	für die vorliegenden Datensätze nur marginal. Die Methode
+	fügt in ihrer aktuellen Form keinen wesentlichen Informationsgewinn
+	gegenüber der Baseline hinzu.
+	
+	\item \textbf{Systematischer Bias der Weighted-logL-Methode.}
+	Die Weighted-logL-Methode produziert auf dem Core-Mock-Datensatz
+	fälschlicherweise $\gamma = 1.14$, also eine starke
+	Cusp-Lösung, obwohl das wahre Profil ein Core ist. Dieser
+	systematische Bias muss bei der Interpretation der
+	Ergebnisse auf echten Daten berücksichtigt werden, da die
+	Methode möglicherweise eine intrinsische Präferenz für
+	cuspy Profile besitzt.
+	
+	\item \textbf{Instabilität der Populations-Methode.}
+	Die metallizitätsbasierte Populationstrennung ist auf den
+	experimentellen Daten mit $N = 959$ Sternen instabil: Die
+	resultierenden Teilpopulationen ($N = 225$ und $N = 544$)
+	sind zu klein für stabile Einzelfits, was zu unphysikalischen
+	$\gamma$-Werten und einem artefaktischen J-Faktor-Ausreißer
+	von $+2.61\,\mathrm{dex}$ führt. Auf den Mock-Datensätzen
+	mit $N = 5000$ Sternen verhält sich die Methode deutlich
+	stabiler, was die Mindestanforderung an die Stichprobengröße
+	für die Populations-Methode unterstreicht.
+	
+	\item \textbf{J-Faktor-Unsicherheit.}
+	Die Streuung der J-Faktoren über alle stabilen Methoden
+	(d.h.\ ohne den Populations-Ausreißer) beträgt für die
+	experimentellen Daten $\Delta\log_{10}(J) \leq 0.38\,\mathrm{dex}$
+	und für die Mock-Datensätze $\leq 0.12\,\mathrm{dex}$.
+	Dies entspricht einer Unsicherheit im Signalfluss von bis zu
+	einem Faktor $\sim 2.4$, was innerhalb der typischen
+	systematischen Unsicherheiten von J-Faktor-Bestimmungen in der
+	Literatur liegt~\cite{GeringerSameth2015, ChangNecib2021}.
+	
+\end{enumerate}
+
+
+
+\subsection*{Ergebnisse der gewichteten und populationsbasierten Methoden}
+\label{sec:results_weighted_populations}
+
+Aufbauend auf den Baseline-Ergebnissen werden zwei metallizitätsbasierte
+Erweiterungen der anisotropen Jeans-Analyse auf alle Original- und
+Mock-Datensätze angewendet. Die \emph{Weighted-dv-Methode} modifiziert die
+Likelihood, indem jeder Stern eine metallizitätsabhängige Gewichtung erhält,
+die proportional zur Abweichung seiner Radialgeschwindigkeit vom
+galaxienspezifischen Systemmittel ist und metallarme Sterne stärker
+gewichtet, da diese bevorzugt die äußere Dunkle-Materie-Halo-Struktur
+bewohnen. Die \emph{Populations-Methode} führt eine explizite bimodale
+Trennung der Sternpopulationen anhand einer GMM-Metallizitätsgrenze durch und
+fittet beide Komponenten mit getrennten Plummer-Radien an ein gemeinsames
+Halo-Potential. Die ermittelten Populationsgrenzen sind in
+Tabelle~\ref{tab:pop_boundaries} zusammengefasst; alle Ergebnisse beider
+Methoden zeigt Tabelle~\ref{tab:weighted_pop_results}.
+
+%
+\begin{table}[htbp]
+	\centering
+	\caption{GMM-Metallizitätsgrenzen $\mathrm{[Fe/H]}_{\mathrm{Grenze}}$ für
+		Original- und Mock-Datensätze aller sechs Galaxien.
+		Die Grenze für Draco ist in unkalibrierter Mg-Äquivalentbreite
+		angegeben ($^\ast$) und daher nicht direkt mit den
+		$\mathrm{[Fe/H]}$-Werten der übrigen Systeme vergleichbar.
+		Mock~2 existiert nur für Ursa Minor, Fornax, Sculptor und Carina
+		(Systeme mit nachgewiesener Zwei-Populationen-Struktur).}
+	\label{tab:pop_boundaries}
+	\begin{tabular}{lrrr}
+		\hline
+		Galaxie & Original & Mock 1 & Mock 2 \\
+		\hline
+		Ursa Minor & $-2.33$ & $-2.15$ & $-2.30$ \\
+		Draco      & $+1.94^\ast$ & $-2.01$ & -- \\
+		Fornax     & $-1.34$ & $-1.06$ & $-1.15$ \\
+		Sculptor   & $-2.33$ & $-1.71$ & $-1.80$ \\
+		Carina     & $-1.67$ & $-1.74$ & $-2.01$ \\
+		Sextans    & $-2.25$ & $-1.97$ & -- \\
+		\hline
+	\end{tabular}
+\end{table}
+%
+
+%
+\begin{table}[htbp]
+	\centering
+	\caption{Ergebnisse der Weighted-dv- und Populations-Methode für alle
+		Original- und Mock-Datensätze. Zum direkten Vergleich ist der
+		Literatur-J-Faktor $\log_{10}J_{\mathrm{lit}}$ und die
+		Abweichung $\Delta_{\mathrm{lit}} = \log_{10}J - \log_{10}J_{\mathrm{lit}}$
+		angegeben. Werte mit $\gamma = -0{,}1^\dagger$ haben die untere
+		Parametergrenze erreicht. Werte mit $\log_{10}J > 20$ sind als
+		physikalisch nicht plausibel markiert ($^\ddagger$).}
+	\label{tab:weighted_pop_results}
+	\small
+	\begin{tabular}{llr ccc r r | ccc r r}
+		\hline
+		& & & \multicolumn{5}{c|}{Weighted dv} & \multicolumn{5}{c}{Populations} \\
+		Galaxie & DS & $N$ & $r_s$ & $\gamma$ & $\beta$ & $\log_{10}J$
+		& $\Delta_{\mathrm{lit}}$
+		& $r_s$ & $\gamma$ & $\beta$ & $\log_{10}J$
+		& $\Delta_{\mathrm{lit}}$ \\
+		\hline
+		\multirow{3}{*}{Ursa Min.}
+		& Orig  & 959  & 8.48 & $1.22$         & $+0.16$ & $18.47$ & $-0.48$
+		& 1.70 & $0.78$         & $-0.13$ & $21.07^\ddagger$ & $+2.12$ \\
+		& M1    & 5000 & 0.82 & $-0.10^\dagger$& $+0.39$ & $18.15$ & $-0.80$
+		& 0.62 & $-0.07$        & $+0.14$ & $18.32$ & $-0.63$ \\
+		& M2    & 5000 & 1.06 & $0.63$         & $-0.49$ & $18.99$ & $+0.04$
+		& 0.71 & $0.16$         & $-0.14$ & $18.88$ & $-0.07$ \\
+		\hline
+		\multirow{2}{*}{Draco}
+		& Orig  & 262  & 0.66 & $0.38$         & $+0.42$ & $18.33$ & $-0.76$
+		& 4.35 & $0.80$         & $+0.35$ & $20.51^\ddagger$ & $+1.42$ \\
+		& M1    & 5000 & 0.30 & $-0.10^\dagger$& $+0.16$ & $18.54$ & $-0.55$
+		& 0.88 & $0.55$         & $-0.07$ & $19.73^\ddagger$ & $+0.64$ \\
+		\hline
+		\multirow{3}{*}{Fornax}
+		& Orig  & 2536 & 0.77 & $-0.10^\dagger$& $+0.16$ & $17.79$ & $-0.05$
+		& 0.77 & $-0.05$        & $+0.15$ & $17.82$ & $-0.02$ \\
+		& M1    & 5000 & 1.50 & $0.70$         & $-0.05$ & $17.66$ & $-0.18$
+		& 1.15 & $0.29$         & $+0.05$ & $17.85$ & $+0.01$ \\
+		& M2    & 5000 & 2.84 & $-0.10^\dagger$& $+0.53$ & $17.93$ & $+0.09$
+		& 1.78 & $0.42$         & $-0.07$ & $18.51$ & $+0.67$ \\
+		\hline
+		\multirow{3}{*}{Sculptor}
+		& Orig  & 1370 & 0.47 & $0.06$         & $+0.15$ & $18.36$ & $-0.21$
+		& 0.60 & $0.25$         & $+0.16$ & $18.55$ & $-0.02$ \\
+		& M1    & 5000 & 0.48 & $0.63$         & $+0.13$ & $17.99$ & $-0.58$
+		& 2.50 & $1.09$         & $+0.13$ & $18.73$ & $+0.16$ \\
+		& M2    & 5000 & 0.58 & $-0.10^\dagger$& $+0.33$ & $18.17$ & $-0.40$
+		& 0.88 & $0.65$         & $-0.16$ & $18.84$ & $+0.27$ \\
+		\hline
+		\multirow{3}{*}{Carina}
+		& Orig  & 780  & 0.86 & $-0.10^\dagger$& $+0.36$ & $17.52$ & $-0.40$
+		& 2.51 & $0.45$         & $+0.33$ & $17.70$ & $-0.22$ \\
+		& M1    & 5000 & 0.49 & $-0.10^\dagger$& $+0.39$ & $17.20$ & $-0.72$
+		& 0.56 & $0.30$         & $+0.07$ & $17.89$ & $-0.03$ \\
+		& M2    & 4999 & 0.47 & $-0.10^\dagger$& $+0.19$ & $18.48$ & $+0.56$
+		& 0.51 & $0.38$         & $-0.16$ & $18.73$ & $+0.81$ \\
+		\hline
+		\multirow{2}{*}{Sextans}
+		& Orig  & 449  & 0.58 & $-0.10^\dagger$& $+0.08$ & $17.88$ & $-0.04$
+		& 0.62 & $0.43$         & $-0.32$ & $18.16$ & $+0.24$ \\
+		& M1    & 5000 & 0.68 & $0.23$         & $+0.12$ & $17.82$ & $-0.10$
+		& 0.60 & $0.03$         & $+0.10$ & $18.02$ & $+0.10$ \\
+		\hline
+	\end{tabular}
+\end{table}
+%
+
+
+\subsubsection*{Weighted-dv-Methode: Wirkung und Grenzen}
+
+Die Weighted-dv-Methode zeigt gegenüber der Baseline-Analyse in den meisten
+Fällen nur minimale Änderungen. Für Fornax, Carina und die meisten Mock-Fits
+ist der Unterschied im J-Faktor kleiner als $0{,}01\,\mathrm{dex}$; die
+Systeme, die in der Baseline an die untere $\gamma$-Grenze laufen, verbleiben
+dort. Dieser Befund ist methodisch erklärbar: Wenn die Daten keine
+hinreichend starke Korrelation zwischen $\mathrm{[Fe/H]}$ und dem
+kinematischen Zustand der Sterne aufweisen -- sei es wegen kleiner Stichproben
+oder wegen fehlender chemodynamischer Differenzierung -- erzeugt die
+Metallizitätsgewichtung keinen informativen Prior, der die Likelihood-Oberfläche
+umgestalten würde. Die Methode ist in diesem Sinne \emph{konservativ}: Sie
+kann den Fit nicht verschlechtern, aber ohne klares chemodynamisches Signal
+auch nicht verbessern.
+
+Die Ausnahmen von diesem Muster sind physikalisch aufschlussreich.
+\emph{Sextans (Original)} zeigt die auffälligste Reaktion auf die Gewichtung:
+Der Fit konvergiert von $\gamma = 1{,}25$ (Baseline~1) auf $\gamma = -0{,}1$
+(untere Grenze), und der J-Faktor sinkt von $18{,}07$ auf $17{,}88$
+($\Delta\log_{10}J = -0{,}19\,\mathrm{dex}$). Die metallizitätsabhängige
+Gewichtung bricht damit die cuspig-großer-$r_s$-Entartung auf, die in der
+Baseline-Analyse beide Lösungszweige erlaubte, und treibt den Fit eindeutig
+in den flachen Zweig. Der resultierende J-Faktor $17{,}88$ stimmt
+hervorragend mit dem Literaturwert $17{,}92^{+0{,}35}_{-0{,}29}$
+\cite{geringer2015} überein ($|\Delta_{\mathrm{lit}}| < 0{,}05\,\mathrm{dex}$).
+\emph{Ursa Minor Mock~2} zeigt ebenfalls eine positive Wirkung der Gewichtung:
+$\gamma$ steigt von $-0{,}004$ (Baseline, de facto flach) auf $0{,}63$ (frei,
+cuspig), und der J-Faktor $18{,}99$ liegt mit $\Delta_{\mathrm{lit}} = +0{,}04$
+praktisch auf dem Literaturwert. Dies ist der einzige Fall, in dem die
+Weighted-dv-Methode das $\gamma$ signifikant anhebt -- ein Hinweis darauf,
+dass die Zwei-Populationen-Struktur des Mock~2 von Ursa Minor ein
+ausreichend starkes chemodynamisches Signal liefert, das die Gewichtung
+ausnutzen kann.
+
+Für \emph{Draco (Original)} verbessert die Gewichtung $\gamma$ leicht von
+$0{,}28$ auf $0{,}38$ (näher am DESI-Wert $0{,}71$), ohne jedoch die
+fundamentale Unterbestimmtheit des Systems aufzulösen. Der J-Faktor bleibt mit
+$18{,}33$ weit unterhalb der Literatur.
+
+
+\subsubsection*{Populations-Methode}
+
+Die Populations-Methode zeigt das inhomogenste Bild aller getesteten Verfahren:
+Sie liefert die stärksten Verbesserungen gegenüber der Baseline, erzeugt aber
+auch die ausgeprägtesten Ausreißer.
+
+\paragraph{Versagen bei Originaldaten: Ursa Minor und Draco.}
+Die extremsten Abweichungen des gesamten Datensatzes treten bei den
+Populations-Fits der Originaldaten von Ursa Minor und Draco auf:
+$\log_{10}J = 21{,}07$ für Ursa Minor ($\Delta_{\mathrm{lit}} = +2{,}12\,\mathrm{dex}$)
+und $\log_{10}J = 20{,}51$ für Draco ($\Delta_{\mathrm{lit}} = +1{,}42\,\mathrm{dex}$).
+Beide Werte sind physikalisch nicht plausibel und liegen weit außerhalb jeder
+publizierten Schätzung.
+
+Für \emph{Draco} ist die Ursache unmittelbar einsichtig: Die verwendeten
+$\mathrm{[Fe/H]}$-Äquivalente sind unkalibrierte Mg-Äquivalentbreiten mit
+einem Wertebereich $0{,}45$--$3{,}30$ (vgl.\ Abschnitt~\ref{sec:results_baseline}).
+Der GMM findet die Populationsgrenze bei $+1{,}94$ -- einem Wert, der keine
+physikalisch motivierte chemodynamische Trennung darstellt. Das rekonstruierte
+Profil ($r_s = 4{,}35\,\mathrm{kpc}$, $\gamma = 0{,}80$) entspricht dem
+unkalibriert-getriebenen Einzug der Populations-Methode in einen unphysikalischen
+Parameterbereich. Dies bestätigt, dass die Populations-Methode für Draco ohne
+kalibrierte Metallizitätsdaten nicht anwendbar ist. Das Mock-Ergebnis für Draco,
+bei dem ein kalibrierter $\mathrm{[Fe/H]}$-Bereich $-3{,}46$--$-0{,}43$
+verwendet wird, liefert mit $\log_{10}J = 19{,}73$ einen zwar noch zu hohen,
+aber erheblich realistischeren Wert.
+
+Für \emph{Ursa Minor (Original)} ist die Erklärung subtiler. Die
+Populationsgrenze bei $\mathrm{[Fe/H]} = -2{,}33$ teilt die 769 Sterne
+mit Metallizitätsmessung in $N_{\mathrm{P0}} = 225$ (metallarm) und
+$N_{\mathrm{P1}} = 544$ (metallreich). Die metallarme Population weist
+einen Plummer-Radius von $r_{\mathrm{pl,P0}} = 0{,}447\,\mathrm{kpc}$
+auf -- identisch mit dem globalen Plummer-Radius. Das gNFW-Modell findet
+für die metallarme Population einen extrem kleinen Skalierungsradius
+($r_{s,\mathrm{P0}} = 128\,\mathrm{pc}$) mit einer sehr hohen Zentraldichte
+($\rho_{0,\mathrm{P0}} = 1{,}95 \times 10^9\,M_\odot\,\mathrm{kpc}^{-3}$),
+was bei der Kombination beider Populationen die zentrale Dunkle-Materie-Dichte
+unrealistisch aufbläht. Dies ist ein Artefakt der gemeinsamen Halo-Parametrisierung:
+Wenn die metallarme Population eine kinematisch kältere Substruktur aufweist
+(konsistent mit der bekannten \emph{cold clump} in Ursa Minor,
+\cite{kleyna2003}), interpretiert das Modell diese als einen unverhältnismäßig
+massiven inneren Halo. Die Mock-Daten von Ursa Minor, bei denen keine solche
+Substruktur eingebaut ist, liefern mit $\log_{10}J = 18{,}32$ (Mock~1) und
+$18{,}88$ (Mock~2) plausible Werte und bestätigen, dass der Fehler bei den
+Originaldaten in der realen Populationsstruktur von Ursa Minor begründet liegt.
+
+
+\paragraph{Erfolg bei Originaldaten: Fornax, Sculptor, Carina, Sextans.}
+Für die vier verbleibenden Systeme liefert die Populations-Methode konsistente
+Verbesserungen gegenüber der Baseline.
+
+\emph{Sculptor (Original)} profitiert am deutlichsten: $\gamma$ steigt von
+$0{,}05$ (Baseline~1) auf $0{,}25$, der J-Faktor von $18{,}36$ auf $18{,}55$,
+womit er mit dem Literaturwert $18{,}57$--$18{,}67$ \cite{geringer2015,horigome2020}
+nahezu übereinstimmt ($\Delta_{\mathrm{lit}} = -0{,}02\,\mathrm{dex}$). Dies
+ist der beste Einzel-Fit für Sculptor im gesamten Original-Datensatz aller
+Methoden. Die Populationsgrenze $-2{,}33$ erzeugt zwei klar trennbare
+Komponenten, die die chemodynamische Zwei-Populationen-Struktur von Sculptor
+physikalisch motiviert abbilden.
+
+\emph{Carina (Original)} zeigt die auffälligste qualitative Verbesserung:
+$\gamma$ wird von $-0{,}10^\dagger$ (untere Grenze) auf $0{,}45$ (frei und
+positiv) angehoben, und der J-Faktor steigt von $17{,}52$ auf $17{,}70$
+($\Delta_{\mathrm{lit}} = -0{,}22\,\mathrm{dex}$). Damit löst die
+Populations-Methode für Carina das Grenz-Problem der Baseline-Analyse, auch
+wenn der J-Faktor den Literaturwert $17{,}92$ weiterhin unterschätzt. Die
+Populationsgrenze $-1{,}67$ separiert eine metallarmere Population mit
+$N_{\mathrm{P0}} = 470$ Sternen von einer sehr kleinen metallreicheren Gruppe
+($N_{\mathrm{P1}} = 30$), was auf eine asymmetrische Populationstrennung
+hindeutet und die Zuverlässigkeit des Fits einschränkt.
+
+\emph{Fornax (Original)} bleibt nahezu unverändert: $\gamma$ wechselt von
+$-0{,}10^\dagger$ auf $-0{,}047$ (marginal über der Grenze),
+$\log_{10}J = 17{,}82$ ($\Delta_{\mathrm{lit}} = -0{,}02\,\mathrm{dex}$).
+Die Populations-Methode hebt $\gamma$ kaum an, da das Dispersionsprofil von
+Fornax mit jedem Profil kompatibel ist und die Populationsstruktur keinen
+hinreichend starken Differenzierungshebel bietet.
+
+\emph{Sextans (Original)} zeigt eine moderate Verbesserung: $\gamma = 0{,}43$
+(vs.\ Baseline $1{,}25$ B1 oder $-0{,}10$ B2), $\log_{10}J = 18{,}16$
+($\Delta_{\mathrm{lit}} = +0{,}24\,\mathrm{dex}$). Das Ergebnis liegt zwischen
+beiden Baseline-Extremen und konvergiert auf ein physikalisch plausibles
+Profil, überschätzt aber den J-Faktor leicht.
+
+
+\subsubsection*{Wirkung der Methoden auf Mock-1-Daten (Einzelpopulation)}
+
+Für Mock~1 (Einzelpopulations-Erzeugung) zeigt die Weighted-dv-Methode
+gegenüber der Baseline wiederum vernachlässigbare Änderungen -- mit Ausnahme
+von Sextans Mock~1, wo $\gamma$ von $-0{,}10^\dagger$ auf $0{,}23$ angehoben
+wird ($\log_{10}J: 17{,}82 \to 17{,}82$, nahezu unverändert).
+
+Die Populations-Methode verändert die Mock-1-Ergebnisse erheblich stärker:
+Für \emph{Sculptor Mock~1} springt $\gamma$ auf $1{,}09$ (weit über
+Literaturwerte) bei $r_s = 2{,}50\,\mathrm{kpc}$ und
+$\log_{10}J = 18{,}73$. Obwohl der J-Faktor nahe am Literaturwert liegt
+($\Delta_{\mathrm{lit}} = +0{,}16\,\mathrm{dex}$), deutet der stark überhöhte
+$\gamma$-Wert auf eine Fehlzuordnung der Populations-Grenzen hin: Der GMM
+findet für Mock~1 eine Grenze bei $\mathrm{[Fe/H]} = -1{,}71$, die von der
+Originalgrenze $-2{,}33$ erheblich abweicht, und schneidet damit eine
+unphysikalisch schmale metallarme Population aus. Ähnliches gilt für
+\emph{Carina Mock~1}, wo der Populations-Fit mit $\gamma = 0{,}30$ und
+$\log_{10}J = 17{,}89$ ein gutes Ergebnis liefert
+($\Delta_{\mathrm{lit}} = -0{,}03\,\mathrm{dex}$), aber nur, weil die
+zufällig gefundene Grenze $-1{,}74$ nahe der Originalgrenze $-1{,}67$ liegt.
+Dies zeigt, dass die Populations-Methode bei Einzelpopulations-Mocks von der
+Korrektheit der GMM-Grenzbestimmung abhängt, die ohne eingebettete
+Populationsstruktur systematisch zufällig variiert.
+
+
+\subsubsection*{Wirkung der Methoden auf Mock-2-Daten (Zwei-Populationen)}
+\label{sec:mock2_methods}
+
+Die Mock-2-Datensätze -- vorhanden für Ursa Minor, Fornax, Sculptor und
+Carina -- stellen den direktesten Test dar, ob die Populations-Methode von
+einer explizit eingebauten chemodynamischen Struktur profitiert. Die
+Ergebnisse sind in Abbildung~\ref{fig:mock2_comparison} zusammengefasst
+und zeigen ein konsistentes Muster.
+
+\paragraph{Weighted dv auf Mock~2.}
+Die Weighted-dv-Methode erzeugt auf den Mock-2-Daten nur für Ursa Minor
+eine nennenswerte Änderung: $\gamma$ steigt von $-0{,}004$ (Baseline) auf
+$0{,}63$, der J-Faktor von $18{,}89$ auf $18{,}99$
+($\Delta_{\mathrm{lit}} = +0{,}04$, nahezu perfekt). Für Fornax, Sculptor und
+Carina Mock~2 bleiben die Fits an der unteren $\gamma$-Grenze, identisch mit
+der Baseline. Die Weighted-dv-Methode kann folglich die Zwei-Populationen-Struktur
+von Mock~2 nur für Ursa Minor ausnutzen, wo das chemodynamische Signal stark
+genug ist.
+
+\paragraph{Populations-Methode auf Mock~2.}
+Die Populations-Methode entfaltet auf den Mock-2-Daten ihre stärkste Wirkung
+und hebt in allen vier Systemen $\gamma$ deutlich von der unteren Grenze ab:
+
+\begin{itemize}
+	\item \textbf{Ursa Minor Mock~2:} $\gamma = 0{,}16$, $\log_{10}J = 18{,}88$
+	($\Delta_{\mathrm{lit}} = -0{,}07\,\mathrm{dex}$). Die Zwei-Populationen-Struktur
+	wird korrekt identifiziert (Grenze $-2{,}30$ nahe der Originalgrenze $-2{,}33$),
+	und der J-Faktor stimmt hervorragend mit der Literatur überein.
+	
+	\item \textbf{Fornax Mock~2:} $\gamma = 0{,}42$, $\log_{10}J = 18{,}51$
+	($\Delta_{\mathrm{lit}} = +0{,}67\,\mathrm{dex}$). Das $\gamma$ wird
+	auf einen physikalisch plausiblen Wert angehoben (konsistent mit
+	$\gamma \approx 0{,}2$--$0{,}5$ in der Literatur), allerdings wird der
+	J-Faktor erheblich überschätzt. Der Skalierungsradius $r_s = 1{,}78\,\mathrm{kpc}$
+	übersteigt den Plummer-Radius um den Faktor $2{,}1$, was auf eine
+	unvollständige Auflösung der $\gamma$-$r_s$-Entartung hindeutet.
+	
+	\item \textbf{Sculptor Mock~2:} $\gamma = 0{,}65$, $r_s = 0{,}88\,\mathrm{kpc}$,
+	$\log_{10}J = 18{,}84$ ($\Delta_{\mathrm{lit}} = +0{,}27\,\mathrm{dex}$).
+	Dies ist der insgesamt beste Mock-2-Fit der Populations-Methode in Bezug auf
+	die physikalische Plausibilität: $\gamma$ liegt im Bereich der
+	Literaturwerte ($0{,}5$--$0{,}7$), $r_s$ ist realistisch, und die
+	leicht tangentiale Anisotropie $\beta = -0{,}16$ ist konsistent mit
+	Breddels \& Helmi (\cite{breddels2013}). Der J-Faktor überschätzt
+	die Literatur um $0{,}27\,\mathrm{dex}$, was im Kontext der generellen
+	Unsicherheiten der Methode akzeptabel ist.
+	
+	\item \textbf{Carina Mock~2:} $\gamma = 0{,}38$, $\log_{10}J = 18{,}73$
+	($\Delta_{\mathrm{lit}} = +0{,}81\,\mathrm{dex}$). Das $\gamma$ wird
+	von der Grenze befreit, aber der J-Faktor überschätzt die Literatur
+	stark. Wie bereits in der Baseline-Analyse von Carina Mock~2 beobachtet,
+	ist diese Abweichung auf die ungewöhnlich zentral konzentrierte Erzeugungsstruktur
+	zurückzuführen, bei der die metallarme Population mit $r_{\mathrm{pl,P0}}$
+	nahe Null erzeugt wurde und den Fit systematisch in Richtung hoher
+	zentraler Dichte treibt.
+\end{itemize}
+
+Das übergreifende Muster ist eindeutig: \emph{Die Populations-Methode hebt
+	auf allen Mock-2-Datensätzen $\gamma$ konsistent von der unteren
+	Parametergrenze ab, wohingegen die Weighted-dv-Methode und die Baseline-Analyse
+	dort verbleiben.} Dies bestätigt direkt, dass eine explizit eingebettete
+Zwei-Populationen-Struktur in den Daten notwendig ist, damit die
+Populations-Methode ihre konzeptionellen Vorteile ausspielen kann.
+
+
+\subsubsection*{Systemübergreifende Bewertung}
+
+Vier Schlussfolgerungen lassen sich aus der Gesamtschau ableiten.
+
+\emph{Erstens} ist die Weighted-dv-Methode ein robustes, aber schwaches
+Verfahren. Sie verbessert selektiv Fälle mit starkem chemodynamischem Signal
+(Sextans Original, Ursa Minor Mock~2), ändert aber die Mehrheit der Fits
+nicht und vermag die untere $\gamma$-Grenze grundsätzlich nicht zu überwinden.
+Ihr Hauptvorteil liegt in der Schutzwirkung gegen die multimodale
+Entartung bei kleinen Stichproben.
+
+\emph{Zweitens} ist die Populations-Methode der mächtigste Ansatz in dieser
+Arbeit, aber gleichzeitig der anfälligste. Ihre Wirksamkeit hängt streng von
+drei Bedingungen ab: (a) kalibrierte Metallizitätsdaten ohne systematische
+Verschiebungen, (b) einer physikalisch realisierten Zwei-Populationen-Struktur
+in den Daten und (c) einer robusten GMM-Grenzenbestimmung. Sind diese
+Bedingungen nicht erfüllt -- wie bei Draco (fehlende Kalibrierung) und Ursa
+Minor Original (reale Substruktur) -- versagt die Methode
+katastrophisch mit unphysikalischen J-Faktoren $\log_{10}J > 20$.
+
+\emph{Drittens} zeigt der Vergleich Original vs.\ Mock~2, dass die
+Populations-Methode auf kontrollierten Zwei-Populationen-Mocks konsistent
+bessere Ergebnisse liefert als auf den Originaldaten. Dies legt nahe, dass
+die reale chemodynamische Struktur der dSphs komplexer ist als das
+bimodale GMM-Modell -- insbesondere für Ursa Minor (Substruktur) und Carina
+(drei Stellarpopulationen unterschiedlichen Alters, \cite{hurley1998}).
+
+\emph{Viertens} ist Sculptor das System, für das die Populations-Methode auf
+den Originaldaten am besten funktioniert: Der J-Faktor $18{,}55$ stimmt
+innerhalb von $0{,}02\,\mathrm{dex}$ mit der Literatur überein
+($18{,}57$--$18{,}67$), und $\gamma = 0{,}25$ ist konsistent mit den
+Core-Hinweisen aus der Zwei-Populationen-Analyse von
+Walker \& Pe\~{n}arrubia (\cite{walker2011}). Sculptor bestätigt damit
+als Referenzsystem die konzeptionelle Stärke der populationsbasierten
+Jeans-Analyse unter idealen Datenbedingungen.
+
+
+\subsection*{Ergebnisse der Weighted-logL- und Combined-Methode}
+\label{sec:results_wlogL_combined}
+
+Die beiden jüngeren Methoden -- Weighted-log\-Likelihood und Combined -- verfolgen
+gegenüber der Weighted-dv- und Populations-Methode eine konzeptionell andere
+Strategie: Anstatt entweder die kinematischen Gewichte einzelner Sterne zu
+modifizieren oder die Stichprobe explizit zu trennen, integrieren sie die
+Metallizitätsinformation direkt in die Likelihood-Oberfläche, sodass beide
+Aspekte -- Profilrekonstruktion und chemodynamische Signatur -- simultan
+optimiert werden. Die Ergebnisse für alle Original- und Mock-Datensätze sind
+in Tabelle~\ref{tab:wlogL_comb_results} zusammengefasst.
+
+
+\subsubsection*{Weighted-logL-Methode}
+
+\paragraph{Charakteristische Eigenschaft: kein Abrutschen zur unteren Grenze.}
+Das hervorstechendste Merkmal der Weighted-logL-Methode ist, dass sie als
+einzige der fünf untersuchten Verfahren auf \emph{keinem} der 16 Datensätze
+an die untere Grenze $\gamma_{\min} = -0{,}1$ stößt. Baseline, Weighted-dv,
+und Combined treffen diese Grenze in $2$, $3$ bzw.\ $1$ von sechs
+Originalsystemen; die Populations-Methode hebt zwar $\gamma$ von der Grenze
+ab, erkauft dies aber durch unphysikalische J-Faktoren bei ungünstiger
+Datenlage. Die Weighted-logL-Methode umgeht das Problem grundlegend, indem
+die Metallizitätsgewichtung die effektive Likelihood-Oberfläche so modifiziert,
+dass der Optimierer stets in einem positiv definierten $\gamma$-Bereich landet.
+
+Dieser Befund hat jedoch eine Kehrseite: Die Methode weist unter allen fünf
+Verfahren den stärksten systematischen $\gamma$-Überschätzungsbias auf.
+Der mittlere Bias $\langle\Delta\gamma\rangle = +0{,}51$ (berechnet für die
+sechs Originalsysteme, Literaturreferenz aus DESI-JAM und Walker-Analysen)
+ist mehr als doppelt so groß wie für jede andere Methode. Dies deutet darauf
+hin, dass die Likelihood-Gewichtung $\gamma$ systematisch zu hohen Werten
+treibt -- besonders ausgeprägt für Systeme mit einem wahren Core-Profil
+(Fornax: $\gamma_{\mathrm{WlogL}} = 1{,}19$ vs.\ $\gamma_{\mathrm{lit}} = 0{,}30$;
+Carina: $\gamma_{\mathrm{WlogL}} = 1{,}20$ vs.\ $\gamma_{\mathrm{lit}} = 0{,}33$).
+
+\paragraph{$\beta$-Instabilität.}
+Ein weiteres Merkmal ist die ausgeprägte Neigung der Methode zur unteren
+Anisotropie-Grenze $\beta_{\min} = -0{,}5$: In 7 von 16 Fits trifft
+$\beta = -0{,}50$ die untere Schranke, darunter alle drei Sextans-Fits
+und fünf der sechs Mock-Läufe von Fornax, Sculptor und Carina. Dies ist
+kein Zufall, sondern eine direkte Konsequenz des Likelihood-Gewichtungsschemas:
+Die Metallizitätsgewichtung erhöht effektiv das Gewicht der metallarmen,
+räumlich weiter außen gelegenen Sterne, die tendenziell tangentialere Orbits
+bewohnen. Der Optimierer reagiert auf dieses Signal mit einer Verschiebung
+von $\beta$ in Richtung tangentialer Anisotropie, bis die Parametergrenze
+erreicht wird. Dies bedeutet, dass der $\beta$-Parameter bei der
+Weighted-logL-Methode systematisch nicht als physikalische Messgröße
+interpretiert werden kann, sondern als Kompensationsparameter für die
+Likelihood-Modifikation fungiert.
+
+\paragraph{Ursa Minor.}
+Für Ursa Minor Original liefert die Weighted-logL-Methode mit
+$\gamma = 1{,}58$, $r_s = 3{,}76\,\mathrm{kpc}$ und
+$\log_{10}J = 18{,}84$ den besten J-Faktor aller fünf Methoden für dieses
+System ($|\Delta_{\mathrm{lit}}| = 0{,}11\,\mathrm{dex}$). Der Skalierungsradius
+ist gegenüber dem Baseline-Wert ($8{,}46\,\mathrm{kpc}$) deutlich reduziert,
+ohne jedoch in den physikalisch realistischen Bereich ($r_s \lesssim
+r_{\mathrm{pl}} = 0{,}45\,\mathrm{kpc}$) zu fallen. Der stark cuspige
+$\gamma = 1{,}58$ überschätzt den DESI-Wert $0{,}33$ erheblich, erkauft
+aber damit einen realistischen J-Faktor -- ein klassisches Beispiel für die
+$\gamma$-$J$-Entartung. Für Mock~1 bleibt $\gamma = 1{,}14$ bei
+$\log_{10}J = 18{,}35$ und $\beta = -0{,}46$; der J-Faktor liegt
+$0{,}60\,\mathrm{dex}$ unterhalb der Literatur. Ursa Minor Mock~2 ist der
+bemerkenswerteste Datenpunkt der Weighted-logL-Analyse: $\gamma = 0{,}63$,
+$r_s = 1{,}04\,\mathrm{kpc}$, $\beta = -0{,}49$, $\log_{10}J = 18{,}94$
+-- ein Δ zur Literatur von lediglich $-0{,}01\,\mathrm{dex}$, der präziseste
+J-Faktor-Treffer im gesamten Mock-Datensatz aller Methoden. Das Ergebnis
+demonstriert, dass die Weighted-logL-Methode unter idealen Zwei-Populationen-Bedingungen
+die Literatur nahezu exakt reproduziert.
+
+\paragraph{Draco.}
+Für Draco Original liefert die Weighted-logL-Methode $\gamma = 0{,}76$ --
+den $\gamma$-Wert, der am nächsten am DESI-Referenzwert $0{,}71$ liegt
+($|\Delta\gamma| = 0{,}045$, bester Wert aller Methoden für Draco).
+Der J-Faktor $18{,}41$ liegt $0{,}68\,\mathrm{dex}$ unterhalb der Literatur,
+was konsistent mit der grundlegenden Unterbestimmtheit von Draco ist.
+Wie erwähnt, basiert die Grenzbestimmung für Draco auf unkalibrierter
+Äquivalentbreite, sodass die gute $\gamma$-Rekonstruktion möglicherweise
+zufällig ist. Für Mock~1 ($\gamma = 1{,}02$, $\beta = -0{,}50$,
+$\log_{10}J = 18{,}76$) liefert die Methode einen guten J-Faktor
+($|\Delta_{\mathrm{lit}}| = 0{,}33\,\mathrm{dex}$) trotz überhöhtem $\gamma$.
+
+\paragraph{Fornax und Carina: systematisches Versagen bei Core-Profilen.}
+Die Weighted-logL-Methode versagt charakteristisch für die beiden Systeme mit
+nachgewiesenem Core-Profil. Für \emph{Fornax Original} konvergiert der Fit auf
+$\gamma = 1{,}19$, $\beta = -0{,}50$ und $\log_{10}J = 18{,}14$ --
+einer der deutlichsten $\gamma$-Fehler der Analyse ($\Delta\gamma = +0{,}89$).
+Die Likelihood-Gewichtung drückt das Profil aktiv in ein cuspiges Regime,
+das der physikalischen Realität diametral entgegengesetzt ist. Der J-Faktor
+überschätzt die Literatur um $+0{,}30\,\mathrm{dex}$ -- verglichen mit der
+Unterschätzung durch Baseline und Weighted-dv ($-0{,}05\,\mathrm{dex}$) eine
+deutliche Verschlechterung. Für \emph{Carina Original} ist die Situation noch
+extremer: $\gamma = 1{,}20$ und $r_s = 10{,}00\,\mathrm{kpc}$ (obere
+$r_s$-Parametergrenze). Das Erreichen der oberen $r_s$-Grenze ist das genaue
+Spiegelbild des Baseline-Problems an der unteren $\gamma$-Grenze: Der Optimierer
+sucht das flachste erlaubte Profil in der Baseline (kleines $\gamma$, kleines $r_s$)
+und den cuspigsten erlaubten Zustand in der Weighted-logL-Methode (hohes $\gamma$,
+sehr großes $r_s$), wobei der große Skalierungsradius die zu hohe Zentraldichte
+kompensiert. Beide Mock-Datensätze von Carina zeigen einen analogen
+Überkorrektur-Effekt: Mock~2 liefert $\log_{10}J = 18{,}64$ --
+$+0{,}72\,\mathrm{dex}$ über dem Literaturwert.
+
+\paragraph{Sculptor und Sextans.}
+Für \emph{Sculptor Original} liefert Weighted-logL $\gamma = 0{,}35$,
+$r_s = 0{,}52\,\mathrm{kpc}$, $\beta = +0{,}004$, $\log_{10}J = 18{,}40$
+($|\Delta_{\mathrm{lit}}| = 0{,}17\,\mathrm{dex}$). Der $\gamma$-Wert ist
+moderater als bei den Core-Systemen und liegt näher an der Literatur als der
+Baseline-Wert ($0{,}05$), wenn auch deutlich unter dem Populationswert
+($0{,}25$). Das Modell findet hier für den Mock~2 $\gamma = 1{,}12$ --
+erneut zu hoch -- bei einem J-Faktor $18{,}46$ ($|\Delta_{\mathrm{lit}}| = 0{,}11$),
+einem guten Ergebnis trotz des verzerrten $\gamma$. Für \emph{Sextans Original}
+gibt die Methode $\gamma = 0{,}51$, $\beta = -0{,}50$, $\log_{10}J = 18{,}03$
+($|\Delta_{\mathrm{lit}}| = 0{,}11$). Die $\gamma$-Rekonstruktion liegt zwischen
+Populations- ($0{,}43$) und Baseline-Extremen ($1{,}25$ B1 / $-0{,}10$ B2)
+und stellt eine inhaltlich plausible Mittelstellung dar.
+
+
+\subsubsection*{Combined-Methode}
+
+\paragraph{Konzeptionelle Stellung.}
+Die Combined-Methode kombiniert die populationsbasierte Zwei-Komponenten-Trennung
+mit einer Shared-Halo-Bedingung: Beide Metallizitätspopulationen teilen sich
+denselben Dunkle-Materie-Halo, werden aber durch getrennte Plummer-Radien
+charakterisiert. Im Gegensatz zur reinen Populations-Methode (die jede
+Population in einem separaten Fit behandelt und die Ergebnisse nachträglich
+kombiniert) erzwingt der Shared-Halo-Ansatz während der Optimierung physikalische
+Konsistenz zwischen den Populationen. Dies verhindert einerseits die
+katastrophalen J-Faktor-Ausreißer der Populations-Methode bei kleinen Populationen,
+schränkt aber andererseits die Flexibilität des Fits ein.
+
+\paragraph{Systematische Eigenschaften.}
+Der mittlere $\gamma$-Bias der Combined-Methode beträgt $\langle\Delta\gamma\rangle = +0{,}055$
+-- der geringste systematische Bias aller Methoden. Dies macht Combined zur
+am wenigsten verzerrten Methode in $\gamma$, obwohl die Einzelwert-Streuung
+mit $\sigma_{\Delta\gamma} = 0{,}56$ groß ist. Gleichzeitig liefert Combined
+den mittleren J-Faktor-Fehler $|\Delta_{\mathrm{lit}}| = 0{,}329\,\mathrm{dex}$
+-- vergleichbar mit der Baseline ($0{,}345$), aber besser als letztere für
+die meisten Systeme mit Ausnahme von Fornax.
+
+Ein weiterer Vorteil: Combined trifft die untere $\gamma$-Grenze nur für
+Draco Original ($1$ von $6$ Systemen), im Vergleich zu $2$ bei Baseline und
+$3$ bei Weighted-dv. Die Shared-Halo-Bedingung bricht die
+$\gamma$-$r_s$-Entartung effektiver als die Einzelpopulations-Fits, da die
+Beschränkung beider Populationen auf ein gemeinsames Potential die
+Parameterfreiheit reduziert und die Likelihood-Oberfläche schärfer macht.
+
+\paragraph{Ursa Minor.}
+Für Ursa Minor Original liefert Combined $\gamma = 0{,}59$, $r_s = 0{,}18\,\mathrm{kpc}$,
+$\beta = -0{,}11$, $\log_{10}J = 18{,}59$ ($|\Delta_{\mathrm{lit}}| = 0{,}36\,\mathrm{dex}$).
+Das $\gamma = 0{,}59$ ist der $\gamma$-Wert, der unter allen Methoden am
+nächsten am DESI-Wert $0{,}33$ liegt ($|\Delta\gamma| = 0{,}26$, bester Wert
+für Ursa Minor). Der außergewöhnlich kleine Skalierungsradius
+$r_s = 0{,}18\,\mathrm{kpc}$ ist kleiner als der Plummer-Radius
+($r_{\mathrm{pl}} = 0{,}45\,\mathrm{kpc}$), was auf eine stark auf den inneren
+Halo beschränkte Fit-Lösung hindeutet. Mock~2 liefert mit $\gamma = 0{,}06$,
+$\log_{10}J = 18{,}90$ ($|\Delta_{\mathrm{lit}}| = 0{,}05$) einen der besten
+J-Faktor-Treffer im Mock-Datensatz.
+
+\paragraph{Draco.}
+Combined ist die einzige neuere Methode, die für Draco Original an die untere
+$\gamma$-Grenze läuft ($\gamma = -0{,}10^\dagger$,
+$\log_{10}J = 18{,}29$). Während Weighted-logL das gleiche Problem durch
+einen $\gamma$-Überschuss löst ($\gamma = 0{,}76$), findet Combined keine
+physikalisch konsistente Zwei-Populationen-Lösung für die unkalibrierte
+Draco-Metallizitätsskala. Das Mock-Ergebnis ($\gamma = 0{,}80$,
+$\log_{10}J = 18{,}69$) zeigt hingegen eine gute Rekonstruktion mit
+kalibriertem $\mathrm{[Fe/H]}$.
+
+\paragraph{Fornax.}
+Wie bei der Weighted-logL-Methode versagt Combined für Fornax Original im
+$\gamma$-Parameter: $\gamma = 1{,}13$, $\beta = -0{,}36$,
+$\log_{10}J = 18{,}08$ ($|\Delta_{\mathrm{lit}}| = 0{,}24\,\mathrm{dex}$).
+Beide Methoden, die Metallizitätsinformation in die Likelihood integrieren,
+drängen Fornax in ein cuspiges Regime -- ein systemisches Muster, das die
+bekannte Schwäche der Jeans-Gleichung bei echten Core-Profilen widerspiegelt:
+Wenn der wahre Steigungsindex nahe oder unterhalb des Modellraums liegt,
+nutzt die Metallizitätsgewichtung das kinematische Signal in der falschen
+Richtung und überschätzt $\gamma$ systematisch. Der J-Faktor $18{,}08$ liegt
+$+0{,}24\,\mathrm{dex}$ über dem Literaturwert; dies ist schlechter als
+Baseline ($-0{,}05\,\mathrm{dex}$), Weighted-dv ($-0{,}05\,\mathrm{dex}$)
+und Populations ($-0{,}02\,\mathrm{dex}$). Fornax ist damit das System, für
+das die metallizitätsbasierten Likelihood-Methoden am wenigsten geeignet sind.
+
+\paragraph{Sculptor und Carina.}
+\emph{Sculptor Original} liefert Combined $\gamma = 0{,}18$,
+$r_s = 0{,}51\,\mathrm{kpc}$, $\beta = -0{,}16$, $\log_{10}J = 18{,}40$
+($|\Delta_{\mathrm{lit}}| = 0{,}17\,\mathrm{dex}$). Der Wert liegt nahe den
+Weighted-logL-Ergebnissen ($0{,}17\,\mathrm{dex}$), beide weit hinter den
+Populations-Ergebnissen ($0{,}025\,\mathrm{dex}$). Sculptor Mock~2 liefert
+mit Combined $\gamma = 0{,}58$ und $\log_{10}J = 18{,}29$ eine plausible
+Lösung nahe der Literaturwerte für $\gamma$ ($|\Delta\gamma| = 0{,}02$),
+während der J-Faktor um $-0{,}28\,\mathrm{dex}$ abweicht. \emph{Carina
+	Original} zeigt mit Combined einen moderaten $\gamma$-Wert ($0{,}89$), der
+höher als die Literatur liegt, aber physikalisch diskutabel ist; $r_s = 3{,}36\,\mathrm{kpc}$
+ist groß, aber nicht am oberen Grenzwert. Der J-Faktor $17{,}58$
+($|\Delta_{\mathrm{lit}}| = 0{,}34\,\mathrm{dex}$) liegt zwischen Baseline
+und Populations, ohne die Extremwerte der Weighted-logL-Methode zu erreichen.
+
+\paragraph{Sextans.}
+Sextans ist das System, für das Combined am besten abschneidet: $\gamma = 0{,}18$
+(am nächsten an der Literatur $0{,}27$, $|\Delta\gamma| = 0{,}09$),
+$\log_{10}J = 17{,}98$ ($|\Delta_{\mathrm{lit}}| = 0{,}06\,\mathrm{dex}$,
+zweitbester J-Faktor aller Methoden für Sextans nach Weighted-dv mit $-0{,}04$).
+Die Shared-Halo-Bedingung bricht effektiv die $\gamma$-$r_s$-Entartung auf,
+an der Sextans in der Baseline und der Populations-Methode leidet, und
+konvergiert auf ein physikalisch plausibles Regime.
+
+
+%% ─────────────────────────────────────────────────────────────────────────────
+\subsection*{Gesamtbewertung und methodenübergreifende Trends}
+\label{sec:results_overall}
+
+Die fünf untersuchten Methoden spannen ein breites Spektrum an Verhalten auf,
+das sich entlang zweier Dimensionen charakterisieren lässt: \emph{Stabilität}
+(Robustheit gegenüber Startpunkten und Datenlage) und \emph{Akkuratheit}
+(Übereinstimmung mit Literaturwerten für $\gamma$ und $\log_{10}J$).
+Tabelle~\ref{tab:method_comparison_orig} fasst die Ergebnisse aller fünf
+Methoden für die Originaldaten aller sechs Systeme zusammen.
+
+%
+\begin{table}[htbp]
+	\centering
+	\caption{Vollständiger Methodenvergleich für die Originaldaten aller sechs
+		dSph-Galaxien. Angegeben sind $\gamma$ und $\log_{10}J$ für jede
+		Methode sowie die absolute Abweichung $|\Delta_{\mathrm{lit}}|$ des
+		J-Faktors vom Literaturwert. Fett: beste Methode pro System.
+		$^\dagger$ untere $\gamma$-Grenze; $^\ddagger$ unphysikalischer Wert;
+		$^\S$ obere $r_s$-Grenze erreicht.}
+	\label{tab:method_comparison_orig}
+	\small
+	\begin{tabular}{ll rrr rrr rrr rrr rrr}
+		\hline
+		& & \multicolumn{3}{c}{Baseline} & \multicolumn{3}{c}{Weighted dv}
+		& \multicolumn{3}{c}{Populations} & \multicolumn{3}{c}{Weighted logL}
+		& \multicolumn{3}{c}{Combined} \\
+		Galaxie & $\log_{10}J_{\mathrm{lit}}$ & $\gamma$ & $\log_{10}J$ & $|\Delta|$
+		& $\gamma$ & $\log_{10}J$ & $|\Delta|$
+		& $\gamma$ & $\log_{10}J$ & $|\Delta|$
+		& $\gamma$ & $\log_{10}J$ & $|\Delta|$
+		& $\gamma$ & $\log_{10}J$ & $|\Delta|$ \\
+		\hline
+		Ursa Min. & 18.95
+		& 1.22 & 18.47 & 0.48
+		& 1.22 & 18.47 & 0.48
+		& 0.78 & 21.07$^\ddagger$ & 2.12
+		& 1.58 & \textbf{18.84} & \textbf{0.11}
+		& 0.59 & 18.59 & 0.36 \\
+		Draco & 19.09
+		& 0.28 & 18.31 & 0.78
+		& 0.38 & 18.33 & 0.76
+		& 0.80 & 20.51$^\ddagger$ & 1.42
+		& 0.76 & \textbf{18.41} & \textbf{0.68}
+		& $-0.10^\dagger$ & 18.29 & 0.80 \\
+		Fornax & 17.84
+		& $-0.10^\dagger$ & 17.79 & 0.05
+		& $-0.10^\dagger$ & 17.79 & 0.05
+		& $-0.05$ & \textbf{17.82} & \textbf{0.02}
+		& 1.19 & 18.14 & 0.30
+		& 1.13 & 18.08 & 0.24 \\
+		Sculptor & 18.57
+		& 0.05 & 18.36 & 0.21
+		& 0.06 & 18.36 & 0.21
+		& 0.25 & \textbf{18.55} & \textbf{0.02}
+		& 0.35 & 18.40 & 0.17
+		& 0.18 & 18.40 & 0.17 \\
+		Carina & 17.92
+		& $-0.10^\dagger$ & 17.52 & 0.40
+		& $-0.10^\dagger$ & 17.52 & 0.40
+		& 0.45 & 17.70 & 0.22
+		& $1.20^\S$ & \textbf{17.73} & \textbf{0.19}
+		& 0.89 & 17.58 & 0.34 \\
+		Sextans & 17.92
+		& 1.25 & 18.07 & 0.15
+		& $-0.10^\dagger$ & \textbf{17.88} & \textbf{0.04}
+		& 0.43 & 18.16 & 0.24
+		& 0.51 & 18.03 & 0.11
+		& 0.18 & 17.98 & 0.06 \\
+		\hline
+		\multicolumn{2}{l}{Mittl. $|\Delta_{\mathrm{lit}}|$ (gesamt)}
+		& & & 0.345 & & & 0.324 & & & 0.685 & & & 0.259 & & & 0.329 \\
+		\multicolumn{2}{l}{Mittl. $|\Delta_{\mathrm{lit}}|$ (ohne Katas.)}
+		& & & 0.345 & & & 0.324 & & & 0.124 & & & 0.259 & & & 0.329 \\
+		\hline
+	\end{tabular}
+\end{table}
+%
+
+
+\subsubsection*{Trend I: Bimodalität des $\gamma$-Fehlers}
+
+Über alle Methoden und Systeme hinweg zeigt sich eine fundamentale
+Bimodalität im $\gamma$-Fehler: Methoden, die keine Metallizitätsinformation
+oder nur schwache Gewichtung verwenden (Baseline, Weighted-dv), tendieren
+zu einem Unterschätzungsbias bei cored Systemen ($\gamma_{\mathrm{fit}}
+\to \gamma_{\min}$ für Fornax, Carina) und einem Überschätzungsbias bei
+Systemen mit großer $r_s$-Entartung (Ursa Minor, Sextans B1). Methoden mit
+starker Likelihood-Modifikation (Weighted-logL, Combined) invertieren diesen
+Fehler für Core-Systeme: Sie überschätzen $\gamma$ systematisch für Fornax
+und Carina, da die Metallizitätsgewichtung das Geschwindigkeitsdispersionsprofil
+so modifiziert, dass ein scheinbar cuspiges Profil bevorzugt wird. Lediglich
+die Populations-Methode hebt $\gamma$ von der unteren Grenze ab, ohne in
+das Überschätzungsregime zu fallen -- vorausgesetzt, die Datenbedingungen
+sind erfüllt. Diese Bimodalität des Fehlers ist nicht durch eine einzelne
+Methode aufzulösen und spiegelt eine fundamentale Limitation der
+sphärischen Jeans-Gleichung bei der Analyse von Galaxien mit echter
+Core-Struktur wider.
+
+
+\subsubsection*{Trend II: J-Faktor-Stabilität trotz $\gamma$-Fehler}
+
+Ungeachtet der großen $\gamma$-Fehler zeigen die J-Faktoren eine bemerkenswerte
+Stabilität. Die mittlere absolute Abweichung von der Literatur beträgt für
+alle fünf Methoden (Populations-Ausreißer ausgeschlossen) zwischen $0{,}12$
+und $0{,}35\,\mathrm{dex}$ -- ein Bereich, der kleiner ist als die typische
+Messstreuung des J-Faktors zwischen verschiedenen Literaturquellen selbst.
+Dies bestätigt die analytische Vorhersage aus \cite{wolf2010}, dass das
+projizierte Dispersionsprofil der Jeans-Gleichung primär vom mittleren
+$M(r_{1/2})$ innerhalb des Halblichtradiusses abhängt und damit robuster
+gegenüber dem inneren Steigungsindex ist als $\gamma$ selbst. Praktisch bedeutet
+dies: Für dunkle-Materie-Annihilationssignalberechnungen, bei denen der
+J-Faktor die entscheidende Größe ist, kann die Jeans-Analyse nützliche
+Ergebnisse liefern, auch wenn $\gamma$ systematisch falsch rekonstruiert wird.
+
+
+\subsubsection*{Trend III: Systemspezifische Methodenüberlegenheit}
+
+Kein einzelnes Verfahren dominiert für alle sechs Systeme. Eine klare
+systemspezifische Charakterisierung ergibt sich aus den Daten:
+
+\begin{itemize}
+	\item \textbf{Cuspige Systeme (Ursa Minor, Draco):} Weighted-logL
+	liefert den besten J-Faktor ($|\Delta_{\mathrm{lit}}| = 0{,}11$ und
+	$0{,}68\,\mathrm{dex}$), obwohl $\gamma$ stark überschätzt wird.
+	Die Populations-Methode scheitert für diese Systeme katastrophal.
+	
+	\item \textbf{Core-Systeme (Fornax, Carina):} Die Populations-Methode
+	liefert den besten J-Faktor für Fornax ($0{,}02\,\mathrm{dex}$) und den
+	besten $\gamma$ für Carina ($|\Delta\gamma| = 0{,}12$). Weighted-logL
+	und Combined überschätzen $\gamma$ und $J$ systematisch.
+	Für diese Systeme ist die Baseline-Analyse -- trotz $\gamma$ an der
+	unteren Grenze -- für $J$ konkurrenzfähig mit allen erweiterten Methoden.
+	
+	\item \textbf{Intermediäre Systeme (Sculptor, Sextans):} Die Populations-Methode
+	liefert den besten J-Faktor für Sculptor ($0{,}02\,\mathrm{dex}$), während
+	Weighted-dv und Combined für Sextans am besten abschneiden ($0{,}04$
+	und $0{,}06\,\mathrm{dex}$). Die Methoden haben hier ähnliche
+	Leistungsfähigkeit, da die chemodynamische Struktur beider Systeme
+	intermediate Charakteristika aufweist.
+\end{itemize}
+
+
+\subsubsection*{Trend IV: Methodenleistung auf Mock-Daten}
+
+Auf den Mock-Datensätzen ergibt sich ein konsistenteres Bild. Da die
+Mock-Populationsstruktur bekannt und kontrolliert ist, werden die
+Stärken und Schwächen der Methoden klarer:
+
+\begin{enumerate}
+	\item Die Weighted-logL-Methode ist für Zwei-Populationen-Mocks
+	($N = 5000$) die konsistent genaueste Methode für den J-Faktor: Ursa Minor
+	Mock~2 $|\Delta_{\mathrm{lit}}| = 0{,}01\,\mathrm{dex}$ (quasi exakt),
+	Sculptor Mock~2 $0{,}11\,\mathrm{dex}$ -- beides unter den Literaturwerten.
+	
+	\item Die Populations-Methode profitiert am stärksten von explizit
+	eingebetteter Zwei-Populationen-Struktur (Mock~2): Fornax
+	$|\Delta_{\mathrm{lit}}| = 0{,}67\,\mathrm{dex}$ (schlecht) vs.\ Sculptor
+	$0{,}27\,\mathrm{dex}$ (gut) und Ursa Minor $0{,}07\,\mathrm{dex}$ (sehr gut).
+	
+	\item Combined zeigt auf Mock~2 ein stabiles intermediäres Verhalten
+	ohne extreme Ausreißer in $\gamma$ oder $J$, was die physikalische
+	Konsistenz der Shared-Halo-Bedingung als Regularisierung bestätigt.
+	
+	\item Baseline und Weighted-dv verbessern sich auf Mock-Daten vor allem
+	durch die erhöhte Stichprobengröße (Stabilität), nicht durch eine
+	intrinsisch bessere Methodik.
+\end{enumerate}
+
+
+\subsubsection*{Trend V: Anisotropie als Fehlerindikator}
+
+Über alle Methoden und Datensätze hinweg zeigt sich, dass das Erreichen der
+$\beta$-Grenzen $\pm 0{,}5$ ein zuverlässiger Indikator für Fit-Instabilität
+oder Modell-Daten-Inkompatibilität ist. Insbesondere:
+
+\begin{itemize}
+	\item $\beta \to -0{,}5$ (tangential) in der Weighted-logL-Methode
+	signalisiert systematisch, dass die Likelihood-Gewichtung die
+	Geschwindigkeitsdispersion nicht konsistent mit dem gNFW-Profil
+	beschreiben kann.
+	
+	\item $\beta \to +0{,}36$ bis $+0{,}42$ (radial) in der Baseline-Methode
+	für Draco und Carina ist physikalisch plausibler, deutet aber auf
+	eine schwache Einschränkung durch die Datenmenge hin.
+	
+	\item In der Combined-Methode ist $\beta$ am wenigsten verzerrend: Die
+	Shared-Halo-Bedingung zwingt $\beta$ in ein realistisches Regime, da
+	der Anisotropieparameter für beide Populationen gemeinsam optimiert wird.
+\end{itemize}
+
+
+\subsubsection*{Fazit: Keine universell überlegene Methode}
+
+Die Gesamtauswertung zeigt klar, dass keine der fünf Methoden für alle
+dSph-Typen gleichzeitig optimal ist. Die Wahl der Methode sollte -- soweit
+a-priori-Kenntnisse über die Profilestruktur vorhanden sind -- systemspezifisch
+getroffen werden:
+
+\begin{itemize}
+	\item Für \emph{Systeme mit vermuteter Cusp-Struktur} ($\gamma \gtrsim 0{,}5$)
+	ist die \textbf{Weighted-logL-Methode} die zuverlässigste Wahl für den
+	J-Faktor, trotz $\gamma$-Überschätzungsbias.
+	
+	\item Für \emph{Systeme mit nachgewiesener Core-Struktur} ($\gamma < 0{,}3$)
+	liefert die \textbf{Populations-Methode} den besten J-Faktor, vorausgesetzt,
+	die Metallizitätsdaten sind kalibriert und die GMM-Grenze ist stabil.
+	Bei kleinen Populationsstichproben ($N_{\mathrm{Pop}} < 50$) ist Vorsicht
+	geboten.
+	
+	\item Für \emph{Systeme unbekannter oder intermediärer Profilestruktur}
+	bietet \textbf{Combined} die robusteste Lösung mit dem geringsten
+	systematischen $\gamma$-Bias ($\langle\Delta\gamma\rangle = +0{,}06$).
+	
+	\item Die \textbf{Baseline-Analyse} bleibt ein unverzichtbares
+	Referenzverfahren, da sie den J-Faktor für Core-Systeme (Fornax) besser
+	reproduziert als alle metallizitätsbasierten Likelihood-Methoden, und da
+	ihre Stabilität gegenüber Startpunkten bei steigendem $N$ garantiert ist.
+\end{itemize}
+
+Diese Schlussfolgerungen unterstreichen, dass die metallizitätsbasierte
+Erweiterung der Jeans-Analyse nicht generisch zu besseren Ergebnissen führt,
+sondern nur dann einen Mehrwert bietet, wenn die strukturellen Voraussetzungen
+der Methode -- kalibrierte Metallizitätsdaten, stabile GMM-Grenzen, physikalisch
+separierbare Populationen -- erfüllt sind. Die Entwicklung robuster
+Vorab-Kriterien zur Methodenauswahl ist daher eine wichtige Aufgabe für
+zukünftige dSph-Analysen.
+
+

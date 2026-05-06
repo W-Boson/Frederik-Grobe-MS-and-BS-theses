@@ -1,0 +1,33 @@
+galaxy_key,display_name,data_format,pop_id,label,n_stars,fraction,feh_mean,feh_median,feh_std,feh_min,feh_max,boundary_type,boundaries,assignment,npz_key
+ursa_minor,Ursa Minor (Original),keck,0,Pop 0 [MAP],225,0.2926,-2.6237,,0.2561,-3.56,-2.35,adaptive,-2.329,MAP,ursa_minor_pop0
+ursa_minor,Ursa Minor (Original),keck,1,Pop 1 [MAP],544,0.7074,-1.9855,,0.2557,-2.34,-1.05,adaptive,-2.329,MAP,ursa_minor_pop1
+ursa_minor_mock,Ursa Minor (Mock 1),keck,0,Pop 0 [MAP],2490,0.498,-2.4163,,0.2122,-3.3665,-2.1378,adaptive,-2.138,MAP,ursa_minor_mock_pop0
+ursa_minor_mock,Ursa Minor (Mock 1),keck,1,Pop 1 [MAP],2510,0.502,-1.8566,,0.2122,-2.1378,-0.8379,adaptive,-2.138,MAP,ursa_minor_mock_pop1
+ursa_minor_mock_2,Ursa Minor (Mock 2),keck,0,Pop 0 [MAP],1849,0.3698,-2.5829,,0.2166,-3.8976,-2.3155,adaptive,-2.299,MAP,ursa_minor_mock_2_pop0
+ursa_minor_mock_2,Ursa Minor (Mock 2),keck,1,Pop 1 [MAP],3151,0.6302,-1.9988,,0.2144,-2.3151,-0.948,adaptive,-2.299,MAP,ursa_minor_mock_2_pop1
+carina,Carina (Original),mmfs,0,Pop 0 [MAP],470,0.94,-1.7502,,0.2063,-2.2447,-1.2558,adaptive,-1.668,MAP,carina_pop0
+carina,Carina (Original),mmfs,1,Pop 1 [MAP],30,0.06,-1.5077,,0.9226,-3.5103,-0.1879,adaptive,-1.668,MAP,carina_pop1
+carina_mock,Carina (Mock 1),keck,0,Pop 0 [MAP],2490,0.498,-1.9899,,0.2001,-2.8858,-1.7274,adaptive,-1.727,MAP,carina_mock_pop0
+carina_mock,Carina (Mock 1),keck,1,Pop 1 [MAP],2510,0.502,-1.4622,,0.2,-1.7274,-0.5018,adaptive,-1.727,MAP,carina_mock_pop1
+carina_mock_2,Carina (Mock 2),keck,0,Pop 0 [MAP],1768,0.3537,-2.2599,,0.1877,-2.965,-2.0138,adaptive,-2.007,MAP,carina_mock_2_pop0
+carina_mock_2,Carina (Mock 2),keck,1,Pop 1 [MAP],3231,0.6463,-1.7305,,0.1794,-2.0134,-0.9567,adaptive,-2.007,MAP,carina_mock_2_pop1
+fornax,Fornax (Original),mmfs,0,Pop 0 [MAP],64,0.0294,-1.9895,,0.6825,-5.3711,-0.0064,adaptive,-1.341,MAP,fornax_pop0
+fornax,Fornax (Original),mmfs,1,Pop 1 [MAP],2110,0.9706,-1.0024,,0.2613,-1.6362,-0.2101,adaptive,-1.341,MAP,fornax_pop1
+fornax_mock,Fornax (Mock 1),keck,0,Pop 0 [MAP],2490,0.498,-1.3099,,0.2001,-2.2058,-1.0474,adaptive,-1.047,MAP,fornax_mock_pop0
+fornax_mock,Fornax (Mock 1),keck,1,Pop 1 [MAP],2510,0.502,-0.7822,,0.2,-1.0474,0.1782,adaptive,-1.047,MAP,fornax_mock_pop1
+fornax_mock_2,Fornax (Mock 2),keck,0,Pop 0 [MAP],1742,0.3484,-1.4209,,0.2018,-2.2422,-1.1535,adaptive,-1.147,MAP,fornax_mock_2_pop0
+fornax_mock_2,Fornax (Mock 2),keck,1,Pop 1 [MAP],3258,0.6516,-0.8404,,0.1973,-1.1531,0.0467,adaptive,-1.147,MAP,fornax_mock_2_pop1
+sculptor,Sculptor (Original),mmfs,0,Pop 0 [MAP],11,0.0092,-3.1656,,2.6277,-10.2244,-0.1325,adaptive,-2.332,MAP,sculptor_pop0
+sculptor,Sculptor (Original),mmfs,1,Pop 1 [MAP],1189,0.9908,-1.678,,0.3373,-2.7796,-0.5737,adaptive,-2.332,MAP,sculptor_pop1
+sculptor_mock,Sculptor (Mock 1),keck,0,Pop 0 [MAP],2490,0.498,-2.0563,,0.2789,-3.3051,-1.6903,adaptive,-1.690,MAP,sculptor_mock_pop0
+sculptor_mock,Sculptor (Mock 1),keck,1,Pop 1 [MAP],2510,0.502,-1.3207,,0.2788,-1.6903,0.0181,adaptive,-1.690,MAP,sculptor_mock_pop1
+sculptor_mock_2,Sculptor (Mock 2),keck,0,Pop 0 [MAP],2600,0.52,-2.3479,,0.4013,-4.6794,-1.7946,adaptive,-1.796,MAP,sculptor_mock_2_pop0
+sculptor_mock_2,Sculptor (Mock 2),keck,1,Pop 1 [MAP],2400,0.48,-1.2614,,0.3999,-1.7941,0.6264,adaptive,-1.796,MAP,sculptor_mock_2_pop1
+sextans,Sextans (Original),mmfs,0,Pop 0 [MAP],112,0.2879,-2.5362,,0.2649,-3.9572,-2.3009,adaptive,-2.246,MAP,sextans_pop0
+sextans,Sextans (Original),mmfs,1,Pop 1 [MAP],277,0.7121,-1.7872,,0.3359,-2.2256,-0.2682,adaptive,-2.246,MAP,sextans_pop1
+sextans_mock,Sextans (Mock 1),keck,0,Pop 0 [MAP],2490,0.498,-2.3245,,0.285,-3.6004,-1.9505,adaptive,-1.950,MAP,sextans_mock_pop0
+sextans_mock,Sextans (Mock 1),keck,1,Pop 1 [MAP],2510,0.502,-1.5729,,0.2849,-1.9505,-0.2049,adaptive,-1.950,MAP,sextans_mock_pop1
+draco,Draco (Original),mmfs,0,Pop 0 [MAP],119,0.4542,1.5549,,0.2784,0.445,1.9241,adaptive,1.939,MAP,draco_pop0
+draco,Draco (Original),mmfs,1,Pop 1 [MAP],143,0.5458,2.3403,,0.3067,1.9471,3.3021,adaptive,1.939,MAP,draco_pop1
+draco_mock,Draco (Mock 1),keck,0,Pop 0 [MAP],2490,0.498,-2.3236,,0.2546,-3.4638,-1.9894,adaptive,-1.989,MAP,draco_mock_pop0
+draco_mock,Draco (Mock 1),keck,1,Pop 1 [MAP],2510,0.502,-1.6519,,0.2546,-1.9894,-0.4295,adaptive,-1.989,MAP,draco_mock_pop1

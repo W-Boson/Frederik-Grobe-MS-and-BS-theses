@@ -113,28 +113,38 @@ innere Dichte schlechter einschränkt \cite{chang_dark_2021}.
 \subsection*{Schlussfolgerungen als Ausgangspunkt dieser Arbeit}
 \label{sec:cn_schluss}
 
-Die zentralen Schlussfolgerungen von Chang \& Necib,
-die als unmittelbarer Ausgangspunkt der vorliegenden Arbeit
-dienen, lassen sich wie folgt zusammenfassen:
+\subsection*{Schlussfolgerungen als Ausgangspunkt dieser Arbeit}
+
+Die zentralen Befunde von \citeauthor{Chang2021}~\cite{Chang2021}, auf die sich die
+vorliegende Arbeit direkt bezieht und mit denen die eigenen Ergebnisse verglichen
+werden, lassen sich wie folgt zusammenfassen:
+
 \begin{enumerate}
-\item Die Virialmassse $M_{200}$ ist mit der sphärischen
-Jeans-Methode selbst bei kleinen Stichproben ($N \sim 20$)
-robust einschränkbar.
-\item Der innere Steigungsparameter $\gamma$ ist erst für
-$N \gtrsim 10\,000$ Sterne zuverlässig einschränkbar;
-bei $N \lesssim 1000$ Sternen -- dem aktuellen Stand der
-Beobachtung der meisten klassischen Zwerggalaxien -- ist die
-Posterior-Verteilung typischerweise zu flach für aussagekräftige Ergebnisse
-\item J-Faktoren aus Jeans-Analysen mit kleinen Stichproben
-sind stark priorabhängig und können die wahren Werte um
-mehrere Größenordnungen über- oder unterschätzen.
-\item Ursa Minor, Ursa Major~II und Draco profitieren am
-stärksten von zusätzlichen Sternbeobachtungen.
+	
+	\item \textbf{Einschränkbarkeit des inneren Steigungsparameters $\gamma$.}
+	Die Posterior-Verteilung von $\gamma$ ist für Stichprobengrößen
+	$N \lesssim 1000$ Sterne typischerweise zu flach, um zwischen einem
+	Core- ($\gamma = 0$) und einem Cusp-Profil ($\gamma = 1$) statistisch
+	signifikant zu unterscheiden. Eine zuverlässige Einschränkung
+	gelingt erst für $N \gtrsim 10\,000$ Sterne. Dabei zeigt sich eine
+	asymmetrische Rekonstruierbarkeit: Core-Profile werden bei kleinen
+	Stichproben systematisch zu steileren inneren Profilen hin biasiert, während
+	Cusp-Profile innerhalb der Unsicherheiten korrekt reproduziert werden.
+	
+	\item \textbf{Prior-Abhängigkeit der J-Faktoren bei kleinen Stichproben.}
+	Für Datensätze mit $N \lesssim 100$ Sternen werden die Posterior-Verteilungen
+	der gNFW-Parameter nahezu vollständig durch die gewählten Prior-Bereiche dominiert,
+	da die kinematischen Daten keine ausreichende Einschränkungskraft besitzen.
+	
+	\item \textbf{Einfluss des Anisotropieparameters $\beta$ als freiem Parameter.}
+	Chang\&Necib beschränken sich auf isotrope Mock-Daten und Modelle ($\beta = 0$), äußern sich jedoch klar zu den deutlichen Einflüssen anisotroper Analysen auf die Einschränkung der gNFW-Parameter.
+	
 \end{enumerate}
 
 Die vorliegende Arbeit setzt an diesem Punkt an: Im ersten
 Schritt werden die vorgestellten Ergebnisse soweit möglich repliziert. 
 Dabei werden methodische Lücken in der Beschreibung des Vorgehens identifiziert und geschlossen.
+Anschließend wird die Analyse durch die Berücksichtigung von Anisotropie erweitert und die Ergebnisse dieser Ergänzung beschrieben.
 Die dafür entwickelte Analyse-Pipeline wird anschließend für Analysen mehrerer dSphs verwendet, wobei die Ergebnisse der Untersuchungen an Mock-Daten Verwendung finden.
 Aufbauend darauf werden neue Analysemethoden entwickelt und
 getestet, die metallizitätsbasierte Populationsanteile der
@@ -369,17 +379,17 @@ $$	C = \left(\frac{M_\odot}{\mathrm{GeV}/c^2}\right)^2 \cdot \left(\frac{\mathrm
 in die astrophysikalisch gebräuchliche Einheit $\mathrm{GeV^2\,cm^{-5}}$ 
 umgerechnet.
 
-Es wurden wie für die Wahl der Priorgrenzen umfangreiche Untersuchungen zur Wahl der numerischen Parameter sowohl zur Berechnung der Likelihood als auch der Minimierung durchgeführt, wobei insbesondere der deutliche Rückgang des Einflusses einer kleinschrittigen Minimierung und der feineren Betrachtung zentrumsferner Datenpunkte bei hohen Samplegrößen deutlich wurde. Allgemein führte die Verringerung numerischer Fehlergrößen zu signifikant besseren Ergebnissen bei kleinen Samples und kaum merklichen Verbesserungen bei großen Samples über alle Jeans-Analysen hinweg. Die schlussendlich gewählten Optimierungen wurden basierend auf den gewonnenen Erkenntnissen der relevantesten numerischen Größen so gewählt, dass Berechnungszeiten unter 24 Stunden blieben.
+Es wurden wie für die Wahl der Priorgrenzen umfangreiche Untersuchungen zur Wahl der numerischen Parameter sowohl zur Berechnung der Likelihood als auch der Minimierung durchgeführt, wobei insbesondere der deutliche Rückgang des Einflusses einer kleinschrittigen Minimierung und der feineren Betrachtung zentrumsferner Datenpunkte bei hohen Stichpunktgrößen deutlich wurde. Allgemein führte die Verringerung numerischer Fehlergrößen zu signifikant besseren Ergebnissen bei kleinen Samples und kaum merklichen Verbesserungen bei großen Samples über alle Jeans-Analysen hinweg. Die schlussendlich gewählten Optimierungen wurden basierend auf den gewonnenen Erkenntnissen der relevantesten numerischen Größen so gewählt, dass Berechnungszeiten unter 24 Stunden blieben.
 
 \subsection{Ergebnisse der isotropen Jeans-Analyse}
 \label{sec:results_isotrop}
 
 In dieser Arbeit wurden zunächst die selben vier in Tabelle \ref{tab:parametersaetze_cn} aufgeführten Parametersätze analysiert.
 Dafür wird zunächst der isotrope Fall $\beta=0$ behandelt, wodurch sich die Zahl freier Parameter von vier auf drei reduziert und eine Mehrzahl von Entartungen wegfällt.
-
-Die vier Szenarien dieser Arbeit können die stochastisch dominierte Unsicherheit
-bei kleinen $N$ reproduzieren, sowie Hinweise auf systematische Biases auch bei großen $N$ finden.
 Eine Übersicht der reproduzierten DM-Dichten findet sich in \ref{fig:DM_dichte}.
+
+Die Ergebnisse der vier Szenarien aus dieser Arbeit können die stochastisch dominierte Unsicherheit bei kleinen $N$ reproduzieren, sowie Hinweise auf systematische Biases auch bei großen $N$ finden.
+
 
 \begin{figure}[h]
 	\centering
@@ -414,17 +424,19 @@ Eine Übersicht der reproduzierten DM-Dichten findet sich in \ref{fig:DM_dichte}
 	\label{fig:DM_dichte}
 \end{figure}
 
-Auch konnte die besprochene starke Entartung der drei DM-Parameter klar nachgewiesen werden. Allein die deutliche Prior-Einschränkung einer der drei Größen führte zu signifikant stabileren Ergebnissen bereits für Samplegrößen von 100 und 1000 Sternen.
-
-Im Vergleich zu den Ergebnissen der isotropen Analyse von Chang \& Necib konnte durch Anpassung der numerischen Größen und Priorbereiche deutlich konsistentere und näher an der wahren DM-Dichte liegende Kurven insbesondere für Stichproben mit 10.000 Sternen erzeugt werden.
+Auch konnte die besprochene starke Entartung der drei DM-Parameter klar nachgewiesen werden. Allein die deutliche Prior-Einschränkung einer der drei Größen führte zu signifikant stabileren Ergebnissen bereits für Stichpunktgrößen bis zu 1000 Sternen.
+Im Vergleich zu den Ergebnissen der isotropen Analyse von Chang \& Necib konnte jedoch durch Anpassung der numerischen Größen und Priorbereiche deutlich konsistentere und näher an der wahren DM-Dichte liegende Kurven insbesondere für Stichproben mit 10.000 Sternen erzeugt werden.
 
 In den Ergebnissen zeigt sich ein Unterschied in der Rekonstruierbarkeit von Cusp- und Core-Profilen durch die isotrope Jeans-Analyse.
-Alle Iteration bei jeder Stichprobengröße der Cusp-Profile ($\gamma = 1$, Szenarien~I und~III) fanden ein Minimum innerhalb der Prior-Grenzen, neigten aber zu größeren Abweichungen mit wechselnden Über- und Unterschätzungen von $\gamma$,
-während Ergebnisse der Core-Profile ($\gamma = 0$, Szenarien~II und~IV) regelmäßig an Randwerten festhingen, bei niedrigen Samplegrößen systematisch $\gamma$ überschätzten, sowie sich deutlich anfälliger für Änderungen der Priorbereiche und numerischen Größen zeigten.
+Alle Iteration bei jeder Stichprobengröße der Cusp-Profile ($\gamma = 1$, Szenarien~I und~III) fanden ein Minimum innerhalb der Prior-Grenzen, neigten aber zu größeren Abweichungen mit Tendenz zur Unterschätzungen von $\gamma$,
+während Ergebnisse der Core-Profile ($\gamma = 0$, Szenarien~II und~IV) regelmäßig an Randwerten festhingen, bei niedrigen Stichpunktgrößen systematisch $\gamma$ überschätzten, sowie sich deutlich anfälliger für Änderungen der Priorbereiche und numerischen Größen zeigten.
 
-Unter Vernachlässigung numerischer Faktoren hängt die Genauigkeit die Dichteverteilung zu rekonstruieren vollständig an der Genauigkeit der Rekonstruktion des Verlaufs der theoretischen projizierten Geschwindigkeitsdispersion, welche aus diesem Grund zusammen mit der Geschwindigkeitsdispersion aller Sterne im Sample dargestellt wurde. Es ist dabei über alle Versuchsreihen hinweg ein klarer konstanter multiplikativer systematischer Fehler zwischen der gemessenen Geschwindigkeitsdispersion der Mock-Daten und dem theoretischen Verlauf zu sehen, welcher vermutlich ein Ergebnis der numerischen Berechnung der Mock-Daten und der Geschwindigkeitsdispersion ist.
+Auffällige systematische Effekte sind zudem die konsistent höhere Instabilität des Parametersets~I für hohe Stichpunktgrößen mit klarer Tendenz zur Unterschätzung der inneren Steigung, welche auch unter mehreren Durchläufen und leichter Variation von $\gamma$ und $r_s$ erhalten blieb, sowie die ebenfalls konsistent deutlich erhöhte Instabilität des Parametersets~4 für niedrige Stichpunktgrößen.\\
+
+
+Unter Vernachlässigung numerischer Faktoren hängt die Genauigkeit die Dichteverteilung zu rekonstruieren vollständig an der Genauigkeit der Rekonstruktion des Verlaufs der theoretischen projizierten Geschwindigkeitsdispersion, welche aus diesem Grund zusammen mit der Geschwindigkeitsdispersion aller Sterne im Sample dargestellt wurde (\ref{fig:sigma_los}). Es ist dabei über alle Versuchsreihen hinweg ein klarer konstanter multiplikativer systematischer Fehler zwischen der gemessenen Geschwindigkeitsdispersion der Mock-Daten und dem theoretischen Verlauf zu sehen, welcher vermutlich ein Ergebnis der numerischen Näherung in der Erstellung der Mock-Daten und Berechnung der Geschwindigkeitsdispersion ist.
 %$$\sigma_{p,\textrm{fit}}=\sigma_{p,\textrm{wahr}}\cdot(1.424\pm 0.009)\,.$$
-Durch die Summenstruktur des Logarithmus der Likelihood führen derartige multiplikative Abweichungen der Geschwindigkeitsdispersion zu keiner Änderung des Ergebnis.
+Durch die Summenstruktur des Logarithmus der Likelihood führen derartige multiplikative Abweichungen der Geschwindigkeitsdispersion jedoch zu keiner Änderung der Fit-Parameter.
 %\begin{align}
 %	\ln\mathcal{L}(k\rho_0,\, r_s,\, \gamma) 
 %	&= -\frac{1}{2}\sum_{i=1}^{N}\left[\ln\!\bigl(2\pi k\tilde{\sigma}_i^2\bigr) 
@@ -466,15 +478,17 @@ Durch die Summenstruktur des Logarithmus der Likelihood führen derartige multip
 		\caption*{}
 		\label{fig:d}
 	\end{subfigure}
-	\caption{Projizierte Geschwindigkeitsdispersionen der ersten Realisation der Samplegrößen 20, 100, 1000 und 10000 zum Parameterset III ($r_s=1\,, \gamma=0$). In blau gestrichelt die numerisch berechnete Geschwindigkeitsdispersion aus den Ursprungs-Parametern, in rot die aus den Fit-Parametern berechnete Dispersion; in schwarz die Geschwindigkeitsdispersion aller Sterne der Realisation, in Blau die gebinte Dispersion mit Fehlerbalken nach \ref{eq:sigma_fehler}, in Grün die intrinsische Dispersion nach \ref{eq:sigma_intr}.}
+	\caption{Projizierte Geschwindigkeitsdispersionen der ersten Realisation der Stichpunktgrößen 20, 100, 1000 und 10000 zum Parameterset III ($r_s=1\,, \gamma=0$). In blau gestrichelt die numerisch berechnete Geschwindigkeitsdispersion aus den Ursprungs-Parametern, in rot die aus den Fit-Parametern berechnete Dispersion; in schwarz die Geschwindigkeitsdispersion aller Sterne der Realisation, in Blau die gebinte Dispersion mit Fehlerbalken nach \ref{eq:sigma_fehler}, in Grün die intrinsische Dispersion nach \ref{eq:sigma_intr}.}
 	\label{fig:sigma_los}
 \end{figure}
 
-Aus der Darstellung \ref{fig:sigma_los} zeigt sich der geringe Einfluss klassischer Geschwindigkeits-Messfehler auf die Jeansanalyse, sowie die Aussagekraft der numerischen Berechnung über die Geschwindigkeitsverteilung der betrachteten Messdaten.
+Aus der Darstellung zeigt sich der geringe Einfluss klassischer Geschwindigkeits-Messfehler auf die Jeansanalyse, sowie die Aussagekraft der numerischen Berechnung über die Geschwindigkeitsverteilung der betrachteten Messdaten.\\
 
-Es wurde für die isotrope Jeans-Analyse eine Reihe von Likelihood-Gewichtungen getestet. Sowohl räumliche Gewichtungen für zentrale und Rand-Regionen, als auch Gewichtungen median-naher Geschwindigkeiten führten zu keiner relevanten Verbesserung oder Verschlechterung der Ergebnisse bei allen Sample-Größen.
+Es wurde für die isotrope Jeans-Analyse eine Reihe von Likelihood-Gewichtungen getestet. Sowohl räumliche Gewichtungen für zentrale und Rand-Regionen, als auch Gewichtungen median-naher Geschwindigkeiten führten zu keiner relevanten Verbesserung oder Verschlechterung der Ergebnisse bei allen Stichpunktgrößen.
 
-Es wurde jedoch deutlich, dass eine breite logarithmische räumliche Verteilung der Datenpunkte bei kleinen Samplegrößen von besonderer Bedeutung sind, wodurch insbesondere Ergebnisse des Parametersets IV, deren Häufung in einem besonders schmalen räumlichen Band liegt, eine deutlich höhere Instabilität aufwiesen.
+Es wurde jedoch deutlich, dass eine breite logarithmische räumliche Verteilung der Datenpunkte bei kleinen Stichpunktgrößen von besonderer Bedeutung sind.
+Dies stellt einen Ansatz zur Erklärung der deutlich höhere Instabilität niedriger Stichpunktgrößen
+des Parametersets IV dar, deren radiale Datenpunkt-Häufung in einem besonders schmalen räumlichen Band liegt.
 
 
 \subsection{Ergebnisse der anisotropen Jeans-Analyse}
@@ -482,53 +496,54 @@ Es wurde jedoch deutlich, dass eine breite logarithmische räumliche Verteilung 
 
 
 Die anisotrope Analyse erweitert das isotrope Modell durch $\beta$ als freien Parameter, wobei die Mock-Daten für diese Analysen weiterhin isotrop ($\beta=0$) bleiben.
-Wie erwartet sorgt der weitere Freiheitsgrad für eine deutliche Verschlechterung der Ergebnisqualität, welche insbesondere bei hohen Samplegrößen deutlich wird (vgl. \ref{fig:DM_dichte_ani}).
+Wie erwartet sorgt der weitere Freiheitsgrad für eine deutliche Verschlechterung der Ergebnisqualität, welche insbesondere bei hohen Stichpunktgrößen deutlich wird (vgl. \ref{fig:DM_dichte_ani}).
 Zudem häufen sich massiv Randstellenergebnisse, wodurch insbesondere bei hohen Skalenfaktoren in Tendenz zu niedrige $\gamma$ Werte ermittelt werden, während bei niedrigem Skalenfaktor konsistent Cusp-förmige Dichteverteilungen ermittelt werden. Die dabei auftretende scheinbare Stabilität einzelner Ergebnisse liegt dabei ebenfalls daran, dass spezifische Randstellen gehäuft erreicht werden. Die Erweiterung des Prior-Bereichs bis in unphysikalische Bereiche hinein ändert an diesem Ergebnis nichts und führte ausschließlich zu instabileren Ergebnissen. 
 
 \begin{figure}[h]
 	\centering
-	\begin{subfigure}[b]{0.44\textwidth}
+	\begin{subfigure}[b]{0.52\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Irregular/Figure 2025-12-17 140022.png}
 		\caption*{}
 		\label{fig:a}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}[b]{0.44\textwidth}
+	\begin{subfigure}[b]{0.52\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Alt/Figure 2025-12-03 193052.png}
 		\caption*{}
 		\label{fig:b}
 	\end{subfigure}
 	\vspace{0.5em}
-	\begin{subfigure}[b]{0.44\textwidth}
+	\begin{subfigure}[b]{0.52\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma1/Figure 2025-11-03 183851.png}
-		\caption*{}%[...noch nicht richtig]
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma1/Figure 2025-11-03 183851_2.png}
+		\caption*{}
 		\label{fig:c}
 	\end{subfigure}
 	\hfill
-	\begin{subfigure}[b]{0.44\textwidth}
+	\begin{subfigure}[b]{0.52\textwidth}
 		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma0/Figure 2025-11-03 210527.png}
-		\caption*{}%[...noch nicht richtig]
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma0/Figure 2025-11-03 210527_2.png}
+		\caption*{}
 		\label{fig:d}
 	\end{subfigure}
 	\caption{Rekonstruierte DM-Dichteprofile $\rho(r)$ für Parametersets I bis IV der anisotropen Analyse unter Verwendung der \textit{regulären} Likelihood.}
 	\label{fig:DM_dichte_ani}
 \end{figure}
 
-
-Wie von Chang \& Necib besprochen sorgt das Festhalten eines Parameters erneut für vergleichbare Ergebnisse mit der isotropen Analyse. Als Alternative dazu wurde die Möglichkeit anderer Verbesserungen durch Abänderung numerischer Größen und Ergänzungen zur Analyse geprüft, um Ergebnisse von Haften an Randstellen abzuhalten. Während alternative Modellierungen und Verfeinerung der numerischen Schritte keine besseren Ergebnisse lieferten, führten zwei Methoden zu deutlich verbesserten Ergebnissen:\\
+Wie von Chang \& Necib für die Entartung der gNFW-Parameter besprochen wurde, sorgt das Festhalten eines Parameters für vergleichbar gute Ergebnisse wie die isotrope Analyse. Als Alternative dazu wurde die Möglichkeit anderer Verbesserungen durch Abänderung numerischer Größen und Ergänzungen zur Analyse geprüft, um Ergebnisse von Haften an Randstellen abzuhalten. Während alternative Modellierungen und Verfeinerung der numerischen Schritte keine besseren Ergebnisse lieferten, führten zwei Methoden zu deutlich verbesserten Ergebnissen:\\
 Durch Hinzunahme eines Gaußschen Priors konnten Randstellen vermieden werden, und es ergaben sich zur isotropen Analyse vergleichbare Ergebnisse. Dieser Schritt stellt jedoch ein klares Vorwissen um die eigentlichen Parameter voraus, oder führt zu einer deutlichen Abweichung hin zur Mitte des gewählten Priorbereichs.\\
 Die besten Ergebnisse lieferten die Ergänzung der Likelihood durch eine räumliche Gewichtung. Jedem Stern $i$ wird dabei ein Gewicht
 $$	w_i = \exp\!\left(-\frac{1}{2}\left(\frac{r_i \cdot s}{r_\mathrm{pl}}\right)^2\right)$$
 zugewiesen, mit $r_i$ dem projizierten Radius, $r_\mathrm{pl}$ dem Plummer-Radius und  $s$ dem Gewichtungsfaktor, welcher basierend auf längerer Untersuchung auf $s=3$ gesetzt wurde. Die gewichtete Log-Likelihood ergibt sich damit zu
 \begin{equation}
-	\ln\mathcal{L}_w = \sum_{i=1}^{N} w_i \cdot \ln\mathcal{L}_i \,.
+	\ln\mathcal{L}_w = \sum_{i=1}^{N} w_i \cdot \ln\mathcal{L}_i\,.
 \end{equation}
 
 Durch diesen Schritt, für den kein Vorwissen über die DM-Verteilung jenseits der messbaren räumlichen Verteilung der Tracer-Population notwendig ist, verringert sich die Zahl an Randstellen-Treffern und die Konsistenz und Genauigkeit der Voraussagen steigt deutlich, wie in \ref{fig:DM_dichte_aniw} im Vergleich zu \ref{fig:DM_dichte_ani} zu sehen ist.
+
+Eine Begründung dieses Effekts liefert der Anisotropie-Anteil der projizierten Geschwindigkeitsdispersion $ \left(1 - \beta\frac{R^2}{r^2}\right)$ (\ref{eq:sigma_p}), dessen Bedeutung mit zunehmender unterer Grenze des Integralparameters $r$ abnimmt, wodurch die beobachtete Geschwindigkeitsdispersion zentraler Sterne stärker Anisotropie-abhängig ist.
 
 \begin{figure}[h]
 	\centering
@@ -536,29 +551,39 @@ Durch diesen Schritt, für den kein Vorwissen über die DM-Verteilung jenseits d
 		\centering
 		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Figure 2025-12-13 201623.png}
 		\caption*{}
-		\label{fig:a}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.44\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Figure 2025-12-14 155546.png}
 		\caption*{}
-		\label{fig:b}
 	\end{subfigure}
 	\vspace{0.5em}
 	\begin{subfigure}[b]{0.44\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma1/Figure 2025-12-13 142130.png}
 		\caption*{}
-		\label{fig:c}
 	\end{subfigure}
 	\hfill
 	\begin{subfigure}[b]{0.44\textwidth}
 		\centering
 		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma0/Figure 2025-12-13 164221.png}
 		\caption*{}
-		\label{fig:d}
 	\end{subfigure}
 	\caption{Rekonstruierte DM-Dichteprofile $\rho(r)$ für Parametersets I bis IV der anisotropen Analyse unter Verwendung einer \textit{gewichteten} Likelihood.}
 	\label{fig:DM_dichte_aniw}
 \end{figure}
+
+Konsistent mit der isotropen Analyse verbleibt die höhere Instabilität des Parametersets~I und Unterschätzung von $\gamma$ im Vergleich zum Parameterset~II sowohl für die gewichtete als auch die ungewichtete Analyse.
+
+\subsection*{Ergebnisse im Vergleich zu Chang\&Necib}
+
+Die Analyse bestätigt klar die Beobachtungen von Chang\&Necib zur klaren Abhängigkeit der Posterior-Verteilungen, insbesondere der inneren Steigung $\gamma\,,$ von der Stichprobengröße, sowie die klare Relevanz der dadurch bedingten Fehlerquelle für die Jeans-Analyse von Datensets unter mehreren tausend Datenpunkten.
+Auch konnte die erwähnte Tendenz der Überschätzung von $\gamma$ für Core-Profile und Unterschätzung für Cusp-Profile insbesondere für die Parametersets I, III und IV nachvollzogen werden.
+
+Der bedeutende Einfluss des Prior-Bereichs auf die Ergebnisse bei geringen Stichprobengrößen konnte ebenfalls nachvollzogen werden.
+
+Hingegen konnte durch Anpassung der numerischen Methoden eine signifikant höhere Vorhersagekraft der isotropen Analyse auch für Stichprobengrößen $N\geq100$ als von Chang\&Necib erreicht werden, sodass nutzbare Aussagen zur Profilform auch klar für Datensets unter mehreren tausend Sternen möglich sind.
+
+Die Hinzunahme der Anisotropie führt zu der erwarteten signifikanten Abnahme der Ergebnis-Qualität, wobei jedoch die Einschränkung der im Gesamtsystem vorhandenen Entartungen etwa durch Reduktion einzelner Priorbereiche oder die Gewichtung der von Anisotropie stärker beeinflussten zentralen Sterndaten die Dominanz systematischer Fehlergebnisse deutlich einschränkt, und Ergebnisse ohne Randstellen-Dominanz zwar erhöhte statistische Abweichungen vorweisen, jedoch interpretierbar bleiben.
+

@@ -1,15 +1,5 @@
 # -*- coding: utf-8 -*-
 """
-Metallicity-integrated Jeans Analysis for Dwarf Spheroidal Galaxies
-
-Extends generalized_jeans_analysis_anisotrop.py with metallicity integration:
-- Method 1: Metallicity-weighted Jeans analysis (recommended)
-- Method 2: Bin-wise analysis with Bayesian combination
-- Method 3: Population-separated analysis with spatial/kinematic diagnostics
-- Method 4: Hierarchical model where kinematics depends on [Fe/H]
-
-Author: Analysis Code
-Date: 2026
 """
 
 import numpy as np

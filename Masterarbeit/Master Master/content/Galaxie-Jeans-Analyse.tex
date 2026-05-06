@@ -254,7 +254,7 @@ werden.
 	\end{tabular}
 \end{table}
 
-Zunächst zeigt sich, dass die Konsistenz der Ergebnisse der Analyse denen aus der idealen Mock-Analyse vergleichbar großer Sample-Sets entspricht. Die Analyse findet allerdings mit wenigen Ausnahmen Minima abseits der Randstellen, liefert mit Ausnahme von Carina physikalisch plausible Werte und bestätigt die Literatur in der cuspigen Form besonders für die Galaxien Fornax und Sculptor, welche besonders große und stark sphärische Datensets aufweisen. Die Tendenz der Analyse zu Core-förmigeren Profilen und damit verbundenen tendenziellen Überschätzung des Skalenradius $r_s$ ist zudem konsistent zu dem bereits in \ref{sec:aniso_jeans} festgestellten Trend für geringe Sample-Größen insbesondere ohne Likelihood-Gewichtung.
+Zunächst zeigt sich, dass die Konsistenz der Ergebnisse der Analyse denen aus der idealen Mock-Analyse vergleichbar großer Datensätze entspricht. Die Analyse findet allerdings mit wenigen Ausnahmen Minima abseits der Randstellen, liefert mit Ausnahme von Carina physikalisch plausible Werte und bestätigt die Literatur in der cuspigen Form besonders für die Galaxien Fornax und Sculptor, welche besonders große und stark sphärische Datensets aufweisen. Die Tendenz der Analyse zu Core-förmigeren Profilen und damit verbundenen tendenziellen Überschätzung des Skalenradius $r_s$ ist zudem konsistent zu dem bereits in \ref{sec:aniso_jeans} festgestellten Trend für geringe Stichpunktgrößen insbesondere ohne Likelihood-Gewichtung.
 
 \subsubsection*{Ursa Minor}
 
@@ -287,17 +287,19 @@ Aus dem Dispersionsdiagramm \ref{img:carina_disp} wird deutlich, dass dieses Erg
 \subsubsection*{Fornax}
 
 Fornax stellt mit $N=2536$ Mitgliedssternen das größte Sample dar.
-Die Analyse bestätigt das erwartet cuspige Profil, und liefert realistische Skalenradien, bleibt jedoch weiterhin vergleichbar inkonsistent mit der anisotropen Analyse von Mock-Samples entsprechender Größe.
-Aus dem Dispersionprofil wird zudem deutlich, wie gering die radiale Streuung der kinematischen Daten ist, was eine deutliche Fehlerquelle darstellt.
+Die Analyse bestätigt das erwartet cuspige Profil, und liefert realistische Skalenradien, bleibt jedoch weiterhin vergleichbar inkonsistent mit der anisotropen Analyse von Mock-Samples entsprechender Größe. Aus dem Dispersionprofil wird zudem deutlich, wie gering die radiale Streuung der kinematischen Daten ist, was eine deutliche Fehlerquelle darstellt.
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=10cm]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (20).png}
-	\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Fornax.}
-	\label{img:fornax_disp}
+	\includegraphics[width=10cm]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (20).png}
+	\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Carina.}
+	\label{img:fornax_disp2}
 \end{figure}
 
 \subsubsection*{Sculptor}
+
+Die Analyse des Sculptor-Datensets weist die konsistentesten Ergebnisse unter allen sechs dSphs auf. Die Analyse bestätigt klar das postulierte Core-Profil. Die mehrfache Analyse führte nicht nur zu vergleichsweise geringen Abweichungen der gNFW-Parameter, sondern lieferte einen identischen J-Faktor.
+Dies ist konsistent mit der relevanten Größe und vergleichsweise sphärischen Form des Datensets, insbesondere im Vergleich zu Fornax mit fast der doppelten Zahl an Datenpunkten zeigt sich im Dispersionsdiagramm \ref{img:sculptor_disp} die deutlich breitere Verteilung auf der logarithmischen Radius-Skala, welche sich konsistent relevant für die Qualität der Ergebnisse gezeigt hat, und eine Erklärung für die erhöhte Konsistenz und Qualität der Ergebnisse im Vergleich zu Fornax bietet.
 
 \begin{figure}[H]
 	\centering
@@ -309,77 +311,66 @@ Aus dem Dispersionprofil wird zudem deutlich, wie gering die radiale Streuung de
 
 \subsubsection*{Sextans}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=10cm]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (38).png}
-	\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Sextans.}
-	\label{img:sextans_disp}
-\end{figure}
+Sextans weist mit $N=449$ Datenpunkten die mit Abstand zweitkleinste Stichpunktgröße der Analyse auf. Entsprechend inkonsistent ist das Analyse-Ergebnis, welches in der zweiten Iteration für zwei von vier Parametern Randstellenwerte angenommen hat. 
+In den Dispersionsdiagrammen beider Durchläufe \ref{img:sextans_disp}, \ref{img:sextans_disp2} zeigt sich ebenso die mangelnde Bestimmtheit der Geschwindigkeitsdispersion insbesondere im Zentrum. Die Möglichkeit bessere Ergebnisse scheint entsprechend primär an einer Erweiterung der kinematischen Daten zu hängen, welche jedoch aus den zuvor besprochenen Gründen für Sextans eine besondere Schwierigkeit darstellen.
 
-\begin{figure}[H]
+\begin{figure}[h]
 	\centering
-	\includegraphics[width=10cm]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (38).png}
-	\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Carina.}
-	\label{img:sextans_disp2}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+			\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (38).png}
+		\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Sextans.}
+		\label{img:sextans_disp}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (38).png}
+		\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Sextans.}
+		\label{img:sextans_disp2}
+	\end{subfigure}
 \end{figure}
 
 
 \subsubsection*{Draco}
 
-\begin{figure}[H]
+Draco besitzt mit $N=262$ Datenpunkten die deutlich schlechteste Datenlage auf, und erreicht die größte Inkonsistenz innerhalb der Analyse. 
+Wie für Sextans sorgt die geringe Datenlage für starke Unsicherheiten insbesondere in den zentralen Regionen, was auch in den Dispersionsprofilen \ref{img:draco_disp} \ref{img:draco_disp2} ersichtlich wird.
+
+
+\begin{figure}[h]
 	\centering
-	\includegraphics[width=10cm]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (44).png}
-	\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Sextans.}
-	\label{img:draco_disp}
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (44).png}
+		\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Draco.}
+		\label{img:draco_disp}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.44\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (44).png}
+		\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Draco.}
+		\label{img:draco_disp2}
+	\end{subfigure}
 \end{figure}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=10cm]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (44).png}
-	\caption{Radiales Profil der projizierten Geschwindigkeitsdispersion der dSph Carina.}
-	\label{img:draco_disp2}
-\end{figure}
 
+\subsubsection*{Übergreifende Befunde und weitergehende Analysemethoden}
 
+Die Ergebnisse der Echtdaten-Analyse bestätigen eine hohe Zahl der Beobachtungen aus der idealisierten Mock-Analyse. Ergebnisse einer anisotropen Analyse weisen selbst mit Stichpunktgrößen $N>1000$ deutliche Inkonsistenzen auf. Die Anzahl Datenpunkte insbesondere im Übergang weniger hundert zu signifikant mehr als Tausend hat einen deutlichen Effekt auf die Interpretierbarkeit der Analyse. Die Beobachtung der besonderen Signifikanz einer breiten Verteilung der Datenpunkte über die logarithmische Radiusskala wurde bestätigt. Ebenso ließ sich ein deutlicher Einfluss irregulärer Faktoren auf die Qualität der Analyse feststellen, wie etwa die deutliche Abweichung der Geschwindkeitsdispersion am Rand von Ursa Minor.
+Der Einfluss von Elliptizität der dSph lässt sich aus der Analyse nicht klar entnehmen, da die Differenz innerhalb der betrachteten Galaxien mit Ausnahme von Ursa Minor, welche aus den erwähnten Gründen starke Abweichungen vorweist, recht gering ist.
 
-\subsubsection*{Systemübergreifende Befunde}
+Bedeutend ist, dass die Ergebnisse des J-Faktors auch bei signifikanten Abweichungen der gNFW-Parameter eine deutlich geringere Inkonsistenz sowohl zwischen den Iterationen als auch zu den Literaturwerten aufweisen.
+Hierbei wird die Trennung zwischen den dSphs mit deutlicher Inkonsistenz (Ursa Minor, Sextans und Draco) zu jenen mit signfikant besser interpretierbaren Ergebnissen (Carina, Fornax und Sculptor) deutlich.
+Allerdings weist die Analyse konsistent mit den in Tendenz cusp-förmigeren Profilparametern durch die Reihe mit Ausnahme von Fornax relevant zu niedrige J-Faktoren vor.\\
 
-Aus der Gesamtschau der Baseline-Ergebnisse ergeben sich vier
-systemüber\-greifende Befunde. Zwei Galaxien (Fornax,
-Carina) zeigen konsistent in beiden Läufen ein gegen die untere Parametergrenze
-laufendes $\gamma$, was auf eine fundamentale Modellinkompatibilität des
-gNFW-Profils mit genuinen Core-Profilen bei isotroper Analyse hindeutet --
-in Übereinstimmung mit den Vorhersagen der Mock-Analyse aus
-Abschnitt~\ref{sec:results_isotrop}. Sextans schließt sich dieser Gruppe in
-Baseline~2 an. Zwei Systeme (Ursa Minor, Sextans) weisen
-extrem große Skalierungsradien ($r_s \gg r_{\mathrm{pl}}$) auf, die auf eine
-$\gamma$-$r_s$-Entartung in der unbeschränkten Parameterraumrichtung
-hindeuten. Der J-Faktor ist gegenüber $\gamma$ robuster:
-Selbst bei $\Delta\gamma \approx 1$ zwischen Baseline 1 und Baseline 2 beträgt
-$\Delta\log_{10}J$ für Draco und Carina weniger als $0{,}05\,\mathrm{dex}$;
-nur für Sculptor ($0{,}34\,\mathrm{dex}$) und Sextans ($0{,}20\,\mathrm{dex}$)
-ist die J-Faktor-Streuung relevant.
-Ein großer Teil der Analysen ist jedoch auf Randstellen gelandet, oder weißt relevante Streuungen oder physikalisch unplausible Ergebnisse vor.
+Aus den Ergebnissen zeigt sich die Motivation der Verwendung Galaxie-abhängiger Methoden, welche etwa externe Faktoren wie potentielles Gezeitenstripping oder Verwendung nicht sphärischer DM-Modellierungen im Hinblick auf die Besonderheiten des jeweilgen Datensets mit berücksichtigen können. 
 
-Die in den vorangehenden Abschnitten präsentierten Ergebnisse der
-anisotropen Jeans-Analyse der Beobachtungsdaten legen eine fundamentale
-Spannung offen: Einerseits liefern die Fits physikalisch plausible
-J-Faktoren, die -- mit methodenabhängigen Abweichungen von typischerweise
-$0{,}1$--$0{,}4\,\mathrm{dex}$ -- mit den Literaturwerten konsistent sind.
-Andererseits bleiben die zugrundeliegenden Profilparameter $\gamma$ und
-$r_s$ in weiten Teilen unbestimmt: Mehrere Systeme laufen an die untere
-$\gamma$-Parametergrenze, zeigen ausgeprägte Startpunkt\-abhängigkeit oder
-liefern je nach Methode qualitativ verschiedene Lösungen. Diese Situation
-ist unmittelbar auf die begrenzten Stichprobengrößen der verfügbaren
-spektroskopischen Kataloge zurückzuführen -- mit $N \approx 260$--$2500$
-Mitgliedssternen pro Galaxie befinden sich alle sechs Systeme in dem
-Übergangsregime, in dem weder stochastische noch systematische Fehler
-klar dominieren (vgl.\ Abschnitt~\ref{sec:results_isotrop}).
+Die Ergebnisse der Analyse legen jedoch wie Chang\&Necib \cite{chang_dark_2021} nahe, dass für deutlich verlässlichere Aussagen insbesondere für dSphs wie Ursa Minor, Carina, Sextans und Draco deutlich größere und radial weiter gestreute kinematische Untersuchungen nötig sind, wobei diese Arbeit insbesondere die besondere Bedeutung sehr zentrumsnaher Datenpunkte neben der Untersuchung im Randbereich liegender Sterne herausstellt.
 
-Die naheliegende Strategie, weitere Beobachtungen abzuwarten, ist für
-die nächste Generation klassischer dSphs bis zum Abschluss großer
-Surveys wie DESI oder 4MOST auf unbestimmte Zeit vertagt. Eine
-komplementäre Möglichkeit besteht darin, die bereits vorhandenen
+Derartige Untersuchungen benötigen jedoch genauere Ergebnisse weiterer Surveys wie DESI oder 4MOST für die entsprechenden Bereiche, deren Zeitpunkt unbestimmt ist.
+Eine komplementäre Möglichkeit besteht darin, die bereits vorhandenen
 Beobachtungsdaten selbst als Quelle zusätzlicher Information zu nutzen:
 Aus den makroskopischen Eigenschaften jeder Galaxie -- dem
 photometrischen Profil, der beobachteten Geschwindigkeitsdispersion,
@@ -391,17 +382,17 @@ Diese Mock-Datensätze erlauben es, die Jeans-Analyse unter bekannten,
 selbst gesetzten Bedingungen zu evaluieren: Methodenfehler,
 Degeneracy-Strukturen und die Wirkung der metallizitätsbasierten
 Erweiterungen können isoliert und quantifiziert werden, ohne auf
-externe Simulationen oder $N$-Körper-Modelle angewiesen zu sein.
+reine Modell-Simulationen oder $N$-Körper-Modelle angewiesen zu sein.
 
 Der entscheidende Vorteil dieses Ansatzes liegt darin, dass die
 Mock-Erzeugung nicht von einem angenommenen Halo-Profil ausgeht,
-sondern umgekehrt: Die Beobachtungen selbst -- in Form der gefitteten
-Plummer-Profile, der GMM-Populationsgrenzen und der empirischen
-Geschwindigkeitsverteilungen -- bilden die Grundlage der Erzeugung.
+sondern makroskopische Formfaktoren, GMM-Populationsgrenzen und empirische
+Geschwindigkeitsverteilungen Grundlage der erzeugten Datensätze bilden.
 Die Mocks sind damit keine abstrakten Testszenarien, sondern
 beobachtungsgetreue Repräsentationen der jeweiligen Galaxie unter
-kontrollierten Stichprobenbedingungen. Im folgenden Abschnitt wird
-zunächst die Erzeugungsmethodik beschrieben, bevor die Ergebnisse
+kontrollierten Stichprobenbedingungen. 
+
+Im folgenden Abschnitt wird zunächst die Erzeugungsmethodik beschrieben, bevor die Ergebnisse
 der Jeans-Analyse auf diesen Mock-Datensätzen -- sowohl ohne als auch
 mit explizit eingebetteter Zwei-Populationen-Struktur -- im direkten
 Vergleich mit den Originaldaten ausgewertet werden.
@@ -410,6 +401,3 @@ Diese Befunde motivieren zudem den Einsatz von metallizitätsbasierten Methoden 
 Abschnitten, die durch die explizite Nutzung der Populationsstruktur sowohl
 die $\gamma$-$r_s$-Entartung aufzubrechen als auch die Rekonstruktion von
 Core-Profilen zu verbessern versprechen.
-
-
-
