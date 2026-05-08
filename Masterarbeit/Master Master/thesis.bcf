@@ -2391,9 +2391,8 @@
     <bcf:citekey order="16" intorder="1">Bullock2017</bcf:citekey>
     <bcf:citekey order="17" intorder="1">spergeldave2000</bcf:citekey>
     <bcf:citekey order="18" intorder="1">spergeldave2000</bcf:citekey>
-    <bcf:citekey order="19" intorder="1">Hu2000</bcf:citekey>
+    <bcf:citekey order="19" intorder="1">Niemeyer2020</bcf:citekey>
     <bcf:citekey order="20" intorder="1">Niemeyer2020</bcf:citekey>
-    <bcf:citekey order="20" intorder="2">Hui2017</bcf:citekey>
     <bcf:citekey order="21" intorder="1">simon_faintest_2019</bcf:citekey>
     <bcf:citekey order="22" intorder="1">simon_faintest_2019</bcf:citekey>
     <bcf:citekey order="23" intorder="1">simon_faintest_2019</bcf:citekey>
@@ -2582,28 +2581,11 @@
     <bcf:citekey order="180" intorder="2">walker_stellar_2009</bcf:citekey>
     <bcf:citekey order="181" intorder="1">walker_method_2011</bcf:citekey>
     <bcf:citekey order="182" intorder="1">walker_universal_2009</bcf:citekey>
-    <bcf:citekey order="183" intorder="1">Amorisco2012Sculptor</bcf:citekey>
-    <bcf:citekey order="184" intorder="1">Amorisco2012Sculptor</bcf:citekey>
-    <bcf:citekey order="185" intorder="1">Amorisco2012Fornax</bcf:citekey>
-    <bcf:citekey order="186" intorder="1">Amorisco2012Fornax</bcf:citekey>
-    <bcf:citekey order="187" intorder="1">Amorisco2012Fornax</bcf:citekey>
-    <bcf:citekey order="188" intorder="1">Hayashi2018Carina</bcf:citekey>
-    <bcf:citekey order="189" intorder="1">Hayashi2018Carina</bcf:citekey>
-    <bcf:citekey order="190" intorder="1">Hayashi2018Carina</bcf:citekey>
-    <bcf:citekey order="191" intorder="1">Kordopatis2021Carina</bcf:citekey>
-    <bcf:citekey order="192" intorder="1">Hayashi2018Carina</bcf:citekey>
-    <bcf:citekey order="193" intorder="1">Pace2020UMi</bcf:citekey>
-    <bcf:citekey order="194" intorder="1">Pace2020UMi</bcf:citekey>
-    <bcf:citekey order="195" intorder="1">Amorisco2012Sculptor</bcf:citekey>
-    <bcf:citekey order="196" intorder="1">Hayashi2018Carina</bcf:citekey>
-    <bcf:citekey order="197" intorder="1">Kordopatis2021Carina</bcf:citekey>
-    <bcf:citekey order="198" intorder="1">Amorisco2012Sculptor</bcf:citekey>
-    <bcf:citekey order="198" intorder="2">Amorisco2012Fornax</bcf:citekey>
-    <bcf:citekey order="199" intorder="1">Pace2020UMi</bcf:citekey>
-    <bcf:citekey order="200" intorder="1">Hayashi2018Carina</bcf:citekey>
-    <bcf:citekey order="201" intorder="1">Kordopatis2021Carina</bcf:citekey>
-    <bcf:citekey order="201" intorder="2">Hayashi2018Carina</bcf:citekey>
-    <bcf:citekey order="202" intorder="1">chang_dark_2021</bcf:citekey>
+    <bcf:citekey order="183" intorder="1">hayashi_dark_2018</bcf:citekey>
+    <bcf:citekey order="183" intorder="2">walker_stellar_2009</bcf:citekey>
+    <bcf:citekey order="184" intorder="1">hayashi_diversity_2020</bcf:citekey>
+    <bcf:citekey order="184" intorder="2">amorisco_dark_2012</bcf:citekey>
+    <bcf:citekey order="185" intorder="1">chang_dark_2021</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nty">

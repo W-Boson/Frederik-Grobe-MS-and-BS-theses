@@ -2853,58 +2853,6 @@
       \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\SVDV9MKE\\Liu et al. - 2018 - StarSampler A Code for Sampling Phase Space Coordinates of Stellar Systems.pdf:application/pdf
       \endverb
     \endentry
-    \entry{lokas_velocity_2001}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=0f119fb6386f3481acf4fdd677695334}{%
-           family={Lokas},
-           familyi={L\bibinitperiod},
-           given={E.\bibnamedelimi L.},
-           giveni={E\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
-      }
-      \strng{namehash}{0f119fb6386f3481acf4fdd677695334}
-      \strng{fullhash}{0f119fb6386f3481acf4fdd677695334}
-      \strng{fullhashraw}{0f119fb6386f3481acf4fdd677695334}
-      \strng{bibnamehash}{0f119fb6386f3481acf4fdd677695334}
-      \strng{authorbibnamehash}{0f119fb6386f3481acf4fdd677695334}
-      \strng{authornamehash}{0f119fb6386f3481acf4fdd677695334}
-      \strng{authorfullhash}{0f119fb6386f3481acf4fdd677695334}
-      \strng{authorfullhashraw}{0f119fb6386f3481acf4fdd677695334}
-      \field{sortinit}{L}
-      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{shorttitle}
-      \field{abstract}{We present predictions for the line-of-sight velocity dispersion proﬁles of dwarf spheroidal galaxies and compare them to observations in the case of the Fornax dwarf. The predictions are made in the framework of standard dynamical theory of spherical systems with different velocity distributions. The stars are assumed to be distributed according to Se´rsic laws with parameters ﬁtted to observations. We compare predictions obtained assuming the presence of dark matter haloes (with density proﬁles adopted from N-body simulations) with those resulting from Modiﬁed Newtonian Dynamics ({MOND}). If the anisotropy of velocity distribution is treated as a free parameter, observational data for Fornax are reproduced equally well by models with dark matter and with {MOND}. If stellar mass-to-light ratio of 1 M(/L( is assumed, the required mass of the dark halo is 1:5 109 M(, two orders of magnitude larger than the mass in stars. The derived {MOND} acceleration scale is a0 ¼ 2:1 1028 cm s22. In both cases a certain amount of tangential anisotropy in the velocity distribution is needed to reproduce the shape of the velocity dispersion proﬁle in Fornax.}
-      \field{day}{21}
-      \field{issn}{0035-8711, 1365-2966}
-      \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
-      \field{langid}{english}
-      \field{month}{10}
-      \field{number}{2}
-      \field{shortjournal}{Monthly Notices of the Royal Astronomical Society}
-      \field{shorttitle}{Velocity dispersions of dwarf spheroidal galaxies}
-      \field{title}{Velocity dispersions of dwarf spheroidal galaxies: dark matter versus {MOND}}
-      \field{urlday}{15}
-      \field{urlmonth}{4}
-      \field{urlyear}{2026}
-      \field{volume}{327}
-      \field{year}{2001}
-      \field{dateera}{ce}
-      \field{urldateera}{ce}
-      \field{pages}{L21\bibrangedash L26}
-      \range{pages}{-1}
-      \verb{doi}
-      \verb 10.1046/j.1365-8711.2001.04953.x
-      \endverb
-      \verb{file}
-      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\T4YFK3FZ\\Lokas - 2001 - Velocity dispersions of dwarf spheroidal galaxies dark matter versus MOND.pdf:application/pdf
-      \endverb
-      \verb{urlraw}
-      \verb https://academic.oup.com/mnras/article/327/2/L21/1042208
-      \endverb
-      \verb{url}
-      \verb https://academic.oup.com/mnras/article/327/2/L21/1042208
-      \endverb
-    \endentry
     \entry{martinez-garcia_internal_2021}{article}{}{}
       \name{author}{5}{}{%
         {{hash=6b2b70b7e9f6e6a11b8482fe391a7e03}{%
@@ -3222,6 +3170,41 @@
       \endverb
       \verb{url}
       \verb https://iopscience.iop.org/article/10.1086/304888
+      \endverb
+    \endentry
+    \entry{Niemeyer2020}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=cb3b7930b1ec043456d749e9e73f687a}{%
+           family={Niemeyer},
+           familyi={N\bibinitperiod},
+           given={Jens\bibnamedelima C.},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{cb3b7930b1ec043456d749e9e73f687a}
+      \strng{fullhash}{cb3b7930b1ec043456d749e9e73f687a}
+      \strng{fullhashraw}{cb3b7930b1ec043456d749e9e73f687a}
+      \strng{bibnamehash}{cb3b7930b1ec043456d749e9e73f687a}
+      \strng{authorbibnamehash}{cb3b7930b1ec043456d749e9e73f687a}
+      \strng{authornamehash}{cb3b7930b1ec043456d749e9e73f687a}
+      \strng{authorfullhash}{cb3b7930b1ec043456d749e9e73f687a}
+      \strng{authorfullhashraw}{cb3b7930b1ec043456d749e9e73f687a}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{astro-ph.CO}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Progress in Particle and Nuclear Physics}
+      \field{title}{Small-scale structure of fuzzy and axion-like dark matter}
+      \field{volume}{113}
+      \field{year}{2020}
+      \field{pages}{103787}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.ppnp.2020.103787
+      \endverb
+      \verb{eprint}
+      \verb 1912.07064
       \endverb
     \endentry
     \entry{osipkov_spherical_1979}{article}{}{}
@@ -4404,28 +4387,22 @@
       \endverb
     \endentry
   \enddatalist
+  \missing{Amorisco2012Fornax}
+  \missing{Amorisco2012Sculptor}
   \missing{Bergstrom1998}
+  \missing{Binney1982}
   \missing{Bullock2017}
+  \missing{Chang2021}
   \missing{ChangNecib2021}
   \missing{ChangNecib2021supp}
   \missing{Cirelli2011}
   \missing{Daylan2016}
   \missing{Feroz2009}
-  \missing{GeringerSameth2015}
   \missing{Goodenough2009}
-  \missing{Hu2000}
-  \missing{Hui2017}
-  \missing{Niemeyer2020}
+  \missing{Hayashi2018Carina}
+  \missing{Kordopatis2021Carina}
+  \missing{Pace2020UMi}
   \missing{Steigman2012}
-  \missing{breddels2013}
-  \missing{geringer2015}
-  \missing{horigome2020}
-  \missing{hurley1998}
-  \missing{kleyna2003}
-  \missing{read2019}
-  \missing{walker2011}
-  \missing{wolf2010}
-  \missing{yang2025}
 \endrefsection
 \endinput
 

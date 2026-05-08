@@ -2,29 +2,28 @@
 \contentsline {section}{\numberline {1}Motivation}{1}{section.1}%
 \contentsline {section}{\numberline {2}Probleme des $\mitLambda $CDM-Modells}{2}{section.2}%
 \contentsline {section}{\numberline {3}Untersuchung sphäroidaler Zwerggalaxien}{5}{section.3}%
-\contentsline {section}{\numberline {4}Jeans-Gleichung}{9}{section.4}%
+\contentsline {section}{\numberline {4}Jeans-Gleichung}{8}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Entartungen der Jeansgleichung}{11}{subsection.4.1}%
 \contentsline {paragraph}{\nonumberline Dynamisches Gleichgewicht.}{15}{paragraph*.17}%
-\contentsline {paragraph}{\nonumberline Binärsterne.}{16}{paragraph*.19}%
-\contentsline {paragraph}{\nonumberline Vordergrundkontamination.}{16}{paragraph*.21}%
-\contentsline {section}{\numberline {5}Indirekte Dunkle Materie Detektion}{16}{section.5}%
-\contentsline {paragraph}{\nonumberline Teilchenphysik-Term $\symcal {P}(E)$}{17}{paragraph*.24}%
-\contentsline {paragraph}{\nonumberline Der astrophysikalische J-Faktor}{17}{paragraph*.26}%
-\contentsline {section}{\numberline {6}Analyse idealisierter Mockdaten}{20}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Methoden und Ergebnisse nach Chang \& Necib (2021)}{20}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Simulationsrahmen}{23}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Ergebnisse der isotropen Jeans-Analyse}{27}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Ergebnisse der anisotropen Jeans-Analyse}{30}{subsection.6.4}%
-\contentsline {section}{\numberline {7}Untersuchte Modellierungsalternativen}{34}{section.7}%
-\contentsline {section}{\numberline {8}Jeans-Analyse der sechs klassischen Zwerggalaxien}{36}{section.8}%
-\contentsline {section}{\numberline {9}Erzeugung synthetischer Galaxiedaten}{51}{section.9}%
-\contentsline {paragraph}{\nonumberline gNFW Ansatz:}{55}{paragraph*.81}%
-\contentsline {paragraph}{\nonumberline Isotrope Power-Law-Verteilung:}{55}{paragraph*.83}%
-\contentsline {paragraph}{\nonumberline Aktionsintegral-Verteilungsfunktion:}{55}{paragraph*.85}%
-\contentsline {subsection}{\numberline {9.1}Ergebnisse der anisotropen Jeans-Analyse der Mock-Daten}{56}{subsection.9.1}%
-\contentsline {section}{\numberline {10}Inklusion von Metallizitäts-Verteilungen}{61}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Diskussion der Populationsbestimmung}{65}{subsection.10.1}%
-\contentsline {section}{\numberline {11}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{66}{section.11}%
-\contentsline {section}{\numberline {12}Diskussion}{70}{section.12}%
-\contentsline {section}{\nonumberline Literatur}{72}{section*.112}%
+\contentsline {paragraph}{\nonumberline Binärsterne.}{15}{paragraph*.19}%
+\contentsline {paragraph}{\nonumberline Vordergrundkontamination.}{15}{paragraph*.21}%
+\contentsline {section}{\numberline {5}Indirekte Dunkle Materie Detektion}{15}{section.5}%
+\contentsline {paragraph}{\nonumberline Teilchenphysik-Term $\symcal {P}(E)$}{16}{paragraph*.24}%
+\contentsline {paragraph}{\nonumberline Der astrophysikalische J-Faktor}{16}{paragraph*.26}%
+\contentsline {section}{\numberline {6}Analyse idealisierter Mockdaten}{19}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Methoden und Ergebnisse nach Chang \& Necib (2021)}{19}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Simulationsrahmen}{22}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Ergebnisse der isotropen Jeans-Analyse}{26}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Ergebnisse der anisotropen Jeans-Analyse}{29}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Untersuchte Modellierungsalternativen}{33}{section.7}%
+\contentsline {section}{\numberline {8}Jeans-Analyse der sechs klassischen Zwerggalaxien}{35}{section.8}%
+\contentsline {section}{\numberline {9}Erzeugung synthetischer Galaxiedaten}{50}{section.9}%
+\contentsline {paragraph}{\nonumberline gNFW Ansatz:}{54}{paragraph*.81}%
+\contentsline {paragraph}{\nonumberline Isotrope Power-Law-Verteilung:}{54}{paragraph*.83}%
+\contentsline {paragraph}{\nonumberline Aktionsintegral-Verteilungsfunktion:}{54}{paragraph*.85}%
+\contentsline {subsection}{\numberline {9.1}Ergebnisse der anisotropen Jeans-Analyse der Mock-Daten}{55}{subsection.9.1}%
+\contentsline {section}{\numberline {10}Inklusion von Metallizitäts-Verteilungen}{60}{section.10}%
+\contentsline {section}{\numberline {11}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{65}{section.11}%
+\contentsline {section}{\numberline {12}Diskussion}{67}{section.12}%
+\contentsline {section}{\nonumberline Literatur}{69}{section*.103}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
