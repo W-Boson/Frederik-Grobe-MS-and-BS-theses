@@ -1,32 +1,15 @@
 [0] Config.pm:308> INFO - This is Biber 2.20
 [0] Config.pm:311> INFO - Logfile is 'thesis.blg'
-[117] biber-MSWIN64:340> INFO - === 
-[156] Biber.pm:420> INFO - Reading 'thesis.bcf'
-[327] Biber.pm:994> INFO - Found 56 citekeys in bib section 0
-[342] Biber.pm:4463> INFO - Processing section 0
-[356] Biber.pm:4654> INFO - Looking for bibtex file 'Master.bib' for section 0
-[424] bibtex.pm:1713> INFO - LaTeX decoding ...
-[647] bibtex.pm:1519> INFO - Found BibTeX data source 'Master.bib'
-[1439] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
-[1439] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
-[1439] Biber.pm:4283> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'de-DE'
-[1439] Biber.pm:4289> INFO - No sort tailoring available for locale 'de-DE'
-[1504] bbl.pm:676> INFO - Writing 'thesis.bbl' with encoding 'UTF-8'
-[1768] bbl.pm:779> INFO - Output to thesis.bbl
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Bullock2017' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'ChangNecib2021' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Binney1982' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Chang2021' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Goodenough2009' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Daylan2016' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Bergstrom1998' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Cirelli2011' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Steigman2012' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'ChangNecib2021supp' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Feroz2009' (section 0)
-[1768] Biber.pm:131> WARN - I didn't find a database entry for 'Amorisco2012Sculptor' (section 0)
-[1769] Biber.pm:131> WARN - I didn't find a database entry for 'Amorisco2012Fornax' (section 0)
-[1769] Biber.pm:131> WARN - I didn't find a database entry for 'Hayashi2018Carina' (section 0)
-[1769] Biber.pm:131> WARN - I didn't find a database entry for 'Kordopatis2021Carina' (section 0)
-[1769] Biber.pm:131> WARN - I didn't find a database entry for 'Pace2020UMi' (section 0)
-[1769] Biber.pm:133> INFO - WARNINGS: 16
+[114] biber-MSWIN64:340> INFO - === 
+[150] Biber.pm:420> INFO - Reading 'thesis.bcf'
+[307] Biber.pm:994> INFO - Found 44 citekeys in bib section 0
+[321] Biber.pm:4463> INFO - Processing section 0
+[334] Biber.pm:4654> INFO - Looking for bibtex file 'Master.bib' for section 0
+[392] bibtex.pm:1713> INFO - LaTeX decoding ...
+[597] bibtex.pm:1519> INFO - Found BibTeX data source 'Master.bib'
+[1356] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[1356] UCollate.pm:68> INFO - Overriding locale 'de-DE' defaults 'variable = shifted' with 'variable = non-ignorable'
+[1356] Biber.pm:4283> INFO - Sorting list 'nty/global//global/global/global' of type 'entry' with template 'nty' and locale 'de-DE'
+[1356] Biber.pm:4289> INFO - No sort tailoring available for locale 'de-DE'
+[1422] bbl.pm:676> INFO - Writing 'thesis.bbl' with encoding 'UTF-8'
+[1674] bbl.pm:779> INFO - Output to thesis.bbl

@@ -3,7 +3,7 @@
 
 Die Erweiterung um Metallizitätsinformation ist physikalisch motiviert durch die gut etablierte Beobachtung, dass Sterne verschiedener Metallizität in dSphs unterschiedliche räumliche und kinematische Eigenschaften aufweisen. In Galaxien wie Sculptor, Fornax oder Ursa Minor zeigen metallreiche Sterne eine konzentriertere räumliche Verteilung und geringere Geschwindigkeitsdispersion als metallarme Sterne. Dies wird als Folge unterschiedlicher Entstehungsgeschichten interpretiert \cite{simon_faintest_2019}: Metallarme Sterne sind typischerweise älter, während jüngere, metallreichere Populationen oft kompakter und kinetisch kühler sind. Für die Jeans-Analyse verwischt eine einheitliche Behandlung aller Sterne die zugrundeliegende Populationsstruktur und kann zu verzerrten Parameterschätzungen führen, insbesondere hinsichtlich des inneren Steigungsindex $\gamma$.
 
-Der Metallizitätswert $[\mathrm{Fe}/\mathrm{H}]$ dient als Proxy für das Sternalter und damit als Indikator für die zugehörige stellare Population. In Beobachtungsdaten liegt $[\mathrm{Fe}/\mathrm{H}]$ entweder direkt als kalibrierter Wert vor (Keck-DEIMOS-Daten) oder muss aus dem Äquivalentbreitenindex $\Sigma\,\mathrm{Fe}$ über eine Ankerpunkt-Kalibrierung in absolute Metallizitätswerte umgerechnet werden (MMFS-Daten). Die Kalibrierung folgt durch
+Der Metallizitätswert $[\mathrm{Fe}/\mathrm{H}]$ dient als Näherung für das Sternalter und damit als Indikator für die zugehörige stellare Population. In Beobachtungsdaten liegt $[\mathrm{Fe}/\mathrm{H}]$ entweder direkt als kalibrierter Wert vor (Keck-DEIMOS-Daten) oder muss aus dem Äquivalentbreitenindex $\Sigma\,\mathrm{Fe}$ über eine Ankerpunkt-Kalibrierung in absolute Metallizitätswerte umgerechnet werden (MMFS-Daten). Die Kalibrierung folgt durch
 
 \begin{equation}
 	[\mathrm{Fe}/\mathrm{H}]_i = [\mathrm{Fe}/\mathrm{H}]_\mathrm{mean}
@@ -17,15 +17,15 @@ mit dem Kalibrierungsfaktor
 	k = \frac{\sigma_{[\mathrm{Fe}/\mathrm{H}]}}{\sigma_{\Sigma\mathrm{Fe}}},
 \end{equation}
 
-wobei $\sigma_{[\mathrm{Fe}/\mathrm{H}]}$ die literaturbasierte Streuung des mittleren $[\mathrm{Fe}/\mathrm{H}]$-Werts und $\sigma_{\Sigma\mathrm{Fe}}$ die empirische Streuung des $\Sigma\mathrm{Fe}$-Indexes in der Stichprobe ist. Der Ankerpunkt $[\mathrm{Fe}_\mathrm{H}]\mathrm{mean}$ wird ebenfalls aus der Literatur entnommen \cite{battaglia_kinematic_2008, walker_stellar_2009}. 
+wobei $\sigma_{[\mathrm{Fe}/\mathrm{H}]}$ die literaturbasierte Streuung des mittleren $[\mathrm{Fe}/\mathrm{H}]$-Werts und $\sigma_{\Sigma\mathrm{Fe}}$ die empirische Streuung des $\Sigma\mathrm{Fe}$-Indexes in der Stichprobe ist. Der Ankerpunkt $[\mathrm{Fe}/\mathrm{H}]_\mathrm{mean}$ wird ebenfalls aus der Literatur entnommen \cite{battaglia_kinematic_2008, walker_stellar_2009}. 
 
 Die Populationsgrenzen werden durch ein Gaussian-Mixture-Modell (GMM) bestimmt, das an die $[\mathrm{Fe}/\mathrm{H}]$-Verteilung angepasst wird:
 
 \begin{equation}
-	p([\mathrm{Fe}/\mathrm{H}]) = \sum_{k=1}^{n_\mathrm{pop}} \pi_k ,\mathcal{N}([\mathrm{Fe}/\mathrm{H}];\mu_k,\sigma_k^2).
+	p([\mathrm{Fe}/\mathrm{H}]) = \sum_{k=1}^{n_\mathrm{pop}} \pi_k \mathcal{N}([\mathrm{Fe}/\mathrm{H}];\mu_k,\sigma_k^2).
 \end{equation}
 
-Zur Berücksichtigung der in dieser Form bestimmten Populationen innerhalb einer Jeans-Analyse wurden vier Methoden entwickelt, die im Folgenden vorgestellt werden. Die Methodiken ermöglichen in Theorie eine Berücksichtigung einer beliebigen Anzahl Populationen. In den folgenden Analysen kommen stets zwei Populationen zum Einsatz.
+Zur Berücksichtigung der in dieser Form bestimmten Populationen innerhalb einer Jeans-Analyse wurden vier Methoden entwickelt, die im Folgenden vorgestellt werden. Die Methoden ermöglichen theoretisch die Berücksichtigung einer beliebigen Anzahl Populationen. In den folgenden Analysen werden stets zwei Populationen verwendet.
 
 
 \subsubsection*{Methode 1: Metallizitätsgewichtung über modifizierte Messfehler}
@@ -36,21 +36,21 @@ Die Metallizitätsinformation wird durch eine Skalierung der sternindividuellen 
 	\delta v_i^\mathrm{gew} = \delta v_i\cdot w_i
 \end{equation}
 
-für Metallarme Sterne erhöht und damit ihren Beitrag zur Likelihood verringert. Der Standard-Jeans-Fit aus Gleichung~(\ref{eq:log_likelihood}) wird anschließend mit diesen modifizierten Fehlern $\delta v_i^\mathrm{gew}$ ausgeführt. Die Gewichte werden populationsbasiert vergeben, wobei in den im Folgenden Untersuchungen der metallarmen Population ein konstantes Gewicht von $w_i=1,5$ zugeordnet wird.
+für metallarme Sterne erhöht und damit ihren Beitrag zur Likelihood verringert. Der Standard-Jeans-Fit aus Gleichung~(\ref{eq:log_likelihood}) wird anschließend mit diesen modifizierten Fehlern $\delta v_i^\mathrm{gew}$ ausgeführt. Die Gewichte werden populationsbasiert vergeben, wobei in den folgenden Untersuchungen der metallarmen Population ein konstantes Gewicht von $w_i=1,5$ zugeordnet wird.
 
 Die Likelihood-Analyse wird dadurch weniger sensitiv auf Abweichungen der theoretischen Geschwindigkeitsdispersion metallarmer Sterne und reagiert entsprechend geringer auf Ausreißer der kinematisch aktiveren Populationen, ohne den Datenpunkten eine direkte Gewichtung zuzuordnen.
 
-Die Methode würde in Theorie auch eine kontinuierliche Gewichtung in Abhängigkeit der individuellen Metallizität ermöglichen. In dieser Form ist die Analyse-Methode von einer sinnvollen Wahl der Populationsgrenzen abhängig. Die Wahl des konstanten Gewichtsfaktors ist zudem arbiträr. Eine genauere Analyse und Berücksichtigung von Galaxie-spezifischen Varianzen innerhalb der Geschwindigkeitsmessungen beider Population könnte zu einem physikalisch sauberer motivierten Gewichtungsfaktor für kinematisch aktivere Populationen führen.
+Die Methode würde theoretisch auch eine kontinuierliche Gewichtung in Abhängigkeit der individuellen Metallizität ermöglichen. In dieser Form ist die Analysemethode von einer sinnvollen Wahl der Populationsgrenzen abhängig. Die Wahl des konstanten Gewichtsfaktors ist zudem arbiträr. Eine genauere Analyse und Berücksichtigung von Galaxie-spezifischen Varianzen innerhalb der Geschwindigkeitsmessungen beider Populationen könnte zu einem physikalisch sauberer motivierten Gewichtungsfaktor für kinematisch aktivere Populationen führen.
 
 \subsubsection*{Methode 2: Populationsbasierte Analyse mit separaten Fits}
 
 Für jede Population $k$ wird ein unabhängiger Jeans-Fit mit eigenem Parametersatz $(\rho_0^{(k)}, r_s^{(k)}, \gamma^{(k)}, \beta^{(k)})$ durchgeführt. Die populationsspezifischen Ergebnisse der gNFW-Parameter werden mit dem Anteil der jeweiligen Population gewichtet summiert.
 
-Durch dieses Vorgehen wird die kinematische Struktur beider Populationen getrennt modelliert, und der von der DM-Halo unabhängige Anistropie-Parameter wird wie in der realen dSph für beide Populationen unabhängig gelassen.
+Durch dieses Vorgehen wird die kinematische Struktur beider Populationen getrennt modelliert, und der von der DM-Halo unabhängige Anisotropie-Parameter wird wie in der realen dSph für beide Populationen unabhängig gelassen.
 
-Durch die Nutzung von gewichteten Durchschnittsparametern wird keine Population inhärent stärker bewertet, wodurch sich jedoch auch die Vorteile der getrennten Analyse kinematisch idealerer Populationen verringern. Entsprechend könnte eine Gewichtung basierend auf der kinematischen Aussagekraft bessere Ergebnisse liefern.
+Durch die Nutzung von gewichteten Durchschnittsparametern wird keine Population inhärent stärker bewertet, wodurch sich jedoch auch die Vorteile der getrennten Analyse kinematisch geeigneterer Populationen verringern. Entsprechend könnte eine Gewichtung basierend auf der kinematischen Eignung der jeweiligen Population bessere Ergebnisse liefern.
 
-Zudem beinhalten die Jeansanalysen beider Population jeweils deutlich weniger Datenpunkte, was nach den Ergebnissen aus Kapitel~\ref{sec:mock} deutlich zur Instabilität der jeweiligen Teil-Analyse beiträgt. Für kleine Gesamt-Stichprobengrößen oder sehr ungleich verteilten Populationen besteht daher eine signifikante Wahrscheinlichkeit, dass eine Teil-Analyse unbrauchbare oder gar keine Ergebnisse liefert. Sehr ungleiche Populationsverteilungen führen zudem durch die Gewichtung zu keinen signifikanten Änderungen des Ergebnis.
+Zudem beinhalten die Jeans-Analysen beider Populationen jeweils deutlich weniger Datenpunkte, was nach den Ergebnissen aus Kapitel~\ref{sec:mock} deutlich zur Instabilität der jeweiligen Teilanalyse beiträgt. Für kleine Gesamt-Stichprobengrößen oder sehr ungleich verteilte Populationen besteht daher eine signifikante Wahrscheinlichkeit, dass eine Teilanalyse unbrauchbare oder gar keine Ergebnisse liefert. Sehr ungleiche Populationsverteilungen führen zudem durch die Gewichtung zu keinen signifikanten Änderungen des Gesamtergebnisses.
 
 
 \subsubsection*{Methode 3: Metallizitätsgewichtung über die Log-Likelihood}
@@ -58,34 +58,34 @@ Zudem beinhalten die Jeansanalysen beider Population jeweils deutlich weniger Da
 Dieser Ansatz setzt die Gewichtung direkt in der Likelihood an, anstatt die Messfehler zu modifizieren. Die gewichtete Log-Likelihood lautet
 
 \begin{equation}
-	\ln\mathcal{L}_\mathrm{gew} = \sum_{i=1}^{N} \frac{1}{w_i} \cdot \ln\mathcal{L}_i,
+	\log\mathcal{L}_\mathrm{gew} = \sum_{i=1}^{N} \frac{1}{w_i} \cdot \log\mathcal{L}_i,
 	\label{eq:loglikelihood_weighted}
 \end{equation}
 
-mit $\mathcal{L}_i$ dem Einzelsternterm aus Gleichung~(\ref{eq:likelihood}) und den selben populationsbasierten Gewichten $w_i$ wie in Methode~1. Erneut wird ein konstanter Wert für die metallarme Population von $w_i=1,5$ gewählt. Im Gegensatz zu Methode~1 bleibt das Dispersionsmodell $\sigma_\mathrm{los}(R_i)$ dabei unverändert; der Einfluss jedes Sterns auf das Optimum wird direkt durch die Skalierung seines Log-Likelihood-Beitrags gesteuert.\\
+mit dem Einzelsternterm $\mathcal{L}_i$ aus Gleichung~(\ref{eq:likelihood}) und denselben populationsbasierten Gewichten $w_i$ wie in Methode~1. Erneut wird ein konstanter Wert $w_i=1,5$ für die metallarme Population gewählt. Im Gegensatz zu Methode~1 bleibt das Dispersionsmodell $\sigma_\mathrm{los}(R_i)$ dabei unverändert; der Einfluss jedes Sterns auf das Optimum wird direkt durch die Skalierung seines Log-Likelihood-Beitrags gesteuert.\\
 
-Diese Methode entspricht den gewichteten Analysen, welche in Kapitel \ref{sec:mock} besprochen wurden. Nach dem selben Prinzip führt die Vorgehensweise zu einer stärkeren Berücksichtigung kinematisch aussagekräftigerer Datenpunkte, ohne die Stichpunktgröße verringern zu müssen. 
+Diese Methode entspricht den gewichteten Analysen, welche in Kapitel \ref{sec:mock} besprochen wurden. Nach demselben Prinzip führt die Vorgehensweise zu einer stärkeren Berücksichtigung kinematisch aussagekräftigerer Datenpunkte, ohne die Stichprobengröße verringern zu müssen. 
 Die geringere Empfindlichkeit der Gesamt-Likelihood auf die Werte der kinematisch aktiveren Population sollte zu einer höheren Stabilität der Ergebnisse und einer Verringerung von Multimodalität führen.
 
-Es gelten die selben Kritikpunkte wie für Methode~1. Die Wahl des Gewichtsfaktors und der harten Trennlinie anhand der ermittelten Populationen ist arbiträr und geht davon aus, dass die Werte der metallarmen Population von geringerer Aussagekraft sind.
+Es gelten dieselben Kritikpunkte wie für Methode~1. Die Wahl des Gewichtsfaktors und der harten Trennlinie anhand der ermittelten Populationen ist arbiträr und geht davon aus, dass die Werte der metallarmen Population von geringerer Aussagekraft sind.
 
 
 
 \subsubsection*{Methode 4: Populationsbasierte Analyse mit gemeinsamem Halo}
 
-Dieser Ansatz ersetzt die separaten Einzelfits von Methode~2 durch einen simultanen Fit beider Populationen unter der physikalischen Annahme, dass beide Populationen denselben Dunkle-Materie-Halo bewohnen. Die gemeinsame Likelihood berechnet sich dabei nach \ref{eq:combined_likelihood}.
+Dieser Ansatz ersetzt die separaten Einzelfits von Methode~2 durch einen simultanen Fit beider Populationen unter der physikalischen Annahme, dass beide Populationen denselben Dunkle-Materie-Halo bewohnen. Die gemeinsame Likelihood berechnet sich dabei nach Gleichung (\ref{eq:combined_likelihood}).
 
-Die Haloparameter $(\rho_0, r_s, \gamma)$ sind für beide Populationen identisch, während die Anisotropieparameter $\beta_0$ und $\beta_1$ populationsspezifisch sind. Der Parameterraum ist damit fünfdimensional: $(\log_{10}\rho_0,, \log_{10}r_s,, \gamma,, \beta_0,, \beta_1)$. Da die Haloparameter direkt aus dem gemeinsamen Fit hervorgehen, entfällt die Kombination der Populationsergebnisse. Konzeptuell ist dieser Ansatz verwandt mit der Zwei-Populationen-Analyse von Walker \& Peñarrubia \cite{walker_method_2011}, die gezeigt haben, dass die simultane Modellierung kinematisch distinkter Populationen den inneren Steigungsindex $\gamma$ mit stark reduzierter Massenentartung bestimmen kann.
+Die Haloparameter $(\rho_0, r_s, \gamma)$ sind für beide Populationen identisch, während die Anisotropieparameter $\beta_0$ und $\beta_1$ populationsspezifisch sind. Der Parameterraum ist damit fünfdimensional: $(\log_{10}\rho_0,, \log_{10}r_s, \gamma, \beta_0, \beta_1)$. Da die Haloparameter direkt aus dem gemeinsamen Fit hervorgehen, entfällt die Kombination der Populationsergebnisse. Konzeptuell ist dieser Ansatz verwandt mit der Zwei-Populationen-Analyse von Walker \& Peñarrubia \cite{walker_method_2011}, die gezeigt haben, dass die simultane Modellierung kinematisch distinkter Populationen den inneren Steigungsindex $\gamma$ mit stark reduzierter Massenentartung bestimmen kann.
 
-Aus Sicht der physikalischen Modellierung ist dieser Ansatz die korrekteste Formulierung, und benötigt weder Gewichtungsparameter noch eine Bewertung der Aussagekraft der verschiedenen Populationen. Die Verwendung von zwei getrennten Anisotropie-Parametern sorgt jedoch für eine noch umfassendere Entartung der Likelihood. Die entsprechenden Anisotropien beruhen jeweils auf den entsprechend kleineren Populations-Stichprobengrößen, wodurch diese Methode ebenso besonders anfällig für kleine Datensets und kleine Populationen ist.
+Aus Sicht der physikalischen Modellierung ist dieser Ansatz präferiert und benötigt weder Gewichtungsparameter noch eine Bewertung der Aussagekraft der verschiedenen Populationen. Die Verwendung von zwei getrennten Anisotropie-Parametern sorgt jedoch für eine noch umfassendere Entartung der Likelihood. Die entsprechenden Anisotropien beruhen jeweils auf den entsprechend kleineren Populations-Stichprobengrößen, wodurch diese Methode ebenso besonders anfällig für kleine Datensets und kleine Populationen ist.
 
-Der Vorteil einer gemeinsamen Likelihood, das Aufbrechen der Masse-Anisotropie-Entartung (\cite{walker_universal_2009}) hängt zudem an der Existenz von Populationen mit klar unterschiedlichen Halblichtradien. Populationen ähnlicher räumlicher Ausdehnung erhalten diesen Vorteil nur in geringem Umfang.
+Der Vorteil einer gemeinsamen Likelihood, das Aufbrechen der Masse-Anisotropie-Entartung \cite{walker_universal_2009}, hängt zudem an der Existenz von Populationen mit klar unterschiedlichen Halblichtradien. Populationen mit ähnlicher räumlicher Ausdehnung erhalten diesen Vorteil nur in geringem Umfang.
 
-\subsection*{Ergebnisse der Populationsbestimmung}
+\subsection{Ergebnisse der Populationsbestimmung}
 
 \begin{table}[htbp]
 	\centering
-	\caption{Übersicht der Populationsanalyse von Originaldaten und Zwei-Populationen-Mocks im Vergleich mit der Literatur-Grundlage der Mock-Datensätze; $f$ Populationsanteil, $\langle[\text{Fe/H}]\rangle$ mittlere Metallizität, $\sigma_\text{FeH}$ Metallizitätsstreuung.}
+	\caption{Übersicht der Populationsanalyse von Originaldaten und Zwei-Populationen-Mockdaten im Vergleich mit der Literatur-Grundlage der Mock-Datensätze; $f$ Populationsanteil, $\langle[\text{Fe/H}]\rangle$ mittlere Metallizität, $\sigma_\text{FeH}$ Metallizitätsstreuung.}
 	\label{tab:pop_overview}
 	\setlength{\tabcolsep}{4pt}
 	\small
@@ -101,43 +101,43 @@ Der Vorteil einer gemeinsamen Likelihood, das Aufbrechen der Masse-Anisotropie-E
 		
 		% --- Ursa Minor ---
 		\multirow{4}{*}{Ursa Minor}
-		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0.293$ & $-2.62$ & $0.26$ & & $0.65$ & $-2.29$ & $0.36$ \\
-		&                         & MR (P\,1) & $0.707$ & $-1.99$ & $0.26$ & & $0.35$ & $-2.05$ & $0.26$ \\[2pt]
-		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0.370$ & $-2.58$ & $0.22$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
-		&                         & MR (P\,1) & $0.630$ & $-2.00$ & $0.21$ & & & & \\[6pt]
+		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0{,}293$ & $-2{,}62$ & $0{,}26$ & & $0{,}65$ & $-2{,}29$ & $0{,}36$ \\
+		&                         & MR (P\,1) & $0{,}707$ & $-1{,}99$ & $0{,}26$ & & $0{,}35$ & $-2{,}05$ & $0{,}26$ \\[2pt]
+		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0{,}370$ & $-2{,}58$ & $0{,}22$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
+		&                         & MR (P\,1) & $0{,}630$ & $-2{,}00$ & $0{,}21$ & & & & \\[6pt]
 		
 		% --- Carina ---
 		\multirow{4}{*}{Carina}
-		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0.940$ & $-1.75$ & $0.21$ & & $0.43$ & $-2.15$ & $0.28$ \\
-		&                         & MR (P\,1) & $0.060$ & $-1.51$ & $0.92$ & & $0.57$ & $-1.75$ & $0.21$ \\[2pt]
-		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0.354$ & $-2.26$ & $0.19$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
-		&                         & MR (P\,1) & $0.646$ & $-1.73$ & $0.18$ & & & & \\[6pt]
+		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0{,}940$ & $-1{,}75$ & $0{,}21$ & & $0{,}43$ & $-2{,}15$ & $0{,}28$ \\
+		&                         & MR (P\,1) & $0{,}060$ & $-1{,}51$ & $0{,}92$ & & $0{,}57$ & $-1{,}75$ & $0{,}21$ \\[2pt]
+		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0{,}354$ & $-2{,}26$ & $0{,}19$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
+		&                         & MR (P\,1) & $0{,}646$ & $-1{,}73$ & $0{,}18$ & & & & \\[6pt]
 		
 		% --- Fornax ---
 		\multirow{4}{*}{Fornax}
-		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0.029$ & $-1.99$ & $0.68$ & & $0.40$ & $-1.32$ & $0.29$ \\
-		&                         & MR (P\,1) & $0.971$ & $-1.00$ & $0.26$ & & $0.60$ & $-0.86$ & $0.23$ \\[2pt]
-		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0.348$ & $-1.42$ & $0.20$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
-		&                         & MR (P\,1) & $0.652$ & $-0.84$ & $0.20$ & & & & \\[6pt]
+		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0{,}029$ & $-1{,}99$ & $0{,}68$ & & $0{,}40$ & $-1{,}32$ & $0{,}29$ \\
+		&                         & MR (P\,1) & $0{,}971$ & $-1{,}00$ & $0{,}26$ & & $0{,}60$ & $-0{,}86$ & $0{,}23$ \\[2pt]
+		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0{,}348$ & $-1{,}42$ & $0{,}20$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
+		&                         & MR (P\,1) & $0{,}652$ & $-0{,}84$ & $0{,}20$ & & & & \\[6pt]
 		
 		% --- Sculptor ---
 		\multirow{4}{*}{Sculptor}
-		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0.009$ & $-3.17$ & $2.63$ & & $0.70$ & $-2.00$ & $0.60$ \\
-		&                         & MR (P\,1) & $0.991$ & $-1.68$ & $0.34$ & & $0.30$ & $-1.40$ & $0.60$ \\[2pt]
-		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0.520$ & $-2.35$ & $0.40$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
-		&                         & MR (P\,1) & $0.480$ & $-1.26$ & $0.40$ & & & & \\[6pt]
+		& \multirow{2}{*}{Orig.}  & MP (P\,0) & $0{,}009$ & $-3{,}17$ & $2{,}63$ & & $0{,}70$ & $-2{,}00$ & $0{,}60$ \\
+		&                         & MR (P\,1) & $0{,}991$ & $-1{,}68$ & $0{,}34$ & & $0{,}30$ & $-1{,}40$ & $0{,}60$ \\[2pt]
+		& \multirow{2}{*}{Mock~2} & MP (P\,0) & $0{,}520$ & $-2{,}35$ & $0{,}40$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
+		&                         & MR (P\,1) & $0{,}480$ & $-1{,}26$ & $0{,}40$ & & & & \\[6pt]
 		
 		\hline\hline
 		
 		% --- Sextans ---
 		\multirow{2}{*}{Sextans}
-		& \multirow{2}{*}{Orig.} & MP (P\,0) & $0.288$ & $-2.54$ & $0.26$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
-		&                        & MR (P\,1) & $0.712$ & $-1.79$ & $0.34$ & & & & \\[6pt]
+		& \multirow{2}{*}{Orig.} & MP (P\,0) & $0{,}288$ & $-2{,}54$ & $0{,}26$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
+		&                        & MR (P\,1) & $0{,}712$ & $-1{,}79$ & $0{,}34$ & & & & \\[6pt]
 		
 		% --- Draco ---
 		\multirow{2}{*}{Draco}
-		& \multirow{2}{*}{Orig.} & P\,0 & $0.454$ & $(+1.55)^{\dagger}$ & $(0.28)^{\dagger}$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
-		&                        & P\,1 & $0.546$ & $(+2.34)^{\dagger}$ & $(0.31)^{\dagger}$ & & & & \\
+		& \multirow{2}{*}{Orig.} & P\,0 & $0{,}454$ & $-2{,}41$ & $0{,}28$ & & \multicolumn{3}{c}{\multirow{2}{*}{---}} \\
+		&                        & P\,1 & $0{,}546$ & $-1{,}62$ & $0{,}31$ & & & & \\
 		
 		\hline\hline
 	\end{tabular}
@@ -158,45 +158,45 @@ Der Vorteil einer gemeinsamen Likelihood, das Aufbrechen der Masse-Anisotropie-E
 		& & & [dex] & [dex] \\
 		\hline
 		
-		\multirow{2}{*}{Sculptor}
-		& Pop\,0 & $0.498$ & $-2.056$ & $0.279$\\
-		& Pop\,1 & $0.502$ & $-1.321$ & $0.279$ \\[4pt]
-		
-		\multirow{2}{*}{Fornax}
-		& Pop\,0 & $0.498$ & $-1.310$ & $0.200$ \\
-		& Pop\,1 & $0.502$ & $-0.782$ & $0.200$ \\[4pt]
+		\multirow{2}{*}{Ursa Minor}
+		& Pop\,0 & $0{,}498$ & $-2{,}416$ & $0{,}212$  \\
+		& Pop\,1 & $0{,}502$ & $-1{,}857$ & $0{,}212$ \\[4pt]
 		
 		\multirow{2}{*}{Carina}
-		& Pop\,0 & $0.498$ & $-1.990$ & $0.200$ \\
-		& Pop\,1 & $0.502$ & $-1.462$ & $0.200$ \\[4pt]
+		& Pop\,0 & $0{,}498$ & $-1{,}990$ & $0{,}200$ \\
+		& Pop\,1 & $0{,}502$ & $-1{,}462$ & $0{,}200$ \\[4pt]
 		
-		\multirow{2}{*}{Ursa Minor}
-		& Pop\,0 & $0.498$ & $-2.416$ & $0.212$  \\
-		& Pop\,1 & $0.502$ & $-1.857$ & $0.212$ \\[4pt]
+		\multirow{2}{*}{Fornax}
+		& Pop\,0 & $0{,}498$ & $-1{,}310$ & $0{,}200$ \\
+		& Pop\,1 & $0{,}502$ & $-0{,}782$ & $0{,}200$ \\[4pt]
+		
+		\multirow{2}{*}{Sculptor}
+		& Pop\,0 & $0{,}498$ & $-2{,}056$ & $0{,}279$\\
+		& Pop\,1 & $0{,}502$ & $-1{,}321$ & $0{,}279$ \\[4pt]
 		
 		\multirow{2}{*}{Sextans}
-		& Pop\,0 & $0.498$ & $-2.325$ & $0.285$  \\
-		& Pop\,1 & $0.502$ & $-1.573$ & $0.285$  \\[4pt]
+		& Pop\,0 & $0{,}498$ & $-2{,}325$ & $0{,}285$  \\
+		& Pop\,1 & $0{,}502$ & $-1{,}573$ & $0{,}285$  \\[4pt]
 		
 		\multirow{2}{*}{Draco}
-		& Pop\,0 & $0.498$ & $-2.324$ & $0.255$  \\
-		& Pop\,1 & $0.502$ & $-1.652$ & $0.255$  \\
+		& Pop\,0 & $0{,}498$ & $-2{,}324$ & $0{,}255$  \\
+		& Pop\,1 & $0{,}502$ & $-1{,}652$ & $0{,}255$  \\
 		
 		\hline\hline
 	\end{tabular}
 \end{table}
 
-Aus den Populationsergebnissen zeigt sich, dass die GMM-Analyse nur sehr begrenzt in der Lage ist, die Literaturergebnisse aus den Originaldaten der dSphs zu reproduzieren.
-Für Carina, Fornax und Scupltor findet die Analyse keine echte Aufteilung in zwei Populationen und weißt fast alle Datenpunkte einer Population zu. Dies muss für die folgende Anwendung der Metallizitäts-Methoden berücksichtigt werden.
+Aus den Populationsergebnissen zeigt sich, dass die GMM-Analyse nur sehr begrenzt in der Lage ist, aus den Originaldaten der dSphs die Literaturergebnisse zu reproduzieren.
+Für Carina, Fornax und Sculptor findet die Analyse keine echte Aufteilung in zwei Populationen und weist fast alle Datenpunkte einer Population zu. Dies muss für die folgende Anwendung der Metallizitäts-Methoden berücksichtigt werden.
 
-Für Ursa Minor schafft es die Analyse die metallreichere Population zu erkennen. Durch die starke Überlappung beider Populationen weist die Analyse der metallreicheren Population jedoch einen deutlich zu großen Anteil der Gesamtdaten zu.
+Für Ursa Minor schafft es die Analyse, die metallreichere Population zu erkennen. Durch die starke Überlappung beider Populationen weist die Analyse der metallreicheren Population jedoch einen deutlich zu großen Anteil der Gesamtdaten zu.
 
-Für Sextans und Draco konnte die Analyse ebenfalls zwei Populationen finden, obwohl dies nicht von der Literatur bestätigt wird. Die nahezu halbierende Trennung von Draco ähnelt dabei jedoch stark den Ergebnissen einer einfachen gaußschen Metallizitätsverteilung, wie sie in den Mock~1 Datensätzen vorliegen (s. \ref{tab:pop_mock1}).
+Für Sextans und Draco konnte die Analyse ebenfalls zwei Populationen finden, obwohl dies nicht von der Literatur bestätigt wird. Die nahezu halbierende Trennung von Draco ähnelt dabei jedoch stark den Ergebnissen einer einfachen gaußschen Metallizitätsverteilung, wie sie in den Mock-1-Datensätzen vorliegen (s. Tabelle \ref{tab:pop_mock1}).
 
-Die Populationsbestimmung liefert deutlich bessere Ergebnisse für die  Populationen der Mockdaten, deren mittleren Metallizitäten die Analyse gut bestimmt. Die GMM-Ergebnisse neigen jedoch stark dazu die Metallizitätsstreuung der Populationen zu unterschätzen, wodurch insbesondere breit gestreute Populationen mit großem Anteil der Gesamtsterne in ihrer Größe unterschätzt werden. Dadurch produziert die Analyse insbesondere für Ursa Minor zwei Populationen mit sehr ähnlicher Gestalt zu den Ergebnissen aus den Originaldaten, sowie in ihrer Größe deutlich näher liegende Populationen für die stark überlappenden Populationen von Sculptor.\\
+Die Populationsbestimmung liefert deutlich bessere Ergebnisse für die  Populationen der Mockdaten, deren mittlere Metallizitäten die Analyse gut bestimmt. Die GMM-Ergebnisse neigen jedoch stark dazu, die Metallizitätsstreuung der Populationen zu unterschätzen, wodurch insbesondere breit gestreute Populationen mit hohem Anteil der Gesamtsterne in ihrer Größe unterschätzt werden. Dadurch produziert die Analyse insbesondere für Ursa Minor zwei Populationen mit sehr ähnlicher Gestalt zu den Ergebnissen aus den Originaldaten sowie in ihrer Größe deutlich näher beieinander liegende Populationen für die stark überlappenden Populationen von Sculptor.\\
 
 Allgemein zeigt sich die GMM-Analyse deutlich geeigneter für Datensets mit höherer Zahl an Datenpunkten und stärker separierten sowie vergleichsweise schmalen Populationen.
 
 Ein weiterer Faktor in der Analyse von Beobachtungsdaten ist die der Analyse zugrundeliegende Annahme gaußverteilter Metallizitäten innerhalb einer Population. Innerhalb der Literatur findet sich jedoch keine einheitliche Beschreibung der Form oder sogar der Bestimmung getrennter Metallizitäts-Populationen \cite{hayashi_dark_2018, walker_stellar_2009}.\\
 
-Für die Mock-Daten ohne getrennte Populationen in zwei Unterteilungen würde eine symmetrische Aufteilung in zwei Populationen identischer Größer erwartet werden. Die GMM-Analyse liefert eine solche konsistente Aufteilung für alle Mock~1 Datensätze. Die Ähnlichkeit der Aufteilung der Draco-Beobachtungsdaten bestätigt dabei die Literaturergebnisse, welche keine klaren chemodynamischen Populationen finden konnten.
+Für die Mockdaten ohne getrennte Populationen in zwei Unterteilungen würde eine symmetrische Aufteilung in zwei Populationen identischer Größe erwartet werden. Die GMM-Analyse liefert eine solche konsistente Aufteilung für alle Mock-1-Datensätze. Die Ähnlichkeit der Aufteilung der Draco-Beobachtungsdaten bestätigt dabei die Literaturergebnisse, welche keine klar getrennten chemodynamischen Populationen finden konnten.

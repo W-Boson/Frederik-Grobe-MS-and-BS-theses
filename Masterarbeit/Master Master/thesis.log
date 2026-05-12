@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.22.0 (MiKTeX 25.4) (format=lualatex 2025.12.3)  8 MAY 2026 19:29
+This is LuaHBTeX, Version 1.22.0 (MiKTeX 25.4) (format=lualatex 2025.12.3)  12 MAY 2026 21:13
  system commands enabled.
 **thesis.tex
 (./thesis.tex
@@ -1370,59 +1370,7 @@ Package color Info: Driver file: luatex.def on input line 149.
 (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/graphics/mathcolor.ltx))
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'polyglossia' package.
- (./thesis.aux
-
-LaTeX Warning: Label `eq:jfactor' multiply defined.
-
-
-LaTeX Warning: Label `fig:a' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:a' multiply defined.
-
-
-LaTeX Warning: Label `fig:b' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:b' multiply defined.
-
-
-LaTeX Warning: Label `fig:c' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:c' multiply defined.
-
-
-LaTeX Warning: Label `fig:d' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:d' multiply defined.
-
-
-LaTeX Warning: Label `fig:a' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:a' multiply defined.
-
-
-LaTeX Warning: Label `fig:b' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:b' multiply defined.
-
-
-LaTeX Warning: Label `fig:c' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:c' multiply defined.
-
-
-LaTeX Warning: Label `fig:d' multiply defined.
-
-
-LaTeX Warning: Label `sub@fig:d' multiply defined.
-
-)
+ (./thesis.aux)
 \openout1 = thesis.aux
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 16.
@@ -1702,120 +1650,7 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = thesis.bcf
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'thesis.bbl' found.
- (./thesis.bbl
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Amorisco2012Fornax
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Amorisco2012Sculptor
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Bergstrom1998
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Binney1982
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Bullock2017
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Chang2021
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                ChangNecib2021
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                ChangNecib2021supp
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Cirelli2011
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Daylan2016
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Feroz2009
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Goodenough2009
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Hayashi2018Carina
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Kordopatis2021Carina
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Pace2020UMi
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                Steigman2012
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-)
+ (./thesis.bbl)
 Package biblatex Info: Reference section=0 on input line 16.
 Package biblatex Info: Reference segment=0 on input line 16.
 Package hyperref Info: Link coloring OFF on input line 16.
@@ -1832,9 +1667,11 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `latinmodern-math.otf' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
+
+(C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
-) (C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msb.cfg
+)
+(C:/Users/micro/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 
@@ -1848,6 +1685,11 @@ Package tocbasic Info: character protrusion at toc deactivated on input line 21
 \tf@toc=\write4
 
 \openout4 = thesis.toc
+
+Underfull \hbox (badness 10000) in paragraph at lines 24--25
+
+ []
+
 
 
 [1
@@ -1899,280 +1741,199 @@ Underfull \hbox (badness 10000) in paragraph at lines 19--20
 
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 35--36
+Underfull \hbox (badness 10000) in paragraph at lines 26--27
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 37--39
+Underfull \hbox (badness 10000) in paragraph at lines 31--33
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 40--42
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 50--53
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 57--59
+Underfull \hbox (badness 10000) in paragraph at lines 49--54
 
  []
 
 
 
 [3]
-Underfull \hbox (badness 10000) in paragraph at lines 60--65
-
- []
-
-
-LaTeX Warning: Citation 'Bullock2017' on page 4 undefined on input line 79.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 84--85
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 86--87
+Underfull \hbox (badness 10000) in paragraph at lines 68--70
 
  []
 
 
 
 [4]
-Underfull \hbox (badness 10000) in paragraph at lines 97--103
+Underfull \hbox (badness 10000) in paragraph at lines 80--86
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 104--105
+Underfull \hbox (badness 10000) in paragraph at lines 87--88
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 110--111
+Underfull \hbox (badness 10000) in paragraph at lines 93--94
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 112--115
+Underfull \hbox (badness 10000) in paragraph at lines 95--98
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 99--100
 
  []
 
 
 
 [5]
-Underfull \hbox (badness 10000) in paragraph at lines 116--117
+Underfull \hbox (badness 10000) in paragraph at lines 101--109
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 118--126
+Underfull \hbox (badness 10000) in paragraph at lines 112--113
 
  []
 
 
 
 [6]
-
-[7]
-Underfull \hbox (badness 10000) in paragraph at lines 181--183
+Underfull \hbox (badness 10000) in paragraph at lines 135--137
 
  []
 
-) (./content/Jeans-Gleichung.tex
+
+
+[7]) (./content/Jeans-Gleichung.tex
+Underfull \hbox (badness 10000) in paragraph at lines 14--17
+
+ []
+
+<Finale Grafiken - Ideale Mocks/Figure 2026-05-09 153621.png, id=178, 859.71187
+pt x 417.56pt>
+File: Finale Grafiken - Ideale Mocks/Figure 2026-05-09 153621.png Graphic file 
+(type png)
+<use Finale Grafiken - Ideale Mocks/Figure 2026-05-09 153621.png>
+Package luatex.def Info: Finale Grafiken - Ideale Mocks/Figure 2026-05-09 15362
+1.png  used on input line 33.
+(luatex.def)             Requested size: 418.25555pt x 203.14711pt.
+
 
 [8]
-Underfull \hbox (badness 10000) in paragraph at lines 14--18
+Underfull \hbox (badness 10000) in paragraph at lines 37--38
 
  []
 
-<Finale Grafiken - Ideale Mocks/Figure 2025-12-17 102213.png, id=182, 498.36188
-pt x 353.82187pt>
-File: Finale Grafiken - Ideale Mocks/Figure 2025-12-17 102213.png Graphic file 
-(type png)
-<use Finale Grafiken - Ideale Mocks/Figure 2025-12-17 102213.png>
-Package luatex.def Info: Finale Grafiken - Ideale Mocks/Figure 2025-12-17 10221
-3.png  used on input line 34.
-(luatex.def)             Requested size: 341.43306pt x 242.4151pt.
 
-
-[9<./Finale Grafiken - Ideale Mocks/Figure 2025-12-17 102213.png>]
 Underfull \hbox (badness 10000) in paragraph at lines 43--46
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 75--96
+
+[9<./Finale Grafiken - Ideale Mocks/Figure 2026-05-09 153621.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 68--71
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 76--78
 
  []
 
 
 
 [10]
+Underfull \hbox (badness 10000) in paragraph at lines 88--90
+
+ []
+
+
 
 [11]
-Underfull \hbox (badness 10000) in paragraph at lines 146--150
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 159--167
-
- []
-
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i0.pn
-g, id=236, 376.7676pt x 257.2812pt>
+g, id=247, 376.7676pt x 257.2812pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_
 i0.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i
 0.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
-mma1/heatmap_N1000_i0.png  used on input line 170.
+mma1/heatmap_N1000_i0.png  used on input line 144.
 (luatex.def)             Requested size: 341.43306pt x 233.16052pt.
-
-LaTeX Warning: Command \r invalid in math mode on input line 171.
-
-Missing character: There is no ̊ (U+030A) in font cmmi7!
-
-LaTeX Warning: Command \r invalid in math mode on input line 171.
-
-Missing character: There is no ̊ (U+030A) in font cmmi7!
-
-LaTeX Warning: Command \r invalid in math mode on input line 171.
-
-Missing character: There is no ̊ (U+030A) in font cmmi7!
-
-LaTeX Warning: Command \r invalid in math mode on input line 171.
-
-Missing character: There is no ̊ (U+030A) in font cmmi7!
 
 
 [12<./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/heatmap_N1000_i
 0.png>]
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 13 undefined on input line 195
-.
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 189--196
-
- []
-
-
-LaTeX Warning: Citation 'Binney1982' on page 13 undefined on input line 221.
-
-
-LaTeX Warning: Citation 'Chang2021' on page 13 undefined on input line 221.
-
-
-LaTeX Warning: Citation 'Chang2021' on page 13 undefined on input line 237.
-
-
-
-[13]
-Underfull \hbox (badness 10000) in paragraph at lines 262--270
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 271--280
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 300--305
+Underfull \hbox (badness 10000) in paragraph at lines 168--171
 
  []
 
 
 
-[14]) (./content/JFaktor.tex
+[13]) (./content/JFaktor.tex
 
-LaTeX Warning: Citation 'Goodenough2009' on page 15 undefined on input line 5.
-
-
-LaTeX Warning: Citation 'Daylan2016' on page 15 undefined on input line 5.
-
-
-Overfull \hbox (9.86734pt too wide) in paragraph at lines 4--6
-\TU/lmr/m/n/10.95 Zer-falls-pro-duk-te ent-ste-hen könn-ten (et-wa via $\TU/la
-tinmodern-math.otf(1)/b/n/10.95 𝜋[] → 𝛾𝛾$ \TU/lmr/m/n/10.95 [[], []])
-. 
+[14]
+Overfull \hbox (0.90575pt too wide) in paragraph at lines 27--28
+\TU/lmr/m/n/10.95 Die-ser Fak-tor ent-hält die fol-gen-den Teil-chen-ei-gen-sch
+af-ten der po-ten-ti-el-len DM-Kandidaten: 
  []
 
 
-LaTeX Warning: Citation 'Bergstrom1998' on page 15 undefined on input line 9.
+Underfull \hbox (badness 10000) in paragraph at lines 46--50
 
-
-LaTeX Warning: Citation 'Cirelli2011' on page 15 undefined on input line 9.
+ []
 
 
 
 [15]
+Underfull \hbox (badness 10000) in paragraph at lines 65--69
 
-LaTeX Warning: Citation 'Steigman2012' on page 16 undefined on input line 32.
-
-
-Overfull \hbox (3.74553pt too wide) in paragraph at lines 41--42
-[][]\TU/lmss/bx/n/10.95 Der as-tro-phy-si-ka-li-sche J-Faktor[][] \TU/lmr/m/n/1
-0.95 Der J-Faktor folgt gänz-lich aus der DM-Dichteverteilung
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 47--51
+Underfull \hbox (badness 10000) in paragraph at lines 70--77
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 78--84
 
  []
 
 
 
 [16]
-Underfull \hbox (badness 10000) in paragraph at lines 66--70
+Underfull \hbox (badness 10000) in paragraph at lines 96--99
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 71--80
 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 81--88
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 89--94
-
- []
-
-
-LaTeX Warning: Citation 'ChangNecib2021supp' on page 17 undefined on input line
- 98.
-
-
-Overfull \hbox (32.97975pt too wide) in paragraph at lines 95--102
-\TU/lmr/m/n/10.95 na-he-zu flach und wer-den von den ge-wähl-ten Prior-Bereiche
-n do-mi-niert [[]].
- []
-
-
-
-[17]
-
-[18]) (./content/jeans-modelling-analysis.tex
+[17]) (./content/jeans-modelling-analysis.tex
 Underfull \hbox (badness 10000) in paragraph at lines 7--8
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 9--13
+Underfull \hbox (badness 10000) in paragraph at lines 9--11
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
+
+ []
+
+
+
+[18]
+Underfull \hbox (badness 10000) in paragraph at lines 47--52
 
  []
 
@@ -2180,70 +1941,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 9--13
 
 [19]
 
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 23.
-
-
-
-LaTeX Warning: Citation 'ChangNecib2021' on page 20 undefined on input line 23.
-
-
-
-Underfull \hbox (badness 5711) in paragraph at lines 23--23
-[][]|\TU/lmr/m/n/10 Wah-re DM-Haloparameter der vier si-mu-lier-ten Da-ten-sät-
-ze nach
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 69--76
-
- []
-
-
-LaTeX Warning: Citation 'Feroz2009' on page 20 undefined on input line 80.
-
-
-
 [20]
+Underfull \hbox (badness 10000) in paragraph at lines 133--135
 
-LaTeX Warning: Citation 'Chang2021' on page 21 undefined on input line 118.
-
-
-LaTeX Warning: Citation 'Chang2021' on page 21 undefined on input line 118.
+ []
 
 
-Overfull \hbox (11.7717pt too wide) in paragraph at lines 124--133
-[]\TU/lmr/bx/n/10.95 Ein-schränk-bar-keit des in-ne-ren Stei-gungs-pa-ra-me-ter
-s $\TU/latinmodern-math.otf(1)/b/n/10.95 𝛾$\TU/lmr/bx/n/10.95 . \TU/lmr/m/n/
-10.95 Die Posterior-Verteilung
+Underfull \hbox (badness 10000) in paragraph at lines 136--137
+
  []
 
 
 
 [21]
-Underfull \hbox (badness 10000) in paragraph at lines 162--167
-
- []
-
-
-
-[22]
-Underfull \hbox (badness 10000) in paragraph at lines 168--169
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 170--187
-
- []
-
-
-Overfull \hbox (10.45251pt too wide) in paragraph at lines 188--189
-[]\TU/lmr/m/n/10.95 Für die-se Ar-beit wur-de ein ei-ge-nes Modell-Modul ba-sie
--rend auf der Plummer-Modellierung
- []
-
-
-Overfull \hbox (7.70705pt too wide) in paragraph at lines 234--238
+Overfull \hbox (7.70705pt too wide) in paragraph at lines 200--204
 \TU/lmr/m/n/10.95 Die drei-di-men-sio-nal ge-sam-pel-ten Stern-po-si-tio-nen $\
 TU/latinmodern-math.otf(1)/b/n/10.95 (𝑥, 𝑦, 𝑧)$ \TU/lmr/m/n/10.95 und 
 Ge-schwin-dig-kei-ten $\TU/latinmodern-math.otf(1)/b/n/10.95 (𝑣[], 𝑣[], 
@@ -2252,218 +1963,243 @@ Ge-schwin-dig-kei-ten $\TU/latinmodern-math.otf(1)/b/n/10.95 (𝑣[], 𝑣[],
 
 
 
+[22]
+Underfull \hbox (badness 10000) in paragraph at lines 245--246
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 277--290
+
+ []
+
+
+
 [23]
-Overfull \hbox (45.95839pt too wide) in paragraph at lines 268--275
-[]\TU/lmr/m/n/10.95 Die frei-en Pa-ra-me-ter des Fits wer-den in-tern als $\TU/
-latinmodern-math.otf(1)/b/n/10.95 ([][] 𝜌[],  [][] 𝑟[],  𝛾)$ \TU/lmr/m
-/n/10.95 bzw. $\TU/latinmodern-math.otf(1)/b/n/10.95 ([][] 𝜌[],  [][] 𝑟[]
-,  𝛾,  𝛽)$
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 279--280
+Underfull \hbox (badness 10000) in paragraph at lines 304--308
 
  []
 
 
-LaTeX Warning: `h' float specifier changed to `ht'.
+Underfull \hbox (badness 10000) in paragraph at lines 310--316
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 317--326
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 327--329
+
+ []
 
 
 
 [24]
-
-[25]
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/Figure 2026-04-30 1
-14552.png, id=445, 711.65875pt x 575.14874pt>
+14552.png, id=447, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/Figure 2026-04
 -30 114552.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/Figure 2026-04-
 30 114552.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
-mma1/Figure 2026-04-30 114552.png  used on input line 398.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+mma1/Figure 2026-04-30 114552.png  used on input line 346.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Figure 2026-04-29 2
-32058.png, id=446, 711.65875pt x 575.14874pt>
+32058.png, id=448, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Figure 2026-04
 -29 232058.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Figure 2026-04-
 29 232058.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
-mma0/Figure 2026-04-29 232058.png  used on input line 405.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+mma0/Figure 2026-04-29 232058.png  used on input line 353.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma1/Figure 2026-04-30
- 135816.png, id=447, 711.65875pt x 575.14874pt>
+ 135816.png, id=449, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma1/Figure 2026-
 04-30 135816.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma1/Figure 2026-0
 4-30 135816.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 
-gamma1/Figure 2026-04-30 135816.png  used on input line 412.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+gamma1/Figure 2026-04-30 135816.png  used on input line 360.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma0/Figure 2025-12-02
- 195529.png, id=448, 711.65875pt x 575.14874pt>
+ 195529.png, id=450, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma0/Figure 2025-
 12-02 195529.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 gamma0/Figure 2025-1
 2-02 195529.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,2 
-gamma0/Figure 2025-12-02 195529.png  used on input line 419.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+gamma0/Figure 2025-12-02 195529.png  used on input line 367.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
-
-[26]
-Underfull \hbox (badness 10000) in paragraph at lines 434--435
+Underfull \hbox (badness 10000) in paragraph at lines 382--383
 
  []
 
 
 
-[27<./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/Figure 2026-04-
-30 114552.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Figu
-re 2026-04-29 232058.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,
-2 gamma1/Figure 2026-04-30 135816.png><./Finale Grafiken - Ideale Mocks/Ohne Ani
-sotropie/rs0,2 gamma0/Figure 2025-12-02 195529.png>]
+[25]
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_2
-0_01.png, id=464, 714.5094pt x 497.2176pt>
+0_01.png, id=460, 714.5094pt x 497.2176pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergle
 ich_20_01.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVerglei
 ch_20_01.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
-mma0/SigmalosVergleich_20_01.png  used on input line 456.
-(luatex.def)             Requested size: 184.03346pt x 128.0672pt.
+mma0/SigmalosVergleich_20_01.png  used on input line 404.
+(luatex.def)             Requested size: 204.94751pt x 142.61891pt.
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_1
-00_01.png, id=465, 714.5094pt x 497.2176pt>
+00_01.png, id=461, 714.5094pt x 497.2176pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergle
 ich_100_01.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVerglei
 ch_100_01.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
-mma0/SigmalosVergleich_100_01.png  used on input line 463.
-(luatex.def)             Requested size: 184.03346pt x 128.0672pt.
+mma0/SigmalosVergleich_100_01.png  used on input line 410.
+(luatex.def)             Requested size: 204.94751pt x 142.61891pt.
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_1
-000_01.png, id=466, 714.5094pt x 497.2176pt>
+000_01.png, id=462, 714.5094pt x 497.2176pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergle
 ich_1000_01.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVerglei
 ch_1000_01.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
-mma0/SigmalosVergleich_1000_01.png  used on input line 470.
-(luatex.def)             Requested size: 184.03346pt x 128.0672pt.
+mma0/SigmalosVergleich_1000_01.png  used on input line 416.
+(luatex.def)             Requested size: 204.94751pt x 142.61891pt.
 <Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergleich_1
-0000_01.png, id=467, 714.5094pt x 497.2176pt>
+0000_01.png, id=463, 714.5094pt x 497.2176pt>
 File: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVergle
 ich_10000_01.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVerglei
 ch_10000_01.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 ga
-mma0/SigmalosVergleich_10000_01.png  used on input line 477.
-(luatex.def)             Requested size: 184.03346pt x 128.0672pt.
+mma0/SigmalosVergleich_10000_01.png  used on input line 422.
+(luatex.def)             Requested size: 204.94751pt x 142.61891pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 485--486
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 429--430
 
  []
 
-
-
-[28<./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVerglei
-ch_20_01.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Sigma
-losVergleich_100_01.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 g
-amma0/SigmalosVergleich_1000_01.png><./Finale Grafiken - Ideale Mocks/Ohne Aniso
-tropie/rs1 gamma0/SigmalosVergleich_10000_01.png>]
 <Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Irregular/Figure 2025-12
--17 140022.png, id=483, 711.65875pt x 575.14874pt>
+-17 140022.png, id=470, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Irregular/Figure 20
 25-12-17 140022.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Irregular/Figure 202
 5-12-17 140022.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/
-Irregular/Figure 2025-12-17 140022.png  used on input line 506.
-(luatex.def)             Requested size: 217.49467pt x 175.76675pt.
+Irregular/Figure 2025-12-17 140022.png  used on input line 450.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Alt/Figure 2025-12-03 19
-3052.png, id=484, 711.65875pt x 575.14874pt>
+3052.png, id=471, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Alt/Figure 2025-12-
 03 193052.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Alt/Figure 2025-12-0
 3 193052.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/
-Alt/Figure 2025-12-03 193052.png  used on input line 513.
-(luatex.def)             Requested size: 217.49467pt x 175.76675pt.
+Alt/Figure 2025-12-03 193052.png  used on input line 456.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma1/Figure 202
-5-11-03 183851_2.png, id=485, 711.65875pt x 575.14874pt>
+5-11-03 183851_2.png, id=472, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma1/Figur
 e 2025-11-03 183851_2.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma1/Figure
  2025-11-03 183851_2.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff 
-- rs0,2gamma1/Figure 2025-11-03 183851_2.png  used on input line 520.
-(luatex.def)             Requested size: 217.49467pt x 175.76675pt.
+- rs0,2gamma1/Figure 2025-11-03 183851_2.png  used on input line 462.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma0/Figure 202
-5-11-03 210527_2.png, id=486, 711.65875pt x 575.14874pt>
+5-11-03 210527_2.png, id=473, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma0/Figur
 e 2025-11-03 210527_2.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff - rs0,2gamma0/Figure
  2025-11-03 210527_2.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/mit cutoff 
-- rs0,2gamma0/Figure 2025-11-03 210527_2.png  used on input line 527.
-(luatex.def)             Requested size: 217.49467pt x 175.76675pt.
-
-
-LaTeX Warning: Float too large for page by 217.74174pt on input line 533.
-
+- rs0,2gamma0/Figure 2025-11-03 210527_2.png  used on input line 468.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 475--478
 
-[29]
+ []
+
+
+
+[26]
 <Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Figure 2025-12-13 201623
-.png, id=497, 711.65875pt x 575.14874pt>
+.png, id=483, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Figure 2025-12-13 2
 01623.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Figure 2025-12-13 20
 1623.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/
-Figure 2025-12-13 201623.png  used on input line 552.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+Figure 2025-12-13 201623.png  used on input line 494.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Figure 2025-12-14 155546
-.png, id=498, 711.65875pt x 575.14874pt>
+.png, id=484, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Figure 2025-12-14 1
 55546.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Figure 2025-12-14 15
 5546.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/
-Figure 2025-12-14 155546.png  used on input line 558.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+Figure 2025-12-14 155546.png  used on input line 500.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma1/Figure 2025-12-13 1421
-30.png, id=499, 711.65875pt x 575.14874pt>
+30.png, id=485, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma1/Figure 2025-12-13
  142130.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma1/Figure 2025-12-13 
 142130.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma
-1/Figure 2025-12-13 142130.png  used on input line 564.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+1/Figure 2025-12-13 142130.png  used on input line 506.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 <Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma0/Figure 2025-12-13 1642
-21.png, id=500, 711.65875pt x 575.14874pt>
+21.png, id=486, 711.65875pt x 575.14874pt>
 File: Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma0/Figure 2025-12-13
  164221.png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma0/Figure 2025-12-13 
 164221.png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma
-0/Figure 2025-12-13 164221.png  used on input line 570.
-(luatex.def)             Requested size: 184.03346pt x 148.72774pt.
+0/Figure 2025-12-13 164221.png  used on input line 512.
+(luatex.def)             Requested size: 204.94751pt x 165.63042pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-) (./content/Modellalternativen.tex
 
-[30]
+Underfull \hbox (badness 10000) in paragraph at lines 530--531
+
+ []
+
+
+
+[27]) (./content/Modellalternativen.tex
+
+[28]
+
+[29<./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma1/Figure 2026-04-
+30 114552.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Figu
+re 2026-04-29 232058.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs0,
+2 gamma1/Figure 2026-04-30 135816.png><./Finale Grafiken - Ideale Mocks/Ohne Ani
+sotropie/rs0,2 gamma0/Figure 2025-12-02 195529.png>]
+
+[30<./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/SigmalosVerglei
+ch_20_01.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 gamma0/Sigma
+losVergleich_100_01.png><./Finale Grafiken - Ideale Mocks/Ohne Anisotropie/rs1 g
+amma0/SigmalosVergleich_1000_01.png><./Finale Grafiken - Ideale Mocks/Ohne Aniso
+tropie/rs1 gamma0/SigmalosVergleich_10000_01.png>]
 
 [31<./Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma1/Irregular/Figure 202
 5-12-17 140022.png><./Finale Grafiken - Ideale Mocks/Anisotropie/rs1 gamma0/Alt/
@@ -2476,12 +2212,12 @@ ocks/Anisotropie/mit cutoff - rs0,2gamma0/Figure 2025-11-03 210527_2.png>]
 -14 155546.png><./Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma1/Figure
  2025-12-13 142130.png><./Finale Grafiken - Ideale Mocks/Anisotropie/rs0,2 gamma
 0/Figure 2025-12-13 164221.png>]
-Underfull \hbox (badness 10000) in paragraph at lines 27--29
+Underfull \hbox (badness 10000) in paragraph at lines 5--7
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 32--36
+Underfull \hbox (badness 10000) in paragraph at lines 25--27
 
  []
 
@@ -2490,33 +2226,36 @@ Underfull \hbox (badness 10000) in paragraph at lines 32--36
 [33
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 37--38
-
- []
-
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: TU).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-
-Underfull \hbox (badness 10000) in paragraph at lines 71--73
+Underfull \hbox (badness 10000) in paragraph at lines 39--40
 
  []
 
 
-
-[34]
-Underfull \hbox (badness 10000) in paragraph at lines 85--91
+Underfull \hbox (badness 10000) in paragraph at lines 57--59
 
  []
 
-) (./content/Galaxie-Jeans-Analyse.tex
 
-[35]
-Overfull \hbox (15.90192pt too wide) in paragraph at lines 30--32
+Underfull \hbox (badness 10000) in paragraph at lines 70--74
+
+ []
+
+
+
+[34]) (./content/Galaxie-Jeans-Analyse.tex
+Underfull \hbox (badness 10000) in paragraph at lines 11--12
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--20
+
+ []
+
+
+Overfull \hbox (15.29485pt too wide) in paragraph at lines 30--32
 []\TU/lmr/m/n/10.95 In bei-den Fäl-len wer-den die pro-ji-zier-ten Win-kel-ab-s
-tän-de vom Ga-la-xien-zen-trum $\TU/latinmodern-math.otf(1)/b/n/10.95 ([][], [
-][])$
+tän-de vom Galaxie-Zentrum $\TU/latinmodern-math.otf(1)/b/n/10.95 ([][], [][])$
  []
 
 
@@ -2526,9 +2265,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 32--35
 
 
 
+[35]
+
 [36]
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Ursa Minor/Revisioni
-erte Methode/Figure 2026-03-04 175504 (0).png, id=608, 498.36188pt x 498.36188p
+erte Methode/Figure 2026-03-04 175504 (0).png, id=614, 498.36188pt x 498.36188p
 t>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Ursa Minor/Revi
 sionierte Methode/Figure 2026-03-04 175504 (0).png Graphic file (type png)
@@ -2536,56 +2277,53 @@ sionierte Methode/Figure 2026-03-04 175504 (0).png Graphic file (type png)
 ionierte Methode/Figure 2026-03-04 175504 (0).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Da
 ten/Ursa Minor/Revisionierte Methode/Figure 2026-03-04 175504 (0).png  used on 
-input line 143.
+input line 133.
 (luatex.def)             Requested size: 284.52756pt x 284.53308pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 136--146
-
- []
-
 
 
 [37]
+Underfull \hbox (badness 10000) in paragraph at lines 137--142
+
+ []
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Carina/Revisionierte
- Methode/Figure 2026-03-04 175504 (9).png, id=622, 504.88625pt x 498.36188pt>
+ Methode/Figure 2026-03-04 175504 (9).png, id=628, 504.88625pt x 498.36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Carina/Revision
 ierte Methode/Figure 2026-03-04 175504 (9).png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Carina/Revisioni
 erte Methode/Figure 2026-03-04 175504 (9).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Da
 ten/Carina/Revisionierte Methode/Figure 2026-03-04 175504 (9).png  used on inpu
-t line 154.
+t line 145.
 (luatex.def)             Requested size: 284.52756pt x 280.85257pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 148--157
-
- []
-
 
 
 [38<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Ursa Minor/Revis
 ionierte Methode/Figure 2026-03-04 175504 (0).png>]
+Underfull \hbox (badness 10000) in paragraph at lines 149--153
+
+ []
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Fornax/Revisionierte
- Methode/Figure 2026-03-04 175504 (18).png, id=637, 498.36188pt x 498.36188pt>
+ Methode/Figure 2026-03-04 175504 (18).png, id=640, 498.36188pt x 498.36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Fornax/Revision
 ierte Methode/Figure 2026-03-04 175504 (18).png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Fornax/Revisioni
 erte Methode/Figure 2026-03-04 175504 (18).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Da
 ten/Fornax/Revisionierte Methode/Figure 2026-03-04 175504 (18).png  used on inp
-ut line 172.
+ut line 157.
 (luatex.def)             Requested size: 284.52756pt x 284.53308pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 165--175
-
- []
-
 
 
 [39<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Carina/Revisioni
 erte Methode/Figure 2026-03-04 175504 (9).png>]
+Underfull \hbox (badness 10000) in paragraph at lines 167--172
+
+ []
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Sculptor/Revisionier
-te Methode/Figure 2026-03-04 175504 (27).png, id=655, 497.35812pt x 498.36188pt
+te Methode/Figure 2026-03-04 175504 (27).png, id=656, 497.35812pt x 498.36188pt
 >
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Sculptor/Revisi
 onierte Methode/Figure 2026-03-04 175504 (27).png Graphic file (type png)
@@ -2593,19 +2331,18 @@ onierte Methode/Figure 2026-03-04 175504 (27).png Graphic file (type png)
 nierte Methode/Figure 2026-03-04 175504 (27).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Da
 ten/Sculptor/Revisionierte Methode/Figure 2026-03-04 175504 (27).png  used on i
-nput line 188.
+nput line 175.
 (luatex.def)             Requested size: 284.52756pt x 285.10341pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 177--191
-
- []
-
 
 
 [40<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Fornax/Revisioni
 erte Methode/Figure 2026-03-04 175504 (18).png>]
+Underfull \hbox (badness 10000) in paragraph at lines 179--188
+
+ []
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Sextans/Revisioniert
-e Methode/Figure 2026-03-04 175504 (36).png, id=668, 498.36188pt x 498.36188pt>
+e Methode/Figure 2026-03-04 175504 (36).png, id=673, 498.36188pt x 498.36188pt>
 
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Sextans/Revisio
 nierte Methode/Figure 2026-03-04 175504 (36).png Graphic file (type png)
@@ -2613,37 +2350,36 @@ nierte Methode/Figure 2026-03-04 175504 (36).png Graphic file (type png)
 ierte Methode/Figure 2026-03-04 175504 (36).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Da
 ten/Sextans/Revisionierte Methode/Figure 2026-03-04 175504 (36).png  used on in
-put line 205.
+put line 191.
 (luatex.def)             Requested size: 284.52756pt x 284.53308pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 193--208
-
- []
-
 
 
 [41<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Sculptor/Revisio
 nierte Methode/Figure 2026-03-04 175504 (27).png>]
+Underfull \hbox (badness 10000) in paragraph at lines 195--205
+
+ []
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Draco/Revisionierte 
-Methode/Figure 2026-03-04 175504 (42).png, id=682, 498.36188pt x 498.36188pt>
+Methode/Figure 2026-03-04 175504 (42).png, id=686, 498.36188pt x 498.36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Draco/Revisioni
 erte Methode/Figure 2026-03-04 175504 (42).png Graphic file (type png)
 <use Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Draco/Revisionie
 rte Methode/Figure 2026-03-04 175504 (42).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Da
 ten/Draco/Revisionierte Methode/Figure 2026-03-04 175504 (42).png  used on inpu
-t line 217.
+t line 208.
 (luatex.def)             Requested size: 284.52756pt x 284.53308pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 210--220
-
- []
-
 
 
 [42<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Sextans/Revision
 ierte Methode/Figure 2026-03-04 175504 (36).png>]
-Overfull \hbox (6.76407pt too wide) in paragraph at lines 242--255
+Underfull \hbox (badness 10000) in paragraph at lines 212--215
+
+ []
+
+
+Overfull \hbox (7.16406pt too wide) in paragraph at lines 236--249
  [][] 
  []
 
@@ -2652,7 +2388,7 @@ Overfull \hbox (6.76407pt too wide) in paragraph at lines 242--255
 [43<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Alte Daten/Draco/Revisionie
 rte Methode/Figure 2026-03-04 175504 (42).png>]
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (2).png, id=705, 715.17188pt x 498.3
+te Methoden (Neu)/Figure 2026-05-03 091748 (2).png, id=713, 715.17188pt x 498.3
 6188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (2).png Graphic file (type png)
@@ -2661,13 +2397,17 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (2).png Graphic file (type png)
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (2).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (2).png  use
-d on input line 270.
+d on input line 260.
 (luatex.def)             Requested size: 284.52756pt x 198.269pt.
 
 
 [44]
+Underfull \hbox (badness 10000) in paragraph at lines 265--266
+
+ []
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (11).png, id=719, 715.17188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (11).png, id=725, 715.17188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (11).png Graphic file (type png
@@ -2676,14 +2416,14 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (11).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (11).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (11).png  us
-ed on input line 282.
+ed on input line 275.
 (luatex.def)             Requested size: 284.52756pt x 198.269pt.
 
 
 [45<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (2).png>]
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-
-Methoden (neu)/Figure 2026-05-03 162531 (20).png, id=729, 715.17188pt x 498.361
+Methoden (neu)/Figure 2026-05-03 162531 (20).png, id=736, 715.17188pt x 498.361
 88pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likeli
 hood-Methoden (neu)/Figure 2026-05-03 162531 (20).png Graphic file (type png)
@@ -2691,16 +2431,14 @@ hood-Methoden (neu)/Figure 2026-05-03 162531 (20).png Graphic file (type png)
 ood-Methoden (neu)/Figure 2026-05-03 162531 (20).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (20).png  used 
-on input line 294.
+on input line 289.
 (luatex.def)             Requested size: 284.52756pt x 198.269pt.
 
 
 [46<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
-nierte Methoden (Neu)/Figure 2026-05-03 091748 (11).png><./Finale Grafiken - Ide
-ale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-Methoden (neu)/Figure 2
-026-05-03 162531 (20).png>]
+nierte Methoden (Neu)/Figure 2026-05-03 091748 (11).png>]
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (29).png, id=739, 715.17188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (29).png, id=746, 715.17188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (29).png Graphic file (type png
@@ -2709,10 +2447,17 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (29).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (29).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (29).png  us
-ed on input line 306.
+ed on input line 301.
 (luatex.def)             Requested size: 284.52756pt x 198.269pt.
+
+
+[47<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelih
+ood-Methoden (neu)/Figure 2026-05-03 162531 (20).png>]
+Missing character: There is no γ (U+03B3) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no γ (U+03B3) in font [lmroman10-regular]:+tlig;!
+Missing character: There is no γ (U+03B3) in font [lmroman10-regular]:+tlig;!
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (38).png, id=742, 715.17188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (38).png, id=756, 715.17188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (38).png Graphic file (type png
@@ -2721,10 +2466,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (38).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (38).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (38).png  us
-ed on input line 321.
-(luatex.def)             Requested size: 184.03346pt x 128.24026pt.
+ed on input line 317.
+(luatex.def)             Requested size: 204.94751pt x 142.81786pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-
-Methoden (neu)/Figure 2026-05-03 162531 (38).png, id=743, 715.17188pt x 498.361
+Methoden (neu)/Figure 2026-05-03 162531 (38).png, id=757, 715.17188pt x 498.361
 88pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likeli
 hood-Methoden (neu)/Figure 2026-05-03 162531 (38).png Graphic file (type png)
@@ -2732,18 +2477,13 @@ hood-Methoden (neu)/Figure 2026-05-03 162531 (38).png Graphic file (type png)
 ood-Methoden (neu)/Figure 2026-05-03 162531 (38).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (38).png  used 
-on input line 328.
-(luatex.def)             Requested size: 184.03346pt x 128.24026pt.
-
+on input line 324.
+(luatex.def)             Requested size: 204.94751pt x 142.81786pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-
-
-[47<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
-nierte Methoden (Neu)/Figure 2026-05-03 091748 (29).png>]
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (44).png, id=757, 715.17188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (44).png, id=760, 715.17188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (44).png Graphic file (type png
@@ -2752,10 +2492,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (44).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (44).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (44).png  us
-ed on input line 345.
-(luatex.def)             Requested size: 184.03346pt x 128.24026pt.
+ed on input line 341.
+(luatex.def)             Requested size: 204.94751pt x 142.81786pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-
-Methoden (neu)/Figure 2026-05-03 162531 (44).png, id=758, 715.17188pt x 498.361
+Methoden (neu)/Figure 2026-05-03 162531 (44).png, id=761, 715.17188pt x 498.361
 88pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likeli
 hood-Methoden (neu)/Figure 2026-05-03 162531 (44).png Graphic file (type png)
@@ -2763,72 +2503,90 @@ hood-Methoden (neu)/Figure 2026-05-03 162531 (44).png Graphic file (type png)
 ood-Methoden (neu)/Figure 2026-05-03 162531 (44).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Likelihood-Methoden (neu)/Figure 2026-05-03 162531 (44).png  used 
-on input line 352.
-(luatex.def)             Requested size: 184.03346pt x 128.24026pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 364--367
-
- []
+on input line 348.
+(luatex.def)             Requested size: 204.94751pt x 142.81786pt.
 
 
+[48
+Missing character: There is no γ (U+03B3) in font [lmroman10-regular]:+tlig;!
+<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionie
+rte Methoden (Neu)/Figure 2026-05-03 091748 (29).png>]
 
-[48<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
+[49<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (38).png><./Finale Grafiken - Ide
 ale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-Methoden (neu)/Figure 2
 026-05-03 162531 (38).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktu
 alisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (44).png><
 ./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Likelihood-
-Methoden (neu)/Figure 2026-05-03 162531 (44).png>])
-(./content/MockData.tex
+Methoden (neu)/Figure 2026-05-03 162531 (44).png>]
+Underfull \hbox (badness 10000) in paragraph at lines 372--373
 
-[49]
-Underfull \hbox (badness 10000) in paragraph at lines 8--10
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 374--376
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 379--380
 
  []
 
 
 
 [50]
+Underfull \hbox (badness 10000) in paragraph at lines 394--400
+
+ []
+
+) (./content/MockData.tex
+Underfull \hbox (badness 10000) in paragraph at lines 5--7
+
+ []
+
+
 
 [51]
-Underfull \hbox (badness 10000) in paragraph at lines 146--147
-
- []
-
-
 
 [52]
-Underfull \hbox (badness 10000) in paragraph at lines 148--150
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 157--163
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 173--176
-
- []
-
-
 
 [53]
-Underfull \hbox (badness 10000) in paragraph at lines 178--179
+Underfull \hbox (badness 10000) in paragraph at lines 134--135
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 216--221
+Underfull \hbox (badness 10000) in paragraph at lines 136--138
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 145--151
 
  []
 
 
 
 [54]
+Underfull \hbox (badness 10000) in paragraph at lines 161--164
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 166--167
+
+ []
+
+
+
+[55]
+Underfull \hbox (badness 10000) in paragraph at lines 204--205
+
+ []
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (0).png, id=857, 498.36188pt x 498.3
+te Methoden (Neu)/Figure 2026-05-03 091748 (0).png, id=877, 498.36188pt x 498.3
 6188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png Graphic file (type png)
@@ -2837,10 +2595,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png Graphic file (type png)
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png  use
-d on input line 231.
+d on input line 215.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (3).png, id=858, 498.36188pt x 498.3
+te Methoden (Neu)/Figure 2026-05-03 091748 (3).png, id=878, 498.36188pt x 498.3
 6188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (3).png Graphic file (type png)
@@ -2849,10 +2607,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (3).png Graphic file (type png)
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (3).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (3).png  use
-d on input line 237.
+d on input line 221.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (6).png, id=859, 498.36188pt x 498.3
+te Methoden (Neu)/Figure 2026-05-03 091748 (6).png, id=879, 498.36188pt x 498.3
 6188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png Graphic file (type png)
@@ -2861,10 +2619,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png Graphic file (type png)
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png  use
-d on input line 243.
+d on input line 227.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (9).png, id=862, 504.88625pt x 498.3
+te Methoden (Neu)/Figure 2026-05-03 091748 (9).png, id=882, 504.88625pt x 498.3
 6188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (9).png Graphic file (type png)
@@ -2873,10 +2631,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (9).png Graphic file (type png)
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (9).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (9).png  use
-d on input line 254.
+d on input line 238.
 (luatex.def)             Requested size: 133.84483pt x 132.11089pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (12).png, id=863, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (12).png, id=883, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (12).png Graphic file (type png
@@ -2885,10 +2643,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (12).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (12).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (12).png  us
-ed on input line 260.
+ed on input line 244.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (15).png, id=864, 497.86pt x 498.361
+te Methoden (Neu)/Figure 2026-05-03 091748 (15).png, id=884, 497.86pt x 498.361
 88pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png Graphic file (type png
@@ -2897,10 +2655,13 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png  us
-ed on input line 266.
+ed on input line 250.
 (luatex.def)             Requested size: 133.84483pt x 133.98157pt.
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (18).png, id=867, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (18).png, id=887, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (18).png Graphic file (type png
@@ -2909,10 +2670,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (18).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (18).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (18).png  us
-ed on input line 277.
+ed on input line 261.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (21).png, id=868, 497.86pt x 498.361
+te Methoden (Neu)/Figure 2026-05-03 091748 (21).png, id=888, 497.86pt x 498.361
 88pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (21).png Graphic file (type png
@@ -2921,10 +2682,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (21).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (21).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (21).png  us
-ed on input line 283.
+ed on input line 267.
 (luatex.def)             Requested size: 133.84483pt x 133.98157pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (24).png, id=869, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (24).png, id=889, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (24).png Graphic file (type png
@@ -2933,14 +2694,13 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (24).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (24).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (24).png  us
-ed on input line 289.
+ed on input line 273.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
-
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (27).png, id=872, 497.35812pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (27).png, id=892, 497.35812pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png Graphic file (type png
@@ -2949,10 +2709,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png  us
-ed on input line 300.
+ed on input line 284.
 (luatex.def)             Requested size: 133.84483pt x 134.11844pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (30).png, id=873, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (30).png, id=893, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (30).png Graphic file (type png
@@ -2961,10 +2721,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (30).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (30).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (30).png  us
-ed on input line 306.
+ed on input line 290.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (33).png, id=874, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (33).png, id=894, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (33).png Graphic file (type png
@@ -2973,13 +2733,13 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (33).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (33).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (33).png  us
-ed on input line 312.
+ed on input line 296.
 (luatex.def)             Requested size: 133.84483pt x 133.84468pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (36).png, id=877, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (36).png, id=897, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png Graphic file (type png
@@ -2988,10 +2748,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png  us
-ed on input line 323.
+ed on input line 307.
 (luatex.def)             Requested size: 200.76086pt x 200.75563pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (39).png, id=878, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (39).png, id=898, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (39).png Graphic file (type png
@@ -3000,13 +2760,13 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (39).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (39).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (39).png  us
-ed on input line 329.
+ed on input line 313.
 (luatex.def)             Requested size: 200.76086pt x 200.75563pt.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (42).png, id=881, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (42).png, id=901, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (42).png Graphic file (type png
@@ -3015,10 +2775,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (42).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (42).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (42).png  us
-ed on input line 338.
+ed on input line 322.
 (luatex.def)             Requested size: 200.76086pt x 200.75563pt.
 <Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (45).png, id=882, 498.36188pt x 498.
+te Methoden (Neu)/Figure 2026-05-03 091748 (45).png, id=902, 498.36188pt x 498.
 36188pt>
 File: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisi
 onierte Methoden (Neu)/Figure 2026-05-03 091748 (45).png Graphic file (type png
@@ -3027,21 +2787,10 @@ onierte Methoden (Neu)/Figure 2026-05-03 091748 (45).png Graphic file (type png
 nierte Methoden (Neu)/Figure 2026-05-03 091748 (45).png>
 Package luatex.def Info: Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktuali
 sierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (45).png  us
-ed on input line 343.
+ed on input line 327.
 (luatex.def)             Requested size: 200.76086pt x 200.75563pt.
 
-
-[55<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
-nierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png><./Finale Grafiken - Idea
-le Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure
- 2026-05-03 091748 (3).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Akt
-ualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png><
-./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionier
-te Methoden (Neu)/Figure 2026-05-03 091748 (9).png><./Finale Grafiken - Ideale M
-ocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 202
-6-05-03 091748 (12).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktual
-isierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png>]
-Underfull \hbox (badness 2591) in paragraph at lines 434--434
+Underfull \hbox (badness 2591) in paragraph at lines 415--415
 [][]|\TU/lmr/m/n/10 Er-geb-nis-se der an-iso-tro-pen Baseline-Jeans-Analyse f
 ür die Mock-
  []
@@ -3052,39 +2801,50 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 
 [56<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
-nierte Methoden (Neu)/Figure 2026-05-03 091748 (18).png><./Finale Grafiken - Ide
-ale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figur
-e 2026-05-03 091748 (21).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/A
-ktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (24).pn
-g><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revision
-ierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png><./Finale Grafiken - Idea
+nierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png><./Finale Grafiken - Idea
 le Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure
- 2026-05-03 091748 (30).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Ak
-tualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (33).png
->]) (./content/Metallicity-Methoden.tex
+ 2026-05-03 091748 (3).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Akt
+ualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png>]
 
 [57<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
-nierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png><./Finale Grafiken - Ide
-ale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figur
-e 2026-05-03 091748 (39).png>]
+nierte Methoden (Neu)/Figure 2026-05-03 091748 (9).png><./Finale Grafiken - Idea
+le Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure
+ 2026-05-03 091748 (12).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Ak
+tualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png
+><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisioni
+erte Methoden (Neu)/Figure 2026-05-03 091748 (18).png><./Finale Grafiken - Ideal
+e Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 
+2026-05-03 091748 (21).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Akt
+ualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (24).png>
+]) (./content/Metallicity-Methoden.tex
 
 [58<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
-nierte Methoden (Neu)/Figure 2026-05-03 091748 (42).png><./Finale Grafiken - Ide
+nierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png><./Finale Grafiken - Ide
 ale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figur
-e 2026-05-03 091748 (45).png>]
+e 2026-05-03 091748 (30).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/A
+ktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (33).pn
+g>]
 
-[59]
+[59<./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisio
+nierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png><./Finale Grafiken - Ide
+ale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figur
+e 2026-05-03 091748 (39).png><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/A
+ktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (42).pn
+g><./Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revision
+ierte Methoden (Neu)/Figure 2026-05-03 091748 (45).png>]
 
-[60
+[60]
+
+[61
 
 ]
+
+[62]
 Underfull \hbox (badness 10000) in paragraph at lines 65--66
 
  []
 
 
-
-[61]
 Underfull \hbox (badness 6236) in paragraph at lines 88--88
 [][]|\TU/lmr/m/n/10 Über-sicht der Po-pu-la-ti-ons-ana-ly-se von Ori-gi-nal-da-
 ten und Zwei-
@@ -3092,46 +2852,103 @@ ten und Zwei-
 
 
 
-[62]
-
 [63]
 Underfull \hbox (badness 10000) in paragraph at lines 196--197
 
  []
 
 
+
+[64]
 Underfull \hbox (badness 10000) in paragraph at lines 200--201
 
  []
 
+) (./content/Metallicity-Ergebnisse.tex
 
-
-[64]) (./content/Metallicity-Ergebnisse.tex
-
-LaTeX Warning: Reference `tab:metallicity_results' on page 65 undefined on inpu
-t line 7.
-
-
+[65]
 Overfull \hbox (29.28459pt too wide) in paragraph at lines 17--59
  [][] 
  []
 
 
+Underfull \hbox (badness 10000) in paragraph at lines 62--63
 
-[65]) (./content/diskussion.tex
+ []
+
+
 
 [66]
+Underfull \hbox (badness 10000) in paragraph at lines 71--73
 
-[67])
+ []
+
+) (./content/diskussion.tex
+Underfull \hbox (badness 10000) in paragraph at lines 5--10
+
+ []
+
+
+
+[67]
+Underfull \hbox (badness 10000) in paragraph at lines 11--12
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--16
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 17--20
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+
+ []
+
+
 
 [68]
+Underfull \hbox (badness 10000) in paragraph at lines 25--26
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 27--28
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--33
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--35
+
+ []
+
+
+
+[69])
+
+[70]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
 Missing character: There is no ★ (U+2605) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ★ (U+2605) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ★ (U+2605) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no ★ (U+2605) in font [lmroman10-regular]:+tlig;!
 
 
-[69
+[71
 Missing character: There is no ★ (U+2605) in font [lmroman10-regular]:+tlig;!
 ]
 Missing character: There is no α (U+03B1) in font [lmroman10-regular]:+tlig;!
@@ -3140,22 +2957,24 @@ Missing character: There is no α (U+03B1) in font [lmroman10-regular]:+tlig;!
 Missing character: There is no α (U+03B1) in font [lmroman10-regular]:+tlig;!
 
 
-[70
+[72
 Missing character: There is no α (U+03B1) in font [lmroman10-regular]:+tlig;!
 ]
 
-[71]
-Overfull \hbox (4.24107pt too wide) in paragraph at lines 46--46
+[73]
+Overfull \hbox (4.24107pt too wide) in paragraph at lines 50--50
 []\TU/lmr/m/n/10.95 Da-vid N. Sper-gel und Paul J. Stein-hardt. „  Ob-ser-va-t
 io-nal Evi-dence for Self-Interacting
  []
 
 
 
-[72]
+[74]
 
-[73] (./content/eid_versicherung.tex
-<unterschrift.png, id=1153, 146.04562pt x 43.66313pt>
+[75]
+
+[76] (./content/eid_versicherung.tex
+<unterschrift.png, id=1203, 146.04562pt x 43.66313pt>
 File: unterschrift.png Graphic file (type png)
 <use unterschrift.png>
 Package luatex.def Info: unterschrift.png  used on input line 19.
@@ -3176,7 +2995,7 @@ Package luatex.def Info: unterschrift.png  used on input line 38.
 (luatex.def)             Requested size: 113.81102pt x 34.0271pt.
 )
 
-[74
+[77
 
 
 <./unterschrift.png>] (./thesis.aux)
@@ -3185,62 +3004,49 @@ LaTeX2e <2025-06-01>
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `thesis.aux' has not changed.
-(rerunfilecheck)             Checksum: 04B875CA184381096B60FE8176986D5A;69863.
-
-
-LaTeX Warning: There were undefined references.
-
-
-LaTeX Warning: There were multiply-defined labels.
-
+(rerunfilecheck)             Checksum: E1B5E74FA8C5942278C482CB83326031;69397.
 Package rerunfilecheck Info: File `thesis.toc' has not changed.
-(rerunfilecheck)             Checksum: 583873557D766121D47E71C33FEFC3A5;2571.
-
-Package biblatex Warning: Please (re)run Biber on the file:
-(biblatex)                thesis
-(biblatex)                and rerun LaTeX afterwards.
-
+(rerunfilecheck)             Checksum: AE75E2628B56A594B0DA4ED6CE5D6689;2373.
 Package logreq Info: Writing requests to 'thesis.run.xml'.
 
 \openout1 = thesis.run.xml
 )
 
 Here is how much of LuaTeX's memory you used:
- 39633 strings out of 470209
- 125011,2373549 words of node,token memory allocated
- 1715 words of node memory still in use:
+ 39618 strings out of 470209
+ 125009,2373549 words of node,token memory allocated
+ 1681 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 13 glue, 4 kern, 1 penalty, 1 margin_k
-ern, 3 glyph, 196 attribute, 81 glue_spec, 196 attribute_list, 1 write, 34 pdf_a
+ern, 3 glyph, 180 attribute, 81 glue_spec, 180 attribute_list, 1 write, 39 pdf_a
 ction nodes
-   avail lists: 1:5,2:1909,3:580,4:165,5:612,6:210,7:11082,8:98,9:1147,10:27,11:
-1249,12:1
- 66790 multiletter control sequences out of 65536+600000
- 107 fonts using 33692103 bytes
+   avail lists: 1:7,2:2352,3:586,4:164,5:591,6:257,7:10112,8:136,9:1381,10:26,11
+:1119,12:1
+ 66782 multiletter control sequences out of 65536+600000
+ 102 fonts using 33033735 bytes
  113i,16n,104p,10919b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman6-
+<c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
 regular.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/
-lm/lmroman8-bold.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentyp
-e/public/lm/lmroman9-regular.otf><c:/users/micro/appdata/local/programs/miktex/f
-onts/opentype/public/lm/lmroman9-bold.otf><c:/users/micro/appdata/local/programs
-/miktex/fonts/opentype/public/lm/lmmono10-regular.otf><c:/users/micro/appdata/lo
-cal/programs/miktex/fonts/opentype/public/lm/lmromancaps10-regular.otf><c:/users
-/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman5-regular.o
-tf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroma
-n7-regular.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/publ
-ic/lm/lmroman10-bold.otf><C:/Users/micro/AppData/Local/Programs/MiKTeX/fonts/ope
-ntype/public/lm-math/latinmodern-math.otf><c:/users/micro/appdata/local/programs
-/miktex/fonts/opentype/public/lm/lmroman8-regular.otf><c:/users/micro/appdata/lo
-cal/programs/miktex/fonts/opentype/public/lm/lmroman10-italic.otf><C:/Users/micr
-o/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm-math/latinmodern-math.o
-tf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroma
-n10-regular.otf><C:/Users/micro/AppData/Local/Programs/MiKTeX/fonts/opentype/pub
-lic/lm-math/latinmodern-math.otf><c:/users/micro/appdata/local/programs/miktex/f
-onts/opentype/public/lm/lmroman12-regular.otf><c:/users/micro/appdata/local/prog
-rams/miktex/fonts/opentype/public/lm/lmsans10-bold.otf><c:/users/micro/appdata/l
-ocal/programs/miktex/fonts/opentype/public/lm/lmroman12-bold.otf>
-Output written on thesis.pdf (76 pages, 4952774 bytes).
+lm/lmroman6-regular.otf><c:/users/micro/appdata/local/programs/miktex/fonts/open
+type/public/lm/lmroman9-regular.otf><c:/users/micro/appdata/local/programs/mikte
+x/fonts/opentype/public/lm/lmroman9-bold.otf><c:/users/micro/appdata/local/progr
+ams/miktex/fonts/opentype/public/lm/lmromancaps10-regular.otf><C:/Users/micro/Ap
+pData/Local/Programs/MiKTeX/fonts/opentype/public/lm-math/latinmodern-math.otf><
+c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman5-r
+egular.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opentype/public/l
+m/lmroman7-regular.otf><c:/users/micro/appdata/local/programs/miktex/fonts/opent
+ype/public/lm/lmroman8-regular.otf><C:/Users/micro/AppData/Local/Programs/MiKTeX
+/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/users/micro/appdata/loca
+l/programs/miktex/fonts/opentype/public/lm/lmroman10-italic.otf><c:/users/micro/
+appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman10-bold.otf><c:/us
+ers/micro/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman10-regul
+ar.otf><C:/Users/micro/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm-ma
+th/latinmodern-math.otf><c:/users/micro/appdata/local/programs/miktex/fonts/open
+type/public/lm/lmroman12-regular.otf><c:/users/micro/appdata/local/programs/mikt
+ex/fonts/opentype/public/lm/lmsans10-bold.otf><c:/users/micro/appdata/local/prog
+rams/miktex/fonts/opentype/public/lm/lmroman12-bold.otf>
+Output written on thesis.pdf (79 pages, 5022357 bytes).
 
-PDF statistics: 1341 PDF objects out of 1440 (max. 8388607)
- 313 named destinations out of 1000 (max. 131072)
- 153 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1391 PDF objects out of 1440 (max. 8388607)
+ 306 named destinations out of 1000 (max. 131072)
+ 169 words of extra memory for PDF output out of 10000 (max. 100000000)
 

@@ -2080,6 +2080,58 @@
       \verb https://iopscience.iop.org/article/10.1086/590179
       \endverb
     \endentry
+    \entry{binney_velocity_1982}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=7cb5734fc29a879adeda19d8fde85fc6}{%
+           family={Binney},
+           familyi={B\bibinitperiod},
+           given={James},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5b54a98a6a2bde4c577ed3c924e74f72}{%
+           family={Mamon},
+           familyi={M\bibinitperiod},
+           given={Gary\bibnamedelima A.},
+           giveni={G\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \strng{namehash}{62f809983d6541289bea6691a23ee5ba}
+      \strng{fullhash}{62f809983d6541289bea6691a23ee5ba}
+      \strng{fullhashraw}{62f809983d6541289bea6691a23ee5ba}
+      \strng{bibnamehash}{62f809983d6541289bea6691a23ee5ba}
+      \strng{authorbibnamehash}{62f809983d6541289bea6691a23ee5ba}
+      \strng{authornamehash}{62f809983d6541289bea6691a23ee5ba}
+      \strng{authorfullhash}{62f809983d6541289bea6691a23ee5ba}
+      \strng{authorfullhashraw}{62f809983d6541289bea6691a23ee5ba}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0035-8711, 1365-2966}
+      \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{number}{2}
+      \field{shortjournal}{MNRAS}
+      \field{title}{M/L and velocity anisotropy from observations of spherical galaxies, or must {M87} have a massive black hole?}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{200}
+      \field{year}{1982}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{361\bibrangedash 375}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1093/mnras/200.2.361
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/mnras/article/200/2/361/972930
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/mnras/article/200/2/361/972930
+      \endverb
+    \endentry
     \entry{buchner_statistics_2014}{article}{}{}
       \name{author}{10}{}{%
         {{hash=68643682881abd8f98f2eb18468f6953}{%
@@ -2152,9 +2204,13 @@
       \field{month}{4}
       \field{shortjournal}{A\&A}
       \field{title}{X-ray spectral modelling of the {AGN} obscuring region in the {CDFS}: {Bayesian} model selection and catalogue}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{564}
       \field{year}{2014}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{A125}
       \range{pages}{-1}
       \verb{doi}
@@ -2195,8 +2251,12 @@
       \field{eprinttype}{arxiv}
       \field{journaltitle}{Annual Review of Astronomy and Astrophysics}
       \field{title}{Small-Scale Challenges to the $\Lambda$CDM Paradigm}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{55}
       \field{year}{2017}
+      \field{urldateera}{ce}
       \field{pages}{343\bibrangedash 387}
       \range{pages}{45}
       \verb{doi}
@@ -2260,6 +2320,151 @@
       \endverb
       \verb{url}
       \verb https://academic.oup.com/mnras/article/507/4/4715/6358538
+      \endverb
+    \endentry
+    \entry{daylan_characterization_2016}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=28ab21d4a09f7d3751b4b526faca9252}{%
+           family={Daylan},
+           familyi={D\bibinitperiod},
+           given={Tansu},
+           giveni={T\bibinitperiod}}}%
+        {{hash=78c88730594976896ec200535f781e28}{%
+           family={Finkbeiner},
+           familyi={F\bibinitperiod},
+           given={Douglas\bibnamedelima P.},
+           giveni={D\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=32d7396024041de7456d6ae92ee17fad}{%
+           family={Hooper},
+           familyi={H\bibinitperiod},
+           given={Dan},
+           giveni={D\bibinitperiod}}}%
+        {{hash=43345c5802479ef121bb498099f889d6}{%
+           family={Linden},
+           familyi={L\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=42decb8db1ab99c4c30dfbd428e5fa0f}{%
+           family={Portillo},
+           familyi={P\bibinitperiod},
+           given={Stephen\bibnamedelimb K.\bibnamedelimi N.},
+           giveni={S\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim N\bibinitperiod}}}%
+        {{hash=20688644ec8777e53b21e75651a93139}{%
+           family={Rodd},
+           familyi={R\bibinitperiod},
+           given={Nicholas\bibnamedelima L.},
+           giveni={N\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=53c97420cab4c03a8744389dd4551bae}{%
+           family={Slatyer},
+           familyi={S\bibinitperiod},
+           given={Tracy\bibnamedelima R.},
+           giveni={T\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+      }
+      \strng{namehash}{33d8c589c4eb18be87b1d333f79f167a}
+      \strng{fullhash}{8aaf5ad8d57b6255fb8497b36bbaac34}
+      \strng{fullhashraw}{8aaf5ad8d57b6255fb8497b36bbaac34}
+      \strng{bibnamehash}{33d8c589c4eb18be87b1d333f79f167a}
+      \strng{authorbibnamehash}{33d8c589c4eb18be87b1d333f79f167a}
+      \strng{authornamehash}{33d8c589c4eb18be87b1d333f79f167a}
+      \strng{authorfullhash}{8aaf5ad8d57b6255fb8497b36bbaac34}
+      \strng{authorfullhashraw}{8aaf5ad8d57b6255fb8497b36bbaac34}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{22126546}
+      \field{journaltitle}{Physics of the Dark Universe}
+      \field{langid}{english}
+      \field{month}{5}
+      \field{title}{The characterization of the gamma-ray signal from the central Milky Way: {A} case for annihilating dark matter}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{12}
+      \field{year}{2016}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{50\bibrangedash 62}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1016/j.dark.2015.12.005
+      \endverb
+      \verb{urlraw}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2212686415000655
+      \endverb
+      \verb{url}
+      \verb https://linkinghub.elsevier.com/retrieve/pii/S2212686415000655
+      \endverb
+    \endentry
+    \entry{essig_indirect_2010}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=ca8ba4941a272f13ce044f1a7f60ef86}{%
+           family={Essig},
+           familyi={E\bibinitperiod},
+           given={Rouven},
+           giveni={R\bibinitperiod}}}%
+        {{hash=a1875fb0c754165abf1cd23bba9d1d96}{%
+           family={Sehgal},
+           familyi={S\bibinitperiod},
+           given={Neelima},
+           giveni={N\bibinitperiod}}}%
+        {{hash=31b00fb04c8224c28cefed382ec80d96}{%
+           family={Strigari},
+           familyi={S\bibinitperiod},
+           given={Louis\bibnamedelima E.},
+           giveni={L\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=70ed03ef533971919ce47e0f4df5c2fb}{%
+           family={Geha},
+           familyi={G\bibinitperiod},
+           given={Marla},
+           giveni={M\bibinitperiod}}}%
+        {{hash=6fe74141a1f415db3c652bd75eea59ac}{%
+           family={Simon},
+           familyi={S\bibinitperiod},
+           given={Joshua\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \strng{namehash}{f87f425d3014793e155a00e283f904c0}
+      \strng{fullhash}{597307281595471a33c374a8959752f3}
+      \strng{fullhashraw}{597307281595471a33c374a8959752f3}
+      \strng{bibnamehash}{f87f425d3014793e155a00e283f904c0}
+      \strng{authorbibnamehash}{f87f425d3014793e155a00e283f904c0}
+      \strng{authornamehash}{f87f425d3014793e155a00e283f904c0}
+      \strng{authorfullhash}{597307281595471a33c374a8959752f3}
+      \strng{authorfullhashraw}{597307281595471a33c374a8959752f3}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{1550-7998, 1550-2368}
+      \field{journaltitle}{Physical Review D}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{number}{12}
+      \field{shortjournal}{Phys. Rev. D}
+      \field{title}{Indirect dark matter detection limits from the ultrafaint Milky Way satellite Segue 1}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{82}
+      \field{year}{2010}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{123503}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevD.82.123503
+      \endverb
+      \verb{file}
+      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\SZD63PGZ\\Essig et al. - 2010 - Indirect dark matter detection limits from the ultrafaint Milky Way satellite Segue 1.pdf:application/pdf
+      \endverb
+      \verb{urlraw}
+      \verb https://link.aps.org/doi/10.1103/PhysRevD.82.123503
+      \endverb
+      \verb{url}
+      \verb https://link.aps.org/doi/10.1103/PhysRevD.82.123503
       \endverb
     \endentry
     \entry{fabrizio_carina_2015}{article}{}{}
@@ -2406,6 +2611,63 @@
       \endverb
       \keyw{Astrophysics - Astrophysics of Galaxies}
     \endentry
+    \entry{feroz_multinest_2009}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=37987046f94cb6fa360fe98bb63bcddf}{%
+           family={Feroz},
+           familyi={F\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=f81ebfc218ed573f729122c9112ee997}{%
+           family={Hobson},
+           familyi={H\bibinitperiod},
+           given={M.\bibnamedelimi P.},
+           giveni={M\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=7b91ecf7be19a9cdc8278b321c79fba1}{%
+           family={Bridges},
+           familyi={B\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{c718adf05eeeb14a638b5125ab07949f}
+      \strng{fullhash}{c718adf05eeeb14a638b5125ab07949f}
+      \strng{fullhashraw}{c718adf05eeeb14a638b5125ab07949f}
+      \strng{bibnamehash}{c718adf05eeeb14a638b5125ab07949f}
+      \strng{authorbibnamehash}{c718adf05eeeb14a638b5125ab07949f}
+      \strng{authornamehash}{c718adf05eeeb14a638b5125ab07949f}
+      \strng{authorfullhash}{c718adf05eeeb14a638b5125ab07949f}
+      \strng{authorfullhashraw}{c718adf05eeeb14a638b5125ab07949f}
+      \field{sortinit}{F}
+      \field{sortinithash}{2638baaa20439f1b5a8f80c6c08a13b4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0035-8711, 1365-2966}
+      \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{number}{4}
+      \field{shortjournal}{MNRAS}
+      \field{title}{{MultiNest}: an efficient and robust {Bayesian} inference tool for cosmology and particle physics}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
+      \field{volume}{398}
+      \field{year}{2009}
+      \field{dateera}{ce}
+      \field{urldateera}{ce}
+      \field{pages}{1601\bibrangedash 1614}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1111/j.1365-2966.2009.14548.x
+      \endverb
+      \verb{urlraw}
+      \verb https://academic.oup.com/mnras/article/398/4/1601/1092507
+      \endverb
+      \verb{url}
+      \verb https://academic.oup.com/mnras/article/398/4/1601/1092507
+      \endverb
+    \endentry
     \entry{geringer-sameth_dwarf_2015}{article}{}{}
       \name{author}{3}{}{%
         {{hash=1cdc80027ac5d91fc1eab33c13cccf54}{%
@@ -2444,9 +2706,13 @@
       \field{number}{2}
       \field{shortjournal}{ApJ}
       \field{title}{Dwarf Galaxy Annihilation and Decay Emission Profiles for Dark Matter Experiments}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{801}
       \field{year}{2015}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{74}
       \range{pages}{1}
       \verb{doi}
@@ -2633,9 +2899,13 @@
       \field{month}{6}
       \field{shortjournal}{ApJ}
       \field{title}{An Analytical Model for Spherical Galaxies and Bulges}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{356}
       \field{year}{1990}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{359\bibrangedash 364}
       \range{pages}{6}
       \verb{doi}
@@ -2675,9 +2945,13 @@
       \field{month}{2}
       \field{shortjournal}{AJ}
       \field{title}{The structure of star clusters. {III.} Some simple dynamical models}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{71}
       \field{year}{1966}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{64\bibrangedash 75}
       \range{pages}{12}
       \verb{doi}
@@ -2727,8 +3001,12 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{The Astrophysical Journal}
       \field{title}{Where Are the Missing Galactic Satellites?}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{522}
       \field{year}{1999}
+      \field{urldateera}{ce}
       \field{pages}{82\bibrangedash 92}
       \range{pages}{11}
       \verb{doi}
@@ -2736,6 +3014,12 @@
       \endverb
       \verb{eprint}
       \verb astro-ph/9901194
+      \endverb
+      \verb{urlraw}
+      \verb https://iopscience.iop.org/article/10.1086/307225
+      \endverb
+      \verb{url}
+      \verb https://iopscience.iop.org/article/10.1086/307225
       \endverb
     \endentry
     \entry{kordopatis_chemodynamic_2016}{article}{}{}
@@ -2847,10 +3131,17 @@
       \field{abstract}{We introduce {StarSampler}, a Python module that generates random samples from any userdeﬁned, stationary distribution function ({DF}) that speciﬁes the probability density of stellar coordinates within six-dimensional phase space. The sampled {DF} can describe stellar systems that are self-gravitating and/or embedded within a potential generated by other sources (e.g., a dark matter halo). The user can choose from two types of sampling technique: an exact, but often ineﬃcient, rejection sampling method or an approximate, but faster, importance sampling technique. We compare the performance of both sampling methods using three diﬀerent {DFs} that are included as examples: those of King (1966), Osipkov (1979) and Merritt (1985), and Strigari, Frenk \& White (2017). Generally, the additional sampling noise incurred from the importance sampling is greatly diminished with a larger sample size ({>}10,000). For smaller sample size the approximated sampling can be improved with proposal functions that better resembles the target {DF}, and with a larger number of proposal sample points.}
       \field{langid}{english}
       \field{title}{{StarSampler}: A Code for Sampling Phase Space Coordinates of Stellar Systems}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{year}{2018}
       \field{dateera}{ce}
-      \verb{file}
-      \verb PDF:C\:\\Users\\micro\\Zotero\\storage\\SVDV9MKE\\Liu et al. - 2018 - StarSampler A Code for Sampling Phase Space Coordinates of Stellar Systems.pdf:application/pdf
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://github.com/maoshenl/StarSampler/blob/master/StarSampler__A_code_for_Sampling_Phase_Space_Coordinates_of_Stellar_Systems__V2_.pdf
+      \endverb
+      \verb{url}
+      \verb https://github.com/maoshenl/StarSampler/blob/master/StarSampler__A_code_for_Sampling_Phase_Space_Coordinates_of_Stellar_Systems__V2_.pdf
       \endverb
     \endentry
     \entry{martinez-garcia_internal_2021}{article}{}{}
@@ -2955,9 +3246,13 @@
       \field{month}{9}
       \field{shortjournal}{AJ}
       \field{title}{Spherical stellar systems with spheroidal velocity distributions}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{90}
       \field{year}{1985}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{1027\bibrangedash 1037}
       \range{pages}{11}
       \verb{doi}
@@ -3022,8 +3317,12 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{The Astrophysical Journal Letters}
       \field{title}{Dark Matter Substructure within Galactic Halos}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{524}
       \field{year}{1999}
+      \field{urldateera}{ce}
       \field{pages}{L19\bibrangedash L22}
       \range{pages}{-1}
       \verb{doi}
@@ -3157,9 +3456,13 @@
       \field{number}{1}
       \field{shortjournal}{ApJ}
       \field{title}{A Universal Density Profile from Hierarchical Clustering}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{490}
       \field{year}{1997}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{493\bibrangedash 508}
       \range{pages}{16}
       \verb{doi}
@@ -3206,35 +3509,6 @@
       \verb{eprint}
       \verb 1912.07064
       \endverb
-    \endentry
-    \entry{osipkov_spherical_1979}{article}{}{}
-      \name{author}{1}{}{%
-        {{hash=94a93607cd8cd9cc0713890f7a871260}{%
-           family={Osipkov},
-           familyi={O\bibinitperiod},
-           given={L.\bibnamedelimi P.},
-           giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
-      }
-      \strng{namehash}{94a93607cd8cd9cc0713890f7a871260}
-      \strng{fullhash}{94a93607cd8cd9cc0713890f7a871260}
-      \strng{fullhashraw}{94a93607cd8cd9cc0713890f7a871260}
-      \strng{bibnamehash}{94a93607cd8cd9cc0713890f7a871260}
-      \strng{authorbibnamehash}{94a93607cd8cd9cc0713890f7a871260}
-      \strng{authornamehash}{94a93607cd8cd9cc0713890f7a871260}
-      \strng{authorfullhash}{94a93607cd8cd9cc0713890f7a871260}
-      \strng{authorfullhashraw}{94a93607cd8cd9cc0713890f7a871260}
-      \field{sortinit}{O}
-      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
-      \field{labelnamesource}{author}
-      \field{labeltitlesource}{title}
-      \field{journaltitle}{Soviet Astronomy Letters}
-      \field{langid}{english}
-      \field{title}{Spherical systems of gravitating bodies with an ellipsoidal velocity distribution}
-      \field{volume}{5}
-      \field{year}{1979}
-      \field{dateera}{ce}
-      \field{pages}{42\bibrangedash 44}
-      \range{pages}{3}
     \endentry
     \entry{pace_multiple_2020}{article}{}{}
       \name{author}{9}{}{%
@@ -3358,8 +3632,12 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
       \field{title}{Mass loss from dwarf spheroidal galaxies}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{356}
       \field{year}{2005}
+      \field{urldateera}{ce}
       \field{pages}{107\bibrangedash 124}
       \range{pages}{18}
       \verb{doi}
@@ -3402,8 +3680,12 @@
       \field{eprinttype}{arxiv}
       \field{journaltitle}{Monthly Notices of the Royal Astronomical Society}
       \field{title}{Dark matter heats up in dwarf galaxies}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{484}
       \field{year}{2019}
+      \field{urldateera}{ce}
       \field{pages}{161\bibrangedash 190}
       \range{pages}{30}
       \verb{doi}
@@ -3495,8 +3777,12 @@
       \field{labeltitlesource}{title}
       \field{journaltitle}{Physical Review Letters}
       \field{title}{Observational Evidence for Self-Interacting Cold Dark Matter}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{84}
       \field{year}{2000}
+      \field{urldateera}{ce}
       \field{pages}{3760\bibrangedash 3763}
       \range{pages}{4}
       \verb{doi}
@@ -3504,6 +3790,51 @@
       \endverb
       \verb{eprint}
       \verb astro-ph/9909386
+      \endverb
+    \endentry
+    \entry{Steigman:2012}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=715eed7536a00391f1e890285faa240c}{%
+           family={Steigman},
+           familyi={S\bibinitperiod},
+           given={Gary},
+           giveni={G\bibinitperiod}}}%
+        {{hash=606256af1b4aeaa0b67939da0961073a}{%
+           family={Dasgupta},
+           familyi={D\bibinitperiod},
+           given={Basudeb},
+           giveni={B\bibinitperiod}}}%
+        {{hash=272c61f7e357c26245487e12d0095356}{%
+           family={Beacom},
+           familyi={B\bibinitperiod},
+           given={John\bibnamedelima F.},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{26432851677cbf83e84c7a71f08fa20c}
+      \strng{fullhash}{26432851677cbf83e84c7a71f08fa20c}
+      \strng{fullhashraw}{26432851677cbf83e84c7a71f08fa20c}
+      \strng{bibnamehash}{26432851677cbf83e84c7a71f08fa20c}
+      \strng{authorbibnamehash}{26432851677cbf83e84c7a71f08fa20c}
+      \strng{authornamehash}{26432851677cbf83e84c7a71f08fa20c}
+      \strng{authorfullhash}{26432851677cbf83e84c7a71f08fa20c}
+      \strng{authorfullhashraw}{26432851677cbf83e84c7a71f08fa20c}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{hep-ph}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Phys. Rev. D}
+      \field{title}{{Precise Relic WIMP Abundance and its Impact on Searches for Dark Matter Annihilation}}
+      \field{volume}{86}
+      \field{year}{2012}
+      \field{pages}{023506}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevD.86.023506
+      \endverb
+      \verb{eprint}
+      \verb 1204.3622
       \endverb
     \endentry
     \entry{strigari_dynamical_2017}{article}{}{}
@@ -3625,9 +3956,13 @@
       \field{number}{2}
       \field{shortjournal}{ApJ}
       \field{title}{Redefining the Missing Satellites Problem}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{678}
       \field{year}{2008}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{614\bibrangedash 620}
       \range{pages}{7}
       \verb{doi}
@@ -4305,9 +4640,13 @@
       \field{number}{2}
       \field{shortjournal}{MNRAS}
       \field{title}{Analytical models for galactic nuclei}
+      \field{urlday}{15}
+      \field{urlmonth}{4}
+      \field{urlyear}{2026}
       \field{volume}{278}
       \field{year}{1996}
       \field{dateera}{ce}
+      \field{urldateera}{ce}
       \field{pages}{488\bibrangedash 496}
       \range{pages}{9}
       \verb{doi}
@@ -4387,22 +4726,6 @@
       \endverb
     \endentry
   \enddatalist
-  \missing{Amorisco2012Fornax}
-  \missing{Amorisco2012Sculptor}
-  \missing{Bergstrom1998}
-  \missing{Binney1982}
-  \missing{Bullock2017}
-  \missing{Chang2021}
-  \missing{ChangNecib2021}
-  \missing{ChangNecib2021supp}
-  \missing{Cirelli2011}
-  \missing{Daylan2016}
-  \missing{Feroz2009}
-  \missing{Goodenough2009}
-  \missing{Hayashi2018Carina}
-  \missing{Kordopatis2021Carina}
-  \missing{Pace2020UMi}
-  \missing{Steigman2012}
 \endrefsection
 \endinput
 

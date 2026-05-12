@@ -2,93 +2,74 @@
 \label{sec:Alternativen}
 
 \subsection*{Binned Analyse}
-Die in \cite{chang_dark_2021} behandelten Analysen, sowie alle bisherigen und weiteren Analysen dieser Arbeit nutzen Single-Star-Likelihoods, in die die kinematischen Daten aller Sterne direkt einlaufen. Innerhalb der Literatur finden sich neben dieser Methode viele Analysen, welche auf eine Binned-Likelihood zurückgreifen, welche die Sterne zuvor meist in radial aufgeteilte Bins separiert, und im Anschluss mit der Median-Dispersion und entsprechender Fehler-Propagation arbeitet. Dies verringert an mehreren Stellen den Rechenaufwand signifikant und hat Vorteile insbesondere in der Verarbeitung echter Daten, da sie Extremwerte durch Messfehler oder besondere Effekte wie etwa Doppelsternsystemen abfängt, und die Verrechnung von Sternen mit unsicherer Mitgliedschaft vereinfacht.
-Auf der Gegenseite beeinflusst die Wahl der Bin-Größen und Grenzen das Ergebnis, und die Genauigkeit der Aussagen leidet besonders unter geringen Stichprobengrößen.
+Die in \cite{chang_dark_2021} behandelten Analysen sowie alle bisherigen und weiteren Analysen dieser Arbeit nutzen Single-Star-Likelihoods, in die die kinematischen Daten aller Sterne direkt eingehen. In der Literatur finden sich neben dieser Methode viele Analysen, die auf eine Binned-Likelihood zurückgreifen, welche die Sterne zuvor meist in radial aufgeteilte Bins separieren, und im Anschluss mit der Median-Dispersion und entsprechender Fehler-Propagation arbeiten. Dies verringert den Rechenaufwand signifikant und hat Vorteile insbesondere in der Verarbeitung echter Daten, da sie Extremwerte verursacht durch Messfehler oder besondere Effekte wie etwa Doppelsternsysteme abfängt, und die Verrechnung von Sternen mit unsicherer Mitgliedschaft vereinfacht.
+Jedoch beeinflusst die Wahl der Bin-Größen und -Grenzen das Ergebnis, und die Genauigkeit der Aussagen leidet besonders unter geringen Stichprobengrößen.\\
 
-Als Versuch zur Verbesserung der anisotropen Jeans-Analyse, sowie zum Vergleich mit den Ergebnissen der Single-Star Analyse wurde die beschriebene Mock-Analyse mit einer Binned-Likelihood getestet.
-Die Sterne werden dazu in $N_\mathrm{bin}=\sqrt{N}$ mit $N$ der Stichpunktgröße logarithmisch verteilte radiale Bins eingeteilt. Es werden nur Bins mit mehr als einem Datenpunkt und validen $\sigma_p$ Werten verwendet, die am radialen Zentrum des Bins ausgewertet werden. Für gültige Bins $i$ wird die projizierte Dispersion $\hat{\sigma}_i$ und ihr Fehler $\epsilon_i = \hat{\sigma}_i / \sqrt{n_i}$ berechnet.
+Als Ansatz zur Verbesserung der anisotropen Jeans-Analyse sowie zum Vergleich mit den Ergebnissen der Single-Star-Analyse wurde die beschriebene Mock-Analyse mit einer Binned-Likelihood getestet.
+Die Sterne werden dazu in $N_\mathrm{bin}=\lfloor\sqrt{N}\rfloor$ (mit $N$ der Stichpunktgröße) gleichmaßig über die logarithmische Skala verteilte radiale Bins eingeteilt. Es werden nur Bins mit mehr als einem Datenpunkt und validen $\sigma_p$ Werten verwendet, die am radialen Zentrum des Bins ausgewertet werden. Für gültige Bins $i$ wird die projizierte Dispersion $\hat{\sigma}_i$ und ihr Fehler $\epsilon_i = \hat{\sigma}_i / \sqrt{n_i}$ berechnet.
 Zur Auswertung wird statt der Single-Star-Gauß-Likelihood eine kombinierte Gauß-Poisson-Log-Likelihood eingesetzt:
 \begin{equation}
-	\ln\mathcal{L}_\mathrm{comb}
-	= \ln\mathcal{L}_\mathrm{Gauß}
+	\log\mathcal{L}_\mathrm{comb}
+	= \log\mathcal{L}_\mathrm{Gauß}
 	+ \sum_i \Bigl[
-	n_i \ln\lambda_i - \lambda_i
-	- \ln\Gamma(n_i + 1)
-	\Bigr]\,,
+	n_i \log\lambda_i - \lambda_i
+	- \log\Gamma(n_i + 1)
+	\Bigr]
 	\label{eq:binned_ll}
 \end{equation}
 wobei $n_i$ die Sternanzahl und
 $\lambda_i \propto I(R_k)\,\Delta\Omega_i$ die
 erwartete Anzahl im $i$-ten Radialbin sind.
-Der Poisson-Term bestraft damit Modelle, 
-die die räumliche Sternverteilung schlecht reproduzieren, 
-während der Gauß-Term auf die Kinematik sensitiv ist.
+Der Poisson-Term vergleicht dabei die Anzahl der durch die im Fit bestimmten Parameter in jedem Bin vorhergesagten Sterne mit der tatsächlichen Bingröße.
 
-Die Ergebnisse der Binned Analyse stellten sich als auf jeder Stichpunktgröße deutlich inkonsistenter heraus, konnte oft kein Minimum mit ausreichender Signifikanz finden, und insbesondere im Isotropen Fall häufiger zu Randstellen-Ergebnissen als die Single-Star Analyse selbst mit signifikant größeren Prior-Bereichen und deutlich feinerer numerischer Struktur. Die Verwendung der kombinierten Likelihood führte hingegen zu einer deutlichen Verbesserung der Entartungs-Plateaus, wie in [...Heatmap Vergleichsbild] zu sehen ist.
-Da diese Methode jedoch nicht mit Singlestar Likelihoods kompatibel ist, wurde auf weitere Untersuchungen dieser Methode verzichtet.\\
+Bei jeder Stichpunktgröße stellten sich die Ergebnisse der Binned Analyse als deutlich inkonsistenter heraus, konnten oft kein Minimum mit ausreichender Signifikanz finden und führten insbesondere im isotropen Fall häufiger zu Randstellen-Ergebnissen als die Single-Star Analyse selbst mit signifikant größeren Prior-Bereichen und deutlich feinerer numerischer Struktur. Die Verwendung der kombinierten Likelihood führte hingegen zu einem deutlich schmaleren Entartungs-Plateau.
+Da diese Methode jedoch nicht mit Single-Star-Likelihoods kompatibel ist, wurde auf weitere Untersuchungen dieser Methode verzichtet.\\
 
 \subsection*{Plummer-Modellierung der DM-Halo}
 
 Neben der finalen Jeans-Analyse basierend auf dem gNFW-Modell wurden drei alternative Phasenraummodelle zur Erstellung von Mock-Datensätzen
-implementiert und getestet: ein Plummer-Modell für die DM-Dichte Verteilung mit expliziter
-Geschwindigkeitsanisotropie (konstant oder nach Osipkov-Merritt), das
-Strigari-Frenk-White-Modell (SFW), sowie die Eddington-Inversions-Methode (EIM).\\
+implementiert und getestet: 
+\begin{itemize}
+	\item ein Plummer-Modell für die DM-Dichte Verteilung mit expliziter
+	Geschwindigkeitsanisotropie (konstant oder nach Osipkov-Merritt).
+	\item das Strigari-Frenk-White-Modell (SFW).
+	\item die Eddington-Inversions-Methode (EIM).
+\end{itemize}
 
-Das Plummer-Modell erwies sich als rechenzeitgünstiger, verschärft jedoch die Masse-Anisotropie-Entartung, was zu stärkeren Abweichungen führt, wenngleich die Ergebnisse gleichermaßen valide erschienen.\\
+Das Plummer-Modell erweist sich als rechenzeitgünstiger, verschärft jedoch die Masse-Anisotropie-Entartung, was zu stärkeren Abweichungen führt, wenngleich die Ergebnisse gleichermaßen valide erschienen.\\
 
 \subsection*{SFW-Modellierung der DM-Halo}
 
-Das SFW Modell löst die Jeans-Gleichung nicht nach Abstand und Geschwindigkeitsdispersion auf, sondern nutzt die Separabilität der Verteilungsfunktion nach Energie und Drehimpuls
+Das SFW-Modell löst die Jeans-Gleichung nicht nach Abstand und Geschwindigkeitsdispersion auf, sondern nutzt die Separabilität der Verteilungsfunktion nach Energie und Drehimpuls
 $f(E, J) = h(E)\cdot g(J)\,,$ wobei $g(J) \propto J^{-2\beta}$ einem konstanten Anisotropieparameter entspricht.
-Das \textsc{StarSampler}-Paket stellt mit dem \texttt{SFW}-Modell einen diese Verteilungsfunktion direkt bereit
+Das \textsc{StarSampler}-Paket stellt diese Verteilungsfunktion direkt bereit.
+Die mit dem Modell erstellten Mock-Daten wurden an ein Einasto-Dichteprofil angepasst
 \begin{equation}
-	f(E, J) = N \cdot E^a \cdot \left(E^q + E_c^q\right)^{d/q}
-	\cdot \left(E_{\max} - E\right)^e \cdot g(J),
-	\label{eq:sfw_df}
-\end{equation}
-wobei die Anisotropiefunktion flexible und geschichtete Strukturen zulässt.
-Die Energie folgt dabei erneut einem gNFW-Gravitationspotential, welches sich analytisch als
-\begin{equation}
-	\Phi(r) = \frac{4\pi G \rho_0 r_s^2}{r} \cdot \left[
-	x^{3-\gamma}\,{}_2F_1\!\left(\frac{3-\gamma}{\alpha},
-	\frac{\beta-\gamma}{\alpha};\frac{3+\alpha-\gamma}{\alpha};-x^\alpha\right) \right],
-\end{equation}
-lösen lässt. Diese Mock-Daten wurden an ein Einasto-Dichteprofil angepasst
-\begin{equation}
-	\rho_\mathrm{Ein}(r) = \rho_{-2}\,\exp\!\left\{
-	-\frac{d_n}{\alpha}\left[\left(\frac{r}{r_{-2}}\right)^\alpha - 1\right]
-	\right\}, \quad d_n = \frac{3}{\alpha},
+	\rho_\mathrm{Ein}(r) = \rho_{0}\,\exp\!\left(
+	-\frac{3}{\alpha^2}\left(\left(\frac{r}{r_s}\right)^\alpha - 1\right)
+	\right),
 	\label{eq:einasto}
 \end{equation}
 mit drei Parametern $(\rho_{-2},\, r_{-2},\, \alpha)\,,$ wobei der innere Steigungsparameter $\gamma$ durch $\alpha$ beschrieben wird. 
-Für typische dSph-Parameter ($\alpha \approx 0.1$--$0.3$) verhält es
-sich im beobachtbaren Radienbereich ähnlich wie ein flaches Core-Profil.
+Für typische dSph-Parameter ($\alpha \approx 0,1$--$0,3$) verhält es sich im beobachtbaren Radienbereich ähnlich wie ein Core-Profil.
 
-\subsection*{Einasto-Modellierung der DM-Halo}
-
-Die Jeans-Analyse mit Einasto-Profil erfordert anders als das gNFW-Profil (\ref{eq:M_gnfw}) eine rein numerische Berechnung
-der eingeschlossenen Masse
+Die Jeans-Analyse mit Einasto-Profil erfordert anders als das gNFW-Profil (\ref{eq:M_gnfw}) eine numerische Berechnung der eingeschlossenen Masse
 $$M_\mathrm{Ein}(<r) = 4\pi G \int_0^r r'^2\,\rho_\mathrm{Ein}(r')\,\mathrm{d}r'\,.$$
-Tests mit diesem Modell erwiesen sich als deutlich anpassbarer und ähnlich akkurat wie die unmodifizierte anisotrope Jeans-Analyse, erforderten jedoch weitaus mehr Rechenzeit, und fanden insbesondere oft für geringe Stichpunktgrößen kein valides Minimum.\\
+Tests mit diesem Modell erwiesen sich als deutlich anpassbarer und ähnlich akkurat wie die unmodifizierte anisotrope Jeans-Analyse, erforderten jedoch weitaus mehr Rechenzeit und fanden insbesondere für geringe Stichpunktgrößen oft kein valides Minimum.\\
 
 \subsection*{Eddington-Inversion als Grundlage der Tracer-Verteilung}
 
 Die Eddington-Inversion liefert die isotrope Verteilungsfunktion $f(E)$ aus dem
-Sternen-Dichteprofil $\rho_*(r)$ und ein DM-Gravitationspotential $\Phi(r)\,,$ für die erneut das Plummer- und gNFW-Profil verwendet wurden
+Sternen-Dichteprofil $\rho(r)$ und einem DM-Gravitationspotential $\Phi(r)\,,$ für die erneut das Plummer- und gNFW-Profil verwendet wurde
 \begin{equation}
 	f(E) = \frac{1}{\sqrt{8}\,\pi^2}
-	\left[\int_{\Phi_0}^{E} \frac{\mathrm{d}^2\rho_*/\mathrm{d}\Phi^2}
+	\int_{\Phi_0}^{E} \frac{\mathrm{d}^2\rho/\mathrm{d}\Phi^2}
 	{\sqrt{E - \Phi}}\,\mathrm{d}\Phi
-	+ \left.\frac{\mathrm{d}\rho_*/\mathrm{d}\Phi}{\sqrt{E-\Phi}}\right|_{\Phi_0}
-	\right].
+	+ \frac{\mathrm{d}\rho/\mathrm{d}\Phi}{\sqrt{E-\Phi}}.
 	\label{eq:eddington}
 \end{equation}
-In der Praxis erwies sich die Methode als numerisch instabil: Die zweite
-Ableitung $\mathrm{d}^2\rho_*/\mathrm{d}\Phi^2$ reagiert empfindlich auf
-Interpolationsrauschen, was bei gNFW-Profilen mit $\gamma \neq
-0,\,1$ zu Oszillationen in $f(E)$ und damit zu unphysikalischen negativen Werten führt.
+In der Praxis erwies sich die Methode als numerisch instabil: Die zweite Ableitung $\mathrm{d}^2\rho_*/\mathrm{d}\Phi^2$ reagiert empfindlich auf
+das Interpolationsrauschen der verwendeten Cashes, was bei gNFW-Profilen mit $\gamma \notin \{0,1\}$ zu Oszillationen in $f(E)$ und damit zu unphysikalischen negativen Wahrscheinlichkeiten führt.
 Zudem ist mit dieser Modellierung keine Berücksichtigung der Anisotropie möglich.\\
 
-
-
-Angesichts dieser Einschränkungen wurden die hier besprochenen Module für die weiteren Analysen nicht weiter verfolgt.
+Angesichts dieser Einschränkungen wurden die hier besprochenen Modelle für die folgenden Analysen nicht weiter verfolgt.
