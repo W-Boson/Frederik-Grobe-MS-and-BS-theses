@@ -1,26 +1,26 @@
 \xpg@aux {}{german}
-\contentsline {section}{\numberline {1}Motivation}{1}{section.1}%
-\contentsline {section}{\numberline {2}Probleme des $\mitLambda $CDM-Modells mit Zwerggalaxien}{2}{section.2}%
-\contentsline {section}{\numberline {3}Untersuchung sphäroidaler Zwerggalaxien}{5}{section.3}%
-\contentsline {section}{\numberline {4}Jeans-Gleichung}{8}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Berechnung der ellipsoidalen Jeans-Gleichung}{10}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Entartungen der Jeans-Gleichung}{11}{subsection.4.2}%
-\contentsline {section}{\numberline {5}Indirekte Dunkle Materie Detektion}{15}{section.5}%
-\contentsline {section}{\numberline {6}Analyse idealisierter Mockdaten}{18}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Methoden und Ergebnisse nach Chang \& Necib (2021)}{18}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Simulationsrahmen}{20}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Ergebnisse der isotropen Jeans-Analyse}{25}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Ergebnisse der anisotropen Jeans-Analyse}{26}{subsection.6.4}%
-\contentsline {section}{\numberline {7}Untersuchte Modellierungsalternativen}{33}{section.7}%
-\contentsline {section}{\numberline {8}Jeans-Analyse der sechs klassischen Zwerggalaxien}{35}{section.8}%
-\contentsline {section}{\numberline {9}Erzeugung synthetischer Galaxiedaten}{51}{section.9}%
-\contentsline {paragraph}{\nonumberline gNFW Ansatz:}{55}{paragraph*.73}%
-\contentsline {paragraph}{\nonumberline Isotrope Power-Law-Verteilung:}{55}{paragraph*.75}%
-\contentsline {paragraph}{\nonumberline Aktionsintegral-Verteilungsfunktion:}{55}{paragraph*.77}%
-\contentsline {subsection}{\numberline {9.1}Ergebnisse der anisotropen Jeans-Analyse der Mockdaten}{56}{subsection.9.1}%
-\contentsline {section}{\numberline {10}Inklusion von Metallizitäts-Verteilungen}{61}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Ergebnisse der Populationsbestimmung}{64}{subsection.10.1}%
-\contentsline {subsection}{\numberline {10.2}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{66}{subsection.10.2}%
-\contentsline {section}{\numberline {11}Diskussion}{67}{section.11}%
-\contentsline {section}{\nonumberline Literatur}{71}{section*.93}%
+\contentsline {section}{\numberline {1}Kurzfassung}{1}{section.1}%
+\contentsline {section}{\numberline {2}Motivation}{2}{section.2}%
+\contentsline {section}{\numberline {3}Probleme des $\mitLambda $CDM-Modells mit Zwerggalaxien}{3}{section.3}%
+\contentsline {section}{\numberline {4}Untersuchung sphäroidaler Zwerggalaxien}{6}{section.4}%
+\contentsline {section}{\numberline {5}Jeans-Gleichung}{9}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Berechnung der ellipsoidalen Jeans-Gleichung}{11}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Entartungen der Jeans-Gleichung}{12}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Indirekte Dunkle Materie Detektion}{16}{section.6}%
+\contentsline {section}{\numberline {7}Analyse idealisierter Mockdaten}{19}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Methoden und Ergebnisse nach Chang \& Necib (2021)}{19}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Simulationsrahmen}{22}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Ergebnisse der isotropen Jeans-Analyse}{26}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Ergebnisse der anisotropen Jeans-Analyse}{29}{subsection.7.4}%
+\contentsline {section}{\numberline {8}Untersuchte Modellierungsalternativen}{32}{section.8}%
+\contentsline {section}{\numberline {9}Jeans-Analyse der sechs klassischen Zwerggalaxien}{34}{section.9}%
+\contentsline {section}{\numberline {10}Erzeugung synthetischer Galaxiedaten}{51}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Empirischer Mock-Generator}{52}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Analytische Verteilungsfunktions-Modelle}{55}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Ergebnisse der anisotropen Jeans-Analyse der Mockdaten}{58}{subsection.10.3}%
+\contentsline {section}{\numberline {11}Inklusion von Metallizitäts-Verteilungen}{62}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Ergebnisse der Populationsbestimmung}{65}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Ergebnisse der Metallizitäts-abhängigen Jeans-Analyse}{67}{subsection.11.2}%
+\contentsline {section}{\numberline {12}Diskussion}{69}{section.12}%
+\contentsline {section}{\nonumberline Literatur}{72}{section*.89}%
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

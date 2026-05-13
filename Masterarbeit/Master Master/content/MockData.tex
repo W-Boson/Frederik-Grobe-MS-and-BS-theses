@@ -1,32 +1,32 @@
 \section{Erzeugung synthetischer Galaxiedaten}
 \label{sec:mock_generator}
-Makroskopische Beobachtungen finden in der klassischen Jeans-Analyse keine bis kaum Verwendung \cite{abdo_observations_2010,chang_dark_2021}, ermöglichen jedoch in Tendenz genauere Vorhersagen der untersuchten Größen, benötigen weniger Beobachtungszeit und leiden geringer unter kinematischen Ausreißern etwa durch Binärsterne oder Vordergrundkontamination. Dennoch beinhalten sie Informationen über die zugrunde liegende baryonische Verteilung und damit der DM-Halo.
+Makroskopische Beobachtungen finden in der klassischen Jeans-Analyse keine bis kaum Verwendung \cite{abdo_observations_2010,chang_dark_2021}, ermöglichen jedoch in Tendenz genauere Vorhersagen der untersuchten Größen, benötigen weniger Beobachtungszeit und leiden geringer unter kinematischen Ausreißern etwa durch Binärsterne oder Vordergrundkontamination. Dennoch beinhalten sie Informationen über die zugrunde liegende baryonische Verteilung und damit die DM-Halo.\\
 
-Da der Zusammenhang der makroskopischen Größen mit der eingebetteten DM-Dichte insbesondere im Zusammenspiel mit verschiedenen Populationen innerhalb einer Zwerggalaxie ausgesprochen komplex ist und daher bisher keine direkte Modellierung existiert, erlaubt die Jeans-Analyse der nach den makroskopischen Parametern erzeugten Datensätze einen Zugang, entsprechende Abhängigkeiten zu untersuchen und weitere Informationen aus den vorhandenen Beobachtungsdaten zu ziehen.
-Des Weiteren mag die Erzeugung und Erforschung derartiger Mockdaten auch für zukünftige Beobachtungen und Membership-Untersuchungen behilflich sein.\\
+Da der Zusammenhang der makroskopischen Größen mit der eingebetteten DM-Dichte insbesondere im Zusammenspiel mit verschiedenen Populationen innerhalb einer Zwerggalaxie ausgesprochen komplex ist und daher bisher keine direkte Modellierung existiert, erlaubt die Jeans-Analyse von auf makroskopischen Parametern basierenden Datensätzen einen Zugang, entsprechende Abhängigkeiten zu untersuchen und weitere Informationen aus den vorhandenen Beobachtungsdaten zu ziehen.
+Des Weiteren mag die Erzeugung und Erforschung derartiger Mockdaten auch für zukünftige Beobachtungen und Membership-Untersuchungen behilflich sein.
+
+\pagebreak
 
 Im Rahmen dieser Arbeit wurden zwei komplementäre Ansätze zur Mock-Erzeugung
 erstellt, die im Folgenden beschrieben werden: ein empirischer
-Ansatz, der direkt auf physikalischen Profilen basiert und die
+Ansatz, der direkt auf den gemessenen Werten basiert und die
 beobachtbaren Eigenschaften realer Zwerggalaxien reproduziert, sowie
 ein darüber hinausgehender analytischer Ansatz, der theoretisch fundierte
 Verteilungsfunktionen (DFs) verwendet, um eine realistischere Beschreibung des Dispersionsprofils zu generieren.
 
 % --------------------------------------------------------
-\subsection*{Empirischer Mock-Generator}
+\subsection{Empirischer Mock-Generator}
 \label{subsec:empirical_mock}
 
 Der empirische Mock-Generator erzeugt synthetische Sternkataloge für eine Galaxie mit
-vorgegebenen physikalischen Eigenschaften, die in der Konfigurationsklasse gespeichert werden.
-Tabelle~\ref{tab:galaxy_props} enthält die wesentlichen freien Parameter, welche aus makroskopischen Beobachtungen der Galaxien stammen.
-
-
+vorgegebenen physikalischen Eigenschaften.
+Tabelle~\ref{tab:galaxy_props} enthält die dafür verwendeten freien Parameter, welche aus makroskopischen Beobachtungen der Galaxien stammen.\\
 
 Studien konnten für einzelne dSphs abweichende Positionswinkel zwischen verschiedenen Populationen feststellen \cite{kordopatis_chemodynamic_2016}. Da diese Winkel jedoch stark fehlerbehaftet sind sowie von den betrachteten Galaxien nur für Carina vorliegen und da die betrachteten Populationen sich aus einer deutlich engeren und weiter gestreuten Population beziehungsweise im Fall von Ursa Minor aus einer sehr ellipsoiden und einer deutlich sphärischeren Population zusammensetzen, wurde vereinfachend von derselben Galaxieebene für beide Populationen ausgegangen.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Freie Parameter}
+	\caption{Makroskopische Parameter der Mock-Erzeugung}
 	\label{tab:galaxy_props}
 	\begin{tabular}{ll}
 		\hline
@@ -41,23 +41,23 @@ Studien konnten für einzelne dSphs abweichende Positionswinkel zwischen verschi
 		$v_\mathrm{rot}$   & Konstante Rotationsgeschwindigkeit [km\,s$^{-1}\text{kpc}^{-1}$] \\
 		$\langle[\mathrm{Fe/H}]\rangle$ & Mittlere Metallizität [dex] \\
 		$\sigma_\mathrm{[Fe/H]}$ & Streuung der Metallizitätsverteilung [dex] \\
+		$d$ & Distanz [kpc]\\
 		\hline
 	\end{tabular}
 \end{table}
 
+\pagebreak
+
 \begin{table}[htbp]
 	\centering
-	\caption{Eingabeparameter des empirischen Mock-Generators für die sechs klassischen dSphs (Mock~1, ohne Zwei-Populationen-Struktur).
-		$r_{\text{pl}}$: Plummer-Radius; $\sigma_r$: radiale Geschwindigkeitsdispersion; $q_{\text{proj}}$: projiziertes Achsenverhältnis $b/a$;
-		P.A.: Positionswinkel; $\langle[\text{Fe/H}]\rangle$: mittlere Metallizität; $\sigma_{[\text{Fe/H}]}$: Metallizitätsdispersion;
-		$\beta$: Anisotropieparameter; $v_{\text{rot}}$: Rotationsgeschwindigkeit; $D$: Distanz.}
+	\caption{Eingabeparameter des empirischen Mock-Generators für die sechs klassischen dSphs (Mock~1, ohne Zwei-Populationen-Struktur).}
 	\label{tab:mock1_params}
 	\small
 	\setlength{\tabcolsep}{4pt}
 	\begin{tabular}{lccccccccc}
 		\hline
 		Galaxie
-		& $r_{\text{pl}}$ & $\sigma_r$ & $q_{\text{proj}}$ \tablefootnote{alle projizierten Achsenverhältnisse aus \cite{hayashi_diversity_2020}} & P.A. \tablefootnote{alle Positionswinkel konvertiert in das für die Echtdatenanalyse verwendete Koordinatensystem aus \cite{munoz_megacam_2018}} & $\langle[\text{Fe/H}]\rangle$ & $\sigma_{[\text{Fe/H}]}$ & $\beta$ & $v_{\text{rot}}$ & $d$ \\
+		& $r_{\text{pl}}$ & $\overline{\sigma_r}$ & $q_{\text{proj}}$ \tablefootnote{alle projizierten Achsenverhältnisse aus \cite{hayashi_diversity_2020}} & P.A. \tablefootnote{alle Positionswinkel konvertiert in das für die Echtdatenanalyse verwendete Koordinatensystem aus \cite{munoz_megacam_2018}} & $\langle[\text{Fe/H}]\rangle$ & $\sigma_{[\text{Fe/H}]}$ & $\beta$ & $v_{\text{rot}}$ & $d$ \\
 		& [kpc] & [km\,s$^{-1}$] & & [$^\circ$] & & & & [km\,s$^{-1}$] & [kpc] \\
 		\hline
 		Ursa Minor\tablefootnote{alle Parameter bis auf $q_{\text{proj}}$ und P.A. aus \cite{pace_multiple_2020}}   & $0{,}407$ & $8{,}7$ & $0{,}45$ & $+40$ & $-2{,}13$ & $0{,}35$ & $-0{,}3$ & $+0{,}03$ & $76$ \\
@@ -72,16 +72,13 @@ Studien konnten für einzelne dSphs abweichende Positionswinkel zwischen verschi
 
 \begin{table}[htbp]
 	\centering
-	\caption{Eingabeparameter des empirischen Mock-Generators für die vier klassischen dSphs mit chemodynamisch
-		getrennten Populationen (Mock~2). MR = metallizitätsreiche Population (metal-rich);
-		MP = metallizitätsarme Population (metal-poor). $f$: Anteil an der Gesamtsternzahl. Distanz und Positionswinkel sind identisch zu Tabelle~\ref{tab:mock1_params}. Sextans und Draco besitzen keine Zwei-Populationen-Struktur
-		und werden nur mit Mock~1 simuliert.}
+	\caption{Eingabeparameter des empirischen Mock-Generators für die vier klassischen dSphs mit chemodynamisch getrennten Populationen (Mock~2). MR = metallizitätsreiche Population (metal-rich); MP = metallizitätsarme Population (metal-poor). $f$: Anteil an der Gesamtsternzahl. Distanz und Positionswinkel sind identisch zu Tabelle~\ref{tab:mock1_params}.}
 	\label{tab:mock2_params}
 	\small
 	\setlength{\tabcolsep}{4pt}
 	\begin{tabular}{llccccccc}
 		\hline
-		Galaxie & Pop. & $r_{\text{pl}}$ & $\sigma_r$ & $q_{\text{proj}}$& $\langle[\text{Fe/H}]\rangle$ & $\sigma_{[\text{Fe/H}]}$ & $\beta$ & $f$ \\
+		Galaxie & Pop. & $r_{\text{pl}}$ & $\overline{\sigma_r}$ & $q_{\text{proj}}$& $\langle[\text{Fe/H}]\rangle$ & $\sigma_{[\text{Fe/H}]}$ & $\beta$ & $f$ \\
 		& & [kpc] & [km\,s$^{-1}$] & & & & & \\
 		\hline
 		\multirow{2}{*}{Ursa Minor\tablefootnote{Werte aus \cite{pace_multiple_2020}}}
@@ -109,7 +106,9 @@ Als Grundlage der räumlichen Verteilung der erzeugten Mockdaten dient erneut ei
 	\label{eq:plummer_density}
 \end{equation}
 mit $r_{\text{pl}}$ dem makroskopisch bestimmten Halblichtradius entlang der Hauptachse des Ellipsoids.
- Das Sampling der sphärischen Radien erfolgt mittels der
+
+\pagebreak
+Das Sampling der sphärischen Radien erfolgt mittels der
 \textit{Inversen Transformations-Methode} (\textit{Inverse Transform Sampling},
 ITS): Aus der kumulativen Massenfunktion des Plummer-Profils
 \begin{equation}
@@ -118,8 +117,8 @@ ITS): Aus der kumulativen Massenfunktion des Plummer-Profils
 \end{equation}
 wird eine normierte kumulative Verteilungsfunktion auf einem
 logarithmisch äquidistanten Radiusgitter berechnet und anschließend als
-invertierte lineare Interpolation $F^{-1}(u)$ gespeichert.
-Gleichförmig auf $[0;1]$ verteilte Zufallszahlen $u$ liefern dann Radien
+invertierte lineare Interpolation $F^{-1}(u)$ gespeichert.\\
+Gleichförmig auf $[0\,;1]$ verteilte Zufallszahlen $u$ liefern dann Radien
 $r = F^{-1}(u)$, die der Plummer-Verteilung folgen.
 
 Winkelkoordinaten werden gleichverteilt auf der Einheitssphäre gesampelt:
@@ -133,7 +132,7 @@ Kartesische Koordinaten werden durch Standard-Kugelkoordinaten-Transformation er
 
 Anschließend wird durch Stauchung in $z$-Richtung durch das aus dem projizierten Achsenverhältnis $q_{\text{proj}}$ und der Inklination $\varphi_\mathrm{PA}$ nach Gleichung (\ref{eq:q_eff}) berechnete eigentliche Achsenverhältnis $q$ ein Ellipsoid geformt, das mit Inklinations- und Rotationswinkel in dieselbe Orientierung der Original-Galaxie gebracht wird.\\
 
-Die Geschwindigkeiten werden durch eine radiale und zwei tangentiale Komponenten beschrieben, die einer Normalverteilung der radialen und durch die Anisotropie berechneten tangentialen Geschwindigkeitsdispersion folgen. Es wird dabei idealisierend wie in ähnlichen Untersuchungen (\cite{walker_universal_2009,hayashi_diversity_2020}) eine konstante Anisotropie und Dispersion angenommen. Zur Geschwindigkeit jedes Sterns wird in Abhängigkeit des Radius die Rotationsgeschwindigkeit der dSph innerhalb der ellipsoiden Scheibe hinzugefügt.
+Die Geschwindigkeiten werden durch eine radiale und zwei tangentiale Komponenten beschrieben, die einer Normalverteilung der radialen und durch die Anisotropie berechneten tangentialen Geschwindigkeitsdispersion folgen. Es wird dabei idealisierend wie in ähnlichen Untersuchungen (\cite{hayashi_diversity_2020,walker_universal_2009}) eine konstante Anisotropie und Dispersion-Verteilung angenommen. Zur Geschwindigkeit jedes Sterns wird in Abhängigkeit des Radius die Rotationsgeschwindigkeit der dSph innerhalb der ellipsoiden Scheibe hinzugefügt.
 Die sphärischen Geschwindigkeiten werden anschließend ebenfalls in den kartesischen Koordinaten des Ellipsoids ausgedrückt.\\
 
 Die Metallizität jedes synthetischen Sterns wird zunächst als unabhängige
@@ -143,206 +142,63 @@ Gaußsche Zufallsgröße gesampelt:
 	\sigma_\mathrm{[Fe/H]}\right) \,.
 	\label{eq:metallicity_sampling}
 \end{equation}
-Geschwindigkeit und Metallizität werden anschließend realistische Messfehler
-hinzugefügt: $\delta v_\mathrm{los} \sim \mathcal{N}(0,\, 3\,\mathrm{km\,s}^{-1})$
-und $\delta[\mathrm{Fe/H}] \sim \mathcal{N}(0,\, 0{,}1\,\mathrm{dex})$,
-was typischen Messungenauigkeiten moderner Spektrografien wie
-Keck/DEIMOS entspricht.\\
+Die simulierten Messfehler für Geschwindigkeit und Metallizität folgen dabei ebenso einer Normalverteilung basierend auf typischen Messungenauigkeiten moderner Spektrografien wie
+Keck/DEIMOS $\delta v_\mathrm{los} \sim \mathcal{N}(0,\, 3\,\mathrm{km\,s}^{-1})$
+und $\delta[\mathrm{Fe/H}] \sim \mathcal{N}(0,\, 0{,}1\,\mathrm{dex})$.\\
+Die entsprechenden Parameter der dSphs finden sich in Tabelle \ref{tab:mock1_params}.
 
 
-Für Zwerggalaxien mit zwei chemodynamisch getrennten Stellarpopulationen werden die Parameter beider Populationen getrennt angegeben, wobei die nicht separat verfügbare Information zur Rotationsgeschwindigkeit für beide Populationen als gleich angenommen wurde. Für Carina wurden statt der ebenfalls gut dokumentierten dreiteiligen Population (\cite{kordopatis_chemodynamic_2016}) zur Vereinheitlichung die Werte einer zweiteiligen Untersuchung verwendet (\cite{hayashi_dark_2018}). Eine mehrteilige Mock-Erzeugung für Draco und Sextans wurde aufgrund der geringen Datenlage nicht durchgeführt.
+Für Zwerggalaxien mit zwei chemodynamisch getrennten Stellarpopulationen werden die Parameter beider Populationen  getrennt angegeben, welche in Tabelle \ref{tab:mock2_params} zu sehen sind, wobei die nicht separat verfügbare Information zur Rotationsgeschwindigkeit für beide Populationen als gleich angenommen wurde. Für Carina wurden statt der ebenfalls gut dokumentierten dreiteiligen Population \cite{kordopatis_chemodynamic_2016} zur Vereinheitlichung die Werte einer zweiteiligen Untersuchung verwendet \cite{hayashi_dark_2018}. Eine mehrteilige Mock-Erzeugung für Draco und Sextans wurde aufgrund der geringen Datenlage nicht durchgeführt.\\
 
-Für die Erzeugung der Zwei-Populations-Simulationen wurden zwei unabhängige Populationen entsprechender räumlicher und metallischer Struktur gemäß ihren Anteilsgrößen in der eigentlichen Galaxie erstellt, die dem jeweiligen Plummer-Radius $r_\mathrm{pl}$, der Dispersion $\sigma_r$, Anisotropie $\beta$, Achsenverhältnis $q$ und Metallizitätsverteilung entsprechen.
+Für die Erzeugung der Zwei-Populations-Simulationen wurden zwei unabhängige Populationen entsprechender räumlicher und metallischer Struktur gemäß ihrer Anteilsgrößen in der eigentlichen Galaxie erstellt, die dem jeweiligen Plummer-Radius $r_\mathrm{pl}$, der Dispersion $\sigma_r$, Anisotropie $\beta$, Achsenverhältnis $q$ und Metallizitätsverteilung entsprechen.
 Der resultierende Gesamtkatalog ist eine Superposition beider Teil-Populationen.
 
-\subsection*{Analytische Verteilungsfunktions-Modelle}
+\subsection{Analytische Verteilungsfunktions-Modelle}
 \label{subsec:analytical_df}
 
 Als ergänzender Ansatz wurden die vier folgenden analytischen Verteilungsfunktionen für die Geschwindigkeitsdispersion untersucht,
-die auf dem Jeans-Theorem basieren und in Analysen zur Dispersionsverteilung zum Einsatz kommen und in ihrer Validität bestätigt wurden (\cite{walker_universal_2009}).
-Diese Dispersions-Modelle sollten zum Vergleich und zur potentiellen Verbesserung der im einfachen Ansatz als konstant angenommenen Dispersion dienen.\\
+welche auf der Jeans-Gleichung basieren, innerhalb der Literatur für Analysen zur Dispersionsverteilung zum Einsatz kommen und in ihrer Validität bestätigt wurden \cite{walker_universal_2009}.
+Diese Dispersions-Modelle sollten zum Vergleich und zur potentiellen Verbesserung der im einfachen Ansatz als konstant angenommenen Dispersionsverteilung dienen.
 
-\paragraph{gNFW Ansatz:}
-Basierend auf Literaturwerten der gNFW Parameter bestehender Jeans-Analysen lässt sich die in der Analyse approximierte Geschwindigkeitsdispersion zurück rechnen. Diese Berechnung geht über die Verwendung makroskopischer Beobachtungen hinaus, dient jedoch als Vergleichspunkt für die Annahme einer konstanten Verteilung sowie der weiteren hier aufgeführten Dispersions-Modellierungen.\\
+\subsubsection*{gNFW Ansatz:}
+Basierend auf Literaturwerten der gNFW Parameter bestehender Jeans-Analysen lässt sich die in der Analyse approximierte Geschwindigkeitsdispersion, wie in den Dispersionsdiagrammen gezeigt, zurück rechnen. Diese Berechnung geht über die Verwendung makroskopischer Beobachtungen hinaus, kann jedoch zum Vergleich mit der Annahme einer konstanten Verteilung sowie den weiteren hier aufgeführten Dispersions-Modellierungen eingesetzt werden.
 
-\paragraph{Isotrope Power-Law-Verteilung:}
-Die einfachste analytisch lösbare DF ist eine isotrope Funktion der Energie:
+\subsubsection*{Isotrope Power-Law-Verteilung:}
+Die einfachste analytisch lösbare DF ist eine isotrope Funktion der Energie ähnlich der SFW-Modellierung
 \begin{equation}
-	f(E) =
-	\begin{cases}
-		A \cdot (-E)^\alpha & \text{für } E < 0 \text{ (gebundene Orbits)}, \\
-		0 & \text{für } E \geq 0 \text{ (ungebundene Orbits)},
-	\end{cases}
+	f(E) = A \cdot (-E)^\alpha
 	\label{eq:isotropic_df}
 \end{equation}
-wobei $E = v^2/2 + \Phi(r)$ die spezifische Gesamtenergie und $A$ eine
+wobei $E = v^2/2\, +\, \Phi(r)$ die spezifische Gesamtenergie und $A$ eine
 Normalisierungskonstante ist.
-Der Exponent $\alpha$ liegt typischerweise im Bereich $1{,}5 \lesssim \alpha \lesssim 3{,}0$.
-Das Sampling erfolgt via Acceptance-Rejection: Radien und Geschwindigkeiten werden
-gleichförmig vorgeschlagen und mit der Gewichtsfunktion $f(E) \cdot \rho_\mathrm{DM}(r)$
-bewertet.
+Zur Abschätzung des Potentials wird die Walker-Schätzung verwendet \cite{walker_universal_2009}
+$$\Phi(r)= -\frac{4\overline{\sigma_r}r_\text{pl}}{r+r_\text{pl}}\,.$$
+Der Exponent $\alpha$ liegt in Analysen von Echtdaten typischerweise im Bereich $1{,}5 \lesssim \alpha \lesssim 3{,}0$ \cite{walker_universal_2009}.\\
+Zur Erzeugung der Geschwindigkeiten aller Sterne mit Radius $r$ wird ein Rejection-Sampling mit $f(E(v,r))/f(E(v,r))_\text{max}$ als Wahrscheinlichkeitsfunktion verwendet. Die Bewegungsrichtung wird als gleichverteilte Zufallsvariable behandelt.
+Diese DF ist vollständig analytisch berechenbar, setzt aber Isotropie voraus.
 
-Diese DF hat den Vorteil vollständiger Analytizität, setzt aber Isotropie
-($\beta = 0$) voraus und erlaubt weder Rotation noch variable Anisotropie.
+\subsubsection*{Jeans-Integral-Verteilungsfunktion:}
+Aus dem Walker-Schätzer des Potentials kann entsprechend der Jeans-Gleichung die theoretische radiale Geschwindigkeitsdispersion
+$$\sigma_r^2(r)=\frac{1}{\nu_\text{pl}(r)}\int_{r}^{\infty}\nu_\text{pl}(r')\frac{d\Phi}{dr'}dr'$$
+berechnet werden. Die radiale und tangentialen Geschwindigkeiten ergeben sich daraus als Normalverteilung
+$$v_r\sim \mathcal{N}\!\left(0,\,
+\sigma_r\right)\,,\; v_t\sim \mathcal{N}\!\left(0,\,
+\sqrt{1-\beta}\,\sigma_r\right)\,.$$
 
-\paragraph{Aktionsintegral-Verteilungsfunktion:}
-Für eine realitätsnähere Beschreibung mit beliebiger Anisotropie und Rotation
-wird eine DF in Aktionsvariablen $(J_R, J_z, L_z)$ implementiert:
-\begin{equation}
-	f(J_R, J_z, L_z) = A \cdot (J_R + J_z)^{-p} \cdot L_z^{q} \,,
-	\label{eq:action_df}
-\end{equation}
-wobei $J_R$ und $J_z$ die radialen bzw. vertikalen Aktionen,
-$L_z$ den Drehimpuls in $z$-Richtung und $p, q$ freie Steigungsparameter
-bezeichnen. Diese Parametrisierung folgt dem Ansatz von Zhu et al. \cite{zhu_discrete_2016}
-für diskrete chemo-dynamische Modelle von Sculptor.
-Der Anisotropieparameter ergibt sich näherungsweise aus $p$ über das
-Verhältnis der radialen zu tangentialen Orbitanteile;
-positive $q$ fördern prograde Rotation ($L_z > 0$), negative $q$
-retrograde oder rotationsarme Populationen.
-
-Das Sampling der Aktionen erfolgt via \textit{Rejection-Sampling}.\\
-
-In der Untersuchung der Ansätze stellte sich heraus, dass die Konstruktion nicht-trivialer Geschwindigkeitsdispersionen einer hohen Zahl weiterer Parameter bedarf, die nicht aus bestehenden makroskopischen Daten zu ermitteln sind, sondern direkt oder indirekt auf Ergebnisse von Jeans-Analysen zurückgreifen. Dies widerspricht dem eigentlichen Ansatz, auf makroskopischen Informationen aufbauende Vergleichsdaten zu erzeugen.
+In der Untersuchung der Ansätze stellte sich heraus, dass die Verwendung des Walker-Schätzers, welcher auf der cusp-förmigen Modellierung des Hernquist-Profils \cite{hernquist_analytical_1990} basiert, zu einer klaren Abweichung hin zu cusp-förmigen Profilen führte.
 
 Erste Untersuchungen zeigten zudem, dass die Verwendung von komplexeren Dispersionsprofilen basierend auf Jeans-Analyse-Ergebnissen keine merklichen Verbesserungen in Konsistenz oder Nähe zu Literaturergebnissen im Vergleich zur konstanten Dispersionsverteilung aufwies.
 Daher wurden die Analysen im weiteren Verlauf nur unter Verwendung der empirisch basierten Mockdaten durchgeführt.
 
-\begin{figure}[h]
-	\centering
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png}
-		\caption*{}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (3).png}
-		\caption*{}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png}
-		\caption*{}
-	\end{subfigure}
-	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Ursa Minor nach \cite{munoz_megacam_2018} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen.}
-	\label{fig:ursa_minor_mocks}
-\end{figure}
+\pagebreak
 
-\begin{figure}[h]
+\begin{table}[H]
 	\centering
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (9).png}
-		\caption*{}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (12).png}
-		\caption*{}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png}
-		\caption*{}
-	\end{subfigure}
-	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Carina nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen.}
-	\label{fig:carina_mocks}
-\end{figure}
-
-\begin{figure}[h]
-	\centering
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (18).png}
-		\caption*{}
-\end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.32\textwidth}
-	\centering
-	\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (21).png}
-	\caption*{}
-\end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.32\textwidth}
-	\centering
-	\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (24).png}
-	\caption*{}
-\end{subfigure}
-\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Fornax nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen.}
-\label{fig:fornax_mocks}
-\end{figure}
-
-\begin{figure}[h]
-	\centering
-	\begin{subfigure}[b]{0.32\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png}
-		\caption*{}
-\end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.32\textwidth}
-	\centering
-	\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (30).png}
-	\caption*{}
-\end{subfigure}
-\hfill
-\begin{subfigure}[b]{0.32\textwidth}
-	\centering
-	\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (33).png}
-	\caption*{}
-\end{subfigure}
-\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Sculptor nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen.}
-\label{fig:sculptor_mocks}
-\end{figure}
-
-\begin{figure}[h]
-	\centering
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png}
-		\caption*{}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (39).png}
-		\caption*{}
-	\end{subfigure}
-	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Sextans nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten.}
-	\label{fig:sextansmocks}
-\end{figure}
-\begin{figure}
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (42).png}
-		\caption*{}
-	\end{subfigure}
-	\begin{subfigure}[b]{0.48\textwidth}
-		\centering
-		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (45).png}
-		\caption*{}
-	\end{subfigure}
-	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Draco nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten.}
-	\label{fig:draco_mocks}
-\end{figure}
-
-
-
-\subsection{Ergebnisse der anisotropen Jeans-Analyse der Mockdaten}
-\label{sec:results_mock_baseline}
-
-Basierend auf den makroskopischen Beobachtungsdaten der sechs dSphs werden zwei Varianten an Mockdaten erzeugt. Die Mock~1 Datensätze enthalten eine einzelne Metallitätspopulation, während die Mock~2 Datensätze sich aus zwei getrennten Metallizitäts-Populationen zusammensetzen, welche entsprechend der chemodynamischen Struktur der jeweiligen Referenzgalaxie erzeugt wurden.
-Für die dSPhs Sextans und Draco wurden aufgrund der unzureichenden Untersuchung chemodynamischer Populationen nur Mock~1 Datensätze erzeugt.
-Beide Mock-Typen umfassen jeweils $N = 5000$ Mitgliedssterne, was gegenüber den Originalstichproben einer Vergrößerung um den Faktor
-$5$--$20$ entspricht. Die Ergebnisse der Baseline-Läufe~1 und~2 sind in Tabelle~\ref{tab:mock_baseline_results} zusammengefasst.
-
-\begin{table}[h]
-	\centering
+	\caption{Ergebnisse der anisotropen Baseline-Jeans-Analyse für die
+		Mock-Datensätze aller sechs dSph-Galaxien (je $N = 5000$).
+		Zum Vergleich sind die Ergebnisse der Originaldaten (Baseline~1)
+		mit aufgeführt.}
+	\label{tab:mock_baseline_results}
 	\begin{subtable}{\linewidth}
 		\centering
 		\caption{Baseline 1}
@@ -408,13 +264,17 @@ $5$--$20$ entspricht. Die Ergebnisse der Baseline-Läufe~1 und~2 sind in Tabelle
 			\hline
 		\end{tabular}
 	\end{subtable}
-	
-	\caption{Ergebnisse der anisotropen Baseline-Jeans-Analyse für die
-		Mock-Datensätze aller sechs dSph-Galaxien (je $N = 5000$).
-		Zum Vergleich sind die Ergebnisse der Originaldaten (Baseline~1)
-		mit aufgeführt.}
-	\label{tab:mock_baseline_results}
 \end{table}
+
+\pagebreak
+
+\subsection{Ergebnisse der anisotropen Jeans-Analyse der Mockdaten}
+\label{sec:results_mock_baseline}
+
+Basierend auf den makroskopischen Beobachtungsdaten der sechs dSphs werden zwei Varianten an Mockdaten erzeugt. Die Mock~1 Datensätze enthalten eine einzelne Metallizitäts-Population, während die Mock~2 Datensätze sich aus zwei getrennten Metallizitäts-Populationen zusammensetzen, welche entsprechend der chemodynamischen Struktur der jeweiligen Referenzgalaxie erzeugt wurden.\\
+Für die dSphs Sextans und Draco wurden aufgrund der unzureichenden Untersuchung chemodynamischer Populationen nur Mock~1 Datensätze erzeugt.
+Beide Mock-Typen umfassen jeweils $N = 5000$ Mitgliedssterne, was gegenüber den Originalstichproben einer Vergrößerung um den Faktor
+$5$--$20$ entspricht. Die Ergebnisse der Baseline-Läufe~1 und~2 sind in Tabelle~\ref{tab:mock_baseline_results} zusammengefasst.\\
 
 Zunächst liefern die Mock-Datensätze in allen Fällen Ergebnisse mit physikalisch sinnvollen und mit ihren Originalgalaxien korrelierenden Werten.
 Allgemein zeigt sich eine erhöhte Stabilität der Ergebnisse der Mockdaten im Vergleich zu den Echtdaten, konsistent mit den Ergebnissen der idealisierten Mockdaten bei verschiedenen Stichprobengrößen.
@@ -423,4 +283,131 @@ Signifikant sind die deutlich verbesserten Ergebnisse für Carina und Draco. In 
 
 Sichtbare Trends sind zudem der relevante Anstieg des J-Faktors zwischen Original-Daten, den populationslosen Mockdaten und den 2-Populations-Mockdaten. Die durch die Mock-Analysen erhaltenen J-Faktoren liegen dabei deutlich näher an den entsprechenden Literaturwerten mit Ausnahme von Fornax. Insbesondere die Mock-2-Samples weisen deutlich stabilere und Literatur-nahe Werte auf, und entsprechen eher Core-artigen Profilen.
 
-Allein Fornax weist eine deutliche Verschlechterung der Ergebnisqualität sowohl der gNFW-Parameter als auch des J-Faktors durch die Mock-Datensätze auf, besitzt dennoch wie zuvor besprochen die beste Ergebnisqualität unter allen ursprünglichen Analysen.
+Allein Fornax weist eine deutliche Verschlechterung der Ergebnisqualität sowohl der gNFW-Parameter als auch des J-Faktors durch die Mock-Datensätze auf, besitzt dennoch wie zuvor besprochen die beste Ergebnisqualität unter allen ursprünglichen Analysen.\\
+
+In den folgenden Abbildungen \ref{fig:ursa_minor_mocks} bis \ref{fig:draco_mocks} sind alle erstellten Mockdaten zusammen mit den Originaldaten dargestellt.
+
+\pagebreak
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (0).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (3).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (6).png}
+		\caption*{}
+	\end{subfigure}
+	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Ursa Minor nach \cite{munoz_megacam_2018} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen. Von Links nach Rechts Originaldaten, Mock~1 und Mock~2.}
+	\label{fig:ursa_minor_mocks}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (9).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (12).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (15).png}
+		\caption*{}
+	\end{subfigure}
+	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Carina nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen. Von Links nach Rechts Originaldaten, Mock~1 und Mock~2.}
+	\label{fig:carina_mocks}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (18).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (21).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (24).png}
+		\caption*{}
+	\end{subfigure}
+	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Fornax nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen. Von Links nach Rechts Originaldaten, Mock~1 und Mock~2.}
+	\label{fig:fornax_mocks}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (27).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (30).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (33).png}
+		\caption*{}
+	\end{subfigure}
+	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Sculptor nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten mit und ohne Berücksichtigung chemodynamischer Populationen. Von Links nach Rechts Originaldaten, Mock~1 und Mock~2.}
+	\label{fig:sculptor_mocks}
+\end{figure}
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (36).png}
+		\caption*{}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (39).png}
+		\caption*{}
+	\end{subfigure}
+	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Sextans nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten. Von Links nach Rechts Originaldaten und Mock~1.}
+	\label{fig:sextansmocks}
+\end{figure}
+\begin{figure}
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (42).png}
+		\caption*{}
+	\end{subfigure}
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{Finale Grafiken - Ideale Mocks/Galaxie-Analyse/Aktualisierte Daten/Revisionierte Methoden (Neu)/Figure 2026-05-03 091748 (45).png}
+		\caption*{}
+	\end{subfigure}
+	\caption{Projizierte räumliche Verteilung der Sternendaten der dSph Draco nach \cite{walker_stellar_2009} sowie davon ausgehend erzeugte Mockdaten. Von Links nach Rechts Originaldaten und Mock~1.}
+	\label{fig:draco_mocks}
+\end{figure}

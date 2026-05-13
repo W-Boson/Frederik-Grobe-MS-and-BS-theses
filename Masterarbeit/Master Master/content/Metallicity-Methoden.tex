@@ -1,7 +1,8 @@
 \section{Inklusion von Metallizitäts-Verteilungen}
 \label{sec:Metall}
 
-Die Erweiterung um Metallizitätsinformation ist physikalisch motiviert durch die gut etablierte Beobachtung, dass Sterne verschiedener Metallizität in dSphs unterschiedliche räumliche und kinematische Eigenschaften aufweisen. In Galaxien wie Sculptor, Fornax oder Ursa Minor zeigen metallreiche Sterne eine konzentriertere räumliche Verteilung und geringere Geschwindigkeitsdispersion als metallarme Sterne. Dies wird als Folge unterschiedlicher Entstehungsgeschichten interpretiert \cite{simon_faintest_2019}: Metallarme Sterne sind typischerweise älter, während jüngere, metallreichere Populationen oft kompakter und kinetisch kühler sind. Für die Jeans-Analyse verwischt eine einheitliche Behandlung aller Sterne die zugrundeliegende Populationsstruktur und kann zu verzerrten Parameterschätzungen führen, insbesondere hinsichtlich des inneren Steigungsindex $\gamma$.
+Die Erweiterung um Metallizitätsinformation ist physikalisch motiviert durch die gut etablierte Beobachtung, dass Sterne verschiedener Metallizität in dSphs unterschiedliche räumliche und kinematische Eigenschaften aufweisen.\\
+In Galaxien wie Sculptor, Fornax oder Ursa Minor zeigen metallreiche Sterne eine konzentriertere räumliche Verteilung und geringere Geschwindigkeitsdispersion als metallarme Sterne. Dies wird als Folge unterschiedlicher Entstehungsgeschichten interpretiert \cite{simon_faintest_2019}: Metallarme Sterne sind typischerweise älter, während jüngere, metallreichere Populationen oft kompakter und kinetisch kühler sind. Für die Jeans-Analyse verwischt eine einheitliche Behandlung aller Sterne die zugrundeliegende Populationsstruktur und kann zu verzerrten Parameterschätzungen führen, insbesondere hinsichtlich des inneren Steigungsindex $\gamma$.\\
 
 Der Metallizitätswert $[\mathrm{Fe}/\mathrm{H}]$ dient als Näherung für das Sternalter und damit als Indikator für die zugehörige stellare Population. In Beobachtungsdaten liegt $[\mathrm{Fe}/\mathrm{H}]$ entweder direkt als kalibrierter Wert vor (Keck-DEIMOS-Daten) oder muss aus dem Äquivalentbreitenindex $\Sigma\,\mathrm{Fe}$ über eine Ankerpunkt-Kalibrierung in absolute Metallizitätswerte umgerechnet werden (MMFS-Daten). Die Kalibrierung folgt durch
 
@@ -27,15 +28,14 @@ Die Populationsgrenzen werden durch ein Gaussian-Mixture-Modell (GMM) bestimmt, 
 
 Zur Berücksichtigung der in dieser Form bestimmten Populationen innerhalb einer Jeans-Analyse wurden vier Methoden entwickelt, die im Folgenden vorgestellt werden. Die Methoden ermöglichen theoretisch die Berücksichtigung einer beliebigen Anzahl Populationen. In den folgenden Analysen werden stets zwei Populationen verwendet.
 
+\pagebreak
 
 \subsubsection*{Methode 1: Metallizitätsgewichtung über modifizierte Messfehler}
 
 Die Metallizitätsinformation wird durch eine Skalierung der sternindividuellen Messfehler in den Fit eingebracht. Die Sterne erhalten einen Gewichtsfaktor $w_i \geq 1$, der den effektiven Fehler gemäß
-
 \begin{equation}
 	\delta v_i^\mathrm{gew} = \delta v_i\cdot w_i
 \end{equation}
-
 für metallarme Sterne erhöht und damit ihren Beitrag zur Likelihood verringert. Der Standard-Jeans-Fit aus Gleichung~(\ref{eq:log_likelihood}) wird anschließend mit diesen modifizierten Fehlern $\delta v_i^\mathrm{gew}$ ausgeführt. Die Gewichte werden populationsbasiert vergeben, wobei in den folgenden Untersuchungen der metallarmen Population ein konstantes Gewicht von $w_i=1,5$ zugeordnet wird.
 
 Die Likelihood-Analyse wird dadurch weniger sensitiv auf Abweichungen der theoretischen Geschwindigkeitsdispersion metallarmer Sterne und reagiert entsprechend geringer auf Ausreißer der kinematisch aktiveren Populationen, ohne den Datenpunkten eine direkte Gewichtung zuzuordnen.
@@ -75,7 +75,7 @@ Es gelten dieselben Kritikpunkte wie für Methode~1. Die Wahl des Gewichtsfaktor
 
 Dieser Ansatz ersetzt die separaten Einzelfits von Methode~2 durch einen simultanen Fit beider Populationen unter der physikalischen Annahme, dass beide Populationen denselben Dunkle-Materie-Halo bewohnen. Die gemeinsame Likelihood berechnet sich dabei nach Gleichung (\ref{eq:combined_likelihood}).
 
-Die Haloparameter $(\rho_0, r_s, \gamma)$ sind für beide Populationen identisch, während die Anisotropieparameter $\beta_0$ und $\beta_1$ populationsspezifisch sind. Der Parameterraum ist damit fünfdimensional: $(\log_{10}\rho_0,, \log_{10}r_s, \gamma, \beta_0, \beta_1)$. Da die Haloparameter direkt aus dem gemeinsamen Fit hervorgehen, entfällt die Kombination der Populationsergebnisse. Konzeptuell ist dieser Ansatz verwandt mit der Zwei-Populationen-Analyse von Walker \& Peñarrubia \cite{walker_method_2011}, die gezeigt haben, dass die simultane Modellierung kinematisch distinkter Populationen den inneren Steigungsindex $\gamma$ mit stark reduzierter Massenentartung bestimmen kann.
+Die Haloparameter $(\rho_0, r_s, \gamma)$ sind für beide Populationen identisch, während die Anisotropieparameter $\beta_0$ und $\beta_1$ populationsspezifisch sind. Der Parameterraum ist damit fünfdimensional: $(\log_{10}\rho_0,\log_{10} r_s, \gamma, \beta_0, \beta_1)$. Da die Haloparameter direkt aus dem gemeinsamen Fit hervorgehen, entfällt die Kombination der Populationsergebnisse. Konzeptuell ist dieser Ansatz verwandt mit der Zwei-Populationen-Analyse von Walker \& Peñarrubia \cite{walker_method_2011}, die gezeigt haben, dass die simultane Modellierung kinematisch distinkter Populationen den inneren Steigungsindex $\gamma$ mit stark reduzierter Massenentartung bestimmen kann.
 
 Aus Sicht der physikalischen Modellierung ist dieser Ansatz präferiert und benötigt weder Gewichtungsparameter noch eine Bewertung der Aussagekraft der verschiedenen Populationen. Die Verwendung von zwei getrennten Anisotropie-Parametern sorgt jedoch für eine noch umfassendere Entartung der Likelihood. Die entsprechenden Anisotropien beruhen jeweils auf den entsprechend kleineren Populations-Stichprobengrößen, wodurch diese Methode ebenso besonders anfällig für kleine Datensets und kleine Populationen ist.
 
@@ -186,17 +186,18 @@ Der Vorteil einer gemeinsamen Likelihood, das Aufbrechen der Masse-Anisotropie-E
 	\end{tabular}
 \end{table}
 
-Aus den Populationsergebnissen zeigt sich, dass die GMM-Analyse nur sehr begrenzt in der Lage ist, aus den Originaldaten der dSphs die Literaturergebnisse zu reproduzieren.
-Für Carina, Fornax und Sculptor findet die Analyse keine echte Aufteilung in zwei Populationen und weist fast alle Datenpunkte einer Population zu. Dies muss für die folgende Anwendung der Metallizitäts-Methoden berücksichtigt werden.
+Aus den Populationsergebnissen (s. Tabelle \ref{tab:pop_overview}) zeigt sich, dass die GMM-Analyse nur sehr begrenzt in der Lage ist, aus den Originaldaten der dSphs die Literaturergebnisse zu reproduzieren.
+Für Carina, Fornax und Sculptor findet die Analyse keine echte Aufteilung in zwei Populationen und weist fast alle Datenpunkte einer Population zu. Dies muss für die folgende Anwendung der Metallizitäts-Methoden berücksichtigt werden.\\
+\pagebreak
 
 Für Ursa Minor schafft es die Analyse, die metallreichere Population zu erkennen. Durch die starke Überlappung beider Populationen weist die Analyse der metallreicheren Population jedoch einen deutlich zu großen Anteil der Gesamtdaten zu.
 
-Für Sextans und Draco konnte die Analyse ebenfalls zwei Populationen finden, obwohl dies nicht von der Literatur bestätigt wird. Die nahezu halbierende Trennung von Draco ähnelt dabei jedoch stark den Ergebnissen einer einfachen gaußschen Metallizitätsverteilung, wie sie in den Mock-1-Datensätzen vorliegen (s. Tabelle \ref{tab:pop_mock1}).
+Für Sextans und Draco konnte die Analyse ebenfalls zwei Populationen finden, obwohl dies nicht von der Literatur bestätigt wird. Die nahezu halbierende Trennung von Draco ähnelt dabei jedoch stark den Ergebnissen einer einfachen gaußschen Metallizitätsverteilung, wie sie in den Mock-1-Datensätzen vorliegen (s. Tabelle \ref{tab:pop_mock1}).\\
 
 Die Populationsbestimmung liefert deutlich bessere Ergebnisse für die  Populationen der Mockdaten, deren mittlere Metallizitäten die Analyse gut bestimmt. Die GMM-Ergebnisse neigen jedoch stark dazu, die Metallizitätsstreuung der Populationen zu unterschätzen, wodurch insbesondere breit gestreute Populationen mit hohem Anteil der Gesamtsterne in ihrer Größe unterschätzt werden. Dadurch produziert die Analyse insbesondere für Ursa Minor zwei Populationen mit sehr ähnlicher Gestalt zu den Ergebnissen aus den Originaldaten sowie in ihrer Größe deutlich näher beieinander liegende Populationen für die stark überlappenden Populationen von Sculptor.\\
 
 Allgemein zeigt sich die GMM-Analyse deutlich geeigneter für Datensets mit höherer Zahl an Datenpunkten und stärker separierten sowie vergleichsweise schmalen Populationen.
 
 Ein weiterer Faktor in der Analyse von Beobachtungsdaten ist die der Analyse zugrundeliegende Annahme gaußverteilter Metallizitäten innerhalb einer Population. Innerhalb der Literatur findet sich jedoch keine einheitliche Beschreibung der Form oder sogar der Bestimmung getrennter Metallizitäts-Populationen \cite{hayashi_dark_2018, walker_stellar_2009}.\\
-
+\pagebreak
 Für die Mockdaten ohne getrennte Populationen in zwei Unterteilungen würde eine symmetrische Aufteilung in zwei Populationen identischer Größe erwartet werden. Die GMM-Analyse liefert eine solche konsistente Aufteilung für alle Mock-1-Datensätze. Die Ähnlichkeit der Aufteilung der Draco-Beobachtungsdaten bestätigt dabei die Literaturergebnisse, welche keine klar getrennten chemodynamischen Populationen finden konnten.

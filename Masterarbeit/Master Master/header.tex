@@ -12,6 +12,16 @@
 
 % Paket float verbessern
 \usepackage{scrhack}
+% Maximaler Anteil einer Seite, den Floats einnehmen dürfen
+\renewcommand{\topfraction}{0.85}      % Standard: 0.7
+\renewcommand{\bottomfraction}{0.85}   % Standard: 0.3
+\renewcommand{\textfraction}{0.1}      % Standard: 0.2
+\renewcommand{\floatpagefraction}{0.85} % Standard: 0.5
+
+% Maximale Anzahl Floats pro Seite
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{5}
 
 % Paket für die Feynman-Slash-Notation
 \usepackage{cancel}

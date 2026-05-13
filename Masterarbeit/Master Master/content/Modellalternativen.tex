@@ -2,11 +2,13 @@
 \label{sec:Alternativen}
 
 \subsection*{Binned Analyse}
-Die in \cite{chang_dark_2021} behandelten Analysen sowie alle bisherigen und weiteren Analysen dieser Arbeit nutzen Single-Star-Likelihoods, in die die kinematischen Daten aller Sterne direkt eingehen. In der Literatur finden sich neben dieser Methode viele Analysen, die auf eine Binned-Likelihood zurückgreifen, welche die Sterne zuvor meist in radial aufgeteilte Bins separieren, und im Anschluss mit der Median-Dispersion und entsprechender Fehler-Propagation arbeiten. Dies verringert den Rechenaufwand signifikant und hat Vorteile insbesondere in der Verarbeitung echter Daten, da sie Extremwerte verursacht durch Messfehler oder besondere Effekte wie etwa Doppelsternsysteme abfängt, und die Verrechnung von Sternen mit unsicherer Mitgliedschaft vereinfacht.
+Die in \cite{chang_dark_2021} behandelten Analysen sowie alle bisherigen und weiteren Analysen dieser Arbeit nutzen Single-Star-Likelihoods, in die die kinematischen Daten aller Sterne direkt eingehen. In der Literatur finden sich neben dieser Methode viele Analysen, die auf eine Binned-Likelihood zurückgreifen, welche die Sterne zuvor meist in radial aufgeteilte Bins separieren, und im Anschluss mit der Median-Dispersion und entsprechender Fehler-Propagation arbeiten.\\
+Dies verringert den Rechenaufwand signifikant und hat Vorteile insbesondere in der Verarbeitung echter Daten, da sie Extremwerte verursacht durch Messfehler oder besondere Effekte wie etwa Doppelsternsysteme abfängt, und die Verrechnung von Sternen mit unsicherer Mitgliedschaft vereinfacht.
 Jedoch beeinflusst die Wahl der Bin-Größen und -Grenzen das Ergebnis, und die Genauigkeit der Aussagen leidet besonders unter geringen Stichprobengrößen.\\
 
 Als Ansatz zur Verbesserung der anisotropen Jeans-Analyse sowie zum Vergleich mit den Ergebnissen der Single-Star-Analyse wurde die beschriebene Mock-Analyse mit einer Binned-Likelihood getestet.
-Die Sterne werden dazu in $N_\mathrm{bin}=\lfloor\sqrt{N}\rfloor$ (mit $N$ der Stichpunktgröße) gleichmaßig über die logarithmische Skala verteilte radiale Bins eingeteilt. Es werden nur Bins mit mehr als einem Datenpunkt und validen $\sigma_p$ Werten verwendet, die am radialen Zentrum des Bins ausgewertet werden. Für gültige Bins $i$ wird die projizierte Dispersion $\hat{\sigma}_i$ und ihr Fehler $\epsilon_i = \hat{\sigma}_i / \sqrt{n_i}$ berechnet.
+Die Sterne werden dazu in $N_\mathrm{bin}=\lfloor\sqrt{N}\rfloor$ (mit $N$ der Stichpunktgröße) gleichmaßig über die logarithmische Skala verteilte radiale Bins eingeteilt. Es werden nur Bins mit mehr als einem Datenpunkt und validen $\sigma_p$ Werten verwendet, die am radialen Zentrum des Bins ausgewertet werden.\\
+Für gültige Bins $i$ wird die projizierte Dispersion $\hat{\sigma}_i$ und ihr Fehler $\epsilon_i = \hat{\sigma}_i / \sqrt{n_i}$ berechnet.\\
 Zur Auswertung wird statt der Single-Star-Gauß-Likelihood eine kombinierte Gauß-Poisson-Log-Likelihood eingesetzt:
 \begin{equation}
 	\log\mathcal{L}_\mathrm{comb}
@@ -20,7 +22,7 @@ Zur Auswertung wird statt der Single-Star-Gauß-Likelihood eine kombinierte Gau�
 wobei $n_i$ die Sternanzahl und
 $\lambda_i \propto I(R_k)\,\Delta\Omega_i$ die
 erwartete Anzahl im $i$-ten Radialbin sind.
-Der Poisson-Term vergleicht dabei die Anzahl der durch die im Fit bestimmten Parameter in jedem Bin vorhergesagten Sterne mit der tatsächlichen Bingröße.
+Der Poisson-Term vergleicht dabei die Anzahl der durch die im Fit bestimmten Parameter in jedem Bin vorhergesagten Sterne mit der tatsächlichen Bingröße.\\
 
 Bei jeder Stichpunktgröße stellten sich die Ergebnisse der Binned Analyse als deutlich inkonsistenter heraus, konnten oft kein Minimum mit ausreichender Signifikanz finden und führten insbesondere im isotropen Fall häufiger zu Randstellen-Ergebnissen als die Single-Star Analyse selbst mit signifikant größeren Prior-Bereichen und deutlich feinerer numerischer Struktur. Die Verwendung der kombinierten Likelihood führte hingegen zu einem deutlich schmaleren Entartungs-Plateau.
 Da diese Methode jedoch nicht mit Single-Star-Likelihoods kompatibel ist, wurde auf weitere Untersuchungen dieser Methode verzichtet.\\

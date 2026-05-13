@@ -56,16 +56,16 @@ Dieser Ansatz findet in zwei verschiedenen Kontexten Anwendung:\\
 Unter der Annahme identischer Parameter für verschiedene Galaxie-Beobachtungen können diese kombiniert werden, um robustere Ergebnisse zu erhalten.
 Ackermann \cite{ackermann_constraining_2011} nutzt dieses Prinzip, um Daten von zehn Zwerggalaxien mit dem Ziel einer Einschränkung des Annihilationsquerschnitts
 von WIMP-Kandidaten in einer gemeinsamen Analyse zusammenzufassen.\\
-Auch können Datensätze aus der selben Galaxie kombiniert werden, wie etwa mehrerer chemodynamisch getrennter Sternpopulationen, welche eine gemeinsame DM-Halo teilen, jedoch unterschiedliche kinematische Eigenschaften haben können. 
+Auch können Datensätze aus derselben Galaxie kombiniert werden, wie etwa mehrerer chemodynamisch getrennter Sternpopulationen, welche eine gemeinsame DM-Halo teilen, jedoch unterschiedliche kinematische Eigenschaften haben können. 
 In diesem Fall sind die DM-Halo-Parameter $(\rho_0,\, r_s,\, \gamma)$ für alle Populationen identisch, während populationsspezifische Größen
 wie das Lichtprofil $\nu_k(r)$ und die Geschwindigkeitsanisotropie $\beta_k$ separat modelliert werden. 
-Dieses Vorgehen erlaubt die DM-Dichte ausgehend von zwei verschiedenen  Halblichtradien $r_{1/2,k}$ einzuschränken, was unter anderem Parameter-Entartungen entgegen wirken kann.
+Dieses Vorgehen erlaubt, die DM-Dichte ausgehend von zwei verschiedenen Halblichtradien $r_{1/2,k}$ einzuschränken, was unter anderem Parameter-Entartungen entgegen wirken kann.
 
-Eine ausführlichere Darstellung der Berechnung dieser Likelihoods findet sich in \cite{hayashi_dark_2018,ackermann_constraining_2011}.
+Eine ausführlichere Darstellung der Berechnung dieser Likelihoods findet sich in \cite{ackermann_constraining_2011,hayashi_dark_2018}.
 
 \subsection{Berechnung der ellipsoidalen Jeans-Gleichung}
 
-Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt \cite{walker_universal_2009,strigari_dynamical_2017,hayashi_diversity_2020}. Modellierungen einer nicht-sphärischen DM-Verteilung sind, wenngleich weniger erforscht, ebenfalls möglich, und ermöglichen in Theorie eine Verbesserung der Anisotropie-Entartungen des Systems \cite{hayashi_diversity_2020}.\\
+Auch bei dSphs mit ellipsoiden Lichtprofilen legen experimentelle Untersuchungen näherungsweise sphärische DM-Halos nahe. Entsprechend wird dies in der Literatur meist vorausgesetzt \cite{hayashi_diversity_2020,strigari_dynamical_2017,walker_universal_2009}. Modellierungen einer nicht-sphärischen DM-Verteilung sind, wenngleich weniger erforscht, ebenfalls möglich, und ermöglichen in Theorie eine Verbesserung der Anisotropie-Entartungen des Systems \cite{hayashi_diversity_2020}.\\
 Da die Dispersion durch die Verformung achsenabhängig wird, enthält sie mehr Forminformation als ein rein radiales Dispersionsprofil,
 was die $\gamma$-$\beta$-Entartung gegenüber der sphärischen Analyse abschwächt\cite{hayashi_diversity_2020}.\\
 
@@ -147,15 +147,16 @@ Diese Entartung führt zu einem breiten, diagonalen Band in den Posteriorebenen
 \end{figure}
 
 \subsubsection*{Anisotropie - gNFW-Parameter Entartung}
-Höhere Anisotropie führt zu einer höheren radialen Geschwindigkeitsdispersion im Vergleich zur tangentialen Dispersion. Da nur die Geschwindigkeitsdispersion in LoS-Richtung gemessen werden kann, äußert sich dies durch höhere gemessene Geschwindigkeiten in der Nähe des Zentrums, wo die Sichtlinie eher der Radialachse entspricht. Derselbe Effekt tritt als Folge höherer DM-Dichte im Zentrum auf. Folglich können unterschiedliche
+Höhere Anisotropie führt zu einer höheren radialen Geschwindigkeitsdispersion im Vergleich zur tangentialen Dispersion. Da nur die Geschwindigkeitsdispersion in LoS-Richtung gemessen werden kann, äußert sich dies durch höhere gemessene Geschwindigkeiten in der Nähe des Zentrums, wo die Sichtlinie eher der Radialachse entspricht.\\
+Derselbe Effekt tritt als Folge höherer DM-Dichte im Zentrum auf. Folglich können unterschiedliche
 Kombinationen aus $(\beta, \gamma)$ nahezu identische projizierte Dispersionsprofile
 erzeugen, ohne dass eine kinematische Messung allein zwischen beiden Ursachen
 unterscheiden kann~\cite{binney_velocity_1982, chang_dark_2021}.
 
-Da die Entartungsrichtung von $\beta$ und $\gamma$ dieselbe ist wie jene der $\rho_0$-$\gamma$-Entartung, verstärken sich beide Effekte gegenseitig: Ein gleichzeitiger Fit von $\beta$ und $\gamma$ führt zu einer deutlich breiteren Posterior-Verteilung als der Fall, in dem $\beta$ fixiert wird~\cite{chang_dark_2021}.
+Da die Entartungsrichtung von $\beta$ und $\gamma$ dieselbe ist wie jene der $\rho_0$-$\gamma$-Entartung, verstärken sich beide Effekte gegenseitig: Ein gleichzeitiger Fit von $\beta$ und $\gamma$ führt zu einer deutlich breiteren Posterior-Verteilung als der Fall, in dem $\beta$ fixiert wird~\cite{chang_dark_2021}.\\
 
 Eine schwächere Entartung besteht zwischen $\beta$ und dem Skalenradius $r_s$. Der Skalenradius beeinflusst die Masse-Berechnung und damit die Form des Dispersionsprofils $\sigma_p^2(R)$
-vor allem bei mittleren und äußeren projizierten Radien. Eine Verschiebung zu größerem $r_s$ erhöht die mittlere eingeschlossene Masse im beobachtbaren Bereich und erzeugt somit ein flacheres Dispersionsprofil. Dieser Effekt kann teilweise durch eine stärkere radiale Anisotropie $\beta > 0$ kompensiert werden, die ebenfalls das Dispersionsprofil im Inneren anhebt. Die $\beta$-$r_s$-Entartung ist typischerweise schwächer als die $\beta$-$\gamma$-Entartung, da $r_s$ stärker mittlere Bereiche des radialen Profils beeinflusst, während der Einfluss der Anisotropie $\beta$ vom Zentrum aus abnimmt.
+vor allem bei mittleren und äußeren projizierten Radien. Eine Verschiebung zu größerem $r_s$ erhöht die mittlere eingeschlossene Masse im beobachtbaren Bereich und erzeugt somit ein flacheres Dispersionsprofil. Dieser Effekt kann teilweise durch eine stärkere radiale Anisotropie $\beta > 0$ kompensiert werden, die ebenfalls das Dispersionsprofil im Inneren anhebt. Die $\beta$-$r_s$-Entartung ist typischerweise schwächer als die $\beta$-$\gamma$-Entartung, da $r_s$ stärker mittlere Bereiche des radialen Profils beeinflusst, während der Einfluss der Anisotropie $\beta$ vom Zentrum aus abnimmt.\\
 
 Da für die klassischen dSphs in der Regel nur Sichtliniengeschwindigkeiten vorliegen, ist $\beta(r)$ prinzipiell nicht direkt messbar.
 Eine vollständige Behandlung erfordert entweder die Fixierung von $\beta$ auf
@@ -182,8 +183,7 @@ Gl.~\eqref{eq:sigma_p} ein, ergibt sich der Integrand proportional zu
 Eine Skalierung $r_\text{pl} \to \lambda r_\text{pl}$ verändert das Verhältnis
 in Gl.~\eqref{eq:integrand_ratio} und damit das projizierte
 Dispersionsprofil~$\sigma_p^2(R)$.
-Da~$\sigma_r^2(r)$ über Gl.~\eqref{eq:sigma_r} von~$M(r)$
--- und damit von~$(\rho_0,\,r_s,\,\gamma)$ -- abhängt, entsteht eine
+Da~$\sigma_r^2(r)$ über Gl.~\eqref{eq:sigma_r} von~$M(r)$ und somit von~$(\rho_0,\,r_s,\,\gamma)$ abhängt, entsteht eine
 Entartung zwischen dem Halblichtradius~$r_\text{pl}$ und den gNFW-Parametern.
 
 Der Halblichtradius~$r_\text{pl}$ kann jedoch durch makroskopische Messungen für Beobachtungsdaten mit im Vergleich zu den kinematischen Daten geringem Fehler bestimmt werden, wodurch die Lichtprofil-Entartung von geringerer Bedeutung ist und in den meisten Fällen die Priorplateaus der Likelihood nicht signifikant beeinflusst.
@@ -197,10 +197,10 @@ zentrale Annahmen, deren Gültigkeit nicht offensichtlich ist \cite{simon_fainte
 
 \subsubsection*{1. Dynamisches Gleichgewicht.}
 Jeans-Modelle setzen voraus, dass sich die baryonische Masse in einem kinematischen Gleichgewichtszustand befindet. Gezeitenstörungen durch die Milchstraße könnten die beobachtete Geschwindigkeitsdispersion verfälschen und damit zu Fehlern in der Massenberechnung führen.\\
-Gaia-Eigenbewegungsmessungen zeigen jedoch, dass sich die meisten dSphs derzeit nahe ihren Orbitperizentern befinden, mit typischen Perizentrumabstände vo $\sim 40\,\mathrm{kpc}$,
+Gaia-Eigenbewegungsmessungen zeigen hingegen, dass sich die meisten dSphs derzeit nahe ihren Orbitperizentern befinden, mit typischen Perizentrumabständen von $\sim 40\,\mathrm{kpc}$,
 wodurch in diesen Fällen keine signifikante aktive Gezeitenstörung in der baryonischen Masse auftreten \cite{simon_faintest_2019} sollte.
 Frühere Simulationsstudien legen zudem nahe, dass die Geschwindigkeitsdispersion eines Zwergs selbst unter den Effekten einer Gezeitenstörung ein guter Indikator für die gebundene Masse bleibt \cite{simon_faintest_2019}.\\
-Eine bekannte Ausnahme bildet die UFD Tucana\,III, welche mit einem Perizentrumabstand von nur $\sim 3\,\mathrm{kpc}$ deutliche Gezeitenschweife aufweist und deren Kinematik daher mit Vorsicht zu interpretieren ist \cite{simon_faintest_2019}. Auch klassische dSphs können noch Effekte vergangener Gezeitenstörung aufweisen. Dies wird etwa von Carina vermutet \cite{hayashi_dark_2018}.
+Eine bekannte Ausnahme bildet die UFD Tucana\,III, welche mit einem Perizentrumabstand von nur $\sim 3\,\mathrm{kpc}$ deutliche Gezeitenschweife aufweist und deren Kinematik daher mit Vorsicht zu interpretieren ist \cite{simon_faintest_2019}. Auch klassische dSphs können noch Effekte vergangener Gezeitenstörung aufweisen. Dies wird beispielsweise bei Carina vermutet \cite{hayashi_dark_2018}.
 
 \subsubsection*{2. Binärsterne.}
 Falls ein signifikanter Anteil der beobachteten Sterne Mitglieder von Doppelsternsystemen
@@ -208,11 +208,11 @@ sind, kann dies insbesondere bei kleinen Stichproben die gemessene Geschwindigke
 Für klassische dSphs wurde bisher keine signifikante Auswirkung von Binärsternen auf die gemessene
 Dispersion nachgewiesen \cite{simon_faintest_2019}, jedoch gibt es für UFDs bekannte Fälle (Boötes\,II, Triangulum\,II), in denen ein einzelner
 Binärstern die zuvor berichtete Geschwindigkeitsdispersion erheblich beeinflusst hat \cite{simon_faintest_2019}.\\
-Mehrfachbeobachtungen über verschiedene Epochen sowie die Bayes'sche Modellierung von Binärpopulationen erlauben eine Korrekturen der Dispersionen von hoher Effektivität \cite{simon_faintest_2019}.
+Mehrfachbeobachtungen über verschiedene Epochen sowie die Bayes'sche Modellierung von Binärpopulationen erlauben eine Korrektur der Dispersionen von hoher Effektivität \cite{simon_faintest_2019}.
 
 \subsubsection*{3. Vordergrundkontamination.}
 Fehlidentifizierte Milchstraßen-Vordergrundsterne können ebenfalls die Dispersionsmessung verfälschen.
 Da potenzielle Kontaminanten ähnliche Geschwindigkeiten wie die dSph-Mitglieder aufweisen müssen, ist ihre Wirkung auf die abgeleitete Metallizitätsverteilung in der Regel stärker
 als auf die Geschwindigkeitsdispersion \cite{simon_faintest_2019}, können jedoch insbesondere bei starker Kontaminierung oder breiter Verteilung der baryonischen Masse der dSph die Identifikation korrekter Datenpunkte erschweren und Ausreißer in den Datensatz einbringen.\\
-\textit{Gaia}-Astrometrie ermöglicht es Mitgliedssterne anhand ihrer Eigenbewegung von Vordergrundsternen zu trennen und verbessert damit die Mitgliedsselektion erheblich \cite{simon_faintest_2019}.
+\textit{Gaia}-Astrometrie ermöglicht es, Mitgliedssterne anhand ihrer Eigenbewegung von Vordergrundsternen zu trennen, und verbessert damit die Mitgliedsselektion erheblich \cite{simon_faintest_2019}.
 
