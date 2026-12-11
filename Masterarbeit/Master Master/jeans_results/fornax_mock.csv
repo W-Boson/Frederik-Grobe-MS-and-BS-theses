@@ -1,4 +1,0 @@
-Population,FeH_Boundary,FeH_min-max,FeH_median,FeH_mean,FeH_std,N_stars,r_pl [kpc],rho0 [Msun/kpc³],rs [kpc],gamma,beta
-Pop 0,-inf - -1.047,-2.206--1.047,nan,-1.310,0.200,2490,0.838,2.76e+07,3.176,0.384,0.098
-Pop 1,-1.047 - inf,-1.047-0.178,nan,-0.782,0.200,2510,0.838,3.20e+07,1.730,0.714,-0.138
-COMBINED,Weighted,,,,,,,2.98e+07,2.450,0.549,-0.020
